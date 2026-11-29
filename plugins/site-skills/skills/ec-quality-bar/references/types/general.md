@@ -128,8 +128,22 @@
 - **見た目**：地 #f7f0ea、頭の帯と h1 #26211b、本文と PC のボタン #52483d、注記 #9a8d81（2.86:1）、面 #eae4dd、線 #d1ccc6。角丸・影なし。書体は自前の woff2 6本 85KB（Schoolbook-Regular・BentonSans の4太さ・Grotesque MT Bold Extended）。動きは background-color .3s・border-color .15s ease-in-out・重ね .25s ease-in-out、cubic-bezier(.72,.16,.345,.875) が23回。prefers-reduced-motion 7か所。
 - **重さ**：PC で top 21.30MB・list 16.95MB・item 16.47MB・cart 14.69MB・guide 14.84MB（SP 13.45〜16.05MB）。どのページも JS 10.6〜11.2MB、うち Freshchat（チャット）約3.8MB・UserWay（読み上げ補助）1.3MB・購入手続きの先読み 1.7MB・OneTrust 0.8MB。HTML は 0.8〜2.1MB（style 17本・約320KB を埋める）。詳細の画像は SP で 199KB。
 
+### Schoolhouse（https://schoolhouse.com/ ・2026-11-29 計測・照明・金物・寝具・家具・米国オレゴン州ポートランド（2026-02-13 に Hudson Valley Lighting Group が買収）・Shopify の Dawn 15.4.1 を手直し・USD）
+- **位置づけ**：照明・取っ手やフックなどの金物・寝具・ラグを1つの店で売る。金物は「仕上げ×長さ」を1つの商品の選択肢にし、寝具は「色×大きさ」。見た品は Edgecliff Pull（仕上げ7×長さ5のうち30通り、$36〜$104、全部在庫あり）と、品切れの確認に Stillwater Quilt（色5×大きさ3、15通りのうち5通りが品切れ）。
+- **一覧**（/collections/all-hardware、78品・24品ずつ4ページ）：PC 4列（カード 257×365・間 8px）、SP 2列（178×278・間 4px）。写真 1:1・地 #efefef・327px の webp を lazy（22/24）。名前 Roboto 13px（SP 12px）→ 値段 16px → 20px の丸い見本（飾り：span で名前なし、押しても写真は替わらない）。値段は寸法・仕上げで違う品だけ幅（Somerset Pull「$24 - $44」）、セールは左上 55×25 の #911717 の札と打ち消し。名前のリンクに見えない「- go to product …」を足す。
+- **絞り込み**：PC は左の列 260px に Availability・Category・Color/Finish・Size・Price。**Color/Finish は品ごとの仕上げ名でなく metafield の系統（Beige・Black・Brass / Gold・Nickel / Silver など15）で、Black で絞ると 1,341ms・64KB で「53 of 78 products」になり、カードの写真が -NB（真鍮）から -TB（黒）の写真に替わる**。見本の並びは替わらない。系統の値が空の32品が「null (32)」として項目に出る。Size は全長・径・高さの数が1つの欄に20以上。選んだ条件は丸い札と Remove all。並べ替えの初期値 Best selling、9つ。SP は右から全面の窓。
+- **詳細のファーストビュー**：PC は左に縦の小さな写真 104px と大きな写真 615×615、右の列に名前（Sentinel 40px、y=279）・値段 18px（y=341）・Color の行（右に選んだ名前）と **64×64 の金属の地肌を撮った丸い見本**（間 24px、選ぶと外側 3px あけて 1px の輪 .1s）・長さのボタン 70〜79×36（y=669）・「In stock and ready to ship」・数量 142×47 とボタン 288×47 #3f7a4a（y=776）。SP はボタン y=1,135、固定の帯なし。パンくずなし。
+- **仕上げ×長さと値段**：真鍮（Natural Brass）と黒が基準で、Oil Rubbed Bronze・Polished Nickel・Satin Copper・Satin Nickel は 4.5" $36→$38、6.5" $39→$41、8.5" $49→$52、10.5" $72→$76、12.5" $99→$104（+$2〜+$5）。長さを押すと 60〜322ms・13KB で値段・URL（?variant=）・SKU（SH104003→SH104005）・閉じた Specifications の全長と芯々（6.5" で 6.0"、8.5" で 8.0"）が替わり、写真は替わらない。長さのボタンの並びは 6.5" 8.5" 4.5" 10.5" 12.5"。
+- **黒が2つ**：True Black（4.5〜8.5"、品番 -TB）と Black（10.5"・12.5"、-BK）の見本がほぼ同じ黒。8.5" のまま Black を押すと、値段が消え、6.5・8.5・4.5" が打ち消し線（#121212 の 60%）、314ms でボタンが「Currently unavailable」opacity .5（白字 2.05:1）、URL の variant が外れる。読み上げは「Variant sold out or unavailable」。SP では写真も真鍮のまま。
+- **品切れ**（Stillwater Quilt）：Twin を打ち消し線で残して押せる。選ぶと在庫の行が「Sold out」、値段は残り（$299.00 USD の打ち消しと $239.20・20% OFF）、ボタンは同じ緑の「Notify me」。開いた時点は在庫のある Alder Green / Full/Queen。
+- **カートに入れる**：ボタンは type=submit（flow.js が止まるので押していない）。ソースは cart-drawer。カートの印で開く空の引き出しは右から 400px、「Your cart is empty」・黒い Continue shopping・ログインの1行・Bestsellers の写真1枚。
+- **買う前の不安**：詳細の開閉4つ（Product Details・Specifications・Shipping and Returns・Resources の PDF 3つ）。**送料の金額はどこにも無く**「calculated at checkout」、送り先は本土48州。送料無料は寝具だけ（オリーブの帯と寝具の詳細の「Free shipping」）。返品は発送日から30日・未使用・未取り付け、**返送料は /policies/refund-policy にだけ「注文額の18%を返金から引く」**、詳細は「Return shipping fee applies」、フッターの RETURNS（/pages/returns）は問い合わせの入力欄だけ。
+- **データ**：詳細に ProductGroup の JSON-LD（hasVariant 30、Product ごとに gtin・sku・Offer の price と availability、variesBy なし）。JSON として読める。全ページに Organization（sameAs が空の文字列9つ）。写真の alt は17枚のうち1枚目だけ。
+- **見た目**：地 #fff、字 #121212 と 75%（8.42:1）・68%、暗い帯 #2c2c2c、告知の赤 #911717（帯・セールの札）、オリーブ #42482e（2本目の帯）、カートの緑 #3f7a4a（白字 5.13:1）。書体は見出しと品名 Sentinel 400（PC 62・40・28px）、ほかは Roboto（16px 本文・字間 0.6px・行間 1.8）。角丸・影なし。動きは --duration-short .1s〜extended 3s の変数、写真の opacity .4s cubic-bezier(.25,.46,.45,.94)、帯の文の入れ替え .25s、prefers-reduced-motion は CSS に9か所。
+- **重さ**：PC で top 12.35MB・list 11.67MB・item 15.47MB・cart 11.29MB・guide 11.03MB（SP 10.93〜14.17MB）。JS が毎ページ 9.3〜10.1MB（checkout-web 1.67MB・Rebuy 841KB・Zendesk 770＋436KB・Contentsquare 583KB）。詳細だけ Instagram のギャラリー（slpht.net）の写真が転送 2.26MB。一覧の画像は 380KB。
+
 ## 真似る型
-（見本8つ：中川政七商店・Iittala・Ferm Living は色ごとに別の商品（Ferm Living は大きさまで別）、KINTO は色を1つの商品の選択肢にしている。ほぼ日手帳はカバーと本体を組で売る。Snow Peak は器は色ごとに別の商品、服は色×サイズを1つの商品にして窓の行で選ばせる。East Fork は釉薬の色×組（4・8個）を1つの商品にし、単品は別の商品。Heath Ceramics は釉薬ごとに別の商品にして見本でつなぎ、釉薬の系統（Limited・Core）で値段が違う）
+（見本9つ：中川政七商店・Iittala・Ferm Living は色ごとに別の商品（Ferm Living は大きさまで別）、KINTO は色を1つの商品の選択肢にしている。ほぼ日手帳はカバーと本体を組で売る。Snow Peak は器は色ごとに別の商品、服は色×サイズを1つの商品にして窓の行で選ばせる。East Fork は釉薬の色×組（4・8個）を1つの商品にし、単品は別の商品。Heath Ceramics は釉薬ごとに別の商品にして見本でつなぎ、釉薬の系統（Limited・Core）で値段が違う。Schoolhouse は金物を仕上げ×長さで1つの商品にし、仕上げで値段が違う）
 1. **色や柄の違いは、一覧では色ごとに1枚のカードにする**。名前に色の名前まで入れる（中川：ふきん94点、Iittala：「Vase 160mm clear」と「Vase 160 mm Finnish sand」を別のカード）。カードからそのまま入れられるようにする（中川：222×40 の「カートに入れる」、Iittala：ホバーで出る袋の印 20×40、SP は常に）。
 2. **詳細では、同じ形のほかの色に、写真か色の行で1手で届かせる**。色が10未満なら 40×40 の写真の見本を並べ、選んだ色に下線（Iittala）。色ごとに在庫とボタンを持たせたいなら、色ごとの行 356×118 にボタンを置く（中川）。どちらも、押してもページを読み直さずに写真・在庫・URL を替える（両店とも読み直す＝直す）。
 3. **品切れの色も消さない**。見本は薄く（Iittala：opacity .4）、行なら「在庫がありません」と書き（中川）、ボタンの場所を同じ幅の次の行動に替える（Iittala：灰 #ececec の「Notify me」344×51、中川：「店舗在庫を確認」356×48 から店ごとの在庫）。入荷の時期は両店とも書かないので、作るときは書く（Ferm Living は品切れの詳細で届く日の行を「Expected stock date: 27/11/2026」に替える。ただし見本は在庫ありと同じ見た目＝直す）。
@@ -164,6 +178,12 @@
 27. **自分で作った品と仕入れの品を同じ一覧に並べるなら、自分の品にだけ同じ場所に同じ印を付ける**（Heath Ceramics：写真の左に縦の MADE BY HEATH、SVG 7×109。Weck の蓋・木のトングには無い）。印の字は本家（#b8b1aa・1.88:1）より濃く。
 28. **年末の締め切りを、祝日ごとに地域と受け取り方の日付の表で出す**（Heath Ceramics：Christmas の East 12/11・West 12/15・California 12/18、店の受け取り 12/21）。作るときは、詳細とカートから1手で、届け先を選ぶと日付が出る形に。
 29. **見本を押したら、ボタンの文言に今の金額を入れて言い直す**（Heath Ceramics：「Add to cart — $185」→「— $58」、107〜201ms）。SP の固定の帯も同じ文言と状態にそろえる（Heath は品切れで帯だけ暗いまま＝直す）。
+
+30. **仕上げの見本は、その仕上げの金属の地肌を撮った丸い写真にし、選んだ名前を行の右に出す**（Schoolhouse：64×64・間 24px、Satin と Polished、Brass と Copper の違いを写真で見せる。選ぶと外側 3px あけて 1px の輪 .1s）。作るときは見本の下にも名前を出し、白い仕上げの縁が地に溶けないようにする（Schoolhouse の縁 #121212 の 15% は 1.38:1）。
+31. **仕上げの絞り込みは系統（Brass / Gold・Black・Nickel / Silver）にまとめて数を添え、選んだらカードの写真をその系統の仕上げの写真に替える**（Schoolhouse：Black (53)、1.34秒で -NB の写真が -TB に。Tracksmith も色で絞るとカードの写真と見本がその色に）。系統の値が空の品を「null」で出さない（Schoolhouse の反面教師）。
+32. **寸法で選ぶ金物は、寸法を押したら値段・品番・寸法の表（全長・芯々・出っ張り）を同じ場所で言い直す**（Schoolhouse：6.5" で SH104003・芯々 6.0"、8.5" で SH104005・8.0"）。作るときは、付け替えでいちばん要る芯々（穴の間隔）をボタンに書き、全長は表へ。寸法は小さい順に並べる（Schoolhouse は 6.5" 8.5" 4.5" … の作った順＝直す）。
+33. **仕上げで値段を変えるなら、基準の仕上げとの差を小さく一定の刻みにし、一覧は幅で出す**（Schoolhouse：真鍮・黒が基準、ほか4つが +$2〜+$5（約5%）、一覧「$24 - $44」）。
+34. **作っていない組（その仕上げにその寸法が無い）は出さないか、品切れと別の見た目にする。見た目が同じ仕上げを、寸法ごとに別の名前の見本に割らない**（Schoolhouse の反面教師：True Black 4.5〜8.5" と Black 10.5"・12.5" の2つの黒、8.5" で Black を押すと値段が消えて Currently unavailable。本当の品切れ（Stillwater Quilt）は値段を残して Notify me）。
 
 ## 反面教師
 - 色の見本を押すとページごと読み直す（Iittala：3.51秒・2,868KB）。見本の上の名前を系統名にして品の色とずらす（calluna を「Red」）。
@@ -212,3 +232,10 @@
 - 絞り込みの件数が品の数と合わない（57品の一覧で In stock 276・White 71 products）。押すと URL に robots.txt が禁止する sort_by=manual が付く（Heath Ceramics）。
 - 送料の金額がどこにも無く「calculated at checkout」。JSON-LD が5ページとも0、パンくず 12px #d1ccc6（1.41:1）、写真の alt が表と裏で同じ（Heath Ceramics）。
 - チャット（Freshchat 約3.8MB）・読み上げ補助（UserWay 1.3MB）・購入手続きの先読み（1.7MB）を全ページで、HTML に CSS 約320KB を埋める（Heath Ceramics）。
+- 見た目が同じ黒を True Black（4.5〜8.5"）と Black（10.5"・12.5"）の2つの見本に割り、8.5" のまま Black を押すと値段が消えて「Currently unavailable」（opacity .5、白字 2.05:1）。在庫のある True Black へ移さない（Schoolhouse）。
+- 作っていない組と品切れを同じ打ち消し線にし、読み上げも「Variant sold out or unavailable」（Schoolhouse）。
+- 長さのボタンを 6.5" 8.5" 4.5" 10.5" 12.5" の作った順に並べ、ボタンは全長・芯々は閉じた開閉の中（Schoolhouse）。
+- 仕上げの系統の絞り込みに、値の空の32品が「null (32)」として出る（Schoolhouse）。
+- 返品の送料「注文額の18%」が方針ページの中だけで、詳細は「Return shipping fee applies」、フッターの RETURNS は問い合わせの欄だけ。送料の金額はどこにも無い（Schoolhouse）。
+- SP で仕上げを替えても横送りの写真が替わらず、カートのボタンは y=1,135 で固定の帯も無い（Schoolhouse）。
+- 一覧のカードの見本が名前の無い飾りで、押しても指を乗せても何も起きない（Schoolhouse）。

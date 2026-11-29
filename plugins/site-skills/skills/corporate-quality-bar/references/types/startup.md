@@ -110,7 +110,17 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - **動き**：既定 .15s cubic-bezier(.4,0,.2,1)、板 .25s、開閉 .3s。reduce でもロゴの帯は 180s に遅くなるだけ、カーソルの点滅 .8s と gentle-ping 2s、3D が動き続ける。
 - **重さ**：top PC 5.15MB（three.js の scene 1,026KB・cosmo.glb 879KB・draco 279KB）、SP 3.28MB（3D の3つを読まない）。ほかは principles 1.52・compute 1.60・careers 1.39・blog 1.86MB。どのページも JS 700〜1,070KB と CSS 173KB、解析 cdn.drda.io 125KB。画像は Vercel の変換で w=64&q=20 のぼかしを先に。SP の Compute は 394px にはみ出す。
 
-## 真似る型（LayerX・Mistral AI・Linear・Mercury・Runway・Clay・Resend・Oxide の8つで確かめた）
+### PostHog（https://posthog.com/ 、2026-11-29 解剖。選んだ理由：サンフランシスコ（JSON-LD）・全員リモートの製品分析の会社。サイト全体を OS のデスクトップ（タスクバー・アイコン・窓・壁紙）で作り、会社のページを共同創業者の手紙、採用に式の見える給与の計算機と有給の1日の選考を置く。作りの考えは本家のブログ「Why our website looks like an operating system」と handbook に書いてある。事例集・Web の賞は確かめられなかった）
+見たページ：トップ・/about・/products・/careers（＋/careers/technical-support-engineer）・/blog。Gatsby、画像は cloudinary。
+- **ナビ（PC）**：壁紙の上にタスクバー 1424×40px（static。ページは窓 1139×802px・角 20px の中だけスクロールするので、帯はいつも見える）。Products▾・Pricing・Docs▾・Community▾・Company▾・More▾、右に「Get started – free」125×32px・検索・ヘルプ・アカウント▾。▾の板はどれも幅 220px・地 #fdfdf8・角 6px・行 25px・13px、群の名前（META・FOLLOW US・WORK WITH US・LEGAL、11px 大文字）と線で区切る。Company▾ 15行 449px（About・Handbook・People・Teams・Careers・Media｜Changelog・Roadmap・AI Research｜SNS 6）。button（aria-haspopup・aria-expanded）で、ホバーでは開かず、押す・Enter で開いてフォーカスは1行目、↓で次、Esc で閉じて Company へ戻る。出方 .4s cubic-bezier(.16,1,.3,1)。デスクトップに左7・右6のアイコン（右の5番目が Careers）。窓の □ × は名前の無い button 26px。SP は窓 390×624px、ロゴ▾ で幅 180px の板（Home｜Products›…More›｜About・Display options）。
+- **トップの順番**：h1「Your product's context layer」36px/800/−.9px（一語だけ青の地、1,163ms で見えた）＋1文 17px（4語に黄色のマーカー）＋「Join 500,000+ teams」｜右に「Set up for free」の白い箱（印3つ・橙のボタン 203×47px と白のボタン）→ タブ3つの送り（紫の枠・止めるボタン）→ 流れる道具の帯 → 「Social proof」（ロゴの2箱と入れ替えのボタン）→ 1〜4の段（AI の画面の再現）→ 「Shameless CTA」。窓の中 6,390px。数字の帯・会社・採用の入口は本文に無い。
+- **信頼の材料**：/about は「FROM THE DESK OF James Hawkins Co-founder」で始まる一人称の手紙（下の区画では同じ人が Co-CEO）。成り立ちは本文だけ（YC W20・2020年に HN で MVP・4週間）、違い6項目、「Transparency」に公開しているもの6つ（手引き・全員の給与・投票のロードマップ・誰がどの製品か・コード）。会社概要の表・人数は無く、所在地は JSON-LD の Organization だけ。人数「240+」・売上「over $50 million」は採用、「raised more than $180m」は求人の詳細。
+- **採用**：絵の帯に白字の h1「Who's hiring?」と「11 team members」。左 268px に検索（label なし）と4群9職（行 269×50px、群に件数なし）、中に詳細（Location・Timezone(s)・要約 3段落）、右にチームの紹介。選ぶと 332ms・57KB で替わるが URL は /careers のまま。検索の0件に「0 search results」「No roles found matching "…"」。給与の計算機（Role・Country・Region・Level・Step → 「$270,750 - $296,400 + significant equity」）、求人の詳細では式「Benchmark $189,000 × Level 1 × Step 0.95 - 1.04 = $179,550 - $196,560」。株は辞めてから行使まで10年。選考6段（30分・45分〔ライブコーディングなし〕・20分・有給の SuperDay $1,000・Offer）、詳細では1段目に「(You are here)」。応募は自サイトのフォーム：10欄・必須8、職ごとの問い3つ（サポートなら実際の問い合わせの文）、label for はすべてつながる、性別・年齢なし。福利は「Unlimited（25 days minimum）」「健康保険は US・Canada・UK だけ」「401k 4%」と条件まで。月次の財務報告「October 2026 — 1 of 8 — Confidential」の窓、小さなチーム55の名前とピザの調査（56班）。JobPosting 0。
+- **ニュース**：/blog の最初はテープで貼った絵の1本（日付「NOV 24」に年なし）、分類の丸い札 8＋「+54 more」、件数なし。Engineering で 11→8件・45KB でその場で替わるが URL は /blog のまま、読み直すと All。日付 14px 大文字 rgb(158,160,150) が窓の地で 1.84:1、`<time>` 0。
+- **見た目**：CSS 変数 276、`.light`／`.dark` と `[data-scheme=primary|secondary|tertiary]`、壁紙ごとに窓とタスクバーの色を上書き（keyboard-garden で窓 rgb(211,218,198)・帯 rgb(203,213,185)）。文字 17 17 17・補助 101 103 94（窓で 4.00:1）・薄い 158 160 150。橙 #eb9d2a／ボタン rgb(205,132,7)＋下の影、ロゴ #f54e00、黄 #ffa81c、選んだ札 #2f80fa（白字 3.76:1）。書体は自前の RoundHog と Source Code Pro、変数に "Lucida Grande",Verdana。段は 36・30・24・17・16・15・14・13・12・11px。@keyframes 75（windowPopIn など）、.15s cubic-bezier(.4,0,.2,1) が 55回、products の送り 5秒。reduce の CSS は 27か所だが products の送りは reduce でも5秒ごとに替わる。
+- **重さ（PC/SP）**：top 12.84/10.92MB（転送 4,595KB）、about 20.61/20.47（rive・three 入りの JS 2本 3,959KB）、products 16.29/13.92（Wistia 3.3MB）、careers 20.45/22.35（cloudinary の画像 7,158KB）、blog 12.69/12.35。どのページも app.js 3,765KB（転送 1,168KB）、HTML に style 4つ 994KB、ドキュメント全 slug の JSON 764KB。外の会社のタグは無く、自社の解析が 400〜500KB。
+
+## 真似る型（LayerX・Mistral AI・Linear・Mercury・Runway・Clay・Resend・Oxide・PostHog の9つで確かめた）
 - 会社サイトは「志・事業の地図・ニュース・連絡先」に絞り、事業は1ページ（LayerX：アンカー、Mistral：/products/ のタイル5枚・2,344px、Linear：トップの柱4本＋柱ごとのページ、Runway：トップの3製品の3列＋製品ごとのページ）で並べ、プロダクトの本体と採用の応募は外へ渡す（LayerX：別ドメインと外部ATS、Mistral：Ashby、Linear：募集の詳細は自サイト・Apply だけ Ashby、Runway：Ashby と Google フォーム）。
 - ヘッダーの右端に、目立つ形の行動を置く（LayerX：Join Us の丸いボタン、Mistral：黒の Login と Get in touch、Linear：#e5e5e6 の Sign up）。ヘッダーは隠さない（Mistral 48px、Linear 73px・blur(20px)・下線 白8%、Runway 68px・白95%＋blur(12px)、上の告知の帯 48px だけ送ると流れる）。下がり窓は、項目が8つ以下なら1列の小さな窓（LayerX 5項目、Mistral 1行 57px）、段階と1語の項目が混ざるなら1枚の板（Linear：860px に2行4つ＋1語4つ＋「New と最新の更新」の行、opacity と scale(.98→1) .16s、大きさの替わり .22s）。
 - トップは1文で始め、数字の帯を置かない（LayerX：h1 60px、Mistral：96px の1文＋最新の1件、Linear：h1 64px＋1文＋「New Loops →」、Runway：動画の上に h1 56px＋1文 16px＋ボタン1つ）。1文は h1 にし、最初から見える状態で HTML に置く（Mistral は aria-hidden の p、Linear は JS を待って 6.4〜8.2 秒見えない）。
@@ -150,6 +160,10 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - 製品の図に「FIG. 番号」と札・引き出し線を付け、製品の画面を動く見本にして、同じ架空の名前を問い合わせの欄の例まで通す（Oxide：FIG. 1 ラック・FIG. 2 管理画面・「Maze War」）。SP では 3D を読まず画像に（Oxide：PC 5.15MB → SP 3.28MB）。
 - 考え方は層に分け、層ごとに「それが何か」を1文で定義する（Oxide：Mission 1・Principles 3＝制約・Values 15＝ぶつかり合う目標）。
 
+- ナビの帯を窓の外に置き、スクロールは窓の中だけにすると、帯を隠す・出すを考えなくてよい（PostHog：タスクバー 40px・static、窓の中だけ 6,390px）。▾の板は幅・行の高さ・字の大きさを全部の▾でそろえ、群の名前と線で区切る（PostHog：220px・25px・13px）。
+- 会社のページを代表の一人称の手紙にし、頭の行に「誰の机から」・役職・アカウントを置く（PostHog の about）。役職は1つの書き方に（PostHog は Co-founder と Co-CEO）。
+- 採用は一覧｜詳細｜チームを1画面に並べ、検索の0件に何で探したかを返す（PostHog：4群9職・332ms・「No roles found matching …」）。給与は計算機にし、基準額×段階×幅の式まで見せる（PostHog：$189,000 × 1 × 0.95〜1.04）。選考に有給の試しの1日を入れ、求人の詳細では1段目に「いまここ」（PostHog：SuperDay $1,000）。応募フォームに、その仕事で実際に来る問いを入れる（PostHog：サポートの問い3つ）。
+
 ## 反面教師
 - 会社概要に規模の数字（社員数・資本金）が無く、導入社数が本文に埋もれる（LayerX）。数字は会社概要かトップに置く。
 - 見出しを1文字ずつ span に分けて動かし、読み上げで切れて見える。PC 用と SP 用の見出しを二重に置く（LayerX）。
@@ -182,3 +196,6 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - 会社概要が無く /about が考え方のページへ 301、設立・所在地・人数は5ページに無く JSON-LD も 0。採用は Company▾ の3番目でトップの本文に無く、19件に件数・絞り込みなし。考え方のページに h1 が無く空の h3 が15（Oxide）。
 - 選考の期間が段の図「3-6 WEEKS」と FAQ「4-6 weeks」で2通り。問い合わせと応募の欄に label のつながりが無く、問い合わせは required 0・autocomplete="off"（Oxide）。
 - 13px 未満の字が PC 28%・SP 30%、選んでいない端末のタブ 1.63:1、reduce でもロゴの帯・カーソル・3D が動く。ブログの送りが URL に残らず、送りのボタンに名前が無い（Oxide）。
+- 選んだ求人もブログの分類も URL に残らず、読み直すと最初に戻る。「11 team members」と一覧の9職、ピザの調査の56班と班の一覧55（PostHog）。
+- 会社概要の表が無く、所在地は JSON-LD だけ、人数・売上は採用のページだけ。給与の幅を出しているのに JobPosting 0（PostHog）。
+- ブログの日付 1.84:1・最初の1本に年なし・`<time>` 0、窓の □ × に名前なし、products の送りが reduce でも5秒ごと。HTML に毎ページ CSS 994KB を埋め、全ページでドキュメントの全 slug の JSON 764KB を読む（PostHog）。

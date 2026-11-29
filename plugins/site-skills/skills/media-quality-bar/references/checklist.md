@@ -253,4 +253,12 @@
 - [ ] 見えている記事の題が h1 か（Emergence Magazine：見えている題は div、h1 は隠れている）
 - [ ] 白い文字を動画・写真に重ねるなら、一番明るい場面で文字が読めるか。場面を送って見る（Emergence Magazine：トップの特集の説明 18px が荒野の空で消えた）
 - [ ] 朗読・音を持つ記事で、再生の帯が本文の終わりや固定の部品（目次の帯・ボタン）を隠していないか（Emergence Magazine：下に 64px の帯）
+- [ ] 見出しの飛び先の余白を ::before の高さと負の margin で取っていないか。目次の判定が箱の上端で比べるとずれる。scroll-margin-top にする（Visional Engineering Blog：6rem で押した節の次が光る）
+- [ ] 目次を押して、押した項目が光るかを3つ以上の節で確かめたか（Visional Engineering Blog：3回中3回ずれた）
+- [ ] SP で表がページごと横にはみ出していないか。文書の scrollWidth が 390px を超えていないかを見る（Visional Engineering Blog：long 584px・code 415px）
+- [ ] 言語を書かないコードを推測させていないか。ディレクトリの木や出力は text にする（Visional Engineering Blog：木が gdscript3）
+- [ ] テーマの CSS を書いたなら、切り替えのボタンが HTML にあるか、prefers-color-scheme を見ているか（Visional Engineering Blog：ライトの CSS と JS を全記事で読み、ボタン無し）
+- [ ] canvas や p5 の背景の動きが、reduced-motion と画面の外で止まるか（Visional Engineering Blog：document.hidden だけ見て、reduce でも2秒に75回描く）
+- [ ] 共有のアイコンのボタンに読み上げの名前があり、コピーの結果を role=status に書くか（Visional Engineering Blog：a の中が空・結果は CSS の「copied」だけ）
+- [ ] 図の高さを画面の高さで縛ったか。縦長の図が1画面に収まるか（Visional Engineering Blog：max-width を 100vh ÷ 比 × 0.8 に）
 
