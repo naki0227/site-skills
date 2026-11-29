@@ -124,8 +124,22 @@ PC 1440×900 / SP 390×844、lang="en"、Next.js（App Router）。見たペー�
 - **動き**：keyframes 76、reduced-motion no-preference 27・reduce 26。:hover 61 に (hover:hover) 8。:focus-visible 42。Wotfard-fallback に size-adjust 90%・ascent 93%・descent 18%、font-display:fallback。
 - **重さ**：measure.js 展開後 PC top 5.27／list 6.07／article 24.48／long 12.57／all 3.00MB。転送（下まで）top 1,426KB・list 1,532KB・article 9,892KB（mp4 6本 7,077KB＝72%・autoplay・width/height なし）・long 2,326KB（unpkg の @babel/standalone 545KB）。トップと一覧は見えたリンクの ?_rsc= を先読み（トップを 2,200px 送ると +653KB）。
 
+### Visional Engineering Blog（https://engineering.visional.inc/blog/ ・2026-11-29 計測）
+PC 1440×900 / SP 390×844、ja-JP。見たページ：トップ（/blog/）、タグ一覧（/tags/backend/）、ふつうの記事（7,499字・コード3）、長い記事（16,411字・図12・表5・コード3、PC 21,760px）、コードの多い記事（コード6・表2）。Hugo＋Bootstrap 4.6.2、自前の CSS は main.css 209KB の後ろの約 24KB。
+- **本文**：列 800px（中 768px）・16px／28px（1.75）・字間 .05em・palt（body に）で1行約45字。SP は 358px で約21字。段落の間 24px。地は記事の面 #1a1a1a に本文 #d9d9d9（12.33:1）・見出し #f2f2f2、ページは #000。書体は端末（Helvetica Neue → 游ゴシック）、日付・札・著者・目次の題・ページ送り・コードは Roboto Mono（Google Fonts）。
+- **見出し**：h1 32px／48px（SP も同じ・3行）、h2 24px／36px・上 56px・下 28px・下線 1px #404040、h3 18px／27px・上 48px・下 8px。飛び先の余白は h2〜h4 の ::before に高さ 6rem・margin-top -6rem。
+- **記事の頭**：アイキャッチを background-image にして、上に 日付（Mono 14px）→ 題 → 著者（顔 40px・Mono 16px）→ 札（右寄せ・点 10px）を白で。暗くする層が無く、SP で題が写真の明るい所にかかる。背景の写真は display:none の img（alt="dummy"・eager）で先に読ませる。更新日は無い。
+- **目次**：本文の列の右 left:100%＋32px に 210px・sticky top 51px・高さ calc(100vh - 107px)。項目 13px／19.5px #808080・内 5px 0 5px 16px・左線 2px、いまは #f2f2f2＋線。題「目次」（Mono 12px・.1em）を押すと先頭へ。scroll を rAF でまとめ、箱の上端が 130px を越えた最後の見出しを active に、押すと scrollIntoView（reduced-motion で auto）＋replaceState。**1316px 未満では出ない**（SP・1280px とも目次 0）。::before の 6rem で箱の上端が字より 96px 上にあるため、押した節の次の項目が光る（3回中3回）。
+- **コード**：Chroma の行番号つきの表、地 #404040・枠 1px #808080・角 3px・内 16px、Roboto Mono 14px／24.5px。色は Solarized のままで地に 1.93（コメント・行番号）〜3.28:1（文字列）、7色とも 4.5 未満。言語名・コピー無し、pre に tabindex=0。SP は lntable の中だけ横に送る。言語を書かないディレクトリの木が gdscript3 と推測された。行内コード #f2f2f2／#404040 9.26:1。
+- **図・表**：図は padding-top の比率の箱に入れ、箱の max-width を min(1232px, calc(100vh / 比 * 0.8)) にして図の高さを画面の 80% までに（CLS 0）。図は元の PNG へのリンク・lazy・alt は図の中身を文で。キャプション 14px 中央 #808080（4.41:1）。表は Bootstrap .table で包む箱が無く、SP で文書の幅が 584px（long）・415px（code）に広がる。
+- **記事の終わり**：共有（PC は目次の下に 26px のアイコン4つを縦に、SP は本文の後に横に。a の中が空で名前無し・コピーの「copied」は Mono 12px・1.3s cubic-bezier(.19,1,.22,1)）→ 著者の箱（内 32px・地 #404040・顔 70px・一言 12px）→「Related articles」（Mono 500＋右へ伸びる 1px）に記事ごとに違う関連3本 → 採用と X の2枚 → 白い帯にサービスのロゴ18個。次・前の記事は無い。
+- **一覧**：12本ずつ・3列のカード（349×496）。画像 1000×525（題を焼き込んだ写真）を scale(1.2) で常に拡大、日付 Mono 14px、題 h6 16px／24px、要約 14px 3行、著者 40px、札 12px を右寄せ（事業の札12種は塗った点、ほかは 1px の輪）。ホバーは枠 #404040→#808080 .2s。ページ送りは /blog/page/2/ の本物の URL で 15ページ。トップは h1〜h5 が無く、題は alt の無い SVG。/tags/*/ は noindex。
+- **動き**：トップと一覧の頭に p5.js（1,038KB）で150本（SP 125）×350点（SP 200）の線を毎フレーム、色相 0→360・明るさ 0→35%・t = Date.now()/80000。止めるのは document.hidden だけで、reduced-motion でも描き続ける。ヘッダーは題の間 top -60px（transition top .3s）。ほかは .2s ease-in-out の色と枠。
+- **広告と同意**：広告・同意バナーとも0。CLS は記事 0、一覧 PC 0.0757（カードの img に寸法無し）。LCP は記事の頭の div で 632ms。
+- **データと重さ**：JSON-LD 0（5ページとも）、og:image 600×314。ライトのテーマの CSS 約40規則と theme-toggle.js を全記事で読むのに、切り替えのボタンが HTML に無い（prefers-color-scheme も 0）。英語版のある記事だけ A／あ のつまみ。重さ：記事 1.91MB（SP 1.81）・long 2.53MB・code 1.73MB・トップ 3.23MB。全ページで MathJax 2.7.9（展開後 337KB、数式 0）・jQuery slim・bootstrap.min.js・X のアイコン1つのための Font Awesome（woff2 75KB）。
+
 ## 真似る型
-見本8つ（メルカリエンジニアリング・LINEヤフー Tech Blog・DeNA Engineering・Smashing Magazine・SmartHR Tech Blog・The Fly Blog・CyberAgent Developers Blog・Josh W. Comeau）から。作るときの出発点。
+見本9つ（メルカリエンジニアリング・LINEヤフー Tech Blog・DeNA Engineering・Smashing Magazine・SmartHR Tech Blog・The Fly Blog・CyberAgent Developers Blog・Josh W. Comeau・Visional Engineering Blog）から。作るときの出発点。
 - 本文の箱は 780〜790px、16〜18px、行間 1.75〜2.0、段落の間は 20〜35px。1行は約43〜49字（メルカリエンジニアリング 780px・18px／36px、LINEヤフー Tech Blog 790px・16px／28px・字間 -0.4px）。DeNA Engineering の 870px・17px は約51字で長い。
 - 本文の色は題より1段薄い灰にし、比は 6:1 以上を保つ（LINEヤフー Tech Blog：本文 #616161 6.19:1・題 #1f1f1f 16.48:1）。
 - 節の切れ目は罫でなく上の余白で見せる（メルカリエンジニアリング：h2 の上 120px＋60px、DeNA Engineering：h2 の上 100px＋左 4px の線、LINEヤフー Tech Blog：h2 の上 40px）。h3 は h2 より一段小さく（DeNA Engineering は h2 と同じ 33px で崩れる）。SP でも h1 を一番大きく。
@@ -169,6 +183,13 @@ PC 1440×900 / SP 390×844、lang="en"、Next.js（App Router）。見たペー�
 - 注記は3色（info・warning・success）に限り、左右 −32px で本文から張り出し、文字の頭は本文とそろえる。題 18px 600・本文 16px／24px（Josh W. Comeau：#e8f1fc・#fbf4d0・#ecf8f4、長い記事に9つ）。
 - テーマの色を html の変数に全部置き（コードの色づけの --syntax-* も）、選んだテーマを cookie に覚えてサーバーで書く。ちらつかない（Josh W. Comeau：約70個・350ms）。
 - 代わりの書体を size-adjust・ascent-override で寸法合わせする（Josh W. Comeau：90%・93%・18%、CLS 0.0021 以下。Smashing Magazine は合わせずに 0.1171）。
+
+- 図の高さを画面の 80% までに抑える：図の箱の max-width を min(元の幅, calc(100vh / 比 * 0.8)) にし、中は padding-top の比率の箱（Visional Engineering Blog：long の図12枚で CLS 0、動画も max-height 80vh）。縦長の図でも上下が一度に見え、JS は要らない。
+- 本文 768px・16px／28px・字間 .05em・palt で1行約45字（Visional Engineering Blog）。CyberAgent Developers Blog の 800px・.05em と同じく、和文の字間を開いて約物は palt で詰める。
+- 右の余白の目次は、本文の列の外に left:100%＋32px・幅 210px・sticky で置き、題「目次」を押すと先頭へ、項目は replaceState で URL に節を残す（Visional Engineering Blog）。判定は見出しの字の上端で取り、飛び先の余白は ::before でなく scroll-margin-top で（本家は ::before 6rem で押した節の次が光る）。広い画面だけにせず、狭い画面には下の帯か開閉で出す（本家は 1316px 未満で 0）。
+- 事業や分類の札は、名前の前に塗った点（8〜10px）を置き、分類でない札は 1px の輪にする（Visional Engineering Blog：事業12色）。暗い面では点の色を明るくする（本家の紺3色は #1a1a1a に 1.47〜1.94:1）。
+- 日付・札・著者・目次の題・ページ送りを1つの等幅の書体でそろえ、本文と見出しは端末の書体のまま（Visional Engineering Blog：Roboto Mono 12〜16px・字間 -.01em）。
+- 灰の6段（#000・#1a1a1a・#404040・#808080・#d9d9d9・#f2f2f2）だけで面を作り、色は札の点と絵に任せる。ホバーは枠の色を .2s で1段明るく（Visional Engineering Blog）。
 
 ## 反面教師
 - コードの言語を書かずに自動判定させ、全言語分の色づけ JS を全記事で読む（メルカリエンジニアリング：1.2MB、判定も外れる）。言語は書き手が指定し、使う言語だけ読む。
@@ -220,3 +241,11 @@ PC 1440×900 / SP 390×844、lang="en"、Next.js（App Router）。見たペー�
 - 一覧 31本を1ページ・カードの題が見出しでなく日付も無い・一覧に `<main>` が無い（Josh W. Comeau）。
 - JSON-LD 0・記事も og:type website・`<time>` 0。コードの色 #DA0079 4.33:1・#AA00FF 4.43:1。コピーは箱のホバーか :focus-visible のときだけ（Josh W. Comeau）。
 - 最初から音を出す設定で、mp3 11種 268KB を押す前に読む（Josh W. Comeau）。
+- コードの色づけを Solarized のまま暗い灰の地 #404040 に置き、7色とも 1.93〜3.28:1（Visional Engineering Blog）。地を暗くし、色を明るくして計算し直す。
+- 目次が 1316px 以上でしか出ず、SP の 16,232px の記事にも 1280px のノートにも目次が無い（Visional Engineering Blog）。
+- 見出しの ::before に高さ 6rem・margin-top -6rem で飛び先の余白を取り、目次の判定（箱の上端 130px）がずれて、押した節の次の項目が光る（Visional Engineering Blog）。
+- SP で表を包む箱が無く、ページごと横にはみ出す（Visional Engineering Blog：文書の幅 584px・415px）。
+- 写真の背景に白い題を置き、暗くする層が無い（Visional Engineering Blog の記事の頭、SP で読みにくい）。
+- ライトのテーマの CSS と切り替えの JS を全記事で読むのに、ボタンが HTML に無い（Visional Engineering Blog）。
+- トップに h1〜h5 が無く、題は alt の無い SVG、カードの題は h6（Visional Engineering Blog）。
+- 数式の無い全ページで MathJax 2.7.9（Visional Engineering Blog、DeNA Engineering・CyberAgent Developers Blog に続き3サイト目）。
