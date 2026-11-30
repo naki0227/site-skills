@@ -143,8 +143,25 @@ PC 1440×900 / SP 390×844。見たページ：トップ、分類の一覧（/ja
 - **動き**：a・button に color／background-color／opacity .2s ease を @media (hover:hover) の中で（31ブロック）、写真は opacity .7。上へ戻るは smooth で reduced-motion を見ない。:focus-visible 0。
 - **データと重さ**：NewsArticle（datePublished・dateModified・author Person＋url・image 1200wm）・BreadcrumbList（2つ目の item が記事自身の URL）・WebSite。重さ（解析を除く）PC top 7.20MB / list 2.54MB / article 5.64MB / long 9.90MB / essay 13.85MB（SP 6.47 / 2.54 / 5.25 / 15.63 / 12.68MB）。全部込みの記事 PC は転送 4,939KB・193件・24ホスト。long の SP は、JS で入れるおすすめのカード 120×68 に元の大きさの JPEG（URL の /-/）6,064KB など8枚で JPEG 12,951KB。本文の写真は 619m／1238m の srcset・width／height・lazy で正しい。
 
+### The Pudding（https://pudding.cool/ ・2026-11-30 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ、書き手のページ（/author/jan-diehm/・カテゴリ一覧は無い）、ふつうの記事（/2026/11/wnba-politics/・PC 55,611px）、受賞した図の多い記事（/2026/02/womens-sizing/・61,968px）、文字の多い記事（/2026/11/pi/・約8,700語）。データと絵で読ませる報道。選んだ理由：記事ごとに手で作る絵と動き、色の額縁のカード、左上のセレクトの目次。/about の受賞の表に SND Best in Show（2024・2025）、World's Best Designed Finalist（2019・2023）、Data Journalism Awards の Website of the Year（2019）。
+- **作り**：記事ごとに別の SvelteKit のアプリ。共通なのはトップのカード・フッター・書体4つ（Gooper SemiCondensed・Atlas Grotesk・Atlas Typewriter・Tiempos Text、自前の woff2／woff・swap）と CSS の変数だけ。
+- **本文**：記事ごとに違う。article は Tiempos Text 18px／29.7px（1.65）・700px（約67字）・段落の下 18px・#171717 on #fcfaf7（17.21:1）、SP 16px／26.4px。long は Atlas Grotesk 18px／29.7px・720px（カードの中は 460px）。timeline は端末の Times New Roman 32px／48px・800px（約50字）、SP 20px／30px。
+- **記事の頭**：article は一文（That That New Pixel 斜体 64px／80px・100svh、SP 33.24px）を1字ずつ打つ画面から始まり、題（h1 45.44px、SP 27.15px）は 6,480px 下。題を2つに割り、間に縦長の切り抜きの写真。書き手「By …, with …」16px＋丸の↓。日付は3本とも画面・time・meta・JSON-LD に無く、URL の /2026/11/ だけ。
+- **目次**：article は左上に固定のセレクト1つ（10rem×2.5rem、SP 5.5rem・z-index 1002）。&lt;nav aria-label="Sections"&gt;&lt;select aria-label="Jump to a section"&gt;、h2 と「•」付きの h3 で 20項目。いまの節は「見出しの上端が画面の高さの 35% より上にあるもののうち一番下」で、箱の字がその名前になる。選ぶと #id と scrollIntoView（instant）、見出しに scroll-margin-top 5rem。見出しが増えると MutationObserver で作り直す。long は目次無し、timeline は左上の素の CONTENTS ボタン。
+- **部品**：図の頭は札（Atlas Grotesk 700・10px／14px・大文字・内 6px・#b91c1c に #fcfaf7 で 6.21:1）＋問いの形の h3（斜体 32px／39.04px、SP 24〜28px）。章の h2 は 80px／112px（SP 48px）の上に ::before で 100×10px の #b91c1c。スクロールの場面は sticky の面（1440×900）の上を白いカード（460px・1px #e6dcc3・角 4px・内 14px 18px・18px／27px）が通る。表は thead を sticky。動画 21本は muted・loop・poster、1本目だけ preload auto＋autoplay、音は右上の 40px の丸のボタンで。
+- **切り抜き文字（long）**：p role="img" aria-label の中に字ごとの PNG（300×450・1枚 126〜262KB・43種）。字ごとに rotate(-2〜2deg)、opacity 0 → 1 を 0.1s、200ms ずつ遅らせ、.animate-in で running。reduced-motion で animation none。上の行は大文字と小文字を混ぜた等幅。h1 は 0。
+- **記事の終わり**：「Further Reading」「Data &amp; Methods」の開閉2つ（button aria-expanded・aria-controls、山形 rotate(45deg) → rotate(-135deg)・.2s）→ フッター（Patreon・ニュースレター・リンク）。次の記事・関連・共有・書き手の紹介は無い。
+- **トップ**：告知の帯 54px → 名前の帯（「A digital publication that…」＋8つの言い方から1つ）→ 探す欄と6つの絞り込み（sticky 80px・Atlas Typewriter 12.8px 大文字・押すと opacity .33 → 1 の .1s・aria-pressed 無し。960px 以下は select）→ カード 3列（394px・すき間 32px）。229本のデータは HTML に入っていて、最初は 27本（const r=27）、「LOAD MORE STORIES」で全部。7・15・26番目に購読・おすすめ・グッズを splice。探すは search.csv（45KB）を入力後に読み、42語の止め言葉を除いた全語一致。0件の文は出ない。
+- **カード**：「#229」Atlas Typewriter 14px・1px の輪・幅 4em・角 2em ＋「NOV 2026」→ 記事ごとの hsl() の正方形の額縁（aspect-ratio 1）の中に、画面の切り抜き（6:7・幅 calc(100% − clamp(16px,12vw,36px)×2)・bottom 0）→ 題 Gooper SemiCondensed clamp(24px,2.75vw,32px)／1・字間 -.8px（小文字の短い名前）→ 一言 16px／22.4px #6d6d6d（5.17:1）。ホバーは番号の行 -4px と画像 scale(1.05) だけ。
+- **書き手のページ**：h1 名前 57.6px、紹介に記事の数（「36 stories」）、カード 36枚を全部。記事の書き手名からリンク。
+- **広告と同意**：広告 0・同意バナー 0。外のホストは GoatCounter（5KB＋1KB）だけ。ニュースレターのロボットよけは「What is 1+1?」の入力。CLS（最初の画面）0〜0.0125、list 0.0439。
+- **色**：灰13段＋白黒＋名前の6色（#a239ca・#3ae660・#4717f6・#ff533d・#e5e338）。トップは --color-fg #262626（22回）・--color-bg #fff（21）・--color-secondary-gray #6d6d6d（12）。ダークは prefers-color-scheme で地 #191919・字 #efefef（15.29:1）だが記事3本は dark の CSS 0。フォーカスは 2px #3ae660（白地 1.66:1）。article は変数だけで 60色超（--wnba-tan-dark #7c7060 52回・--color-rule #e6dcc3 33回）。
+- **動き**：:root{--1s:1ms} を既定にし、@media (prefers-reduced-motion:no-preference){:root{--1s:1s}}。時間は全部 calc(var(--1s)*.25) で、動きを減らす設定の人には全部 0.25ms になる。ステッカーとアイコンは普段 rotate(±2deg)、ホバーで rotate(-4deg) scale(1.05)。article は keyframes 28・cubic-bezier(.22,.8,.3,1) 19回・@media reduce 22か所。重い図の JS は IntersectionObserver（rootMargin 200%）で import()。
+- **データと重さ**：JSON-LD は5ページとも 0。article の canonical が「…/wnba-politics//」、og:site_name が記事の題。転送 top 4,054KB（下まで 4,423KB）／list 2,589KB／article 最初 21,455KB・下まで 37,795KB（230件）／long 13,973KB（png 13,454KB）／timeline 3,717KB。article の 13,797KB は図のデータを埋め込んだ chunks/DN3DsPJs.js が圧縮されずに届いたもの（content-length 14,127,640・CloudFront の Hit。同じ記事の nodes/2 は 4,411KB → 1,143KB に圧縮）。最初の動画 8,307KB。画像の width/height 無しは top 60枚中 60・long 866枚中 866。
+
 ## 真似る型
-ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利の報道）と Tansa（日本の非営利の探査報道）、東洋経済オンライン（日本の出版社の経済ニュース・広告あり）、nippon.com（日本の財団の8言語のニュース）から。
+ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利の報道）と Tansa（日本の非営利の探査報道）、東洋経済オンライン（日本の出版社の経済ニュース・広告あり）、nippon.com（日本の財団の8言語のニュース）、The Pudding（米国のデータと絵の報道）から。
 1. **本文は 600〜754px・18〜22px・行間 1.6〜1.7・段落の間を取り、SP で縮めすぎない**。字下げ無し。SP は The Markup が 18px、Grist が 22px のまま、ProPublica は 16px。段落の間は 18〜32px（Grist は上 18px＝行間の半分）。
 2. **色は役割の少ない組で持つ**：本文・題の濃い色、リード・日時の灰1段、罫の灰1段、アクセント1色。ProPublica は灰6段＋青＋赤、The Markup は紺・灰・桃の3つ、Grist は文字と罫を #3c3830 の1色にして面（ライム・ラベンダー・桃）だけを替える。アクセントを文字の地に使うなら 4.5:1 まで濃くする（3サイトとも Donate が 3.3〜3.6:1）。
 3. **記事の頭は 分類 → 題 → リード → 書き手 → 日時（タイムゾーンか時刻まで）**。Tansa は「2026年10月23日 17時26分」と日本語で時分まで。日時は「October 5, 2026, 5:00 am」（ProPublica）「8:00 a.m. UTC」（The Markup）のように時刻まで書く。Grist は日付・分類・共有を本文の左 300px の `dl` にまとめる。更新日は3サイトとも画面に無いので、足す。
@@ -175,6 +192,14 @@ ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利�
 27. **記事の言語の窓は、ある言語をリンク、無い言語を押せない字で並べる**（nippon.com：8言語・460×139）。無い言語の字も 4.5:1 に（本家の silver は 1.82:1）。訳のある言語は head の hreflang にも出す（本家は記事に 0）。
 28. **ヘッダーは下へ送ると隠し、上へ戻すと出す**（nippon.com：rAF・差 6px 未満は無視・transform .3s ease・メニューを開いている間とヘッダーにフォーカスがある間は隠さない・高さを ResizeObserver で --gnb-h に書き scroll-padding-top に）。
 29. **写真ごとに URL のある写真のページを持つ**（nippon.com：キャプションの右の 18×18 の印から /articles/photo/56882?pn=2）。
+
+30. **動きの時間を1つの変数で書き、既定を止めた側にする**（The Pudding：:root{--1s:1ms}、no-preference のときだけ 1s。transition は全部 calc(var(--1s)*.25)）。The Markup の「no-preference の中にだけ書く」と同じ考えを2行で済ませる。
+31. **一覧のカードは記事ごとの色の正方形の額縁に、記事の画面の縦長の切り抜き（6:7）を下に付けて置く**（The Pudding：394px×3列・すき間 32px、ホバーは番号の行 -4px と画像 scale(1.05) の .25s だけ）。記事に通し番号を振り、等幅の輪の札（14px・幅 4em・角 2em）で見せる。
+32. **目次は左上に固定の小さなセレクト1つ。いまの節の名前を箱の字にし、SP でも出す**（The Pudding：10rem×2.5rem・SP 5.5rem、h2 と「•」付きの h3、画面の 35% の線で判定）。
+33. **図の頭は「色の札」＋「見出し」の2段、章の h2 は大きな斜体の上に色の棒**（The Pudding：札 10px 700・#b91c1c で 6.21:1、h2 80px／SP 48px の上に 100×10px）。
+34. **一覧のデータはページに全部入れ、絞り込みは通信なしで、最初は少なく描く**（The Pudding：229本中 27本、探すための語の CSV 45KB は入力してから読む）。列の途中（7・15・26番目）に購読・おすすめ・グッズを差し込む。
+35. **重い図の JS は近づいてから import() し、圧縮されて届くかを確かめる**（The Pudding：rootMargin 200% で読むが、データ入りの 14.1MB が無圧縮）。
+36. **調べ方とさらに読むものは本文の後に開閉で畳む**（The Pudding：Further Reading・Data &amp; Methods、button aria-expanded、山形 45deg → -135deg・.2s）。
 
 ## 反面教師
 - 編集用 JS（block-editor・editor・components で 2.8MB）を訪問者に配り、1ページ 10〜13MB になる（ProPublica）。
@@ -231,3 +256,10 @@ ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利�
 - 記事の言語の窓で無い言語を silver 1.82:1 にし、記事に hreflang を出さない（nippon.com）。
 - 右の列をランキング5本で終わらせ、長い記事の右側 約 7,000px を空ける（nippon.com：position:static・目次無し）。
 - パンくずの JSON-LD の2つ目の item を記事自身の URL にする（nippon.com：name は分類「JAPAN LIFE」）。
+- データを埋め込んだ JS 1本（14.1MB）が圧縮されずに届き、記事の最初の画面が 21.5MB（The Pudding：自動再生の動画 8.3MB も）。
+- 日付が画面・time・meta・JSON-LD のどこにも無く、URL の /2026/11/ だけ（The Pudding：3本とも）。
+- 記事の終わりが開閉2つとフッターだけで、次の1本・関連が無い（The Pudding：55,611px の記事の後）。
+- 探して0件のとき何も言わず、割り込みのカードだけが残る（The Pudding のトップ）。
+- フォーカスの輪が白地で 1.66:1（The Pudding：2px #3ae660）。絞り込みのボタンに aria-pressed が無い。
+- 字の画像 1枚 126〜262KB（300×450 を約 100px で表示）を 43種、画像に width/height が無い（The Pudding の long：866枚中 866）。
+- canonical の末尾のスラッシュが2つ、og:site_name が記事の題（The Pudding の article）。

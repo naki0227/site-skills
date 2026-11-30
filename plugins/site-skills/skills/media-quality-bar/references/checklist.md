@@ -261,4 +261,9 @@
 - [ ] canvas や p5 の背景の動きが、reduced-motion と画面の外で止まるか（Visional Engineering Blog：document.hidden だけ見て、reduce でも2秒に75回描く）
 - [ ] 共有のアイコンのボタンに読み上げの名前があり、コピーの結果を role=status に書くか（Visional Engineering Blog：a の中が空・結果は CSS の「copied」だけ）
 - [ ] 図の高さを画面の高さで縛ったか。縦長の図が1画面に収まるか（Visional Engineering Blog：max-width を 100vh ÷ 比 × 0.8 に）
+- [ ] 動きの時間を変数で書くなら、既定を止まった側（1ms）にし、no-preference のときだけ動かしているか（The Pudding：--1s）
+- [ ] 一番大きな JS・JSON が圧縮されて届くか。content-encoding を見たか（The Pudding：14.1MB の JS が無圧縮、同じ記事のほかの JS は 1/4 に）
+- [ ] 探して0件のとき、何を探したかと、次に何をすればよいかを書いたか（The Pudding：何も出ない）
+- [ ] 絞り込みのボタンに aria-pressed があるか。フォーカスの輪が地に対して 3:1 あるか（The Pudding：無し・1.66:1）
+- [ ] 目次をセレクトにするなら、いまの節の名前を箱の字にし、SP でも出しているか（The Pudding：10rem／SP 5.5rem）
 
