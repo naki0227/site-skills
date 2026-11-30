@@ -110,6 +110,17 @@
 - **操作**：押せる物 125個（div 52・img 63・a 10）、button 0。Tab はロゴ・Top-up・ストア3つ・物語の前後・cookie の8手。reduce は animate.css の既定だけで、KV・軌道の円・人物の webm は動き続ける。
 - **書体と重さ**：SourceHanSerifCN を使う字だけに間引いた Serif.ttf 66,020B の1本。measure.js：入口 PC 13.54／SP 6.08MB、top 38.61／28.64MB、#3 29.20／28.64、#2 32.71／28.71、detail 24.02／15.64、/payment/ 1.00／0.99。KV の mp4 9,887KB と 9,375KB を2回、BGM 3,518KB は鳴らさないのに読み込み 4.3s で取る。PV の YouTube は押してから（1,245KB）。
 
+### Infinity Nikki 海外公式（https://infinitynikki.infoldgames.com/en/home ・2026-11-30 解剖、2024年配信の運営中タイトル〔Version 3.0 は 2026-11-26〕。iOS・Android・Windows・PS5・Epic・Steam・Google Play Games。歩いた4ページ：/en/home〔5区画〕・/en/news・/en/news/647・/charge〔→ /charge/en/login〕。特設 /proj/en/Cicia_a7K9m2.html は about:blank に移り開けず）
+- **枠**：Next.js＋縦の Swiper。トップを「動画 → News → Worlds → Outfits → Features＋フッター」の全画面 900px の区画にし、送りは transform 500ms ease。ナビ8つは button で区画を送るだけ、URL は /en/home のまま。SP は /en/m/home・/en/m/news/647 の別のページへ移る。html の font-size 24px（1440px）を rem で使い、ナビ 13.41px・説明 13.51px・駅の一言 11.52px・地域の英名 6.20px、SP の告知の札 7px。
+- **最初の画面（PC 1440）**：プレイ画面の mp4 1440×900（10,727KB・autoplay muted loop・preload auto・poster あり、止める button なし、reduce でも再生）。ヘッダー 72px fixed の白の半透明、ナビの間に小さな星・いまの項目の後ろに金の飾り 30×33。下端の左に告知の札3枚、右に再生の丸＋ストア7つ（button 94×30×6＋124×30、中の img は alt 空、href なし）。題・発売日・年齢区分は無い。SP（iPhone の UA）はストア3つ（App Store・Google Play・Steam 102×32）。
+- **世界**：区画の下端に金の線 #f1b869 と駅5つ（Nikki & Momo＋地域4つ。駅は button 205×104、引用符つきの一言 11.52px＋地名の札 #66abdb＋丸い印）。押すと額の絵・説明・小さな絵2つが 1s cubic-bezier(.25,.75,.25,1)・遅れ 0〜325ms で入る（+245〜4,753KB、URL・aria-pressed なし）。各駅の「Miracle Outfits of This Region」で衣装の区画へ送り、その地域を選んだ状態で開く（Itzaland → HYMN TO DUSK）。
+- **衣装（人物）**：人物のページは無い。左に地域4つの縦の列（button 161×35）、下に衣装の札（195×72、選ぶと 237×88、名前なし）、右下に札・題（h2 34.5px）・再生 38px・説明（白 13.51px を rgba(104,175,215,.78) の上、2.41:1）。札を押すと +6,650KB、再生は全面の動画を無音で流す。見えない区画の video 9本は preload="none"＋動画の CDN で切った1秒目の poster（`x-oss-process=video/snapshot,t_1000`）。声・CV の表記なし。
+- **ニュース**：h1「News」Cormorant Garamond 60px #98cbee（1.73:1）。タブ5つ（MUST-SEE UPDATES!・LATEST・NEWS・NOTICES・EVENTS、button）は URL に残らない。2列×2段の4件・164ページ。カードに種類の札と日付（12.75px #66abdb、2.5:1）。ページ送りの番号 #d6cdb3（1.59:1）。記事は題が span 30px（h1 なし）、本文 24px／36px #60574e（6.35:1）を高さ 873px の箱の中で 41,684px スクロール。
+- **入手・課金**：値段の文字 0件。TOP-UP CENTER は /charge/en/login のログイン（PC 15.56MB・SP 39.91MB、869.js 5,698KB を PC で2回）。
+- **表記**：フッターだけに PEGI 16（aria-label つきのリンク・focus-visible 2px #92a2b4）と ESRB TEEN。言語の切り替えは見つからず、lang="en"。トップの img 64枚のうち59枚が alt なし、h1 0。
+- **動き**：cubic-bezier(.25,.75,.25,1) を80か所（重複を除いた CSS）、現れ 1s・遅れ 65ms 前後の刻み、出るとき .55s cubic-bezier(.4,0,.6,1)。`prefers-reduced-motion:reduce` 36か所（現れは animation:none＋opacity 1、ローディング 1ms、ナビの transition:none）、ホバーの拡大は `(hover:hover) and (prefers-reduced-motion:no-preference)` の中。ただし `:focus{outline:0}`。
+- **書体と重さ**：英語のページで SourceHanSerifCN-Bold 8,342KB・SourceHanSansCN-Regular 6,005KB（SP は SerifCN-Regular 7,747KB も）と方正の TTF 4〜6本（各 1.8〜2.1MB、圧縮なし）。BGM の mp3 7,406KB を Howler.js が XHR で読み込みの 4.2〜4.7秒後に全ページで取る（AudioContext は suspended）。measure.js：top PC 53.17／SP 58.28MB（書体 23,150KB＝43.5%）、news 32.85／31.88（書体 63%）、記事 16.18／16.13（mp3＋書体 91%）、/charge 14.70／9.14。inspect（本家のトップ）FAIL 7・WARN 17。
+
 ## 真似る候補（1サイトだけで見たもの。2つ目で確かめたら「真似る型」へ上げる）
 - 人物の色を CSS 変数2つ（main・sub）で持ち、詳細ページの面・札・ボタン・枠を全部それで塗る。テンプレートは1枚（ウマ娘）。
 - 衣装・姿の切り替えは同じ枠で、丸いサムネに種類名を付ける（ウマ娘：4種・99px）。2枚目以降は押したときに読む方がよい。
@@ -143,7 +154,12 @@
 - 版の告知を本体と別の入口ページにし、同じ入手の塊を両方に置く（Reverse: 1999：/en/ と /en/home/）。
 - 書体を使う字だけに間引いて1本で配る（Reverse: 1999：Serif.ttf 66KB）。
 
-## 真似る型（ウマ娘・ゼンレスゾーンゼロ・学園アイドルマスター・怪獣８号 THE GAME・プロジェクトセカイ・ブルーアーカイブ・Arknights: Endfield・Reverse: 1999 で確かめた）
+- 世界を1本の線と駅で切り替え、駅から「この地域の衣装（人物）」へ1手で送り、その地域を選んだ状態で開く（Infinity Nikki：金の線 #f1b869・駅5つ・Miracle Outfits of This Region）。作るときは駅と地域を URL（`?region=`）に残し、字を 13px 以上に。
+- 人物（衣装）を「地域の縦の列×札」の2段で選ぶ（Infinity Nikki：地域 161×35・札 195×72→237×88）。
+- 動きの曲線を1本・1s に決め、現れの遅れを 65ms 前後で刻み、reduce の分岐を部品ごとに書く（Infinity Nikki：80か所・reduce 36か所）。ガールズバンドクライ（.5s cubic-bezier(.19,1,.22,1) 60か所）と同じ「曲線1本」の考え。
+- 見えない区画の動画は preload="none" にし、poster は動画の CDN で1秒目を切る（Infinity Nikki：9本、`video/snapshot,t_1000`）。
+
+## 真似る型（ウマ娘・ゼンレスゾーンゼロ・学園アイドルマスター・怪獣８号 THE GAME・プロジェクトセカイ・ブルーアーカイブ・Arknights: Endfield・Reverse: 1999・Infinity Nikki で確かめた）
 1. **入手の導線を全ページの同じ場所に置く。** ウマ娘はフッター直前のストア5つの帯（PC 68px 1行／SP 2・2・1）、ZZZ はヘッダー右の地色の丸「Download Now」（93×25）から 72ms のモーダル（QR＋ストア7つ＋ESRB）。学マスは全ページのフッターの QR＋ストア3つと、top 左下の固定の帯（PC 545×218）。怪獣８号は PC が右の固定の列にストア3つ、SP が下端の固定の帯（108×40）。どれも全ページ・全章で同じ位置。作るときは、ヘッダーのボタン → モーダル（Esc で閉じる）と、最初の画面の下端の列の2つを置く。 ブルーアーカイブは top の左下に4つ（PC 337×235 の塊、SP は予告＋3つ）で、下層ページには0個。
 2. **最初の画面の下端に、ストアの全部と年齢区分の箱を1列に。** ZZZ：ESRB（区分・内容記述・In-Game Purchases (Includes Random Items)）＋QR＋ストア 4＋3。ウマ娘は最初の画面にストアが無かった（y=2,960）ので、ZZZ の置き方を採る。 （追記 2026-11-26 Reverse: 1999：最初の画面の右下に QR 128×125・PC 100×90・App Store／Google Play 148×44 の2段・PV 131×125 を1列に置き、版の告知の入口 /en/ でも同じ並び。ただし年齢区分は0件で、ストアは alt 空の img。並びは手本、区分と名前を足す）
 3. **人物は1人1URL、人物の色を詳細の面に。** 怪獣８号は1人1URL が無く（詳細のモーダルで URL は #character のまま）、人に送れない反対の例。学マスも `/idol/kotone/`（title も人名）。プロジェクトセカイは `/character/unite01/ichika/`（title も人名）でユニットの色（#45d ほか5色）を帯に塗り、前後の矢印はユニットの中で一周する（ウマ娘も端で一周）。ウマ娘 `/character/specialweek`＋`--color-main`/`--color-sub`、ZZZ `?id=166651`＋斜めの色の面（15rem 角・skewX(−45deg)）と章札。どちらも色の上の文字の比が足りない人がいる（ウマ娘の札 2.44〜2.73、ZZZ の Sunbringer 2.30）ので、文字は面に乗せないか色ごとに選ぶ。
@@ -155,6 +171,8 @@
 8. **課金の買い物は公式の Web ストアに分け、値段と札を文字で出す。** 怪獣８号の Web Store（Xsolla）は ¥160〜¥30,000・あと1回・あと25日、プロジェクトセカイの公式ストアはクリスタル9（￥160〜￥50,000、初回18〜20%増量）とパス7で、購入の button の名前に札・品名・値段まで入る。どちらも年齢・未成年の文は無いので、作るときは購入の確認に「12+・未成年は保護者の同意」を書く。
 
 ## 反面教師
+- 英語のページで中国語の書体ファイルを丸ごと取る（Infinity Nikki：top の書体 23,150KB＝43.5%、news 63%）。同じ海外版でも Reverse: 1999 は使う字だけに間引いた 66KB の1本。
+- 区画の送り・世界の駅・衣装・ニュースのタブが全部 URL に残らない（Infinity Nikki）。
 - ページを移るたびに 3〜4 秒のローディング画面を出す（ウマ娘：top PC 3,833ms、一覧 6,556ms）。最初の1回だけにする。
 - 年齢区分がどこにも無い（学マス：5ページで0件。仕様表に価格まであるのに対象年齢の行が無い）。
 - 文字を全部 vw で縮め、SP の本文が 10.4px（学マス）。`:focus{outline:0}`（学マス）。

@@ -102,8 +102,20 @@
 - **見た目の値**：色はトークン11個（vi-blue #0d56c9・vi-navy #132942・black #1a1c20・bg #f0f2f7・lightblue #ebf2ff・border #dde5f4・subtext #686e78・cyan・red・white・border2）、色リテラル 134個中 86 が #0000。Noto Sans JP（描いた字の 98%）＋数字に Wix Madefor Text＋Roboto Mono を Google Fonts から。文字の段は `tan(atan2(100vw,1px))` で単位なしの幅を出し clamp の1次式（h1 26→40px、h2 24→36px、本文 15→16px、375〜1440px）。動きは `--duration-base:1s` の掛け算（ホバー ×.12＝0.12s で青→紺）、reduce はその変数を 0s にする1行。ホバーは `@media (hover:hover)` の中、:focus-visible は 3px の青。
 - **データと重さ**：PC で top 2.83MB / features 2.46MB / pricing 2.62MB / customers 2.93MB / docs 2.21MB（SP 3.19 / 2.96 / 3.11 / 3.43 / 2.21MB）。一番重いのは全ページの Intercom（PC 961KB・SP 1,473KB）、ホスト 25。自前の JS は Astro の5本・39KB（試算の island 208KB）。構造化データはパンくずだけ。inspect（トップ）：FAIL 1（SP 本文 13px）・WARN 13。
 
+### PostHog（PostHog Inc.、プロダクト分析とデータの基盤・海外）https://posthog.com/ — 2026-11-30
+- **最初の画面**：サイト全体がデスクトップ（芝生の壁紙・左7右6のアイコン・上のメニューの帯 48px）で、ページは窓（PC 1139×802px、角 20px、中だけスクロール）。h1「Your product's context layer」RoundHog 36px/40px・800・字間 -0.9px・#111827、「context layer」だけ #2f80fa に同じ青 10% の帯（2.38:1）。一文 17px/25.5px に黄の蛍光ペン、「Join 500,000+ teams」18px #65675e。右に札（414px・#fdfdf8・縁 #bfc1b7・角 6px）「Set up for free」✓3行（97% of users pay us $0／No credit card required／Setup wizard installs PostHog for you）＋「Get started」「Install with AI」を同じ 203×47 で横に＋12px で `npx @posthog/wizard`。下に3タブのカルーセル（中の模型が終わる 20.1秒・5.0秒・12.1秒で送る、Pause carousel）。SP は窓を全面にし、cookie の札が y=648〜828（21%）を閉じるまで覆う。
+- **製品の見せ方**：トップの4段（データを入れる・エージェントで問う・Inbox・自動の PR）はすべて DOM の模型。架空の配車アプリ「Fetch」と Live events の表（3秒で3行ずつ増え10行で止まる）、箱ひげ図4本、Claude の窓（1字ずつ打つ）、GitHub 風の PR。reduce では表は最初から10行、文は全文で出す（模型は最後の形）。トップの DOM 3,930要素、keyframes 76個。
+- **機能の並べ方**：製品ごとのページ（/product-analytics など）。窓の左の目次に role=tab の Product・Pricing・Docs・Learn と8項目、上に製品の切り替えと「Search this page」。本文は h1 → 引用の形の問い → ボタン2つ → What does it do? → 役割5行の表 → How do I use it? 3タブ → Key features 6タブ → AI prompts 18本（MCP の道具名 query-trends・execute-sql を併記）→ Install（Web 13・Mobile 5・Backend 8・枠組み 6）→ 他社5社との比較（div の格子 14行・✓47・✗30、「Limited」「Add-on」「Plus plan or higher」の文字、高さで切って Show full comparison）。
+- **料金表**：h1「97% of companies use PostHog for free.」60px/60px・700・-1.5px。製品ごとの月の無料枠19（Analytics 1M events・Session replay 5K recordings・Feature flags 1M requests・Logs 10 GB など）を 72.2秒の帯で流す（reduce で止まる）。プランは2段のカードだけ：1 START HERE「Free」（白・塗りのボタン）→ 真ん中に「Hit a limit? Add a card」→ 2 IF AND WHEN YOU NEED IT「Pay-as-you-go」（点線の縁・白いボタン「Set billing limits」）、差は「6 projects – up from 1」。おすすめの札・比較表・年払いの切り替えは無い。パッケージ（Boost $250・Scale $750・Enterprise $2000/月）と年払いの割引（前払い $25,000〜 で 20%〜$500,000〜 で 40%）は /pricing.md にだけ書き、画面は「Talk to a human」。税は FAQ「USD, excluding taxes」。FAQ 29問（FAQPage なし）。
+- **試算**：左に製品7つ（$0）と「Add a product・12 more」、右に使用量。Analytics は識別／匿名の2本で、無料 1M は合計にかかる。基本 $0.00005 → $0.0000343 → … → $0.000009、識別の上乗せ $0.000198 → … → $0.000001 の6段。画面の合計は /pricing.md の表から計算した値と合う（識別 10M で $1,080、100M で $5,712＝$5,712.50）。欄は「5M」「800K」を読み、「abc」「-5」「空」は黙って 0（Free）。押すと「800K」が「800000」に書き替わって選択が外れる。スライダーは div role=slider で名前も aria-valuetext も無く、valuenow はイベント数の 0.4乗（1M → 251.19）、矢印 1%、フォーカスの輪なし。SP はスライダーを消して欄だけ。
+- **試すまで**：「Get started」（app へ）と「Install with AI」（wizard の1行）の2つ。「No credit card required」は top の札・料金の h1 の下・試算・最後の帯。
+- **事例と信頼**：/customers は声のカルーセル（引用 約36px・4枚）→ ロゴ → 役割の4タブ（Engineering・Product・Marketing・Founders、button role=radio・aria-checked なし）で一言と数字の3枚 → 全件の表 51件（10件ずつ Show more、製品・YC alum で絞る、div）。詳細（/customers/supabase）は左に全事例の題、h1 → 日付 → 札（Tools used 8・Industries・Users）→ すぐ物語で、課題・効果の箇条なし。実績の数が5通り（500,000+ teams・97% of users・97% of companies・600k+ companies・a few hundred thousand）、どれも時点なし。
+- **ドキュメント**：同じ窓・同じ書体。入口は GET STARTED 3・APPS 4・PRODUCTS 19・LIBRARIES 3 と、製品ごとの小冊子（POCKET GUIDES 6〜14章）。料金ページに「Copy page」、/pricing.md 12,729B（先頭に AI 向けの1行）、/llms.txt 530,358B。
+- **見た目の値**：地 #eeefe9、窓は壁紙が透けて #d3dac6、カード #fdfdf8・枠 #bfc1b7、文字 #111827（12.34:1）・#374151（7.17:1）・#65675e（4.00:1）。主ボタンは3段の板：面 #eb9d2a・下 #cd8407・縁 #b17816、黒字 #111（8.44:1）、面は translateY -4px → ホバー -6px（0s）→ 押す -2px（.1s cubic-bezier(.4,0,.2,1)）。リンクの橙 #f54e00 は窓の地で 2.45:1、アイコンの名前の白字は芝生で 2.20〜2.78:1（影なし）。書体は自前の RoundHog 1つ（本文 500）、h1 は top 36/800・機能 36/700・料金 60/700。既定 .15s cubic-bezier(.4,0,.2,1)、:hover 502規則。
+- **データと重さ**：PC で top 12.87MB / features 14.72MB / pricing 13.20MB / customers 13.16MB / docs 13.55MB（展開後。SP 12.94 / 14.60 / 13.05 / 13.02 / 13.41MB、転送 4.70〜5.41MB）。共通の app.js 3,765KB、HTML 1.6〜2.6MB（模型をサーバーで描く）、Gatsby の page-data の先読み 29〜40本（299〜665KB）。第三者は画像の Cloudinary（JPEG XL、PC と SP で大きさを変える）と自社の分析だけで、チャット・広告なし。JSON-LD はトップだけ（SoftwareApplication＋Offer price "0"）。inspect（トップ）：PC FAIL 1（最初の3画面の枠線 37個）、WARN 31。
+
 ## 真似る型
-見本8つ（Resend・microCMS・Studio・Supabase・Vercel・Mackerel・Railway・PAY.JP）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
+見本9つ（Resend・microCMS・Studio・Supabase・Vercel・Mackerel・Railway・PAY.JP・PostHog）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
 1. **行動は「試す」が主、副は読み手で決める**：Resend は「Documentation」（開発者がそのまま読む）、microCMS は「ビジネス職向けページ」（決める人を分ける）。Studio は「製品資料をダウンロード」（決める人へ渡す資料）。主は塗り、副は枠か文字（Studio は副を青い絵のボタンにして、主より目立つ）。登録の欄はメールとパスワードほどに少なく、カード欄なし（microCMS は「＼ クレジットカードの登録不要 ／」をボタンの直前に）。
 2. **コードをどこに置くかを先に決める**：使う人が開発者だけなら2画面目に言語の切り替えのあるコード欄（Resend 13言語）。編集者や決める人も読むなら、トップは「管理画面 → API」の1枚にして、コードはドキュメントへ（microCMS は4ページでコード0、機能のカードの最後にドキュメントの「設定方法」）。
 3. **料金は4枚、最後は「お問い合わせ」**：Resend（Free・Pro・Scale・Custom）、microCMS（Hobby・Team・Business・Enterprise）。個人と法人の両方が使うなら、Studio のように最初の切り替えを「ビジネス利用／個人利用」にして3枚ずつ（Enterprise は法人側の最後）。入口の文言は3枚で同じ。従量の単価と、上限を超えたらどうなるか（Resend の超過 $0.90/1,000通、microCMS の「超過時はAPI停止」「+20円/GB」）を表の中に書く。
@@ -143,6 +155,14 @@
 31. **文字の段は clamp の1次式で 375〜1440px を連続に、色はトークン11個から出ない**：PAY.JP の h1 26→40px・本文 15→16px、色リテラルはほぼトークンの定義だけ。
 32. **ドキュメントの入口で API の版を選ばせる**：PAY.JP は v1（既存向けに提供継続）／v2（新規）の2枚に、対応の決済手段と未対応（定期課金・Platform）を書き、移行ガイドへ。新しい版のページに「Markdown をコピー」「AI で開く」。
 
+33. **料金の題を「無料で済む人の割合」にし、製品ごとの月の無料枠を並べてから、プランは「無料 → 超えたら従量」の2段だけにする**：PostHog /pricing の h1 60px「97% of companies use PostHog for free.」→ 19製品の枠（1M events・5K recordings…・「Resets monthly」）→ 白い Free（START HERE）と点線の Pay-as-you-go を「Hit a limit? Add a card」の矢印でつなぐ。割合は数え方と時点を添える（PostHog は無い）。
+34. **従量の下に、製品ごとの「請求の上限」を約束として書く**：PostHog は Free のカードに「Usage stops at the free tier limits」、Pay-as-you-go のボタンが「Set billing limits」、FAQ に上限を超えるとイベントを捨てること。上限で止まったとき何が起きるか（捨てる・エラーを返す）まで書く。
+35. **試算の単価の段を、/pricing.md と同じ表から作る**：PostHog は識別 10M で画面 $1,080＝表から $1,080.00、100M で $5,712＝$5,712.50。K・M の入力（5M・800K）を読む。間違った入力は文で止める（PostHog は黙って 0、反面教師）。
+36. **試すの横に、同じ大きさで「AI に入れさせる」とその1行**：PostHog のトップの札は Get started／Install with AI（203×47 ずつ）と `npx @posthog/wizard`、製品ページは `npx @posthog/wizard mcp add`。
+37. **製品ごとのページの左に Product・Pricing・Docs・Learn を置き、機能の窓から単価と入れ方へ出ずに届かせる**：PostHog /product-analytics（role=tab 4つ・8項目の目次・ページ内検索）。
+38. **製品の模型は動かしてよいが、reduce では最後の形で出す**：PostHog の Live events は最初から10行、Claude の窓は全文。ただしカルーセルの自動送りも止める（PostHog は reduce で 5秒ごとに送る、反面教師）。
+39. **主ボタンは明るい面に黒字、3段の板で押した手ごたえを出す**：PostHog #111 on #eb9d2a（8.44:1）、面 -4px → ホバー -6px → 押す -2px（.1s）。
+
 ## 反面教師
 - 実績「17,000社以上・継続率99%」に時点・数え方なし。10月28日のトップに3月・2月のセミナーを「終了」の印なく出す（microCMS）。
 - 比較表の × #adb5bd が 2.07:1、? の説明32個がホバーだけ、SP は 1024px の横スクロールで行の名前が消える。SP の本文 14.2px・注 12.4px（microCMS）。
@@ -177,3 +197,8 @@
 - トップの h1 がロゴで、50px の題は p。最初の画面の画像のグラフの桁区切りが「10,00,000」「¥55,50,000」（PAY.JP）。
 - 事例の「条件をクリア」で印だけ外れ、一覧と URL は絞ったまま（PAY.JP /casestudy）。
 - 審査の待ち「最短3〜4営業日」が図の alt の中だけで、見える字に無い。Intercom を全ページで PC 961KB・SP 1,473KB（PAY.JP）。
+- 同じ実績を5通りに書く（500,000+ teams・97% of users・97% of companies・600k+ companies・a few hundred thousand）、どれも時点なし（PostHog）。
+- 試算の「abc」「-5」「空」を黙って 0（Free）にし、押すと「800K」を「800000」に書き替えて選択を外す。スライダーに名前・aria-valuetext が無く、valuenow が 0.4乗の内部の値、フォーカスの輪なし（PostHog /pricing）。
+- reduce でトップのカルーセルが 20.1／5.0／12.1秒から 5.0秒ごとに速くなる（PostHog）。
+- 年払いの割引率（20〜40%）とパッケージの値段が /pricing.md にだけあり、人の見る料金ページに無い（PostHog）。
+- デスクトップのアイコンの白い名前が芝生の上で 2.20〜2.78:1、窓の地の上のリンク #f54e00 が 2.45:1。SP で cookie の札が画面の 21% を覆う（PostHog）。
