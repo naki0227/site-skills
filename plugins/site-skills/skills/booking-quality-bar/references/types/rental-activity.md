@@ -118,8 +118,25 @@
 - 返金：「We do not reschedule tickets or give refunds」は Choose の Buy Tickets の 142px 下（PC 18px・SP 14px）と Tickets・FAQ・約款 2.3 条。例外は避難で出て同じ日か翌日に入り直せないとき（2.6 条）。券の店の4つの段には0語。偽サイトの注意は Choose の桃色の面（y=602、買うボタンより上）。
 - 重さ：公式 2.47〜3.22MB（毎ページ screen.css と print.css が同じ 494KB・解析 piwik 503KB・調査の ki.js 264KB）、券の店 4.22MB（日を選ぶ前に Google Pay 1.6MB）。日の枠の API 156KB は券種9つに同じ48本を繰り返す。構造化データは Article だけ。書体は Graphik 8本（woff2 1本 約36KB）と Merriweather。
 
+### Sky Lagoon（https://www.skylagoon.com/ ・2026-11-30・アイスランドの温泉の30分ごとの時間指定入場。予約は公式サイトの中の自前の段 /booking/…、運営 Pursuit）
+条件：PC 1440 と SP 390。日付と人数 → 時刻 → アップグレード → 追加 → 連絡先（Guest Information）まで。連絡先は何も入れず、Continue to Review and Pay は押していない。
+- 段：線6本（日付・時刻・アップグレード・追加・連絡先・支払い）。PC は左半分が写真で「Your Selection」の白い面（400px・角16）を重ね、右に段。SP は下に貼り付く帯（取り消しの1行・「1x Saman」の開閉・Go back／Continue）。
+- 日付と人数（Who and When?）：Adults → Youth (12-14 years)（「MUST BE AT LEAST 12 YEARS TO ENTER.」）→ 暦。± 32×32 角40 #70744e。大人は25で + が止まり、理由は無い。暦は mobiscroll の1か月、升 46×46・丸 30×30。今日が選ばれた状態で始まり、押せないのは過ぎた日だけ。› は2028年2月まで止まらず、15か月が全部押せる。升に値段も空きも無く、日を押しても空きの API は呼ばない。
+- 時刻（What Time?）：← 12 December → と「Time / Total Price」の見出し、30分ごとの行 368×55（白・角16・影 0 4px 48px 3px rgba(193,193,193,.25)、14px 700）。右端で状態を言い分ける：売っている＝「Best Price」（#cca36e、2.33:1）＋人数分の合計＋✓ の丸 32×32／残りが人数より少ない＝値段と ✓ を消して「2 available」（白い升のまま、押すと 1px の縁が付くだけで選ばれない）／売り切れ＝取り消し線の時刻＋「Sold Out」（升なし #b4b4b4、1.89:1）／締め切り後＝「Online booking is too close to departure time」（main.js）。
+- 枠のデータ：GetPricingAndInventoryMulti/<日> に1枠ずつ capacity（Saman 50〜54・Sér 25〜28）と availability（0〜54）。12/12 の Saman 10:30 は 54 中 8 でも画面は値段だけ。応答 351,784字を時刻の段に入るたびに2回、1枠を4回ずつ・8つの券を毎回。← → の日替えは 344KB。
+- 枠の時間：11/30 は 10:00〜18:30 の18本（営業 10〜21時、最後の枠は閉館の2時間半前）、12/24 は 9:00〜15:30 の14本、1/1 は 22本、7/15 は 8:00〜20:30 の25本。
+- 値段：12日分を調べて、Saman 大人 14,990／16,990／17,990 ISK の3段、Sér は 17,990〜22,490 で別の動き方（差額は 3,000 か 4,500）。Youth は大人のちょうど半分。どの日の、どの枠も isOffPeakPricing: true で、売っている行は全部「Best Price」。同じ日の中で枠ごとに値段が違う日は0。
+- 一覧（/packages/）：カード3枚、「FROM $125.56 / ADULT」「$62.78 / YOUTH」（最安の日の値を当日の率で USD に）。違いは「Compare Sky Lagoon Passes」の窓、9行×2列の丸の ✓ と ×（下の3行が Sér だけ）、最後に Prices From。
+- アップグレードの段：写真つきの1枚「Upgrade to Sér?」に「UPGRADE FOR $50.26」（大人2名 × 3,000 ISK の差額の合計。1名の差額は出ない）、Upgrade と No Thanks。追加の段は PER PERSON の値段と「Add and Continue」「Skip and Continue」。
+- 選んだ内容の面：時刻を選ぶと Time と Total (to pay)、Pass Details を開くと「Adult 2 x $142.32」「Charges billed in USD」。ただし日付と人数の画面では、大人を2にして 12/12 を押しても「30/11/2026・1 Adult」のまま、Continue の後に替わる（SP の帯も「1x Saman」のまま）。
+- 通貨：ISK が基で、右上の選びで USD・EUR・GBP など8つ。率は /api/currencyexchange/getrates/（18.5KB）。米国から開くと USD が既定。
+- 取り消し：「Free cancellation up to 24 hours in advance.」は日付と人数の段だけ（PC は Continue の上、SP は帯の1行目）。時刻・アップグレード・追加・連絡先の4段は0語。規約は人数で5段（1〜10名 24時間・11〜25名 72時間・26〜50名 96時間・51〜100名 2週間・101名〜 12週間）なのに、25名まで選べる画面の文は「24 hours」のまま。遅れて着くと券は無効（規約1項）。
+- 体験の順番：トップと体験のページに7段（Laug・Kuldi・Ylur・Súld・Mýkt・Gufa・Saft）の開閉。1行 920×75、段ごとに地の色が違う（#c1c3b2・#cca36e・#dbd5cd・#70744e・#f3f3f3・#333334・#fff）、番号の輪、開くと題と写真の2列で .5s ease-in。
+- 相談の吹き出し（AI の Sólrún）が、PC の時刻・アップグレードの段で Continue と No Thanks の上に重なる。
+- 重さ：体験 24.99MB（動画5本 18.6MB）・トップ 18.85MB（動画3本 12.65MB、PC も SP 用の動画を読む）・規約 5.63・一覧 5.24・暦 4.79（SP 4.17）。全ページで main.js 2.42MB（React）。書体は Google Fonts の Caudex と Public Sans で 58KB。構造化データに Offer は無い。
+
 ## 真似る型
-（見本：Othership・チームラボプラネッツ・Lost Shore Surf Resort・東京スカイツリー・はとバス・SHIBUYA SKY・地中美術館・アンネ・フランクの家。2つ以上で同じだったことを先に、1つだけの型は出典を添えて書く。）
+（見本：Othership・チームラボプラネッツ・Lost Shore Surf Resort・東京スカイツリー・はとバス・SHIBUYA SKY・地中美術館・アンネ・フランクの家・Sky Lagoon。2つ以上で同じだったことを先に、1つだけの型は出典を添えて書く。）
 
 1. **枠は時刻順に全部並べ、満員・過ぎた枠も消さずに残す。** 1日なら時刻の行（Othership：23行・行の間 117px／プラネッツ：26行・492×55）、1週間を見せるなら行＝時刻・列＝7日の升（Lost Shore：1時間 45px・升 40×40）。満員・過ぎた枠の文字は 4.5:1 以上にする（プラネッツ #e0e0e0＝1.32:1、Lost Shore の opacity .5 で白字 1.62〜1.85:1 は直す）。
 2. **在庫が場所で分かれるなら、場所ごとに別の行・別の升にする。** Othership：Sauna 1〜6 を別の行／Lost Shore：Reef Left・Reef Right・教室を別の升（423px、頭の帯に名前と色）。日付より先に場所を選ばせる形もある（Othership の店）。SP は升を幅に収めて場所をタブで替える（Lost Shore の横 2,531px は反面教師）。
@@ -154,6 +171,12 @@
 27. **残りの数は出し、多いときは上限で丸める（「50+」）。**（アンネ・フランクの家：23・44・42 は数、50 以上は「50+」）。○△ に丸める東京スカイツリー・SHIBUYA SKY より、少ない所が細かく読める。
 28. **人数を先に決めて、入れない枠を押せなくするなら、売り切れと見た目を分けて理由を枠の中に。**（アンネ・フランクの家：残り1の枠は2名だと押せないが、売り切れと同じ灰で理由なし）。作るときは「残り1・2名は不可」。
 29. **返金なし・変更なしは、買うボタンのすぐ下の1行と、かごの合計の下の両方に。**（アンネ・フランクの家：Choose の Buy Tickets の 142px 下にはあるが、券の店に直接来ると0語）。
+
+30. **時刻の行の右端で、枠の状態を言葉で言い分ける。人数より少ない枠は、売り切れとも売っている枠とも別の見た目に。**（Sky Lagoon：値段／「2 available」／取り消し線＋Sold Out／「Online booking is too close to departure time」。アンネ・フランクの家は人数より少ない枠が売り切れと同じ灰、Sky Lagoon は売っている枠と同じ白で押しても選ばれない。どちらも理由が無い）。作るときは「2名分だけ・人数を減らすと選べます」と書き、押せない見た目にする（規則34）。
+31. **上位の券は、途中の1段で「選んだ人数の差額の合計」で勧め、断るボタンを同じ段に。**（Sky Lagoon：「UPGRADE FOR $50.26」＝大人2名 × 3,000 ISK、Upgrade と No Thanks）。作るときは1名の差額も添え、日で差額が替わる（Sky Lagoon は 3,000 と 4,500）なら選んだ日の値で。
+32. **券の違いは1枚の比べる表で、最後の行に大人と子どもの値段。**（Sky Lagoon：9行×2列の丸の ✓／×、Prices From）。一覧のカードは「FROM … / ADULT」「/ YOUTH」の2行で単位を言う。
+33. **体験の順番は、段ごとに地の色を替えた開閉で縦に積む。**（Sky Lagoon：7段 920×75、#c1c3b2 → #cca36e → #dbd5cd → #70744e → #f3f3f3 → #333334 → #fff、番号の輪、.5s ease-in）。字と地の比は段ごとに確かめる（#353536 on #cca36e 5.27・白 on #70744e 4.89）。
+34. **時刻の画面の頭に前後の日の矢印。暦に戻らずに日を替える。**（Sky Lagoon：← 12 December →、1回 344KB の API）。作るときは受付の範囲の空きを先に持ち、矢印の反応を通信なしに（型21）。
 
 ## 反面教師
 - 枠の行にも詳細にも、値段・必要な券・取り消し期限が無い（Othership）。枠を選んだら、合計と「◯月◯日 ◯時まで無料」を同じ枠の中に出す。
@@ -199,3 +222,8 @@
 - 受付前の升が「Not yet available.」だけで、いつ開くかは公式の別ページの文（アンネ・フランクの家。店の非表示の文は CEST、公式は CET）。
 - 過ぎた日（opacity .3）と売り切れの枠（.35）の字が 1.9:1・2.08:1（アンネ・フランクの家）。
 - 日を選ぶ前に Google Pay 1.6MB、毎ページ print.css 494KB を screen.css と別に読む。枠の API が券種9つに同じ48本を繰り返して 156KB（アンネ・フランクの家）。
+- 「Your Selection」（PC）と下の帯（SP）が、Continue を押すまで最初の値（30/11/2026・1 Adult）のまま。大人3・Youth 1・12/3 にしても「1x Saman」（Sky Lagoon）。押すたびに替える。
+- 「Best Price」が売っている全部の枠に付く（Sky Lagoon：12日分で isOffPeakPricing が全部 true、同じ日の枠の値段は全部同じ）。印は比べて差のある枠だけ。
+- 日で値段が3段（14,990／16,990／17,990 ISK）替わるのに、暦の升に値段も空きも無く、15か月先まで全部押せる（Sky Lagoon）。升に大人1名の値段の段と、入れる枠の無い日の印を。
+- 取り消しの1行「24 hours」が人数で替わらない（Sky Lagoon：規約は 11〜25名 72時間、画面は25名まで選べる）。時刻から先の4段に0語。
+- 相談の吹き出しが予約の段の Continue と No Thanks に重なる（Sky Lagoon、PC）。予約の段では閉じた印だけに。
