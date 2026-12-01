@@ -119,8 +119,23 @@
 - **見た目と動き**：#2a2625（147回）・#393332・#e5e5e5・#d9d9d9・#f2f2f2 の茶を帯びた無彩色だけ。html の font-size が 1vw（1440px で 14.4px）で、本文 12.6px・注記 10.8px・最小 10px。動きはほぼ全部 .6s cubic-bezier(.4,0,0,1)、keyframes 420個（モジュールごとに同じ5つ）、Lenis・GSAP、横送りは Swiper と Splide の2つ。prefers-reduced-motion は0か所。
 - **重さ**：PC top 27.98MB / list 23.70MB / item 43.14MB / cart 20.97MB（空）/ guide 20.08MB（SP 25.41 / 22.55 / 42.65 / 19.84 / 19.11MB）、解析・広告タグを除く。毎ページ書体 16.1MB（NotoSansJP の可変 TTF 9,309KB・NotoSerifJP-Regular.otf 6,025KB・Inter 786KB、切り分けなし）、全品の JSON 512KB（カートで3回）、Yotpo 979KB。詳細は JPEG 14.9MB・GIF 6.4MB（同じ GIF を _s と _l で 2,735KB ずつ、3D のアイコンの GIF 900KB）。
 
+### Material（https://materialkitchen.com/ ・2026-12-01 計測・まな板と包丁ほかの台所道具・US・Shopify の自前テーマ（t/342、custom.css 443KB）＋ Rebuy の引き出し）
+- **位置づけ**：products.json に55品。看板はまな板 The MK Free Board と包丁。セットは中の品ごとに色を選ばせる（The Good Prep Set：Board 3色×Knives 2色の6組、The Midi MK Free Board Duo：4×4 の16組、The Tenugui x Boards Set：3×4）。組の値段は色で変えない。
+- **一覧**（/collections/all）：格子でなくカテゴリの棚7段。段の左 480px に見出し（Rom 26px）・1行の説明・View all 165×60、右に Swiper の横送りでカード 352×541（地 #f4f2e3、札は桃 #f1aa7f の丸 14px、名前 14px と値段・打ち消し #9ea59a、下に Quick Add 352×60）。同じ品が2段に出てカード 54 枚。全体の件数は無く、メニューの Shop にだけ「Knives 8」「Sets 9」。「Filter」は All Products／Bestsellers／New Arrivals の3つのリンクで、絞り込みではない。SP はカード 297×333。
+- **Quick Add**：押してもカートに入れず、カードの中に 21px の見本・色の名前・「Add to cart ● $52 $41」409×60 を開く。組の多いセットは「Available in 12 Colorways - View Full Details」。開いたら閉じられない。
+- **詳細の最初の画面**：値段の行が無く、値段は数量の右のボタン「Add to cart ● $277 $194」（235×60、#1d322d に #cbcac0 8.24:1）の中だけ。名前は h2（Teodor 44px・太さ 100、ページに h1 なし）。PC はボタン y=521、SP は写真が先でボタンが y=832（画面 844）で、SP の最初の画面に値段が無い。詳細の本文に送料・返品・保証の語は0。
+- **組の色**：見本 21×21 の丸を品ごとの列に（30px おき、選ぶと下線）、見出し「Board: Ocean」「Knives: Almost Black」14px。押すと 59〜68ms でボタンを言い直し、主写真をその組の写真へ（組ごとに1枚）。URL は替わらない。SP では見出しの色の名前が替わらない（Almost Black のまま）。
+- **品切れ**：Cool Neutral の見本は在庫のある色と同じ見た目（枠 1px #cbcac0・disabled なし）。選ぶと購入の列は「Notify me ● $194.00」（地 #cbcac0）、固定の帯は「Out of Stock ● $194.00」（地 #efefef・disabled）で言葉が2つ。値段も打ち消しの無い「.00」の書き方に替わる。Notify me はメールの窓（PC 479×900、SP 359×422）、入荷の時期なし。
+- **付け足し**：説明の下の「Add ons:」に Rebuy の行 415×104。右の 101×25 の値段の箱「$88 $110」が、そのままカートに入れるボタン（aria-label「Add the product, The Table Knives to Cart」、画面に Add の語なし）。
+- **固定の帯**：購入の列を過ぎると下に、名前・「Board: Shell」「Knives: Almost Black」・下線の「Change Selection」・値段入りのボタン。PC 809×96（ボタン 277×66）、SP 390×151（ボタン 390×62）。transform translateY(1000px)→0 を .4s ease-in-out、足でも出たまま。
+- **カート**：頭の「● Cart」で Rebuy の引き出し 484×900（right .25s ease-in-out、223ms）。空でも 444 幅のバーと「You're just $100 away from free shipping on Material collection items.」、おすすめ3枚の「Add」は白／#964726、レビューの数 12px #adb4b2（2.04:1）。「Checkout - $0」と「Shipping, taxes, & promos calculated at checkout」。
+- **買う前の不安**：FAQ：US は $100 以上で UPS ground 無料、それ未満の金額は無し。返品は届いて30日、「Orders that exceed $101.00 USD are subject to a $9.95 return fee」（方針のページは「Refund requests that exceed $101.00」）。保証は作りの欠陥に lifetime。告知の帯は3つの言葉を約5秒ごとに回し、送料無料はその3つ目。
+- **データ**：詳細に ProductGroup（Offer 1つ・availability "InStock"・hasVariant なし）と Product（AggregateOffer 194〜194・offerCount 6）の2つ。どちらも組ごとの在庫を言わない。一覧・カート・FAQ は JSON-LD 0、BreadcrumbList なし。
+- **見た目と動き**：#1d322d（169回）・#cbcac0（130）・#fdfcee（123）・#f4f2e3（47）の4色で、差し色は桃 #f1aa7f（札・告知の帯）。書体は Teodor（thin・light）と Rom の woff2 3本で 126KB。本文 14px。transition は all .3s ease が45回、cubic-bezier(.215,.61,.355,1) が51回。prefers-reduced-motion は0。
+- **重さ**：PC top 16.25MB / list 15.32MB / item 16.38MB / cart 10.11MB（空）/ guide 11.04MB（SP 15.00 / 14.90 / 15.73 / 9.43 / 10.36MB）。詳細の JS 8.4MB（274本）、決済の先読み 1,668KB を全ページ、Rebuy 2.85MB、jQuery が2つ（code.jquery 3.6.0 と Rebuy の vendor-jquery）、引き出しの Font Awesome light 185KB。
+
 ## 真似る型
-見本8つ（Our Place・BASE FOOD・Graza・Fellow・BALMUDA・teenage engineering・Craighill・バーミキュラ）から。
+見本9つ（Our Place・BASE FOOD・Graza・Fellow・BALMUDA・teenage engineering・Craighill・バーミキュラ・Material）から。
 1. **買い方の選択肢は、幅いっぱいのラジオカードか行にし、選んだ1つに条件や次の選択を出す。**Our Place は単品／セット3枚（464px、未選択 113〜129px、選んだ1枚 195〜203px に色）、BASE FOOD は継続／一回の2枚（432px、305px／76px）、Graza は1回／定期便の2行（約56px・点線の区切り、行の右に値段）で、定期便を選ぶと頻度の選択が出る。未選択の枠は 3:1 以上にする（Our Place #D2D5D8 1.47・BASE FOOD #c8c8c8 1.67 は足りない。Graza は #3C422E の 1px で足りる）。
 2. **選ぶ段を「形 → 数 → 買い方」と同じ形のカードで重ね、最初の画面（PC 900px）に全部入れる。**Graza：形 215×95 の2枚・数 4枚・買い方 2行・ボタン y=838。数のカードは「1・2・3・6組」、上の札に得を書く。札は実際に安くなる率か円にする（Graza は2つの率を足した数で 1〜1.5 ポイント大きい）。
 3. **金額は、比べる元を打ち消し線か「Value」で横に置き、選ぶたびに通信なしで言い直す。ボタンの文字にも合計を入れる。**Our Place「$239.95（$284 Value）」、BASE FOOD「¥3,060（打ち消し）¥2,448、2回目以降 ¥2,748」、Graza「Subscribe – $87.96 $77.40」（0.05秒）。比べる元は、実際に別々に買う合計にする（Graza の $43.98 は単品2本の合計 $42.98 より $1 高い＝反面教師）。
@@ -151,6 +166,11 @@
 26. **大きさを替えても、選んだ色を保つ。**バーミキュラ：ピンクで 26cm を押すと 26cm のピンク（大きさのリンクの href を今の色に合わせて書き替える）。Craighill・teenage engineering の色ごとの商品でも同じにする。
 27. **PC の長い製品ページは、購入の列を過ぎたら下に浮いた帯で名前・数量・値段・カートに追加をまとめる。**バーミキュラ：1224×63・下から 40px・影 0 7px 12px -4px #0006。帯には選んだ色・大きさも書く（本家は書かない）。SP にも出す（本家は SP に無い）。
 28. **色ごとの 3D の模型は、主写真の角のボタンから開き、押したときだけ読む。**バーミキュラ：.glb 2,719KB を model-viewer で。ボタンのアイコンは GIF 900KB にしない（SVG で足りる）。
+
+29. **組の中の品ごとに色を選ばせるなら、品ごとに見本の列と「品名: 色」の見出しを置き、組ごとに1枚の写真を撮る。組の値段は色で変えない。**Material：The Good Prep Set は Board 3色×Knives 2色の6組、見本 21px・30px おき、押して 59〜68ms でボタンと写真を言い直す。Duo は 4×4 の16組。見出しは SP でも言い直す（Material は SP で替わらない）。
+30. **固定の帯に、名前・品ごとに選んだ色・「選び直す」・値段入りのボタンを1本で出す。**Material：PC 809×96、SP 390×151、translateY .4s。品切れの組の言葉は購入の列と同じにし（Material は Notify me と Out of Stock で割れる）、足では引っ込める。
+31. **値段はボタンの中（「● 元の値段 今の値段」）と、名前の下の行の両方に書く。**Material はボタンの中だけで、SP の最初の画面に値段が無い（ボタン y=832／844）。
+32. **一覧のカードの「すぐ入れる」は、押してもカートに入れず、カードの中で見本と値段入りのボタンを開く。組の多いセットは見本を並べず「12通り」と書いて詳細へ。**Material：Quick Add → 21px の見本と 409×60 のボタン、または「Available in 12 Colorways - View Full Details」。開いたら閉じられるようにする（Material は閉じられない）。
 
 ## 反面教師
 - 売り切れの色を画面から消し、入荷通知も無い。8色中3色が見えない（Our Place）。丸を残して斜線、選んだら入荷通知に（Allbirds の型）。
@@ -202,3 +222,8 @@
 - カートに追加でページを移り、品と合計が出るのは 2.60〜3.06秒。送料の行が無い（バーミキュラ）。
 - 送料の金額が案内のページの画像の表だけ（バーミキュラ）。
 - 和文の書体を切らずに毎ページ 15.3MB、詳細は同じ GIF を2つの大きさで読む（バーミキュラ）。
+- 値段の行が無く、値段は「Add to cart」のボタンの中だけ。SP の最初の画面に値段が入らない（Material）。
+- 品切れの組の見本が在庫のある色と同じ見た目。選ぶと購入の列は「Notify me」、固定の帯は「Out of Stock」、値段の書き方も「$194.00」に替わる。入荷の時期なし（Material）。
+- 付け足しの値段の箱がそのままカートに入れるボタンで、画面に「Add」の語が無い（読み上げだけ）（Material）。
+- 「Filter」が3つのリンクで絞れず、一覧に件数が無い。Quick Add を開いたら閉じられない（Material）。
+- 送料無料の条件が「$100 or more」「over $100」「$100+」「on Material collection items」と4通り、$100 未満の送料の金額はどこにも無い（Material）。

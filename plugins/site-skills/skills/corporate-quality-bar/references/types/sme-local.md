@@ -124,7 +124,20 @@
 - **動き**：transition opacity .25s・.15s・transform .3s ease、cubic-bezier(.4,0,.2,1)。prefers-reduced-motion は2か所で、reduce でも送りと語の転がりが3秒ごとに続き、止めるボタンも無い。
 - **重さ（PC/SP）**：top 20.79/9.32MB（avif 12,156KB・mp4 6,757KB、最後までスクロールしてタグ込み 25.35MB、うち imgix 22,654KB）、about 2.20/1.79、work 4.51/2.20、careers 1.41/1.35、news 2.38/1.93。回顧の GIF 685〜1,570KB、同じ名前の GIF を2回ずつ。
 
-## 真似る型（竹中庭園緑化・由紀精密・Vitsœ・能作・玉川堂・HOSOO・Heath Ceramics・Pentagram の8サイトから）
+### Snøhetta（https://www.snohetta.com/ 、2026-12-01 解剖。選んだ理由：2023年3月公開の自社制作のサイトで、画像と動画を減らす制約から組み、左下の設定で Dark mode・Simplified・Low-res を閲覧者が選べる。本家のニュースで Communicator Awards（第31回、2025年5月）の Award of Excellence と Visuelt の The Green award（2024年6月）を確かめた）
+オスロの建築・ランドスケープ・インテリア・プロダクトの事務所（約250人・40か国・7拠点）。下位タイプは「専門業者」として中小・地域企業に入れた。
+- **ナビ（PC）**：fixed・地なしのヘッダーに「Snøhetta」（x40）・「Menu」（x507＝6列の3列目）・⛰（span）だけ、18px。Menu で全画面の白い幕（rgba(255,255,255,.85)＋ぼかし）：大きい3つ（People・Process・Projects）→ 検索 → General 6・Disciplines 4・More 4、計17本。開く opacity .2s・閉じる .1s、Menu↔Close・aria-expanded・Esc・Tab の閉じ込め・閉じたらフォーカスを戻す。採用はメニューに無い。
+- **トップの順番**：h1 の1文（60px／62px・300、上から 160px）→ 上端をそろえた3段の写真の送り（231×154・346×231・519×346、1.5倍ずつ、4秒ごと .7s quint.out、押すと4秒止まる、7枚未満は複製）→ Disciplines 4行（48px、ホバーで 300×300 の写真がカーソルの右 400px・上 150px を .8s で追い、横の位置で写真が替わる）→ Latest News 5件の送り → Upcoming Events 2行の表（Event｜Location｜Date）→ 考え方の2枚 → Highlighted Projects 9行（48px）→ Get in touch・Policies and Governance。数字の帯は無い。
+- **信頼の材料（/about）**：全幅の写真（2024年の社員旅行「over 240 employees」）→ h1＋灰の48pxの1文 → 章番号 1〜3（story・Studio spaces・Awards）と右下に浮く目次（幅 310px・角 16px・rgba(243,243,243,.65)＋blur 20px、.6s ease-out-quart、いまの章だけ、押すと全部）。数は本文の中（around 250 employees・40 nations・seven studios）。Recent Awards の表 14行の最新が 2025（ニュースに 2026年の受賞の記事）。会社概要の表・Organization の JSON-LD は無い。始まりは「late 1980s」と「1989 の最初の仕事」。
+- **事業（/disciplines）**：48px の「Disciplines（灰）＋1文（黒）」→ 4分野を大小の写真（660px と 427px）で互い違い。0.91MB。
+- **窓口（/contact）**：フォームなし。7地域＋Product Design・Art の窓口ごとに名前・役職・都市・メール・電話、15人、mailto 19・tel 14。採用はメールで受けないと書く。Studios は7拠点の電話・住所（メールは4つ）。
+- **採用**：自サイトに無い。フッターの「↗ Current Openings」と Contact から外の ReachMee へ。7件（New York 3・Hong Kong 4）、件数・給与・部署の絞り込みなし、title に img のタグの文字、720px 固定の画像で SP に横スクロール、社員数は「more than 200」。
+- **ニュース**：30件×9ページ＝244件、日付「26 November 2026」22px #757575。Grid（3列）／List（Title｜補足｜Publish date）の radio を GET で送り ?view=list（読み直し 約800ms）、?page=。種類の絞り込みは無い。トップ・一覧・sitemap の最新が 11月26日でそろう。
+- **閲覧者の設定**：左下 48×48・角 16px の釦（SP 28×28・角 8px）→ Dark mode・Simplified・Low-res。localStorage と URL（?darkMode=1&simplified=1&lowres=1）。Low-res は data-lowres-srcset の GIF に替えて image-rendering:pixelated、Simplified は transition 0s と GSAP を読まない。最初の訪問で「データを減らす設定を作りました → Read more」の板。prefers-reduced-motion・prefers-color-scheme は0か所、既定は全部 off。
+- **見た目の値**：書体 Dovre 300 だけ（自前の woff2 2つ 99KB）。文字 60／48／22／18／16px（SP 24／18／16／14）、字間 normal。色は #000・#757575（4.61:1）・#949494（3.03:1）と罫 #dfdfdf。6列のグリッド（列 193px・間 40px・端 40px）。
+- **重さ（PC/SP）**：top 2.61/2.21MB、about 1.93/1.19、disciplines 0.91/0.86、採用（外）0.40/0.40、news 1.70/1.22。トップを最後まで 2,407KB→Low-res 1,269KB（画像 1,467→328KB）、Simplified で最初の JS 256→147KB、News の List で 1,745→821KB・要求 38→9。フッターの山の印の動きに lottie 289KB＋JSON 112KB。画像は Bunny CDN で幅・品質 85・切り抜きを指定した webp。
+
+## 真似る型（竹中庭園緑化・由紀精密・Vitsœ・能作・玉川堂・HOSOO・Heath Ceramics・Pentagram・Snøhetta の9サイトから）
 - 会社概要は表で全部書く。右上に「（YYYY年MM月現在）」、従業員は部門別の内訳と合計（竹中庭園緑化 34行）。取引先は業界ごとに3〜5社＋「その他、約N社」、認証は範囲と登録番号まで（由紀精密）。3サイトとも数字の帯が無い（Vitsœ は表も無く、年数は本文だけ）。作るときは数字4つを表の上に、どれにも日付を添える。
 - 沿革は全部の年を1ページに並べる（竹中庭園緑化 49行、由紀精密 20行、Vitsœ 48年）。長いなら Vitsœ のように年の帯を貼りつけ（65px・今の年に下線）、押した年を URL（#1976）に残す。最後の行は今年か「今日」。
 - 何をしている会社かは、事業の名前より「客の言葉」か「事例」か「割り算」で見せる。竹中庭園緑化は悩みの吹き出し6つ、由紀精密は事例36件を材質と加工の札で、Vitsœ は値段を年と週に割る（£520→£52／年→£1／週）。
@@ -155,6 +168,12 @@
 - 選んだ絞り込みは、画面の下に固定の帯として残す（Pentagram：44px の同じ文の箱を下 24px に fixed、ヘッダーは static）。
 - 会社の形（誰が持ち主で、誰が窓口か）を About の1段落で言い、人を層で見せる（Pentagram：パートナー23人は写真と都市、Associates 42・Emeriti 32 は名前だけ）。
 - 拠点ごとに、現地の時刻と建物の1行を添える（Pentagram：4都市、元郵便局の仕分け場など）。依頼の窓口も拠点ごとに分ける。
+
+- 閲覧者が軽さを選べる設定を置く：左下の釦から 暗い地・動きを止める・写真を小さな版に の3つ、localStorage と URL（?lowres=1）で持つ（Snøhetta：Low-res で画像 1,467→328KB、トップ 2,407→1,269KB）。作るときは、最初の値を端末の prefers-reduced-motion と prefers-color-scheme から取る（Snøhetta は取らない）。
+- 一覧に写真なしの表示を置き、URL に残す（Snøhetta：News の Grid／List を ?view=list、List は 1,745→821KB・要求 38→9）。
+- 事業（分野）は大きな行の一覧にし、ホバーで写真をカーソルに追わせる（Snøhetta：48px の4行、300×300 を .8s quint.out、touch と Simplified では作らない）。由紀精密の札・Pentagram の文の絞り込みより軽い、分野が4つほどの会社の形。
+- 依頼の窓口は、地域（か目的）ごとに人の名前・役職・メール・電話で並べ、フォームを置かない（Snøhetta：15人・mailto 19・tel 14。Vitsœ の窓口の表、Pentagram の都市別のメール4つと同じ向き）。
+- 長い会社のページは章番号と、右下に浮く目次（いまの章だけ）にする（Snøhetta：310px・.6s）。
 
 ## 反面教師
 - 白字の分類の札が #7a9f9f で 2.88:1（竹中庭園緑化。アクセシビリティ賞の受賞サイトでも残った）。地を #547b7b（4.67:1）にする。
@@ -199,3 +218,8 @@
 - 自己紹介が title・About・フッターで3通り（Pentagram：largest independent design consultancy／independently owned design studio／most acclaimed creative collective）。
 - 会社の説明がトップの本文に0字、h1 はロゴ2つ、会社概要の表も沿革も無い。創業 1972 は © の行だけ（Pentagram）。
 - 送り（3秒ごと）に止めるボタンが無く、reduce でも止まらない。文の箱の width を GSAP で1秒動かす（Pentagram）。
+- 採用がメニューに無く、フッターの「↗ Current Openings」と Contact の中だけ。外の ReachMee は title に img のタグの文字、720px 固定の画像で SP に横スクロール、件数・給与なし（Snøhetta）。
+- 社員数が About の本文・About の写真の説明・採用で3通り（around 250／over 240／more than 200、Snøhetta）。
+- 受賞の表が 2025 で止まり、ニュースにある 2026年の受賞が入らない（Snøhetta）。
+- 設定は作ったのに端末の設定に従わず、reduce でも送りが4秒ごと、送りに止める釦なし。補足の #949494 が 3.03:1（Snøhetta）。
+- フッターの山の印の動き1つに 401KB（lottie＋JSON）。軽さを掲げたサイトで、トップを最後まで読んだ量の 17%（Snøhetta）。

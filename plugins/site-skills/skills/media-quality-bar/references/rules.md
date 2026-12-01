@@ -73,3 +73,5 @@
 53. 動きは prefers-reduced-motion: no-preference の側に書き、何も書かない既定を「止まっている」にする。部品ごとに reduce の規則を足すと書き漏れる（The Markup：transform を動かす宣言 21か所を全部 no-preference の中に。The Pudding：:root{--1s:1ms} を既定にし、no-preference で --1s:1s、時間は全部 calc(var(--1s)*.25)。2026-11-30）。逆に reduce を1つずつ書いたサイトは止め漏れが出た（Grist：0件、Visional Engineering Blog：canvas が止まらない）。
 54. データの報道でも、記事の頭に日付を出す。いつまでのデータかが分からない（Google Design：画面・HTML・JSON-LD とも 0。The Pudding：3本とも画面・time・meta・JSON-LD に無く URL の /2026/11/ だけ。2026-11-30）。規則44の続き。
 55. 長い記事の終わりに次の1本を置く。開閉やフッターだけで終わるサイトが続いた（ProPublica：Read More の小さな一覧、The Pudding：Further Reading と Data &amp; Methods の開閉だけ、55,611px の記事の後に次が無い。2026-11-30）。規則3の続き。
+56. 手順の文の中で前の手順を指す印（「②のたまねぎ」）は、その手順の id への a にする。番号の輪の形だけ置いて押せないサイトが続いた（ミツカン おうちレシピ：span の 18px の丸、みんなのきょうの料理：span の 20px の輪・ハンバーグで5つ。2026-12-01）。押した先を短く光らせる。
+57. レシピの JSON-LD の材料と手順に、画面の飾りの記号や記法を残さない。材料は「名前 量」だけ、組の名前は HowToSection か別の項目に（dancyu：「&emsp;├」「★」、ミツカン：組の見出しの位置に "" が3つ、みんなのきょうの料理：「・合いびき肉 300g」「・塩 」と手順の「**2**」。2026-12-01）。規則46の続き。
