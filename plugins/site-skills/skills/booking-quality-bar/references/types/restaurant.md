@@ -128,8 +128,23 @@
 - **体験の券**（/experiences/<部屋>）：売り切れを題名に「- SOLD OUT」と書き足し、追加の日も題名に「| New Date Added」。値段は「£95 per person」と単位なしの「£100」「£30」が混ざる。
 - **重さ**：top 6.37MB・部屋 5.66MB・予約の面 17.30MB（SevenRooms 単体）・/book/ 22.17MB・体験 8.92MB。予約の面は部屋の写真を PNG 3枚（1,978＋1,728＋1,699KB）、枠を選ぶ前に Stripe 1,194KB と Google Maps。公式は全ページで vendor.js 1,796KB と全部屋の results.json 506KB、トップは WhatsApp のウィジェットを2版（496＋488KB）。prefers-reduced-motion は0回。
 
+### The Fat Duck（https://thefatduck.co.uk/ ＋ 予約 SevenRooms https://www.sevenrooms.com/explore/thefatduck/reservations/create/search ・2026-12-02・イギリス ブレイの三つ星1店、献立7つを前払いの券で売る）
+条件：2026/12/2・12/12・12/13・2027/1/13〜1/17・2/14・3/3・3/20、主に2名（3/3 は 1・2・4・6名）。時間帯 Europe/London、計測は 01:05〜02:00。値段は本家のページが読むのと同じ SevenRooms の公開の GET（`/api-yoa/availability/ng/widget/range`）。枠の窓の Select は押していない（席を押さえる段の手前で止めた）。PC 1440 と SP 390。制作はフッターに The Place Beyond。
+- **献立と日**：7つの献立（À La Carte・Fable Tree・Journey・Mindful・Topsy-Turvy・Top Seat・Lavender House）がそれぞれ札の絵（380×1000 のカルーセル）とページを持つ。予約の段に献立の欄は無く、人数（1〜6）・日・時刻だけ。どの献立かは日で決まる（12月の夜 Fable Tree £475・昼 £395、12/2 の昼は同じ 12:00 に Little Fable Tree £295 も並ぶ、1/14（木）Topsy-Turvy £365、3/3 À La Carte £265 と Journey £365）。
+- **升**：221×55・角 12px・#3b5941 に白 15px 500（7.8:1）を4列（SP 2列）。2行目は枠の説明があれば献立の名前（12px で「The Fable Tree Christ…」と切れる）、無ければ「£365.00/person」、値段も無ければ空白（1/13 の 17:30・21:00）。名前と値段は同じ升に並ばない。request の枠は升ごと消し（12/12 は17枠中16）、最後に白の「Alert Me」221×55。
+- **枠の窓**：幅 600・角 24px、通信0で開く。「Thu 14 Jan • 18:45 • £365.00/person」の1行、About、Cancellation Policy、Select 552×54。人数分の合計は無い。
+- **人数**：3/3 の夜、1名は Top Seat の1枠 £650（飲み物とサービス料込み）、2名は8枠、4名は5枠・6名は1枠で The Journey の cost が £182.50。窓の本文の太字1文「50% of the menu price is payable at the time of booking, with the remaining 50% payable on the day」だけが理由で、升の額が前払いの額に替わる。詳細のページは「Payment in full in advance」、FAQ も全額。
+- **暦**：2か月・升 44×44 の丸、受付の日 80日（12/2〜2027/3/31、月曜休み、火曜は 12/8・12/15 の昼だけ、12/21〜1/1 休み）。凡例なし。日を押して 188ms・51KB。
+- **日の境目**：ロンドン 01:05 に開くと日の欄「1 Dec」・「We are fully booked for this day」、下の行「Today 2 Dec」（start_of_day_time 06:00）。
+- **EXPERIENCES のタブ**：献立の札ごとに、空きの無い日は「No availability on this date」の下に「Next available date Thursday 14 Jan」と時刻5つ。
+- **予約前の不安**：取り消しは FAQ・窓・API とも「7日を切る・来ない＝返金なし」の文だけで日付は無い。サービス料は FAQ が任意の 15%、SevenRooms の設定が 12.0。値段の幅は FAQ「£285〜£365」、枠は £265〜£650。受付の告知は「January and February 2027」のまま 3/31 まで受付中。
+- **埋め込み**：一覧・詳細・予約の3ページに同じ iframe（`date=2025-09-18&venues=thefatduck,hindshead` の固定、詳細でも献立は選ばれない、隣のパブの空きも読む）。高さ 800px 固定で中は 1,602〜1,750px、SP の幅 306px。JSON-LD 0。
+- **見た目**：サイトは紙の地 #fffdfa（紙の写真 334KB）・本文 #212529（15.19:1）・黒の Book a Table、赤 #ff0000 の斜体 22px の小見出し（3.94:1）。書体は Cormorant Garamond の1つを字間（0.2〜0.25em）と斜体で段にする。予約の段は SevenRooms の灰と店の緑 #3b5941、頭の帯 #585e59。
+- **動き**：GSAP SplitText で語ごとに y→0・0.5s・stagger 0.15、scrub で大きな語を x ±200%、雲と鳥は left・top を動かす。reduce の指定なし。
+- **重さ（PC / SP）**：トップ 35.22 / 35.09MB（ニュースの写真 10.8MB の1枚）、一覧 25.41 / 25.41MB、詳細 31.50 / 31.34MB、予約 16.41 / 15.07MB、FAQ 7.25MB。予約の段の無いトップ・FAQ でも embed.js 2,337KB を読む。
+
 ## 真似る型
-見本：TableCheck・Resy・ポケットコンシェルジュ・Dishoom・Septime・Disfrutar・Padella・sketch。
+見本：TableCheck・Resy・ポケットコンシェルジュ・Dishoom・Septime・Disfrutar・Padella・sketch・The Fat Duck。
 
 1. **一覧のカードに、その日の空き時刻を4つのボタンで並べ、「+」「…」で残りへ。** 押すと日付・時刻・人数を持って予約へ進む（TableCheck 118×36・SP 71×36／Resy 101×40・SP 3つ）。時刻を指定したら、その前後の4つに入れ替える（Resy：7:00 PM で 6:15〜7:00 PM）。ポケットコンシェルジュはカードに時刻を出さず件数だけ減らす（97→53件）ので、作るときは時刻のボタンの型にする。
 2. **席の種類で在庫が分かれるなら、時刻ボタンの2行目に席の名前を書く。**（Resy：11px「Dining Room／Bar／Patio」。TableCheck は予約フォームでカテゴリーを先に、ポケットコンシェルジュは時刻の下の「座席指定」チップ 96×34 で選ぶ）
@@ -166,6 +181,12 @@
 30. **同じ建物のほかの部屋の空きを、同じ日・同じ人数で枠の下に出し、ほかの日も並べる。**（sketch の SevenRooms：「Availability within our other salons」93KB・「Other dates with availability」84KB。Dishoom の複数店の行〔型12〕と同じ考えで、部屋が同じ建物なら畳んだ1面でよい）
 31. **時間帯の違う枠（お茶・夕食・バーの席）を1日の時刻順に混ぜて並べ、升の2行目で区別する。**（sketch：221×55、18:00 に Bar Counter と Dinner。Resy の席の名前〔型2〕と同じ置き場所）
 32. **部屋のページの予約は、時間帯だけを選ぶ小さな窓にし、押したボタンを「閉じる」の字に替える。**（sketch：BOOK → 468×246 に Afternoon Tea／Dinner、字は CLOSE BOOK）
+
+33. **日で献立が決まる店は、時刻の升に「時刻・献立の名前・1名の値段」の3行を必ず入れる。**（The Fat Duck：升 221×55 の2行目が名前か値段のどちらか一方か空白。1/13 は同じ日に3通り。sketch の枠の名前〔型31〕に値段を足す）
+34. **同じ時刻に2つの献立が並ぶなら、同じ時刻の升を隣に置いて名前と値段で分ける。**（The Fat Duck 12/2 の昼：12:00 に Fable Tree £395 と Little Fable Tree £295。本家は値段が升に無い）
+35. **1名だけの席（カウンター・厨房の前）は、人数を1にしたときだけ出る別の枠にし、含むもの（飲み物・サービス料）を枠の1行目に書く。**（The Fat Duck：3/3 は1名だけ Top Seat £650 の1枠）
+36. **人数で前払いの割合が変わるなら、升の額は献立の値段のままにし、人数の欄のそばと合計の面に「今払う額・当日払う額」を出す。**（The Fat Duck：4名から升が £182.50〔半額〕に替わり、理由は窓の本文の太字1文だけ）
+37. **献立ごとのページに置く予約の部品は、その献立を選んだ状態で開き、献立の札には「次に空いている日」と時刻を出す。**（The Fat Duck：3ページに同じ iframe〔date=2025-09-18 の固定〕。EXPERIENCES のタブだけ「Next available date Thursday 14 Jan」）
 
 ## 反面教師
 - 数量を選んでも合計を出さない（TableCheck の予約フォーム）。人数×単価の合計（税サ込）を時刻の下に常に出す。
@@ -214,3 +235,7 @@
 - 同じ中身の枠を同じ時刻に2つ並べる（sketch：12/24 の「11:00 Festive Afternoon Tea」×2、違いは写真だけ）。
 - 体験の売り切れ・追加の日を題名に書き足し、値段の単位を混ぜる（sketch の Experiences：「- SOLD OUT」「| New Date Added」、「£95 per person」と「£100」）。
 - 予約の面で部屋の写真を PNG で 5.4MB、枠を選ぶ前に決済の SDK 1,194KB（sketch の SevenRooms）。
+- 升の2行目を、献立の名前・1名の値段・空白のどれかにして、同じ日に混ぜる（The Fat Duck 1/13）。名前と値段を並べる。
+- 人数で前払いの割合が変わるのに、升の額を前払いの額に替えて献立の値段に見せる（The Fat Duck：4名で £182.50）。
+- FAQ の値段の幅・前払いの割合・サービス料・受付の月が、予約のデータと食い違う（The Fat Duck：£285〜£365 と £265〜£650、全額と半額、15% と 12.0、「1・2月」と 3/31 まで）。
+- 予約の iframe を高さ 800px 固定にして中を 1,602px にし、升を枠の中で送らせる（The Fat Duck）。

@@ -5,7 +5,7 @@
 
 ## 下位の型
 同じ「イベント」でも、見本で別れた。作るものがどちらに近いかを先に決める。
-- **チケット制のフェス・ライブ**（Lollapalooza、Primavera Sound、Tomorrowland Thailand、Flow Festival、Le Guess Who?、Øyafestivalen、Montreux Jazz Festival）：最初の画面は出演者のポスターかチケット、出演者の一覧と時間割が中心、購入ボタンが全ページに。
+- **チケット制のフェス・ライブ**（Lollapalooza、Primavera Sound、Tomorrowland Thailand、Flow Festival、Le Guess Who?、Øyafestivalen、Montreux Jazz Festival、Way Out West）：最初の画面は出演者のポスターかチケット、出演者の一覧と時間割が中心、購入ボタンが全ページに。
 - **配信が主の授賞式・ショーケース**（見本は The Game Awards）：会場の券は少なく、主な行動は「カレンダーに入れる・どこで見るか」。中心は本番までの日数・候補と受賞者・過去の回。トップは本番の前・最中・後で形を替える。
 - **入場無料か少額の、日本の地方の催し**（陶器市・祭り・マルシェ。見本は笠間の陶炎祭）：買うボタンは無い。中心は会場図・出店者一覧・行き方と駐車場・雨の扱い。出店者は数十〜数百件、会場図は印刷物（PDF）が正本になりやすい。
 
@@ -126,6 +126,18 @@
 - **動き・安全**：全部のボタンの文字を JS で1字ずつ span にし、`transitionDelay=.015×i s`、同じ組を下に複製して hover で translateY(−100%)・.8s cubic-bezier(.625,.05,0,1)。複製のせいで読み上げの名前が「ListenListen」。CSS の先頭に `*,:after,:before{outline:none}`、ナビの Tab 14手とも枠なし。reduce は scroll-behavior の1件だけ。
 - **重さ**（展開後・解析タグ除く）：top PC 39.38／SP 15.76MB（HLS 31,607KB）、world 7.20／6.98（JPEG 4,551KB、1439〜1708px の正方形を 515px で）、programme 3.23／3.05、news 3.21／2.84、passes 2.56／2.52。全ページで CSS 911KB（規則 8,772）と recaptcha__ja.js 846KB。
 
+### Way Out West 公式（https://www.wayoutwest.se/ ・ 2026-12-02 解剖、2027-08-12〜14 の約8か月半前・3日券は VIP 以外売り切れ、1日券の発売の前日。歩いたページ：/・/wow/this-is-wow/・/line-up/・/news/・/tickets/、補いに /artist/robyn/・/ticket-categories/・/festival-area/）
+- **枠**：WordPress 7.1.5＋jQuery のテーマ。全ページに fixed の黒い上の帯（PC 1440×79・SP 98）、中央にロゴ SVG（PC 157×60、alt なし）、右に TICKETS 83×30（AnoBlack-WideBackItalic 20/20・字と縁 2px #d9ff55・なぞると地 #d9ff55）、SP は左上に TIX 38×34。PC は左右に 66px の縦の帯（WOW・SLOTTSSKOGEN GOTHENBURG・AUG 12—14・27 を描いた PNG を repeat-y、動かない、左右で向きが逆）、SP は帯を消して上の帯の下に 32px の横の帯（translateX −1300px・20s linear infinite）。
+- **最初の画面**：キービジュアルでなく最新のニュース1本。左に写真 719×731、右に小見出し 32/43 の下線・題 AnoBlack-WideItalic 95/98 lowercase（3行 294px）・本文 20/32 を中央揃え、全体が記事への a 1つ（SP は 48/48）。その下に黒い帯 1308×114（字を描いた SVG 918KB、/tickets/ へ）。
+- **字の入れ替え**：message board の帯ごとにインラインの keyframes を書き、`font-family` を 0% AnoBlack-WideItalic・50% AnoBlack-WideBackItalic の 1s infinite で、字が 0.5 秒ごとに右と左に倒れる（/wow/this-is-wow/ の「get tickets here!」48/53・字間 2px・地 #ccffba、なぞると止まる）。reduce 0件。
+- **出演者**：/line-up/ に9組の4列の札（写真 292×292・名前 20/26・「Slottsskogen Thursday August 12」16/26）、上に select 2つ（Choose day 4・Choose area 3、256×43・Arial 16px）。その場で display:none、通信0・URL なし。Thursday 4・Friday 4・Saturday 1・Day TBA 0・エリアは9組とも Slottsskogen で他は0、0件は白い面だけ。なぞると写真 scale(1.1) .3s。img に alt なし。
+- **1組**：/artist/<slug>/、写真 654×654＋名前 95/98＋「舞台 曜日 日付」の1行＋紹介文。見出し要素0。下まで送ると admin-ajax の getNextArtistContent で次の組を足す（key 8→0→1→2）が URL は最初の組のまま。
+- **ナビ**：右上の3本線で上の帯を min-height:100vh へ animate（400ms）→ #d9ff55 の面を fadeIn(100)、見えきるまで 548ms。6列（大項目 AnoBlack-Wide 36/34 lowercase、小項目 18/32・字間 1.36px）、いまのページは下線＋aria-current="page"、下に検索と協賛。click は button の中の img に付き、Enter で開かない・Esc で閉じない・aria-expanded なし。
+- **買う**：/tickets/ に券種10行。1行＝形 AnoBlack 38/1.1 大文字＋種類を色の字（STANDARD #aed695・YOUTH #e9b0b6・VIP #989cd3、2日券も同じ色）＋年齢 21/1.6 → 入れる場所の箇条 17/1.6 → 値段「3595 SEK」33px・「incl. all fees」→ ボタン 65px（13px・字間 1.5px）。偶数行 #f8f8f8。3-day 3595／Youth 2195／VIP 5495（ON SALE）／2-day 2795／2-day Youth 1595／2-day VIP 3995 SEK。売り切れは黒の塗り、発売中は縁だけで、売り切れも同じ Ticketmaster の event へ飛ぶ（fbq Lead）。値下げ用に 2px の線を rotate(−9deg) で引く CSS を持つ（今回は未使用）。
+- **世界観・ニュース**：/wow/this-is-wow/ は初めての人への案内（the short story・getting here・where to stay・festival area、h3 60/65）。トップの6枚（This is WOW・Slottsskogen・Stay Out West・Film・Food・Sustainability）が入口。/news/ の最初の画面は前回の終わりの挨拶のまま、札に日付なし。
+- **表記と安全**：lang en-US（記事の URL・alert はスウェーデン語）、JSON-LD は Yoast の WebPage など（Event 0）。年齢は券種ごとに文字。`body *{outline:0}` で Tab の10手とも枠なし、名前の無いリンク（ロゴ・黒い帯・協賛 14個は href=""）。reduce 0件。
+- **重さ**（解析タグ除く）：top PC 14.32／SP 14.12MB、world 14.46／14.27、line-up 14.59／14.40、news 13.56／13.19、tickets 13.88／13.69。どのページも JS 7,795KB（Permutive 2,571KB・Ketch の SDK 1,109KB と設定 1,016KB・recaptcha__ja.js 846KB×4）。解析タグ込みの top は 18,869KB で自社は 21%。書体は Ano の OTF 6本で計約 113KB。
+
 ### 笠間の陶炎祭（ひまつり）公式（https://www.himatsuri.net/ ・ 2026-10-26 解剖、第45回 2026-04-29〜05-05 の約5か月半後。歩いた5ページ：/・/about/・/syutten/・/blog/・/access/ と、会場図・ハウツー・バス路線図の PDF 3本）
 - **下位の型**：入場料 1日500円（18歳以下無料）の地方の陶器市。会場は笠間芸術の森公園、来場8万人（閉幕あいさつ）。
 - **最初の画面**：黒 #000 のヘッダー 70px（SP 56px 固定）→ 写真4枚のフェード 80vh（PC 720px・SP 591px）。日付・時刻・会場はその下にロゴ画像と横並びで、PC は日付 18px が y=892px（1440×900 の折り目の下）、SP は 34px（時刻・会場 24px）が y=734px。曜日は 6px（SP 12px）の黒い札。入場料は上下 3px double の囲み。
@@ -159,6 +171,9 @@
 
 - （チケット制のフェス）出演者の検索は、見出しの横に件数を出し、絞り込みの札にも件数を付ける（Øyafestivalen：「SØK ETTER ARTIST (16)」→ (1) → (0)、Rock (7)）。年・ページは URL に（Øya：`?year=2026`・`?page=2`。Le Guess Who? の `#friday` と同じく開いたときに読む）。0件のときは文と「条件を外す」を出す（Øya も Arknights: Endfield も白紙だった）。
 - （チケット制のフェス）券の店は、段の札を URL の違うリンクにし、今の段に `aria-current="step"`（Øyafestivalen の店：/festival-pass → /oppgradering）。値段は文字で、売り切れた段も消さずに disabled で並べる（Øya：Prisnivå 1 3,499kr Utsolgt／Prisnivå 2 3,999kr。Flow Festival の店も値段を文字で、1回の上限を券ごとに）。
+
+- （チケット制のフェス）券のページは「券種1つ＝1行」にし、形・種類・年齢・入れる場所・税込（手数料込）の値段・状態を横に並べ、値段は文字で（Way Out West：10行・「3595 SEK incl. all fees」33px、Øyafestivalen の店：段ごとの値段と売り切れの disabled、Primavera Sound：券種1行・FROM＋値段 22px＋「+ fees」）。売り切れの行は消さずに押せない形にする（Way Out West は押せて同じ店へ飛ぶ反面教師）。
+- 会期と会場を、ヘッダーか左右の帯で全ページの同じ場所に置く（Way Out West：PC は左右 66px の縦の帯、SP は上の帯の下の 32px の横の帯、Lollapalooza：ヘッダーのロゴの横に3行）。
 
 ## 真似る候補（見本1つ）
 - トップの最初の画面を「告知・本番中・終了後」の3状態で持ち、同じ部品の class だけを替える（The Game Awards：`home-hero--announcement／--live／--post-show`）。
@@ -208,6 +223,10 @@
 - 出演者の発表前に売る券には、交換の期限（発表から何日）と、その期限内なら売り切れの晩でも入れる保証、交換先のホールを先に選ぶ BUY を書く（Montreux Jazz Festival の Blind Ticket）。
 - 最初の画面のポスターを、同じ絵を backdrop-filter でぼかした地と左右に並べ、地の色を別に決めない（Montreux Jazz Festival：blur 90px＋黒 40%、白い h1 48/56px）。
 
+- 題・券のボタン・呼びかけの帯を、同じ書体の斜体と逆斜体の2つだけで作り、帯の字は 0.5 秒ごとに2つを入れ替える（Way Out West：AnoBlack-WideItalic と WideBackItalic、keyframes 0%／50% の 1s infinite、なぞると止まる）。reduce でも止める（本家は止めない）。
+- 世界観のページを「初めての人へ」の4つ（あらまし・行き方・泊まる所・会場）にし、トップから6枚の入口（会場・夜の部・映画・食べ物・持続）で入る（Way Out West の This is WOW）。
+- 協賛の帯を PC は下に固定して下りで隠し上りで出し（1308×99・700ms ease-in-out）、SP は流れの中に置く（Way Out West）。
+
 ## 反面教師
 - 最初の画面の行動を「カレンダーに入れる」だけにし、配信先・券・値段をどこにも表で出さない（The Game Awards：配信先の名前0・値段0、時刻は FAQ の文の中）。
 - 背景を PNG のまま置き、poster の PNG と動画の両方を取る（The Game Awards：top PC 8,333KB＋mp4 6,296KB）。本番に不具合報告の道具（BugHerd）を残す。
@@ -242,3 +261,6 @@
 - ボタンの文字を動きのために2組入れ、読み上げの名前が2重になる（Montreux Jazz Festival の「ListenListen」「L O A D M O R E L O A D M O R E」）。複製には aria-hidden を付ける。
 - 日付の選択の札に、会期でないサーバーの今日の日付を出す（Montreux Jazz Festival の「27 November Friday」）。
 - 1組のページに今年の出演の晩と券が無く、過去の出演だけ（Montreux Jazz Festival の /artist/）。
+- 券の売り切れのボタンを黒の塗り、発売中を縁だけにし、売り切れも同じ購入先へ飛ばす（Way Out West の /tickets/ 9行）。
+- 1組のページの下で次の組を足していくが、URL も見出しも最初の組のまま（Way Out West：4組を足しても /artist/robyn/）。
+- 呼びかけの帯の字を SVG の画像にして、同じファイルを2回置く（Way Out West：WOW_Messeges-1.svg 918KB を image-switch と image-switch-hover に）。

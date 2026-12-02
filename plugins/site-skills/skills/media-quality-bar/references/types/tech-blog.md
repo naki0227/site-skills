@@ -138,8 +138,23 @@ PC 1440×900 / SP 390×844、ja-JP。見たページ：トップ（/blog/）、�
 - **広告と同意**：広告・同意バナーとも0。CLS は記事 0、一覧 PC 0.0757（カードの img に寸法無し）。LCP は記事の頭の div で 632ms。
 - **データと重さ**：JSON-LD 0（5ページとも）、og:image 600×314。ライトのテーマの CSS 約40規則と theme-toggle.js を全記事で読むのに、切り替えのボタンが HTML に無い（prefers-color-scheme も 0）。英語版のある記事だけ A／あ のつまみ。重さ：記事 1.91MB（SP 1.81）・long 2.53MB・code 1.73MB・トップ 3.23MB。全ページで MathJax 2.7.9（展開後 337KB、数式 0）・jQuery slim・bootstrap.min.js・X のアイコン1つのための Font Awesome（woff2 75KB）。
 
+### Increment（https://increment.com/ ・2026-12-02 計測）
+PC 1440×900 / SP 390×844。見たページ：号のトップ（/・第19号 Planning）、号の一覧（/frontend/・第13号の17本）、ふつうの記事（Planning for change with RFCs・h2 9・PC 10,121px）、コードの多い長い記事（A user’s guide to CSS variables・コード20・h2 12・PC 18,033px）、分野の一覧（/topics/）。Stripe が 2017年4月〜2021年11月に19号を出した技術誌。静的な書き出し（CSS 1本 40KB・JS 8KB・CloudFront）、絵は Contentful。選んだ理由：号ごとに色を1つ替える作りと、印刷の雑誌の組みを Web に移した本文。事例集・受賞歴は確かめられなかった。
+- **号の色**：号ごとの CSS は 163B だけ（`body{--issueColor:#4c70b1;color:var(--issueColor)}` と ::selection を同じ色の 40%）。body の color を号の色にするので、currentColor を使う部品（記事の頭の下の 5px の罫・号の札の 1.5px の線・カードの線）が全部その色になる。19号で19色。#f2f2f2 で 4.5:1 に届くのは4色・3:1 は8色、Continue Reading の暗い地 #262626 では #29386a が 1.35:1。
+- **本文**：列は 6列の格子の4列ぶん 64.44%（PC 818.8px・1行約81字）、Tiempos Text 18px／31.5px・#000 on #f2f2f2（18.76:1）、段落の間 20px。SP 344px・16px／28px・約40字。h2 Baton Turbo 400・34px／40.8px（SP 30px）・上 80px、h3 600・19px・大文字・字間 .1em、h4 14px .125em。本文の太字だけ Baton Turbo 600・103%。リンクは box-shadow 0 1.5px #989898、かざすと 3px #767676（.15s）。
+- **左右に振る節**：本文の節（.ArticleLayout）を1つおきに .flipped にして本文の4列を右へ寄せ、h2 も margin-left 35.56% で一緒に動く（article 6節中3節）。空いた側 28.89%（367px）に、大きい引用（Baton 26〜30px／1.35・号の色・上下 inset 1.5px・内 40px）か、本文の中の札を float で置く。
+- **本文の中の札（CrossReference）**：白い面 367×465・絵 16:9（sizes 300px）・「ALSO IN THIS ISSUE」14px 600 .125em・題 24px／28.8px 500・説明 15px #767676。article に4枚、同じ号か近い号の記事。img に alt が無い。
+- **記事の頭**：全幅の絵（max-height 70vh、PC は w=2000 の PNG 1,656KB）→ 書き手（18px 600・字間 .15em・大文字・下 1.5px、押すと #authors へ smooth＋pushState、PC 85ms）→ 題 Tiempos Headline 700・50px／55px（SP 40px／44px）→ リード 22px／36.3px #595959｜右2列に「PART OF」と号の札 → 上下 100px の余白と 5px の号の色。**日付は画面に無い**（time 0、JSON-LD だけ "Tue, 09 Nov 2021 10:00:00 GMT"）。
+- **目次**：無い。h2 の id も 0（long 18,033px・h2 12）。text-balancer（JS の二分探索で max-width を詰める）で題と h2 の行をそろえる。
+- **コード**：白い箱・内 20px 30px 20px 60px、Input Mono Condensed 16.2px（90%）／1.65（SP 14.4px）。行番号は `pre:before{content:"1\A 2\A …50"}` の固定の文字を箱の高さで切るだけで #ccc（1.61:1）。色づけ（hljs の名前）#cd8bad 2.66・#8faf58 2.49・#e3934c 2.46・#6772e5 4.11（白地）。SP で 20本中14本が横送り、手がかり・コピー・言語名は無い。
+- **記事の終わり**：灰 5px の罫 → About the author（写真 100×75・15px／24.75px #767676）→ Artwork by（絵の作者）｜Topics → 印刷版の帯（号の色の面・雑誌の切り抜きを canvas でマスク合成）→ メール → 暗い #262626 の Continue Reading（3列×3段＝9本、各カードに号の札）→ 19号の札。シェアは無い。
+- **一覧**：号のページが一覧。大（絵 2列｜文 1列、左右交互）1 → 半分 2 → 3分の1 3 の6本の拍で19本、カードごとに上下 101px／100px と 1.5px #ccc の線。カードの上の 5px の線を scaleX(.25) で置き、かざすと .2s で 1 へ伸びて黒、離すと .4s で戻る。ページ送りは無い（号が単位）。
+- **先読み**：`a.j-Preload` に mouseenter したときだけ link rel=prefetch を1本足し、URL を覚えて2度足さない（list で3本目にかざして1件）。下まで送っても通信は増えない。
+- **広告と同意**：広告・同意の窓・外のタグとも 0。ホストは increment.com と images.ctfassets.net の2つ。絵は .u-Art の padding-top 56.25% の箱に absolute で入れ、CLS は PC top 0.0032・list 0.0039・記事 0（SP 0）。絵は 250ms 以内に届けば動かさず、遅れたものだけ opacity＋blur(10px) を .5s ease-out で外す。
+- **データと重さ**：Article の JSON-LD（author 無し・日付が ISO でない・image の先頭に空白と &#x3D;）、canonical・og:url・mainEntityOfPage が http://localhost:3000、publisher の logo.png が 403、lang 無し、h1 が1ページに 20〜21（フッターの号の名前まで）。reduced-motion 0、:hover 33 に (hover:hover) 0。重さ PC top 9.39MB / list 2.71MB / article 4.04MB / long 1.98MB / topics 1.69MB（SP 3.64 / 2.04 / 2.60 / 1.94 / 1.69MB）、19〜24件。印刷版の帯の切り抜き 1,303KB＋マスク 123KB を全ページで読む（topics の 84%）。書体 woff2 は記事 232KB（4本 preload）。
+
 ## 真似る型
-見本9つ（メルカリエンジニアリング・LINEヤフー Tech Blog・DeNA Engineering・Smashing Magazine・SmartHR Tech Blog・The Fly Blog・CyberAgent Developers Blog・Josh W. Comeau・Visional Engineering Blog）から。作るときの出発点。
+見本10（メルカリエンジニアリング・LINEヤフー Tech Blog・DeNA Engineering・Smashing Magazine・SmartHR Tech Blog・The Fly Blog・CyberAgent Developers Blog・Josh W. Comeau・Visional Engineering Blog・Increment）から。作るときの出発点。
 - 本文の箱は 780〜790px、16〜18px、行間 1.75〜2.0、段落の間は 20〜35px。1行は約43〜49字（メルカリエンジニアリング 780px・18px／36px、LINEヤフー Tech Blog 790px・16px／28px・字間 -0.4px）。DeNA Engineering の 870px・17px は約51字で長い。
 - 本文の色は題より1段薄い灰にし、比は 6:1 以上を保つ（LINEヤフー Tech Blog：本文 #616161 6.19:1・題 #1f1f1f 16.48:1）。
 - 節の切れ目は罫でなく上の余白で見せる（メルカリエンジニアリング：h2 の上 120px＋60px、DeNA Engineering：h2 の上 100px＋左 4px の線、LINEヤフー Tech Blog：h2 の上 40px）。h3 は h2 より一段小さく（DeNA Engineering は h2 と同じ 33px で崩れる）。SP でも h1 を一番大きく。
@@ -190,6 +205,13 @@ PC 1440×900 / SP 390×844、ja-JP。見たページ：トップ（/blog/）、�
 - 事業や分類の札は、名前の前に塗った点（8〜10px）を置き、分類でない札は 1px の輪にする（Visional Engineering Blog：事業12色）。暗い面では点の色を明るくする（本家の紺3色は #1a1a1a に 1.47〜1.94:1）。
 - 日付・札・著者・目次の題・ページ送りを1つの等幅の書体でそろえ、本文と見出しは端末の書体のまま（Visional Engineering Blog：Roboto Mono 12〜16px・字間 -.01em）。
 - 灰の6段（#000・#1a1a1a・#404040・#808080・#d9d9d9・#f2f2f2）だけで面を作り、色は札の点と絵に任せる。ホバーは枠の色を .2s で1段明るく（Visional Engineering Blog）。
+
+- 号や特集ごとの色を変数1本で回す：号の CSS は body に色を1つ置くだけにし、罫・引用・カードの線・選んだ文字の地を currentColor か変数で塗る（Increment：163B・19号で19色）。文字に使う色は明るい地用と暗い地用の2値を持つ（本家は1値で、明るい地で 4.5:1 は 19色中4色）。
+- 本文の節を1つおきに左右へ振り、空いた約3割に引用か「同じ号の別の1本」の札を置く。本文の幅は変えない（Increment：64.44% と 28.89%、article 6節中3節、札は4枚）。日本語なら本文の列は 38〜45字に収める。
+- 一覧は 大1・半分2・3分の1 3 の6本の拍にし、大の絵を左右交互に（Increment：19本）。カードの上の 5px の線を scaleX(.25) で置き、かざすと .2s で伸ばし、離すと .4s で戻す（transform だけ）。
+- 先読みはかざした時だけ1本、同じ URL は2度足さない（Increment：mouseenter で link rel=prefetch、`preloadedLinks` で覚える）。横断ルール45 の守れている見本。
+- 記事の終わりは 紹介 → 分野 → 自社の誘い1回 → 暗い地の続き9本（Increment：#262626・3列×3段・各カードに号の札）。
+- 絵は比率の箱に入れて場所を先に取り、250ms 以内に届いた絵は動かさず、遅れたものだけ .5s で出す（Increment：.fadeArt を 250ms 後に付ける）。
 
 ## 反面教師
 - コードの言語を書かずに自動判定させ、全言語分の色づけ JS を全記事で読む（メルカリエンジニアリング：1.2MB、判定も外れる）。言語は書き手が指定し、使う言語だけ読む。
@@ -249,3 +271,9 @@ PC 1440×900 / SP 390×844、ja-JP。見たページ：トップ（/blog/）、�
 - ライトのテーマの CSS と切り替えの JS を全記事で読むのに、ボタンが HTML に無い（Visional Engineering Blog）。
 - トップに h1〜h5 が無く、題は alt の無い SVG、カードの題は h6（Visional Engineering Blog）。
 - 数式の無い全ページで MathJax 2.7.9（Visional Engineering Blog、DeNA Engineering・CyberAgent Developers Blog に続き3サイト目）。
+- 記事の日付が画面に無く、JSON-LD だけ RFC 2822 の形（Increment："Tue, 09 Nov 2021 10:00:00 GMT"、time 0）。
+- canonical・og:url・mainEntityOfPage が http://localhost:3000 のまま、publisher の logo が 403（Increment）。書き出しの設定で本番の URL を入れ、公開後に開いて確かめる。
+- コードの行番号を pre:before の固定の文字「1〜50」で描き、行と結び付けない。番号の色 #ccc 1.61:1、色づけ 2.46〜2.66:1、SP で 20本中14本が横送り（Increment）。
+- 号の色1値を明るい地と暗い地の両方に使い、Continue Reading の号の札が 1.35:1（Increment：#29386a on #262626）。
+- 印刷版の帯の雑誌の切り抜き PNG 1,303KB とマスク 123KB を全ページで読み canvas で合成する（Increment：topics では 1.69MB の 84%）。
+- フッターの号の名前まで h1 にして、1ページに h1 が 20〜21（Increment）。lang も無い。
