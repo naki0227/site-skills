@@ -116,8 +116,20 @@
 - **見た目の値**：字は黒の .95（19.44:1）・.898・.54（4.61:1）、面は暖かい灰のトークン9段（#f9f9f8・#f6f5f4・#dfdcd9 … #191919）。差し色は製品の窓の中だけ（#2383e2・印 #ffcb001f＋下線 #ffcb0059）。月年の切り替えの選んでいない方 3.93:1。トップ・料金は新しい組み（Die Grotesk・黒いピル）、機能・事例・ヘルプは前の組み（NotionInter・青 #0075de 角 8px、白字 4.57:1）。
 - **データと重さ**：PC で top 9.69MB / features 31.92MB（動画5本 17,757KB）/ pricing 8.59MB / customers 9.93MB / docs 9.87MB（解析除く）。CSS はどのページも約2MB、実験の JSON 1.2MB を全ページ。top は解析込み 35ホスト・約13.7MB（GTM 2,705KB）。JSON-LD は top の SoftwareApplication（price 0）だけ。/llms.txt は「More than 50 million」、事例の帯は「100M Users」。
 
+### Pitch（チームで作るプレゼンの道具、海外）https://pitch.com/ — 2026-12-02
+- **最初の画面**：h1「Create slides that win.」Mark Pro Bold 180px／行 144px（0.8）・字間 -7.2px（-0.04em）・白（SP 82px・3行）。その下の主な行動は本物のプロンプト欄（textarea＋Prompts＋Generate）で、「Sign up for free」は置かない。Generate は空のとき disabled・opacity .4、書くと 1（opacity 100ms ease-out）、押すと `app.pitch.com/app/ai-new?prompt=書いた文` へ。Prompts は例の文を1つ入れる。SP では欄が消え「Sign up for free」＋「Get a demo」の2つ。地は紫に canvas 1440×1214（reduce でも描き替わる）。告知の帯 44px（SP 76px・3行）、ヘッダー 80px #280f62、Sign up は黄緑 #c4ee87・角 4px。
+- **製品画面**：トップの (01) Create・(02) Collaborate・(03) Deliver は 945×702 の札を横に3枚、中の画面は AVIF 1枚（要素21）。DOM の模型は無く、本物はプロンプト欄だけ。
+- **機能の並べ方**：/product は仕事の段で CREATE → COLLABORATE → DELIVER の3章×3機能（等幅の札・題・h3＋2〜3行＋画面の絵）。トップの TOOLKIT は同じ機能を製品名7つで並べ直す。登録のボタンの文言が5通り（Sign up／Sign up for free／Create a free account／Create free account／Get started）。
+- **料金表**：年払いで開き、切り替えに「17% saving」（地 #5318eb 白字）。題の下に席数スライダー（role=slider・aria-label="Team size"・1〜200+、PC だけ）。動かすと Team・Business は席×$19・$25（月払い $23・$30）、AI クレジットは 750×席。Free 1〜5・Plus 1・Team 1〜25 の範囲を超えるとそのカードの帯が白に抜ける（Free 6席・Plus 2席・Team 26席から）が、Team の値段は $475（25席）のまま。年払いの本当の得は Plus 13.3%・Team 17.4%・Business 16.7%。カード4枚 287×537、帯は上の角 32px でプランの色の4段（#ebe3fe → #c6a5ff → #5318eb → #280f62）、値段 40px・単位「month」24px #5318eb。おすすめの札なし、ボタン4つとも縁のボタン（56px・角 32px・ホバーで #280f62 に塗る）。PC は「month」だけで席あたりと書かず、SP は「/ seat / month」。Enterprise の札「+30」。Home／End は効かない。ドルだけ・税の語なし。
+- **比較表**：4区分50行（Teams 8 は開いて始まる・Collaboration 6・Media & Integrations 22・Sharing & Exports 14）、全行に「i」の button（aria-label="Info about …"）でホバーの説明。列の頭はプランの色の札、sticky でない。行は白と淡い紫の交互。SP は Free／Plus／Team／Business のピルで1列。表の「Engagement analytics」25／Unlimited・「Advanced links」2／Unlimited が、カードの「25 advanced links」「2 shared pitch rooms」と食い違う。
+- **試すまで**：プロンプト→Generate の2手か、Sign up の1手（auth.pitch.com）。カードの要否は書かない。FAQ「トライアルは一部の客に」、Free は forever・AI 500 は戻らない、追加は1クレジット $0.004。
+- **事例と信頼**：大きな1件 1224×556 → 2列 600×306。業種の絞り込み5つは `?industry=` に残る。12件 → See more で20件、そのあとボタンが消える。1件は左に WEBSITE・FOUNDED・SIZE・INDUSTRY、6 min read、目次4、引用4、関連5。声のカード12枚（白字が薄紫の上で 2.05〜2.59:1）。
+- **ヘルプ**：Intercom のヘルプセンター、7つの棚・128記事、書いた人の名前つき。
+- **見た目の値**：字 #0c021c（1,301回）・#5318eb（439）・#280f62（122）・#c6a5ff（88）・#ebe3fe（77）・#c4ee87（27）。Mark Pro（題）・Eina 03（本文、描画の 79%）・Space Mono（札 14〜16px・字間 .5px・大文字）。字間は -0.04em と -0.02em の2つ、行間 120%・160%・90%。角 12・20・24・32・100px。動き：color 180ms ease、opacity 100ms ease-out、filter＋opacity .2s（語ごとのぼけ）、数字の桁のロール、押し込み 500ms cubic-bezier(.34,1.56,.64,1)。
+- **データと重さ**：PC で top 8.99MB / features 7.10MB / pricing 6.34MB / customers 6.44MB / help 2.61MB。どのページも JS が6割、足元の光（colorflow の iframe 1440×1294）に 2.45MB・three.js 456KB を3回。Intercom を全ページ（SP 1,056KB）。JSON-LD は WebPage・WebSite・Thing・Organization だけ（料金の FAQ 5問に FAQPage なし）。料金ページに h1 なし。計測 28〜29ホスト。
+
 ## 真似る型
-見本9つ（Backlog・コドモン・Linear・Attio・Plain・Ramp・Clay・Dovetail・Notion）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
+見本10（Backlog・コドモン・Linear・Attio・Plain・Ramp・Clay・Dovetail・Notion・Pitch）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
 1. **行動の数は、試す入口の有無で決める**：試せる製品は「試す」を主に（Backlog は試す＋資料、Linear は Get started と Contact sales）、試せない製品は資料請求＋問い合わせ（コドモン）。主は塗り、副は白地か枠か半透明。Linear のように最初の画面から行動を消さない（ヘッダーの 73×32 だけでは小さい）。
 2. **実績の数字には時点と数え方**：Backlog「2026年6月末」、コドモン「2026年10月1日時点」＋※の数え方と調査元。Linear は「40,000」を3通りに言い、時点なし（真似ない）。
 3. **料金は規模で決める**：Backlog は「31人以上か」を診断の1問に、コドモンは定員3段、Linear と Attio は per user/month の4列（Attio は 4列とも同じ 271×398 のカード）。人数で決まるなら、入力させる前に段を見せ、大きく出す価格は1つ（コドモン 88px、ほか 30px）。
@@ -164,6 +176,10 @@
 39. **機能のブロックで切り替え、パネルの地をブロックごとの色に**：Notion /product/ai は 244×100px のブロック4つ、選んだ1つだけ白＋2px の縁、パネルは紙の質感の色の面。作るときは role=tab と矢印キー（本家は Tab が届かない）。
 40. **ヘッダーの主ボタンは、最初は淡く、下へ動くと濃くする**：Notion「Try Notion」rgba(0,0,0,.05) → #000。最初の画面では本文の主ボタンと競わせない。
 
+41. **席数のスライダー1本で、全プランの合計と量を同時に替え、範囲外のプランは帯の色を抜く**：Pitch は 1〜200+ で Team・Business の合計（席×$19・$25）と AI クレジット（750×席）が替わり、Free は6席・Plus は2席・Team は26席で帯が白に。作るときは範囲外の値段を消して「〇人なら△へ」と行き先を書く（本家は値段を残す）、input type="range" で Home／End も効かせる、SP にも置く。
+42. **プランの段を、サイト全体の色の段にする**：Pitch は #ebe3fe → #c6a5ff → #5318eb → #280f62 を Free→Business の帯・比較表の列の頭・SP のピルに当て、同じ4色を告知の帯・ヘッダー・ボタンにも使う。おすすめの札もボタンの塗りも無く、上の段ほど濃い色で重みを見せる。
+43. **比較表の全部の行に説明のボタン、区分は人数の区分だけ開いて始める**：Pitch は50行に「i」（aria-label="Info about …"）、Teams（席の上限・ゲスト）8行だけ開く。決め手の区分を開き、残りは閉じて長さを抑える。
+
 ## 反面教師
 - 商談予約ウィジェットを全ページで読み込み、どのページでも一番重いファイルにする。診断の途中で日時の枠を開いて結果と重ねる（Backlog）。
 - カルーセルの複製で同じ事例見出しの h2 を3回ずつ出す（Backlog トップ）。
@@ -188,3 +204,4 @@
 - 値段を、まだ買えない「Coming soon」のプランにだけ書き、買えるプランは「Talk to sales」で値段0。構造化データはその準備中のプランを InStock と書く（Dovetail）。
 - 下へ 63〜65% で告知のダイアログを開き、事例の絞り込みのボタンを覆う。チャット（Intercom Fin）は読み込みから 4〜6秒で3択を開く。事例一覧の h1 を読み込みごとに違う顧客の引用にし、字を打つ演出で最初は空、同じ文を h1 に2回（Dovetail）。
 - 「Save up to 20% with yearly」の20%は値段を出さない Enterprise の率で、見えるプランは 16.7%。トップ・料金と、機能・事例・ヘルプで見た目の組み（書体・ボタンの色と角）が違う。SP で比較表が丸ごと無い。機能のブロックに Tab が届かず、事例の絞り込みは Apply まで効かない。/product/ai は「per member」、/pricing は「per seat」（Notion）。
+- 年払いの札「17% saving」1つで、Plus の本当の得は 13.3%。席数を範囲外にしても Team の値段を 25席のまま見せ、帯の色だけで知らせる。PC は「month」、SP は「/ seat / month」で、スライダーは SP に無い。比較表の行の値がカードと1行ずれる。料金ページに h1 が無い（Pitch）。
