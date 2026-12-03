@@ -142,8 +142,22 @@
 - **見た目**：地 #fff、字 #121212 と 75%（8.42:1）・68%、暗い帯 #2c2c2c、告知の赤 #911717（帯・セールの札）、オリーブ #42482e（2本目の帯）、カートの緑 #3f7a4a（白字 5.13:1）。書体は見出しと品名 Sentinel 400（PC 62・40・28px）、ほかは Roboto（16px 本文・字間 0.6px・行間 1.8）。角丸・影なし。動きは --duration-short .1s〜extended 3s の変数、写真の opacity .4s cubic-bezier(.25,.46,.45,.94)、帯の文の入れ替え .25s、prefers-reduced-motion は CSS に9か所。
 - **重さ**：PC で top 12.35MB・list 11.67MB・item 15.47MB・cart 11.29MB・guide 11.03MB（SP 10.93〜14.17MB）。JS が毎ページ 9.3〜10.1MB（checkout-web 1.67MB・Rebuy 841KB・Zendesk 770＋436KB・Contentsquare 583KB）。詳細だけ Instagram のギャラリー（slpht.net）の写真が転送 2.26MB。一覧の画像は 380KB。
 
+### Hawkins New York（https://www.hawkinsnewyork.com/ ・2026-12-03 計測・器・卓上の布・金物・寝具・米国ニューヨーク州ハドソン・Shopify の自前テーマ（schema_name HNY、Boost の絞り込み・Rebuy の引き出し・Redo の Checkout+）・USD）
+- **位置づけ**：自社のデザインと他社の9ブランド（Fog Linen・Libeco など）を同じ一覧に並べる。卓上の布は1色＝1つの商品（Simple Linen Napkin は13色・13の URL・各 $22、20"×20" の1枚売り、Ivory と Flax が品切れ）。自社の品に印は無い（FAQ に「majority … designed by Hawkins New York」）。
+- **一覧**（/collections/table-linens、162品）：PC 4列（カード 287×371・写真 1:1）、SP 2列。名前 Gotham Medium 16px（行間 19.2px）と値段 16px #3d4246 を1行に、その下に Gotham Light 16px の「Add to Cart +」（121×16、文字だけ）。新着は直径 60px の 1px #111 の丸に「NEW」10px を -13° 傾けて写真の左上。指を乗せると写真を data-img-alt の「卓に置いた写真」（-styled）へ入れ替える（transition なし）。540px の jpg を lazy（110枚中94）。48ずつ、下で自動で足して URL を ?page=4 に。件数「Showing 48 of 162 products.」は sr-only だけ。**名前に色が入らない**（「Dot Linen Napkin, Set of 4」が Flax と Navy で2枚、Green で絞ると「Simple Linen Napkin」が3枚同じ名前。alt には色がある）。
+- **Quick Add**：「Add to Cart +」で写真の下半分に #f9f8f6 の小窓（display の切り替え、動きなし）。名前を大文字・字間 1.48px、「Color  Flax」、**同じ形の別の商品を色の丸として並べ**、枠だけの「ADD TO CART - $52」255×61。
+- **絞り込み**：PC は題の左の 60px の丸（スライダーの絵）、SP は「Filter + Sort」の文字。左から 368px の窓に SORT 4（Newest・HNY Fave・Price 2つ）・CATEGORIES 6・BRAND 9・PRICE（2つの欄とつまみ）・COLOR 12（品の色名でなく color_family の系統、丸 14px）。Green を押して 0.63秒で 162 → 25品、URL に ?pf_t_color=color_family%3Agreen、窓は開いたまま（PC +1,327KB）。条件の札は無く、群ごとの Clear と Clear All。
+- **詳細のファーストビュー**：PC は左に小窓 97px×5 と 600×600 の写真、右の列に名前 60px（y=235、2行）・星「16 Reviews」・値段 $22.00（y=458）・「Color: Olive」（y=528）と丸（y=571）・数量・「Add to Bag」447×50 #111（y=762）。SP は名前 30px（y=664）・値段 y=748・丸 y=860・ボタン y=1,051。SP の固定の帯は 211px（名前・Color Sky・「ADD TO BAG - $22.00」）を transform .3s で下から出すが、y=2,500 ではまだ隠れ、y=4,000 で出る。
+- **色の丸**：23×23・間 15px（12で折り返し）。色は全ページで /pages/swatches を fetch して作る style（色の名前→値の辞書。店じゅうの色名を1か所で持つ）。選んだ丸は内側に白 4px＋外側 3px あけた 1px #111 の輪（29px）、押した直後は Bootstrap の青 3px も重なる。**PC で押すと別の商品のページへ読み直し（+1,051〜1,503KB）、SP は移らずに写真・「Color: Sky」・variant id・帯を替えるが URL は前の色のまま。** 品切れの Ivory・Flax は丸が同じ見た目（HTML に13色の available を持つのに）、選ぶとボタンが同じ黒の「OUT OF STOCK - NOTIFY ME」、時期なし。White の丸は PC #e7e7e7（1.24:1）、SP #fff（1.00:1）。
+- **カートに入れる**（tools/flow.js で入れた。購入手続きには進まない）：押すとボタンが白地に黒字。674ms で右から 500px の引き出し（right .25s ease-in-out）が「Your cart is empty!」で開き、863ms で品の行、945ms に role=status「1 Sky Simple Linen Napkin added to cart.」（SP は全面、748ms → 988ms）。行は写真 90px・名前・− 1 ＋・$22.00（数2でも1つの値段）。**「You May Also Like」は同じナプキンのほかの6色**（各「ADD」218×40）。ギフトの一言のチェック、「Subtotal (1 item) $22.00」。主のボタンは黒い「Checkout+ | $24.98」（返品の保険 $2.98 込み）、下に枠だけの「Checkout without free returns」。＋で小計が $44.00 になるまで 1.43秒、その時点でボタンは $24.98 のまま、4秒後に $46.98。送料無料までの残りは引き出しに無い。
+- **カートのページ**（/cart）：「Your Cart」60px の下に「Psst - add $155.00 to your cart to get shipping on us.」16px、金額だけ地 #f7e4d6（字 #111・15.31:1）。CHECKOUT は枠だけのボタン（Checkout+ はページには無い）。
+- **買う前の不安**：送料は「$80 未満 $8／$199 までは注文額の10%／$199 以上無料」（FAQ。割引前の額で計算、家具・大きなラグは Surcharge $50〜$350）。全ページの頭に 40px の #8d0319 の帯「FREE GROUND SHIPPING FOR ORDERS $199+ | SOME EXCLUSIONS APPLY」。詳細の開閉「Shipping & Returns」（1手）に Standard 4–7 business days「$8.00–$18.99 or FREE SHIP $199+」の表と、Checkout+ $2.98／返送料は返金から引く。FAQ に「Why isn't all of your shipping free?」を1問立て、小さな店の事情として答える。返品は30日・未使用・元の箱、SALE・季節の飾り・ろうそくなどは返品不可。
+- **データ**：ProductGroup（hasVariant 1、variesBy なし）に Offer $22.0・InStock・gtin12、AggregateRating 5.0／16（Okendo）。手書きの Product の JSON-LD 2つは改行入りで読めない。MerchantReturnPolicy は 30日・returnFees が空の文字列。詳細にパンくずなし（一覧・案内には BreadcrumbList）。写真の alt は1枚ずつ書き分ける（「Detailed view of simple linen napkin in olive」）。
+- **見た目**：地 #fff、字 #111（18.88:1）・本文 #212529、ナビの上の段 #757575（4.61）、告知の帯 #8d0319、小窓と下の地 #f9f8f6、Psst #f7e4d6。書体は Gotham の Medium と Light（自前の woff2、235KB）だけで、題 60px（SP 30px）から印 10px まで。ボタンは大文字・字間 1.48px・角丸なし・影なし。動きはボタン .15s、引き出し .25s、SP の帯 .3s。prefers-reduced-motion はテーマの CSS に0か所。
+- **重さ**：PC で top 17.91MB・list 16.21MB・item 15.10MB・cart 10.73MB・guide 12.39MB（SP 10.93〜17.90MB）。JS が毎ページ 9.2〜11.1MB（購入手続きの先読み 1.68MB・Rebuy 841KB・Forms 756KB・Redo 397KB）。トップは 1.63MB の HTML を2回。詳細の HTML 754KB は13色の商品の JSON を含む。写真は一覧 2.9MB・詳細 1.9MB。
+
 ## 真似る型
-（見本9つ：中川政七商店・Iittala・Ferm Living は色ごとに別の商品（Ferm Living は大きさまで別）、KINTO は色を1つの商品の選択肢にしている。ほぼ日手帳はカバーと本体を組で売る。Snow Peak は器は色ごとに別の商品、服は色×サイズを1つの商品にして窓の行で選ばせる。East Fork は釉薬の色×組（4・8個）を1つの商品にし、単品は別の商品。Heath Ceramics は釉薬ごとに別の商品にして見本でつなぎ、釉薬の系統（Limited・Core）で値段が違う。Schoolhouse は金物を仕上げ×長さで1つの商品にし、仕上げで値段が違う）
+（見本10：中川政七商店・Iittala・Ferm Living は色ごとに別の商品（Ferm Living は大きさまで別）、KINTO は色を1つの商品の選択肢にしている。ほぼ日手帳はカバーと本体を組で売る。Snow Peak は器は色ごとに別の商品、服は色×サイズを1つの商品にして窓の行で選ばせる。East Fork は釉薬の色×組（4・8個）を1つの商品にし、単品は別の商品。Heath Ceramics は釉薬ごとに別の商品にして見本でつなぎ、釉薬の系統（Limited・Core）で値段が違う。Schoolhouse は金物を仕上げ×長さで1つの商品にし、仕上げで値段が違う。Hawkins New York は卓上の布を1色＝1つの商品にして、詳細の丸・一覧の Quick Add・引き出しのおすすめの3か所でほかの色へつなぐ）
 1. **色や柄の違いは、一覧では色ごとに1枚のカードにする**。名前に色の名前まで入れる（中川：ふきん94点、Iittala：「Vase 160mm clear」と「Vase 160 mm Finnish sand」を別のカード）。カードからそのまま入れられるようにする（中川：222×40 の「カートに入れる」、Iittala：ホバーで出る袋の印 20×40、SP は常に）。
 2. **詳細では、同じ形のほかの色に、写真か色の行で1手で届かせる**。色が10未満なら 40×40 の写真の見本を並べ、選んだ色に下線（Iittala）。色ごとに在庫とボタンを持たせたいなら、色ごとの行 356×118 にボタンを置く（中川）。どちらも、押してもページを読み直さずに写真・在庫・URL を替える（両店とも読み直す＝直す）。
 3. **品切れの色も消さない**。見本は薄く（Iittala：opacity .4）、行なら「在庫がありません」と書き（中川）、ボタンの場所を同じ幅の次の行動に替える（Iittala：灰 #ececec の「Notify me」344×51、中川：「店舗在庫を確認」356×48 から店ごとの在庫）。入荷の時期は両店とも書かないので、作るときは書く（Ferm Living は品切れの詳細で届く日の行を「Expected stock date: 27/11/2026」に替える。ただし見本は在庫ありと同じ見た目＝直す）。
@@ -184,6 +198,14 @@
 32. **寸法で選ぶ金物は、寸法を押したら値段・品番・寸法の表（全長・芯々・出っ張り）を同じ場所で言い直す**（Schoolhouse：6.5" で SH104003・芯々 6.0"、8.5" で SH104005・8.0"）。作るときは、付け替えでいちばん要る芯々（穴の間隔）をボタンに書き、全長は表へ。寸法は小さい順に並べる（Schoolhouse は 6.5" 8.5" 4.5" … の作った順＝直す）。
 33. **仕上げで値段を変えるなら、基準の仕上げとの差を小さく一定の刻みにし、一覧は幅で出す**（Schoolhouse：真鍮・黒が基準、ほか4つが +$2〜+$5（約5%）、一覧「$24 - $44」）。
 34. **作っていない組（その仕上げにその寸法が無い）は出さないか、品切れと別の見た目にする。見た目が同じ仕上げを、寸法ごとに別の名前の見本に割らない**（Schoolhouse の反面教師：True Black 4.5〜8.5" と Black 10.5"・12.5" の2つの黒、8.5" で Black を押すと値段が消えて Currently unavailable。本当の品切れ（Stillwater Quilt）は値段を残して Notify me）。
+
+35. **色ごとに別の商品にした品は、同じ形のほかの色へ3か所でつなぐ：詳細の色の丸、一覧のカードの小窓、カートの引き出しのおすすめ**（Hawkins New York：丸 23px×13、Quick Add の丸、引き出しの「You May Also Like」に同じナプキンの6色）。ナプキン・器のように色を混ぜて揃える品で、もう1色を足す手が1つになる。詳細の丸を押したら読み直さずに写真・名前・在庫・URL を替える（Hawkins は PC で読み直し・SP は URL が前の色＝直す。型2・6 と同じ）。
+36. **一覧のカードの名前に色の名前を入れる**（Hawkins の反面教師：Green で絞ると「Simple Linen Napkin」が同じ名前・同じ値段で3枚）。名前の下に「Sage・セージ」の行を足すか、見出しを「— Sage」で終える。
+37. **カードの「入れる」は、写真の下半分に出す小窓で、同じ形のほかの色（別の商品）を丸で選ばせ、ボタンに値段を入れる**（Hawkins：#f9f8f6 の小窓、「ADD TO CART - $52」255×61）。小窓は opacity と transform で .2s 出す（Hawkins は display の切り替え）。
+38. **送料を注文額の段（定額・注文額の割合・無料）で決め、全部を無料にしない理由を1行で書く**（Hawkins：$80 未満 $8・$199 まで 10%・$199 以上無料、FAQ「Why isn't all of your shipping free?」）。残りはカートで「add $155.00」と金額だけ地の色を付けて言い（#f7e4d6）、引き出しにも同じ一行を出す（Hawkins はページだけ＝直す）。
+39. **品切れの色の丸を描き分けるための在庫は、もう詳細の HTML にある**（Hawkins：13色の available を JSON で持つ）。丸に斜線と読み上げの「品切れ」を付け、選んだらボタンを別の見た目の入荷の手にして時期を書く（型3・21 と同じ）。
+40. **件数は画面に出す**（Hawkins：「Showing 25 of 25 products.」は sr-only だけ）。読み上げの文と同じ値を、題の横に「162品中 25品」で。
+41. **店じゅうの色の名前と色の値を1か所の辞書にする**（Hawkins：/pages/swatches から全ページで style を作る。Olive #6c6c4f、Sky #b2dbe2 など）。同じ色名がどの品でも同じ丸になる。明るい色（White #e7e7e7・Ivory #edede3）には 35% 以上の縁を足す（Hawkins は 1.24:1・SP で 1.00:1＝直す）。
 
 ## 反面教師
 - 色の見本を押すとページごと読み直す（Iittala：3.51秒・2,868KB）。見本の上の名前を系統名にして品の色とずらす（calluna を「Red」）。
@@ -239,3 +261,9 @@
 - 返品の送料「注文額の18%」が方針ページの中だけで、詳細は「Return shipping fee applies」、フッターの RETURNS は問い合わせの欄だけ。送料の金額はどこにも無い（Schoolhouse）。
 - SP で仕上げを替えても横送りの写真が替わらず、カートのボタンは y=1,135 で固定の帯も無い（Schoolhouse）。
 - 一覧のカードの見本が名前の無い飾りで、押しても指を乗せても何も起きない（Schoolhouse）。
+- 詳細の色の丸を押すと、PC は別の商品のページへ +1.0〜1.5MB の読み直し、SP は写真と欄だけ替えて URL が前の色のまま（Hawkins New York）。
+- 品切れの色の丸が在庫ありと同じで、選ぶとボタンが同じ黒の「OUT OF STOCK - NOTIFY ME」、時期なし（Hawkins New York）。
+- 一覧の件数を sr-only にだけ書き、カードの名前に色が無い（Hawkins New York）。
+- 引き出しが「Your cart is empty!」で開いて 189ms 後に品の行。主のボタンが返品の保険込みの「Checkout+ | $24.98」、数を増やすとボタンの金額が4秒遅れ、行の値段は1つの値段のまま（Hawkins New York）。
+- 送料無料までの残りをカートのページにだけ書き、引き出しでは言わない（Hawkins New York）。
+- Product の JSON-LD 2つが改行入りで読めず、MerchantReturnPolicy の returnFees が空（Hawkins New York）。

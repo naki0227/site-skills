@@ -120,7 +120,17 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - **見た目**：CSS 変数 276、`.light`／`.dark` と `[data-scheme=primary|secondary|tertiary]`、壁紙ごとに窓とタスクバーの色を上書き（keyboard-garden で窓 rgb(211,218,198)・帯 rgb(203,213,185)）。文字 17 17 17・補助 101 103 94（窓で 4.00:1）・薄い 158 160 150。橙 #eb9d2a／ボタン rgb(205,132,7)＋下の影、ロゴ #f54e00、黄 #ffa81c、選んだ札 #2f80fa（白字 3.76:1）。書体は自前の RoundHog と Source Code Pro、変数に "Lucida Grande",Verdana。段は 36・30・24・17・16・15・14・13・12・11px。@keyframes 75（windowPopIn など）、.15s cubic-bezier(.4,0,.2,1) が 55回、products の送り 5秒。reduce の CSS は 27か所だが products の送りは reduce でも5秒ごとに替わる。
 - **重さ（PC/SP）**：top 12.84/10.92MB（転送 4,595KB）、about 20.61/20.47（rive・three 入りの JS 2本 3,959KB）、products 16.29/13.92（Wistia 3.3MB）、careers 20.45/22.35（cloudinary の画像 7,158KB）、blog 12.69/12.35。どのページも app.js 3,765KB（転送 1,168KB）、HTML に style 4つ 994KB、ドキュメント全 slug の JSON 764KB。外の会社のタグは無く、自社の解析が 400〜500KB。
 
-## 真似る型（LayerX・Mistral AI・Linear・Mercury・Runway・Clay・Resend・Oxide・PostHog の9つで確かめた）
+### Attio（https://attio.com/ 、2026-12-03 解剖。選んだ理由：ロンドン生まれの CRM の会社〔About「Attio began in London」、フッター「© 2026 Attio Ltd.」〕。製品と同じトークン〔black-0〜900・--ease-* 9本〕で会社・採用・ブログを組み、1枚の板が列の数で伸び縮みするヘッダー、読んでいる段だけ濃い沿革、URL に残る求人の絞り込みを作り込んでいる。検索の要約で Awwwards Honorable Mention〔2021年4月、当時のサイト〕と出たが、ページは開けず確かめられなかった）
+見たページ：トップ・/about・/platform/data・/careers（＋/careers/account-executive-new-york-hybrid）・/blog。Next.js（RSC）＋Tailwind v4。
+- **ナビ（PC）**：黒の帯 48px＋白95%のヘッダー 68px を1つの sticky に入れ（合計 116px、下線 #e4e7ec）、隠さない。Platform▾・Resources▾・Developers・Customers・Pricing（15px/500・#2e3238・高さ 36px・角 10px）、右に Sign in（白・枠）と Start for free（#202124・枠 #505967・14px）。▾は button で、1枚の nav を使い回し、Platform で 4列 1,064×352px（Context 5・Orchestration 5・Ecosystem 3・灰の地の Attio for／Get started）、Resources で 2列 536×332px（Support 4・灰の地の Partners／Company）。角 16px・白95%、translate・opacity・幅を .15s cubic-bezier(.65,0,.35,1)。ホバーでも Enter でも開き、Esc で閉じて押したボタンへ戻る。Careers は Resources▾ の Company 群の4番目、About はヘッダーに無くフッターだけ。フッター6群 46本。SP は「Open menu」で全画面の dialog 5行、Esc で閉じる。パンくず 0。
+- **トップの順番**：ピル 30px → h1「Welcome to agentic revenue.」64px/600/-1.28px（clamp(64px,16px+5.333svh,80px)、SP 40px）＋灰の1文 18px #6f7988 ＋白と黒のボタン → 製品の画面（架空の商談 GreenLeaf に問いが打ち込まれる）→ 顧客ロゴ 10枚 → 左 348px の5段のタブが top:116px で貼りつく 6,479px の区画 → 暗い区画「Universal Context™」96px → 顧客の声（tiemposText 48px を1語ずつ濃く）→ 変更履歴4件（November 30, 2026）→ 締め。h2 は主の文 #1c1d1f＋灰の続き #6f7988 の2色（40/44px・500）。会社・採用の入口は本文に無い。
+- **信頼の材料**：About の Key facts は3つだけ、「何の数」16px 灰が上・数 56px/600 が下（People in the team 200+・Countries served 130+・Customers 35,000+、number-flow で数字が回る）。沿革は「Our story」[01] London〜[05] Our team の5段、読んでいる段だけ #1c1d1f・ほかは #a4adba（2.27:1）、年は無い。Leadership 2人、出資者5社と「$116M」（ブログの資金調達4本の合計と合う）、社員の顔 約110枚。会社概要の表・設立年・所在地は無い。
+- **採用**：/careers は使命 → 動画 → 価値観4つ → Open positions。場所（Europe・United Kingdom・United States）×チーム（Engineering・GTM・Marketing・Operations）×検索、選ぶと 125ms・RSC 1KB ずつで替わり `?location=united-states&team=marketing&q=` に残る（読み直しても残る）。群の名前に「Engineering [9]」、合計は `<p aria-live="polite" class="sr-only">22 open positions match the current filters.</p>` で読み上げだけ、選択肢に件数なし。0件は「No open positions match these filters.」と Clear filters。場所を選ぶと General Application が消える。求人の詳細は「[OP 02]」、Compensation「On-Target Earnings $180K – $240K · Offers Equity」、福利8つ、選考6段、Ashby の応募欄を同じページに埋める。JobPosting 0。
+- **ニュース**：/blog の分類7つに「All articles [36]」「Company [6]」…の件数（足すと合う）、押すと `/blog?category=Company`（181ms）、読み直しても残る。選んだ印は字の色だけ。日付は「OCT '26」12px/600・字間 .72px・#a4adba で日なし。ナビとフッターの名前は Announcements、title は「Insights & updates」。
+- **見た目**：色は white-100〜600・black-0〜900・blue-100〜800 のトークン（lab()）。文字 #1c1d1f（白で 16.87:1）・補助 #6f7988（4.41:1）・薄い #a4adba（2.27:1）・ボタン #202124・暗い区画 #101010・差し色 #266df0。書体は自前の inter・interDisplay・tiemposText・JetBrains Mono、太さは 500 と 600。速さは既定 .15s (.4,0,.2,1)、ボタン .3s (.2,0,0,1)、求人の行のホバー 50ms。keyframes 22、reduce の CSS 7か所で、reduce の端末ではトップの動き 16→1。
+- **重さ（PC/SP）**：top 14.12/10.55MB、about 16.08/15.81、business 18.43/17.55（Intercom のメッセンジャー 約2.7MB）、careers 20.12/19.17（Cloudflare の確認 2,826KB）、blog 17.23/11.36。どのページも JS 約10MB（共通の 1,867KB）、見えたリンクの先読み 13〜16本・約1.1MB（/pricing だけで 431KB）、recaptcha__ja.js 846KB を3回、Intercom 586KB。写真は avif、書体は自サイトの woff2 308〜348KB。
+
+## 真似る型（LayerX・Mistral AI・Linear・Mercury・Runway・Clay・Resend・Oxide・PostHog・Attio の10で確かめた）
 - 会社サイトは「志・事業の地図・ニュース・連絡先」に絞り、事業は1ページ（LayerX：アンカー、Mistral：/products/ のタイル5枚・2,344px、Linear：トップの柱4本＋柱ごとのページ、Runway：トップの3製品の3列＋製品ごとのページ）で並べ、プロダクトの本体と採用の応募は外へ渡す（LayerX：別ドメインと外部ATS、Mistral：Ashby、Linear：募集の詳細は自サイト・Apply だけ Ashby、Runway：Ashby と Google フォーム）。
 - ヘッダーの右端に、目立つ形の行動を置く（LayerX：Join Us の丸いボタン、Mistral：黒の Login と Get in touch、Linear：#e5e5e6 の Sign up）。ヘッダーは隠さない（Mistral 48px、Linear 73px・blur(20px)・下線 白8%、Runway 68px・白95%＋blur(12px)、上の告知の帯 48px だけ送ると流れる）。下がり窓は、項目が8つ以下なら1列の小さな窓（LayerX 5項目、Mistral 1行 57px）、段階と1語の項目が混ざるなら1枚の板（Linear：860px に2行4つ＋1語4つ＋「New と最新の更新」の行、opacity と scale(.98→1) .16s、大きさの替わり .22s）。
 - トップは1文で始め、数字の帯を置かない（LayerX：h1 60px、Mistral：96px の1文＋最新の1件、Linear：h1 64px＋1文＋「New Loops →」、Runway：動画の上に h1 56px＋1文 16px＋ボタン1つ）。1文は h1 にし、最初から見える状態で HTML に置く（Mistral は aria-hidden の p、Linear は JS を待って 6.4〜8.2 秒見えない）。
@@ -164,6 +174,13 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - 会社のページを代表の一人称の手紙にし、頭の行に「誰の机から」・役職・アカウントを置く（PostHog の about）。役職は1つの書き方に（PostHog は Co-founder と Co-CEO）。
 - 採用は一覧｜詳細｜チームを1画面に並べ、検索の0件に何で探したかを返す（PostHog：4群9職・332ms・「No roles found matching …」）。給与は計算機にし、基準額×段階×幅の式まで見せる（PostHog：$189,000 × 1 × 0.95〜1.04）。選考に有給の試しの1日を入れ、求人の詳細では1段目に「いまここ」（PostHog：SuperDay $1,000）。応募フォームに、その仕事で実際に来る問いを入れる（PostHog：サポートの問い3つ）。
 
+- ▾の板は1枚を使い回し、列の数で幅を替える。会社の用事は板の最後の灰の地の群に集める（Attio：Platform 4列 1,064px ⇄ Resources 2列 536px、.15s (.65,0,.35,1)、Company 群に Changelog・Announcements・Engineering blog・Careers。Clay・Resend の「幅の替わる板」と同じ考え）。ただし会社情報もこの群に入れる（Attio はフッターだけ。rules.md 55）。
+- 帯とヘッダーを1つの sticky にして隠さない（Attio：48＋68＝116px、白95%）。最初の画面は h1 の短い1文＋灰の1文 18px＋製品の画面（Attio：架空の商談に問いが打ち込まれる）。
+- 会社の数は「何の数」を上・数を下にして3つまで（Attio：16px 灰／56px/600）。時点を添え、トップ・採用の数とそろえる（Attio はそろっていない。rules.md 30）。
+- 沿革・流れは [01] の番号つきの段にし、読んでいる段だけ濃く、左の線で今どこかを見せる（Attio：About の5段、トップの5段のタブ 348px が top:116px で貼りつく）。薄い段は 3:1 以上（Attio #a4adba は 2.27:1）。
+- 求人は場所×チーム×検索を URL に残し、群の名前に [件数]、0件に「どの条件で0件か」と Clear filters（Attio：?location=&team=&q=・125ms・「Engineering [9]」）。合計は画面にも出す（Attio は aria-live の sr-only だけ）。
+- ブログの分類に [件数] を付けて ?category= に残す（Attio：All articles [36]＝6分類の合計）。資金の総額は記事の合計と合わせる（Attio：$7.7m＋$23.5m＋$33m＋$52m＝About の $116M）。
+
 ## 反面教師
 - 会社概要に規模の数字（社員数・資本金）が無く、導入社数が本文に埋もれる（LayerX）。数字は会社概要かトップに置く。
 - 見出しを1文字ずつ span に分けて動かし、読み上げで切れて見える。PC 用と SP 用の見出しを二重に置く（LayerX）。
@@ -199,3 +216,7 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - 選んだ求人もブログの分類も URL に残らず、読み直すと最初に戻る。「11 team members」と一覧の9職、ピザの調査の56班と班の一覧55（PostHog）。
 - 会社概要の表が無く、所在地は JSON-LD だけ、人数・売上は採用のページだけ。給与の幅を出しているのに JobPosting 0（PostHog）。
 - ブログの日付 1.84:1・最初の1本に年なし・`<time>` 0、窓の □ × に名前なし、products の送りが reduce でも5秒ごと。HTML に毎ページ CSS 994KB を埋め、全ページでドキュメントの全 slug の JSON 764KB を読む（PostHog）。
+- 顧客の数がトップ 30,000+・About 35,000+、人の数が Careers 190+・About 200+、代表の肩書きが About「Founder and CEO」・ブログ「CEO & Co-founder」（Attio）。
+- About がヘッダーの板に無くフッターだけ、会社概要の表・設立年・所在地が無く、JSON-LD もトップの Organization（住所なし）だけ。採用がトップの本文に無い（Attio）。
+- ブログの日付「OCT '26」に日が無く #a4adba で 2.27:1、分類と沿革の段の選んだ印が色だけ、トップに h1 が2つ・ブログに0（Attio）。
+- recaptcha__ja.js 846KB をメールの欄ごとに3回、先読み 約1.1MB、Intercom を全ページで最初に読み、どのページも 14〜20MB（Attio）。
