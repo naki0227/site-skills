@@ -140,6 +140,19 @@
 - **ナビ・安全**：メニューは額縁の中に16項目（Cinzel 28.8px＋ふりがな）、JP/EN。開閉は `javascript:` で aria-expanded なし、Esc 不可。outline:none 4か所、reduce 0件、h1 0。body は 1vw（PC 14.4px・SP 13px）。style.css を ?v=260703（トップ）と ?v=0207（下層）で2回取る。
 - **重さ**（measure.js）：top PC 55.41／SP 55.42MB（566件、PNG 27,622KB・WebP 25,343KB）、world 12.21、recipe 12.92、news 26.61、buy 4.97MB。キャストの写真は PNG 616〜748KB。
 
+### 映画『アバター』シリーズ公式 avatar.com（https://www.avatar.com/ ・2026-12-04 解剖、米国版 en。20th Century Studios、Disney の CMS「Matterhorn」。第3作『Fire and Ash』は Disney+ で配信中・デジタルと Blu-ray を販売中。歩いた5ページ：/・/pandorapedia・/pandorapedia/jake-sully・/news/avatar-fire-and-ash-earns-two-academy-award-nominations・/movies/avatar-fire-and-ash。ニュースの一覧は無い：/news は 404）
+- **世界観＝図鑑（Pandorapedia）**：sitemap に `/pandorapedia/` 265件。5分類（Na'vi・RDA・Environments・Flora・Fauna）に色を1つずつ（#e4ffb2・#9c6a9d・#d0b1ff・#93f3e7・#66e5ff）。項目のカード 297×240 の上に `border-top:solid 4px <色>` を要素の style で、入口のカード 234×311 の右下の縁、なぞったときの名前の色（CSS 変数 `--classic-entry-icon-highlight`）も同じ色。world のカードの帯は Na'vi 61・Fauna 41・RDA 10・Flora 5・Environments 2。RDA の名前は紺 #243b53 の上で 2.72:1。
+- **入口→分類→項目の3段**：入口に注目2枚・分類5枚・LATEST ENTRIES 40件・分類ごとの横送り。分類ページ `/pandorapedia/category/na-vi` は黒の帯の「SELECT A CATEGORY」（5件、Esc で閉じる）と 6列の格子、SHOW MORE で +10件（47→57、+1,328KB、URL は変わらない）。
+- **人物＝図鑑の項目**：人物も動植物も乗り物も同じ型で1件1URL。左に絵 483×272、右に分類 15px 800・字間 2.85px → 名前 Toruk 30px → 一文 14px（中の語もリンク）。下に事実の欄9つ（APPEARANCES・AFFILIATIONS・ENVIRONMENTS・GENDER・FLORA・FAUNA・VEHICLES・TOOL・TOKEN、題 18px 900）で、名前は他の項目へのリンク #327f8b 14px 700（#f8f9fa の上で 4.38:1、SP 12px）。Jake Sully の欄から 38本、項目の無い名前（Hell's Gate など）は文字のまま。BACKGROUND 8段落、RELATED 21件。声・声優の表記は無い。
+- **最初の画面**：top と作品ページで同じ部品。絵 1440×617 の下を #02090f に溶かし、ロゴの画像 280×115・2行「NOW STREAMING ON DISNEY+. / BUY IT NOW ON DIGITAL AND BLU-RAY™.」・ボタン2つ 240×48（SP 縦に 240×42）#960000・角 `20px 0`。動画・音なし。日付・年齢区分は無い。
+- **動画**：YouTube だけ、押すまで iframe 0。buy の VIDEOS 31本はひし形の再生のカード、押すと覆いに `embed/…?autoplay=1` 1100×635（+1,950KB）、Esc で閉じるがフォーカスはカードへ戻らない。
+- **買う**：「BUY IT NOW」は href の無い a（role=button・tabindex=0）。後ろの `retailers_group` に9店（amazon・amazon_prime_video・apple_tv・Fandango at Home・movies_anywhere・target・walmart・xfinity・youtube）、値段0件、デジタルとディスクを1列に混ぜる。配信は Disney+ のボタン1つ。区分は作品ページの題の横に PG-13 の札 76×32＋「Rating: PG-13」＋MPA・Filmratings のリンク。
+- **ニュース**：一覧のページなし。トップの LATEST NEWS 51件の横送りのカードは種類（NEWS・QUIZ・PUBLISHING）と題と説明だけで日付なし。最新の記事は 2026-08-14。記事は日付・著者・共有4つ・JSON-LD NewsArticle。
+- **ナビ**：PC 76px、送ると JS で fixed（CMS `fixed_desktop_only`）、SP 80px は固定しない。8項目、下位は role=menuitem・aria-haspopup・aria-expanded。いまのページは aria-current="page"・太さ 800・手描きの下線。SP の More の一覧は Esc で閉じない。Skip Navigation あり。英語だけ・hreflang 0。
+- **配色・文字**：地 #f8f9fa・#f5f7fa、章題と面 #243b53、リンク #015ca1、矢印の線 #38e1f4。題は自前の Toruk（作品ロゴに合わせた書体、TorukSC も）、本文は Proxima Nova、どちらも woff（トップで4本 526KB）。章題 Toruk 28px（SP 24px）・−.28px・大文字の下に header-underline の画像 3px。
+- **動き**：分類のカード scale(1.1) .2s、項目の絵 scale(1.1) .5s ease-in-out、矢印 opacity .333s、ボタン all .3s。reduce は外部 CSS に4件で、図鑑の動きは止めない。
+- **重さ**（measure.js）：top PC 19.76／SP 19.76MB、world 40.04／39.38MB（JPEG 21,681KB：297 幅のカードに 1920×1080 の JPEG。画像の配信は `&width=640` で 795,087→109,355B、−86%）、chara 20.64／19.63、news 23.04／25.04、buy 26.86／26.77MB。world の HTML 2,832KB のうち状態の JSON 2,615KB。CSS 3,276KB は Disney 共通（theme-starwars 2,869回・theme-incredibles 2,742回・theme-avatar 2,103回）。recaptcha__ja.js 846KB と login.disney.com の l10n.js 511KB をどのページも2回。lazy 0。
+
 ## 真似る候補（見本1つ。2つ目で確かめたら「真似る型」へ上げる）
 - 入口で音の有無を選ばせ、音なしを文字のボタンにする（Wicked：72px の丸＋192×48）。音のファイルは「音あり」を押してから取る。
 - 世界観は場所の単位で URL を切り、どの場所にも同じ入口（ようこそ＋地名＋操作の説明3つ＋始める）を置く（Wicked：5部屋）。
@@ -179,6 +192,10 @@
 - 人物の顔の格子を組（パーティ）ごとに行を分け、主役の組だけ大きくする（ダンジョン飯：9.2vw／6.9vw、空き 3.45vw）。見本1つ。
 - 区画ごとに地を作品の場所にする（ダンジョン飯：オンエアだけ黒地に城壁の縁と闇の目）。ぼっち・ざ・ろっく！の区画ごとの地の色と同じ考え。
 
+- 世界観を図鑑にし、人物・場所・生きもの・道具を同じ「項目」の型で1件1URL、事実の欄の名前を相互リンクに（avatar.com：265件、Jake Sully から38本、項目の無い名前は文字のまま）。ダンジョン飯の図鑑⇔レシピ⇔各話と同じ考えで、2つ目。
+- 図鑑の分類ごとに色を1つ決め、カードの上の 4px の帯・入口の縁・なぞった名前の色に（avatar.com：5色）。SAKAMOTO DAYS の陣営の色と同じ考えで2つ目。紺の上の名前の色は 4.5:1 を確かめる（RDA 2.72:1）。
+- ボタンの形を1つ決め、全ボタンにそろえる（avatar.com：角 `20px 0` の葉の形 240×48）。見本1つ。
+
 ## 真似る型（Wicked と SAKAMOTO DAYS の2つで確かめた）
 - 「いま何ができるか」をロゴの近くに日付で出し、時期で替える（Wicked：「ON SALE NOW. DIGITAL, 4K UHD & BLU-RAY.」12px、SAKAMOTO DAYS：「2027.01.ON AIR」1402×273）。どちらも弱点があった（Wicked は 12px、SAKAMOTO DAYS は画像で最初の画面の外）ので、文字で組み、最初の画面に入る大きさで、日・曜日・時刻まで書く。
 - 予告の一覧は押すまで埋め込みを作らず、押すとモーダルか同じ場所で音つき再生（SAKAMOTO DAYS /movie/：3本・題名つき、Wicked /videos：自前の mp4 14本だが題名なし）。題名と長さを文字で出す。トップでも同じにする（SAKAMOTO DAYS の top は開くだけで YouTube 4,761KB）。
@@ -212,6 +229,10 @@
 - （ダンジョン飯で9つ目、攻殻機動隊と2つで確かめた）初回だけのオープニングを cookie で覚えて2回目は飛ばす（攻殻機動隊 7.9s、ダンジョン飯 7〜8秒の灯りの輪）。どちらも reduce の分岐と飛ばすボタンが無いので、作るときは足し、1〜2秒に縮める。
 - （ダンジョン飯で9つ目、反対の例）人物を1ページの切り替えだけにするサイトがまた1つ（21人とも /）。物語の各話も1ページの切り替えで、1話1URL も無い。
 - （ダンジョン飯で9つ目）値段を文字で、税込と税抜を並べるのは5つ目（「42,900円（税抜：39,000円）」）。配信を見放題と都度課金で分けるのは4つ目、リンクがサービスのトップなのも同じ。
+
+- （avatar.com で10個目）予告を押すまで埋め込まないのは、ぼっち・ざ・ろっく！・ダンダダン・SAKAMOTO DAYS に続いて4つ目（31本、押す前の iframe 0、押して +1,950KB）。閉じた後にカードへ戻さないのは直す。
+- （avatar.com で10個目）人物は1人1URL（/pandorapedia/jake-sully）。人物を図鑑の項目の1つにし、前後の代わりに事実の欄と RELATED（21件）で隣へ行く形。
+- （avatar.com で10個目、反対の例）買う先に値段を書かないのがまた1つ（BUY IT NOW の後ろ9店、デジタルとディスクを混ぜる）。値段を文字で書く5サイト（ぼっち・ガルクラ・ダンジョン飯 ほか）と比べて弱い。
 
 ## 反面教師
 - 和文の本文を画面比で縮め、SP で 16px を割る（SAKAMOTO DAYS：750px 基準で 12.48px）。

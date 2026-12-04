@@ -114,8 +114,18 @@
 - **見た目の値**：地 #eeefe9、窓は壁紙が透けて #d3dac6、カード #fdfdf8・枠 #bfc1b7、文字 #111827（12.34:1）・#374151（7.17:1）・#65675e（4.00:1）。主ボタンは3段の板：面 #eb9d2a・下 #cd8407・縁 #b17816、黒字 #111（8.44:1）、面は translateY -4px → ホバー -6px（0s）→ 押す -2px（.1s cubic-bezier(.4,0,.2,1)）。リンクの橙 #f54e00 は窓の地で 2.45:1、アイコンの名前の白字は芝生で 2.20〜2.78:1（影なし）。書体は自前の RoundHog 1つ（本文 500）、h1 は top 36/800・機能 36/700・料金 60/700。既定 .15s cubic-bezier(.4,0,.2,1)、:hover 502規則。
 - **データと重さ**：PC で top 12.87MB / features 14.72MB / pricing 13.20MB / customers 13.16MB / docs 13.55MB（展開後。SP 12.94 / 14.60 / 13.05 / 13.02 / 13.41MB、転送 4.70〜5.41MB）。共通の app.js 3,765KB、HTML 1.6〜2.6MB（模型をサーバーで描く）、Gatsby の page-data の先読み 29〜40本（299〜665KB）。第三者は画像の Cloudinary（JPEG XL、PC と SP で大きさを変える）と自社の分析だけで、チャット・広告なし。JSON-LD はトップだけ（SoftwareApplication＋Offer price "0"）。inspect（トップ）：PC FAIL 1（最初の3画面の枠線 37個）、WARN 31。
 
+### WorkOS（WorkOS, Inc.、SaaS に SSO・SCIM・認証を足す API・海外）https://workos.com/ — 2026-12-04
+- **最初の画面**：h1「Your app, Enterprise Ready.」80px/84px・500・字間 -5.6px（-0.07em）・#29363d、2行目だけ linear-gradient(45deg, #A683FF→#677BFF) の字で background-position 300%→0% を 1.2s。一文2文 19px/30.4px・#656b8a（5.22:1）。主「Get started」136×43・角 100px・#6363f1（白字 4.58:1）、副「Talk to an expert ›」は文字だけ。h1 の上に告知の1行。右 560×550 は製品画面でなく機能名のトグルの列（行 360×62・間隔 78px・中心から 24px ずつ右へずらし opacity 1/.6/.5/.3/.1・7行見え）、1s 待って 1.4s [.77,0,.175,1] で送り、2.4秒に1つ Ready→Enabled（つまみ 0→18px のばね .65s、札 51→62px）。SP はトグルの列が無い（h1 41.73px）。
+- **製品の見せ方**：暗い帯（#030628）にコード8言語のタブ（Prism・IBM Plex Mono 12px・#d9ffff／予約語 #d272ff／文字列 #23f0c3）と HTTP 200 の JSON。Admin Portal は画像 1枚（1440×965 を 776×520）。
+- **機能の並べ方**：Products 15。/single-sign-on は h1 が紫 28px の目印で、52px の約束は h2 → IdP 15 のロゴ → 数字の箱2 → API の約束4 → 料金ページと同じ SSO の試算のカード → 読み物3。
+- **料金表**：入口は2枚だけ（白「Pay as you go」View pricing ↓／黒 #25272e「Annual Credits」Schedule a call）、値段・札・月年の切り替えなし。値段は「Estimate your costs」の製品カード5枚（1200px・角 24px、左 840px にスライダー、右 360px に段の表）：AuthKit 100万 MAU まで Free・以降 100万ごと $2,500、SSO／Directory Sync は接続 1–15 $125・16–30 $100（20% off）・31–50 $80（36% off）・51–100 $65（48% off）を段ごとに足す、Audit Logs は SIEM $125＋100万イベント $99、Radar 5万ごと $100、Custom Domain $99。率は値どうしで計算と合う。SSO 20 で「15 × $125」「5 × $100」の札と $2,375、いちばん右（100+）では合計を消して黒 #20222d の「Need a plan that fits your scale?」の帯（784×80・角 13px）。数字は number-flow（250ms）。スライダーは div role=slider、名前・valuetext なし、フォーカスの輪なし。SP はスライダーを残し、段の札を出さない。税の語0、$ のみ。FAQ 6問。
+- **試すまで**：Get started → /signup → signin.workos.com（自社の AuthKit、Cloudflare の確認で止まり見られず）。カード不要は FAQ の3問目だけ。/llms.txt と docs の AuthKit の箱に、アカウント無しで一時の環境を作る `npx workos@latest install`。
+- **事例と信頼**：/customers は 190 社のロゴの壁（232×133・5列、リンク0・詳しい事例0）。8分類の role=tab（Frontier AI 10・AI Apps 24・AI Infra 15・Devtools 46・GTM 11・Security 15・Fintech 14・分類なし 55）、URL は変わらない。検索は1社に決まると縁で照らし、残りを opacity .35、sticky の帯の下へ送る。0件・2件以上では何も起きない。トップの声は Swiper 4.5秒（停止なし・reduce でも）、顔画像 1440×1440 を 64px。「3,000+ companies」に時点なし。
+- **ドキュメント**：Astro＋Radix Themes の別の作り（太さ 700・#6565ec・角 6px）。⌘K 検索、Ask WorkOS（AI）、npx のコピー、カード 31。/docs/llms.txt・各ページの .md・/pricing.md（画面の試算と同じ値）。
+- **データと重さ**：PC top 3.86 / features 1.82 / pricing 1.58 / customers 4.82 / docs 3.36MB（解析除く。SP 2.77 / 1.76 / 1.56 / 2.72 / 3.36MB）。GTM 2,036KB が全ページに乗り、料金ページでは通信の 56%。customers は RSC の先読み 20本 1,101KB、docs の CSS 776KB。試算は自前の ES module 37KB で React なし。JSON-LD は Corporation・Person（docs だけ SoftwareApplication）。Webflow の CSS に reduce 0、Next 2、Astro 12。
+
 ## 真似る型
-見本9つ（Resend・microCMS・Studio・Supabase・Vercel・Mackerel・Railway・PAY.JP・PostHog）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
+見本10（Resend・microCMS・Studio・Supabase・Vercel・Mackerel・Railway・PAY.JP・PostHog・WorkOS）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
 1. **行動は「試す」が主、副は読み手で決める**：Resend は「Documentation」（開発者がそのまま読む）、microCMS は「ビジネス職向けページ」（決める人を分ける）。Studio は「製品資料をダウンロード」（決める人へ渡す資料）。主は塗り、副は枠か文字（Studio は副を青い絵のボタンにして、主より目立つ）。登録の欄はメールとパスワードほどに少なく、カード欄なし（microCMS は「＼ クレジットカードの登録不要 ／」をボタンの直前に）。
 2. **コードをどこに置くかを先に決める**：使う人が開発者だけなら2画面目に言語の切り替えのあるコード欄（Resend 13言語）。編集者や決める人も読むなら、トップは「管理画面 → API」の1枚にして、コードはドキュメントへ（microCMS は4ページでコード0、機能のカードの最後にドキュメントの「設定方法」）。
 3. **料金は4枚、最後は「お問い合わせ」**：Resend（Free・Pro・Scale・Custom）、microCMS（Hobby・Team・Business・Enterprise）。個人と法人の両方が使うなら、Studio のように最初の切り替えを「ビジネス利用／個人利用」にして3枚ずつ（Enterprise は法人側の最後）。入口の文言は3枚で同じ。従量の単価と、上限を超えたらどうなるか（Resend の超過 $0.90/1,000通、microCMS の「超過時はAPI停止」「+20円/GB」）を表の中に書く。
@@ -163,6 +173,13 @@
 38. **製品の模型は動かしてよいが、reduce では最後の形で出す**：PostHog の Live events は最初から10行、Claude の窓は全文。ただしカルーセルの自動送りも止める（PostHog は reduce で 5秒ごとに送る、反面教師）。
 39. **主ボタンは明るい面に黒字、3段の板で押した手ごたえを出す**：PostHog #111 on #eb9d2a（8.44:1）、面 -4px → ホバー -6px → 押す -2px（.1s）。
 
+40. **段ごとに下がる単価は、スライダーの溝に段の切れ目を刻み、つまみの下に「段 × 単価」の札を出す**：WorkOS /pricing の SSO（溝 8px に 15・30・50 の白線、目盛り5つ、20 で「15 × $125」「5 × $100」と $2,375）。右に同じ切れ目の段の表を置き、今の段を示す。合計は端でも消さない（WorkOS は消す、反面教師）。
+41. **割引の札の率は、見せている単価どうしで割り切れるように単価を決める**：WorkOS $125→$100・$80・$65 で 20%・36%・48% ちょうど。
+42. **料金の入口は「量で払う」と「年で前払い」の2枚にし、値段は下の製品ごとの試算に任せる**：WorkOS（白と #25272e、376px・角 24px、値段・札なし）。製品が多い API はプランの4枚より伝わる。
+43. **最初の画面の絵を、機能の名前が順に有効になる列にする**：WorkOS のトグルの列（78px 間隔・opacity 1→.1・2.4秒に1つ Ready→Enabled）。製品の画面を見せなくても「入れると何が使えるか」が動きで分かる。reduce では最後の形で止める（WorkOS は止めない）。
+44. **1機能のページの下に、料金ページと同じ試算の部品を置く**：WorkOS /single-sign-on の「Transparent pricing」は /pricing の SSO のカードそのもの。
+45. **事例のロゴの壁の検索は「その会社がいるか」を1つ照らして答える**：WorkOS /customers（縁で照らし残りを .35、sticky の帯の下へ送る）。0件・2件以上は文と件数で返す（WorkOS は何も起きない）。
+
 ## 反面教師
 - 実績「17,000社以上・継続率99%」に時点・数え方なし。10月28日のトップに3月・2月のセミナーを「終了」の印なく出す（microCMS）。
 - 比較表の × #adb5bd が 2.07:1、? の説明32個がホバーだけ、SP は 1024px の横スクロールで行の名前が消える。SP の本文 14.2px・注 12.4px（microCMS）。
@@ -202,3 +219,8 @@
 - reduce でトップのカルーセルが 20.1／5.0／12.1秒から 5.0秒ごとに速くなる（PostHog）。
 - 年払いの割引率（20〜40%）とパッケージの値段が /pricing.md にだけあり、人の見る料金ページに無い（PostHog）。
 - デスクトップのアイコンの白い名前が芝生の上で 2.20〜2.78:1、窓の地の上のリンク #f54e00 が 2.45:1。SP で cookie の札が画面の 21% を覆う（PostHog）。
+- 試算でいちばん右まで動かすと合計を消し、相談の帯に替える（WorkOS：SSO 100 の $8,225、AuthKit 5M の $10,000 が出ない）。
+- Radar「First 1,000 checks Free」なのに計算のしきいは 5,000、スライダーは 1,000 の次が 10,000（WorkOS）。
+- 同じ Annual Credits の箇条が上のカードと下の帯で違い、Slack の付く段が画面・帯・/pricing.md で3通り（WorkOS）。
+- 声の顔の画像を 1440×1440 のまま 64px に（1枚 132〜362KB）、本番の HTML に localhost:3000 の script が2本（WorkOS）。
+- #8f96bd の肩書き・TRUSTED BY が 2.89:1、スライダーの目盛り 3.30:1、Enabled の札 2.84:1（WorkOS）。
