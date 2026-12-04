@@ -160,8 +160,22 @@ PC 1440×900 / SP 390×844。見たページ：トップ、書き手のページ
 - **動き**：:root{--1s:1ms} を既定にし、@media (prefers-reduced-motion:no-preference){:root{--1s:1s}}。時間は全部 calc(var(--1s)*.25) で、動きを減らす設定の人には全部 0.25ms になる。ステッカーとアイコンは普段 rotate(±2deg)、ホバーで rotate(-4deg) scale(1.05)。article は keyframes 28・cubic-bezier(.22,.8,.3,1) 19回・@media reduce 22か所。重い図の JS は IntersectionObserver（rootMargin 200%）で import()。
 - **データと重さ**：JSON-LD は5ページとも 0。article の canonical が「…/wnba-politics//」、og:site_name が記事の題。転送 top 4,054KB（下まで 4,423KB）／list 2,589KB／article 最初 21,455KB・下まで 37,795KB（230件）／long 13,973KB（png 13,454KB）／timeline 3,717KB。article の 13,797KB は図のデータを埋め込んだ chunks/DN3DsPJs.js が圧縮されずに届いたもの（content-length 14,127,640・CloudFront の Hit。同じ記事の nodes/2 は 4,411KB → 1,143KB に圧縮）。最初の動画 8,307KB。画像の width/height 無しは top 60枚中 60・long 866枚中 866。
 
+### Bellingcat（https://www.bellingcat.com/ ・2026-12-04 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ、調査の一覧（/category/news/）、ふつうの記事（AI の Super PAC の広告・3,287語・図17）、地図の多い長い記事（米軍基地と地図サービス・h2 5節）。オランダの公開情報の調査報道。自前の WordPress のテーマ。選んだ理由：書き手の列・本文から浮かせる箱・調べ方の開閉の作り込み。Online Journalism Award General Excellence（Small Newsroom、2026）。
+- **本文**：列 725px（左の書き手の列 348px と合わせ 1,160px を中央）・Atlas Grotesk Regular 16.96px／27.98px（1.65）・段落の下 16px・#1a1918 on #fefefe（17.41:1）。1行 71〜89字、SP は 330px で 34〜38字・字は縮めない。h2 は 24px／30.48px・400・上 24px 下 7.2px（SP 20px）。斜体は font-style でなく別の family「Atlas Grotesk Italic」。
+- **記事の頭**：題 h1 40px／48px・400（SP 24px／28.8px）→ 日付 10.88px Bold・タグ 10.88px Bold → 斜体の登録の誘いの段落 → 本文。アイキャッチは記事に出さず og:image（2560×1707）だけ。更新日は画面に無く JSON-LD に。書き手は左の列（写真 104px の丸・名前 Bold 16px・紹介 Bold 14px）で、SP では本文の後ろ（y 19,588）に落ち、記事の頭から名前が消える。
+- **目次**：無い（long 12,798px・h2 5節に id も無い）。
+- **部品**：資料の写し（広告の画面の GIF）は 426×240 を中央・斜体中央の「Source:」14px／21.98px。地図・衛星写真は列いっぱい 725px・左寄せ正体 14px、「Left: … Right: …」で左右を言葉で指す。データの図は Flourish（725×343）と自前の Plotly（725×699）。X 550px・Instagram 540px の埋め込み。
+- **本文から浮かせる箱**：関連・寄付・ニュースレターの3種を float:left・margin:51px 55px 66px -348px・max-width 428px・内 43px 38px・#fff1ce（字 15.65:1）。左の空いた列に出て本文の列へ 80px 食い込む。SP は float を外し左右 -30px で端まで。
+- **記事の終わり**：本文の最後に details「About the Data」（#f8f8f8・1px #ccc・内 5px、閉 58px → 開 1,325px）→ hr 3px rgba(0,0,0,.2)・上下 32px → 資金と協力者の斜体の注 → Share（丸 36px×4）→ Related 3列（357×200・題 20px／24px 400）→ フッター。次の記事は無い。
+- **一覧・トップ**：list は左 233px に FacetWP の分類7・タグ8（□ #f88905）、右に写真 270×162・タグ 10.88px Bold・題 24px／30.48px 400、Load more（165×48・#ffca8e 9.65:1）。SP は「Open filter」で左から引き出す。top は特集4本（909×400 ほか）に題 32・24・18px を白で重ね、linear-gradient(0deg,transparent 0,rgba(0,0,0,.4) 60%,rgba(0,0,0,.6) 80%)。区画は15で見出しが全部 h1。
+- **ヘッダー**：sticky 65px・#1a1918、ナビ Bold 16px 字間 1px、Donate 98×45・#fbb400 に #1a1918（9.72:1）・角 27px・hover #ffd15b。SP のメニューは li の中の SVG（button でない・aria-expanded 無し・Esc で閉じない）、.25s。
+- **広告と同意**：他社の広告・同意バナーは無い。Advanced Ads で自社の告知だけ（top 1380×190、記事の左の列 348×607）。解析 Plausible 2KB。CLS article 0.002・long 0.0573・top 0.0589。
+- **動き**：all .3s ease が16か所、タグの下線を translate3d(-100%) → 0 の .3s。テーマに reduced-motion 0。記事の GIF 16枚が止まらない。
+- **データと重さ**：Article（wordCount・keywords・articleSection・author の @id）・BreadcrumbList・Person。twitter:label に読む時間 18 minutes。ダークモード無し。転送 top 11.39MB／list 1.72MB／article 51.69MB（SP 46.05MB・GIF 16枚で 45,573KB＝86%、1枚 3〜5.7MB、表示 426×240）／long 9.16MB（Instagram・X で 15ホスト）。フッターの GIJN のロゴ SVG 824KB を全ページで読む（SP は display:none でも取得）。
+
 ## 真似る型
-ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利の報道）と Tansa（日本の非営利の探査報道）、東洋経済オンライン（日本の出版社の経済ニュース・広告あり）、nippon.com（日本の財団の8言語のニュース）、The Pudding（米国のデータと絵の報道）から。
+ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利の報道）と Tansa（日本の非営利の探査報道）、東洋経済オンライン（日本の出版社の経済ニュース・広告あり）、nippon.com（日本の財団の8言語のニュース）、Bellingcat（オランダの公開情報の調査報道）、The Pudding（米国のデータと絵の報道）から。
 1. **本文は 600〜754px・18〜22px・行間 1.6〜1.7・段落の間を取り、SP で縮めすぎない**。字下げ無し。SP は The Markup が 18px、Grist が 22px のまま、ProPublica は 16px。段落の間は 18〜32px（Grist は上 18px＝行間の半分）。
 2. **色は役割の少ない組で持つ**：本文・題の濃い色、リード・日時の灰1段、罫の灰1段、アクセント1色。ProPublica は灰6段＋青＋赤、The Markup は紺・灰・桃の3つ、Grist は文字と罫を #3c3830 の1色にして面（ライム・ラベンダー・桃）だけを替える。アクセントを文字の地に使うなら 4.5:1 まで濃くする（3サイトとも Donate が 3.3〜3.6:1）。
 3. **記事の頭は 分類 → 題 → リード → 書き手 → 日時（タイムゾーンか時刻まで）**。Tansa は「2026年10月23日 17時26分」と日本語で時分まで。日時は「October 5, 2026, 5:00 am」（ProPublica）「8:00 a.m. UTC」（The Markup）のように時刻まで書く。Grist は日付・分類・共有を本文の左 300px の `dl` にまとめる。更新日は3サイトとも画面に無いので、足す。
@@ -200,6 +214,11 @@ ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利�
 34. **一覧のデータはページに全部入れ、絞り込みは通信なしで、最初は少なく描く**（The Pudding：229本中 27本、探すための語の CSV 45KB は入力してから読む）。列の途中（7・15・26番目）に購読・おすすめ・グッズを差し込む。
 35. **重い図の JS は近づいてから import() し、圧縮されて届くかを確かめる**（The Pudding：rootMargin 200% で読むが、データ入りの 14.1MB が無圧縮）。
 36. **調べ方とさらに読むものは本文の後に開閉で畳む**（The Pudding：Further Reading・Data &amp; Methods、button aria-expanded、山形 45deg → -135deg・.2s）。
+
+37. **題を本文と同じ書体の 400 で大きくし、強さは大きさと黒の量で出す**（Bellingcat：記事の題 40px・一覧 24px・関連 20px がすべて 400）。
+38. **本文の途中の案内（関連・寄付・ニュースレター）は、本文の横の空いた列へ浮かせる**（Bellingcat：float:left・margin-left:-348px・最大 428px・内 43px 38px・#fff1ce、上 51px 下 66px。SP は端まで広げて本文の中へ）。書き手の列や目次と同じ列に置くなら、重ならない位置か z-index を決める。
+39. **図は2つの幅に決める：資料の写しは細く中央に、地図・写真は列いっぱい**（Bellingcat：426px 中央・斜体の出典／725px・左寄せ 14px で「Left: … Right: …」）。
+40. **書き手を横の列に置くなら、SP では題の下に名前を1行残す**（Bellingcat は SP で書き手が本文の後ろへ落ち、記事の頭に名前が無い。直す側の型）。
 
 ## 反面教師
 - 編集用 JS（block-editor・editor・components で 2.8MB）を訪問者に配り、1ページ 10〜13MB になる（ProPublica）。
@@ -263,3 +282,5 @@ ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利�
 - フォーカスの輪が白地で 1.66:1（The Pudding：2px #3ae660）。絞り込みのボタンに aria-pressed が無い。
 - 字の画像 1枚 126〜262KB（300×450 を約 100px で表示）を 43種、画像に width/height が無い（The Pudding の long：866枚中 866）。
 - canonical の末尾のスラッシュが2つ、og:site_name が記事の題（The Pudding の article）。
+- 本文の資料の写しを動く GIF のまま置き、記事1本が 51.69MB になる（Bellingcat：GIF 16枚で 45,573KB、reduced-motion でも止まらない）。動画か要の1コマの静止画に。
+- トップの区画の見出しが全部 h1（Bellingcat：15個）。
