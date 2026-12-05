@@ -148,8 +148,21 @@ PC 1440×900 / SP 390×844。見たページ：トップ、食材「里芋」の
 - **色と字と動き**：#e7336e 448回・#333 329・#ccc 199・#8bb836 166・#ff3333 95・#fcc 67。#e7336e は白地 4.12:1 で 14px の組の名前とポイントの文にも、健康キッチンの #8bb836 は 2.33:1。和文は Meiryo 先頭、数は Montserrat（Google Fonts を @import・35KB）。CSS に @charset が無く「游ゴシック」が "æ¸¸ã‚´ã‚·ãƒƒã‚¯" に化けて効かない。transition は .4s 1か所と .3s の色だけ、keyframes・reduced-motion・(hover:hover)・:focus-visible 0。押せるものは btn-3d（1px＋下 4px・角 9px、ホバーで地 #e7336e）。
 - **重さ**：measure.js PC top 10.76MB／list 15.79MB／article 22.48MB／long 18.68MB（SP 12.20／14.11／15.66／14.18MB）。記事の転送 21,154KB・897件・161ホスト、自社 2,039KB（9.6%）。上位は yads.c.yimg.jp 4,852KB・geoedge 2,709KB（grumi.js を4回）・vidstat.taboola 2,272KB。講師の顔 3109×3109（725KB）を 100px と 160px に。全ページ共通の main.css 550KB と Google CSE 399KB。
 
+### AJINOMOTO PARK（味の素株式会社・https://park.ajinomoto.co.jp/ ・2026-12-05 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ、主菜の一覧（/search/recipe/?type=MAIN・4,499件・20件ずつ）、中華屋さんの肉野菜炒め（/recipe/card/706807/・材料14行・手順4・高さ 3,529px）、読みもの「ぶりの照り焼き」（/contents/magazine/card/513789/・5節＋埋め込みのレシピ・15,311px）。Astro の島と microCMS。選んだ理由：材料／つくり方の札が現在地を追う・白い帯の題・縦書きの分類と日付。事例集への掲載・受賞は確かめられなかった。
+- **地と面**：レシピと一覧は生成り #faf6ea、読みものは桃 #fceae1 の地に、角の丸い白い面（レシピは左のカード 400px＋右の面 835px、読みものは 850px・内 64px 30px）。棚ごとに地の色を替えて部品は同じ。
+- **記事の頭（レシピ）**：写真 400×267 → 上の一言 16px → 題 24px／36px 700（SP 22px）→ リード 294px と縦の罫と時間の列 60px（時計＋Poppins 16px「15」＋「分」）→ 栄養の枠を横送り → 「LINEに保存」「マイレシピに保存 2766」（1px #333・角 8px・影 2px 2px #333・ホバーで地 #eee .2s）→ 「このレシピを印刷する」（/print/ の別ページ 44KB）。公開日・更新日は画面に無い。
+- **材料／つくり方の札**：PC は右の面の上に横の札（75×44・92×44＋赤い縁の「保存♡」）、SP は左 40px の縦書きの列（writing-mode:vertical-lr・13px・sticky top 106px、入口の列が隠れると 50px）。いまの節の札に #ee1c26 の 5px の点（PC は字の左・SP は字の上）。a に aria-current は無い。
+- **材料**：table の tr を flex にし、th（材料名・14px・内 12px 16px 12px 10px）と td（量・右寄せ・max-width 154px）。行 45px。区切りは linear-gradient で #dedac8 を 2px 塗り 3px 空ける（周期 5px・高さ 2px）。組の印「A」は 20×20 の黒い丸に白 12px（print-color-adjust:exact）、手順の文の中でも同じ丸。材料名 14行中13行が /search/recipe/?word=〈材料名〉 へのリンク。
+- **手順**：ul._howto と span の番号（ol 0）。番号 Poppins 20px／130% 700・幅 22px。PC は番号＋文 288px（16px／24px）と写真 320×213 を横に、SP は文 14px／21px の下に写真を左 34px 入れて。文の中の切り方「短冊切り」は解説ページへのリンク。前の手順は「（１）の」の文字だけ。写真の sizes は 50vw で 320px の表示に 800w（108KB）。読みものの中に埋め込んだレシピの手順だけは ol。
+- **読みもの**：連載名の札（白地・下だけ 1px #333）→ 題 28px／42px 700 を行ごとの白い帯（span・内 0 8px 2px）→ ハッシュタグ3 → 写真 700×467 の右上に白い札「FOOD｜2026.11.27」→ 「← #25｜#26」。本文 660px・16px／32px（約41字）、h2 は文字 20px／30px 700 と左の 4×20 #ff9872 の棒。写真とキャプション（14px／21px #736868）だけ 790px。話し手は顔 50px を浮かせ、名前 700 のあとに言葉を続ける。INDEX は頭に1回（上下 1px #333・5節・矢印の黒い丸 16px）で固定もいまの節も無い。右の列 400px は 2,200px で終わる。
+- **一覧とカード**：一覧は h1 に「人気レシピ／4,499件／主菜」14px 700、レシピ／コンテンツは button と aria-selected、カード 5列 240×240（SP 2列 158px）、右上に時間の札（#ffffffb3・blur 1px・角 0 0 0 12px・Poppins 14px）、題 12px／18px 700。ページ送りは「1 2 3 4 … 225・次へ」が全部 button で href 無し（?page=2 はサーバーが返す）。トップのカードは写真（角 12px・360:240）の下端に白い帯の題を −13px 重ね、右の 30px の列に縦書きで分類（Poppins 600 12px #736868・下に #ffda61 の 8px の帯）と日付。かざすと写真 scale(1.1) .2s・順位の数字 rotate(−25deg)。
+- **データ**：Recipe の JSON-LD は recipeInstructions が文字列の配列で頭に「（１）」、recipeIngredient に組の印「A」がそのまま（"A「Cook Do®」オイスターソース 大さじ1"）、datePublished＝dateModified＝2020-06-22T08:42:55.000Z、author は Organization。og:image は全ページ /ogp.png。読みものは BlogPosting の headline に「 | コンテンツ | 【味の素パーク】」、BreadcrumbList の name に生の改行。
+- **色と字と動き**：変数で持つ。--black #333（参照 235）・--gray-subtext #736868（118・白 5.37:1・#fceae1 4.60:1）・--gray-line #dedac8（98）・--ajinomotored #ee1c26（35・白 4.35:1 で「ログイン」などの字にも）。書体は「Local Noto Sans」（local("Noto Sans JP") を先に、無ければ Google Fonts の Noto Sans JP 100..900）と Poppins。:hover 229 に hover:hover 0、reduced-motion は Astro の画面遷移だけ、:focus-visible 97。
+- **重さ**：measure.js PC top 3.13MB／list 4.18MB／article 2.44MB／long 3.68MB（SP 2.33／3.36／2.11／2.76MB）。Noto Sans JP の woff2 が 743〜1,030KB（36〜50ファイル）、その CSS だけで 114KB。一覧は商品活用術の 960×540 PNG 661KB を preload。写真は全部 width/height 無しで LCP の写真も lazy、CLS は article PC 0.216・long PC 0.259。広告枠と同意のバナーは無い。
+
 ## 真似る型
-見本9つ（King Arthur Baking・白ごはん.com・Great British Chefs・Ottolenghi・dancyu・Nadia・キャンプ飯・ミツカン おうちレシピ・みんなのきょうの料理）から。作るときの出発点。
+見本10（King Arthur Baking・白ごはん.com・Great British Chefs・Ottolenghi・dancyu・Nadia・キャンプ飯・ミツカン おうちレシピ・みんなのきょうの料理・AJINOMOTO PARK）から。作るときの出発点。
 - 記事の頭に「時間」を大きく置き、その横に要約を開くボタン（King Arthur Baking：HANDS-ON／BAKE／TOTAL TIME の欄、白ごはん.com：「調理時間：40分」19px 700＋「大まかな流れをチェック」）。要約は工程を2組（下ごしらえ／調理と仕上げ）・8行前後に縮める（白ごはん.com）。
 - 工程を読みながら材料を見られるようにする。PC は材料の列を手順の横に（King Arthur Baking：材料 325px・手順の面 785px。固定はしない）、SP は右下の丸いボタン（60px）から下のシート（max 60vh）で呼び戻す（白ごはん.com）。作るときは PC の材料の列を sticky にする（2サイトとも固定していない）。
 - 工程の中で、その工程で使う量をもう一度書く。文の中に書いて地の色で目立たせる（白ごはん.com：.bg 地 #fffadf）か、手順の下に枠で書き直す（Great British Chefs：550px の枠・11手順のうち8）。合計の量は使う手順ごとに割る（同：14本 → 7本と7本）。
@@ -206,6 +219,12 @@ PC 1440×900 / SP 390×844。見たページ：トップ、食材「里芋」の
 - 写真の下に撮影者の名前を 12px で右寄せ（みんなのきょうの料理：「写真: 内藤 貞保」）。
 - 押せるものは影を使わず「1px の線＋下だけ 4px」（みんなのきょうの料理の btn-3d：角 9px・高さ 45px、ホバーで地をブランドの色に）。押したときは下の線を 2px にして 2px 沈める。
 
+- 目次の代わりに「材料・つくり方」の札を置き、いまの節に印を付ける。PC は面の上の横の札、SP は左 40px の縦書きの列を sticky に（AJINOMOTO PARK：赤 5px の点・top 106px → 50px）。札は a に aria-current="true" を足す（本家は点の見た目だけ）。キャンプ飯の手順ごとの縦の点・白ごはん.com の材料を呼び戻す丸と並べ、レシピの短さで選ぶ（手順4なら節の札、手順14なら手順の点）。
+- 材料の行の区切りは罫線でなく、2px を塗り 3px 空ける点線（AJINOMOTO PARK：#dedac8・高さ 2px・行 45px・量の列 max 154px）。組の印は 20px の黒い丸の字で、手順の文の中でも同じ丸で呼び、印刷でも消えないよう print-color-adjust:exact（同）。
+- 手順の写真の代わりに右の列が空くときは、その手順で使う量をその列に書き直してよい（作例 2026-12-05。白ごはん.com・Great British Chefs の量の書き直しを列にした形）。
+- 棚（レシピ・一覧／読みもの）ごとに地の色だけを替え、部品は同じにする（AJINOMOTO PARK：#faf6ea／#fceae1）。
+- 題を行ごとの白い帯（padding 0 8px 2px・box-decoration-break:clone）にして写真や色の地に重ね、カードでは写真の下端に −13px 食い込ませる。分類は字を濃い灰のまま下に 8px の色の帯（AJINOMOTO PARK のトップ・読みもの）。
+
 ## 反面教師
 - 単位のつまみが div role="button"・tabIndex -1、手順の文の中の量と温度は替わらない、換算が「7 1/16 oz」（Great British Chefs）。
 - 手順18・SP 15,224px で目次もいまの手順の印も無い。手順を div の番号で書き ol 0（Great British Chefs）。
@@ -255,3 +274,8 @@ PC 1440×900 / SP 390×844。見たページ：トップ、食材「里芋」の
 - PC は viewport width=1200、SP は同じ URL で UA ごとに別 HTML・user-scalable=0（みんなのきょうの料理。白ごはん.com は別 URL）。
 - CSS に @charset が無く、font-family の「游ゴシック」が化けて効かない（みんなのきょうの料理 main.css 562,924B）。
 - 講師の顔 3109×3109・725KB を 100px と 160px に。記事 161ホスト・自社 9.6%、PC の CLS 0.187（みんなのきょうの料理）。
+- 一覧のページ送りが全部 button で href も rel="next" も無い。?page=2 はサーバーが返すのに画面からつながらない（AJINOMOTO PARK）。
+- レシピの手順が ul と span の数字、JSON-LD の手順の頭に「（１）」、材料に組の印「A」が文字のまま。同じサイトの読みものに埋め込んだレシピだけ ol（AJINOMOTO PARK）。
+- レシピの画面に公開日・更新日が無く、JSON-LD は datePublished と dateModified が同じ 2020-06-22（AJINOMOTO PARK）。
+- LCP の写真に loading="lazy"、全部の写真に width/height 無しで CLS 0.17〜0.26。SP の手順とリードが 14px／21px（AJINOMOTO PARK）。
+- 15,311px の読みものの目次が頭に1回だけで固定もいまの節も無く、右の列は 2,200px で終わって残りが空く（AJINOMOTO PARK）。
