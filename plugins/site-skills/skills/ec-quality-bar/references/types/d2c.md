@@ -134,8 +134,22 @@
 - **見た目と動き**：#1d322d（169回）・#cbcac0（130）・#fdfcee（123）・#f4f2e3（47）の4色で、差し色は桃 #f1aa7f（札・告知の帯）。書体は Teodor（thin・light）と Rom の woff2 3本で 126KB。本文 14px。transition は all .3s ease が45回、cubic-bezier(.215,.61,.355,1) が51回。prefers-reduced-motion は0。
 - **重さ**：PC top 16.25MB / list 15.32MB / item 16.38MB / cart 10.11MB（空）/ guide 11.04MB（SP 15.00 / 14.90 / 15.73 / 9.43 / 10.36MB）。詳細の JS 8.4MB（274本）、決済の先読み 1,668KB を全ページ、Rebuy 2.85MB、jQuery が2つ（code.jquery 3.6.0 と Rebuy の vendor-jquery）、引き出しの Font Awesome light 185KB。
 
+### Mill（https://www.mill.com/ ・2026-12-05 計測・生ごみを一晩で粉にする家電・US・SvelteKit＋Storyblok の自前のストア、決済と品番は Shopify）
+- **位置づけ**：本体2機種（Mill Essential $999・白のみ／Mill Plus $1,149〜$1,299・白・黒・ステンレス）と、交換フィルター・延長保証。製品ページ /food-recycler と買う画面 /configure/food-recycler を分け、ナビの Shop もトップの Shop Mill も買う画面へ。カテゴリの一覧は無い（/shop・/products は 404）。
+- **比べる画面**（/compare）：2列、写真の枠 320×320。品の高さは Plus 266px・Essential 221px（1.20、実寸 27"：23"＝1.17）、底は y=629／621。名前の下に値段 28px・「or $104/mo. for 12 mo.」16px・Buy now 97×52（#240d02）→ ?product=mill-plus&bin_color=white&warranty=none。色の丸は見るだけ（銀の下に +$150 10px）。下にふた・ロック・フィルター（$114 per replacement／$59 per refill）・容量・高さを左右同じ行に。
+- **詳細の最初の画面**：右の列 416px に評価（4.8 / 5・3,519 reviews）・h1 40px・説明 18px #867f77（3.91:1）・効能6つ・Pick your Mill のカード2枚（416×128／148、枠 2px #edeae0 → #0e0501、角 16px、.15s）。値段はカードの右とボタンの中だけ。機種を選ぶまで Color・Protect・Add to Cart は親の opacity .15×.4（.06）で disabled、ボタンは「Add to Cart」のまま。押すと 120〜157ms で URL に機種と色。
+- **色**：radiogroup の中に段2つ「Classic（White・Black $1,149）｜Premium（Stainless Steel +$150）」、段の名前 10px、見本 44×44（中の丸 40）、all .15s cubic-bezier(.74,0,.32,1)。押すと bin_color と履歴が1つ増え（pushState）、150ms で写真がその色の7枚に。Mill Plus のカードを押した最初の色はステンレス（$1,299）。在庫の言葉は全色「Ships in 1 - 3 business days」、在庫の値は HTML に無い。
+- **定期便の組**：カードの中に「Best value」の札と Mill + Filter Subscribe & Save（from $1,099 <s>$1,149</s>・Save 10% on every filter: $102.60・new one sends every 12 months・Pay when we send it, cancel anytime）と Mill Only。出たときは上が最初から選ばれる。新しい窓で17回開いて出たのは10回（PC・SP どちらでも出ない回がある）。出ない回はボタンが $50 高い。Mill Only で URL に &filter_sub=none。カートでは本体の行が「<s>$999</s> $949」と、別の行「Start Subscription Carbon Filter Essential $0」、Savings -$50。
+- **保証**：2 Years「Included with purchase」（最初から選ばれる）と 4 Years「2 additional years powered by Extend」$199 のカード（416×99・角 20px）。4年を選ぶと URL は warranty=2-year、ボタン「Add to Cart – $1,348」。カートでは保証の行の名前も「Mill Plus」、頭の帯は「2 year warranty」のまま。
+- **浮くボタン**：機種を選んだ後、主のボタンが画面の下にあるあいだだけ PC 220〜231×56（x≈1087, y=828）・SP 220×56（y=772）で浮く。主が画面に入るか通り過ぎると opacity 0。
+- **入れた後**：ボタンの字がスピナー（155〜222ms）、引き出しは無く /cart へ 2.19〜2.77秒、品の行は 2.54〜3.07秒（5回）。カートは頭に「90-day returns・2 year warranty・Free shipping」、行は写真・名前・色と Change・数（「1」の字だけで変えられない）・値段、右の Order Summary に Tax: Added at checkout／Shipping: Free／Total と Checkout（#240d02、空のとき #d8d8d8 に #fdfdfc 1.40:1）、下に Shop Pay の月額。
+- **買う前の不安**：送料は無料と詳細・カートで行で言う。返品は「90-day returns」と FAQ「we'll pick it up for free within 90 days」だが、条件のページは会員（service plan）向けの /legal/90-day-money-back-guarantee（2024-06-25）だけで、/faq は別ドメインのヘルプへ。月々の額は組み立て・トップ「$83/mo（0% APR）」「$96/mo」、比べる画面「$95」「$104」（×12 で +$141・+$99）。
+- **データ**：Product の JSON-LD は組み立ての画面だけ（AggregateRating 4.8／3,519、AggregateOffer 999〜1299・offerCount 4・priceCurrency "usd" の小文字、availability なし）。トップと比べる画面に見える h1 なし。値段・品番・写真・出荷の目安は HTML のデータ（unitAmountMinor・sku・galleryAssets・shippingWindow）に最初から入っている。
+- **見た目と動き**：地 #fffef9・字 #240d02／#0e0501・補足 #7c6e67・枠 #edeae0・ボタン #0a5c3a（白 8.06:1）と #0b8150、札 #d6f4dd。CSS の変数は ds- の8系統 95色。書体は Rhymes Text（トップの題 80px）・MNKYJane（買う所）・Jane（ナビ）。字間はほぼ全部が負。reduced-motion は3か所だけ。トップは約10〜11秒で「Tell us what brought you to Mill, and get $50 off.」の窓。
+- **重さ**：PC top 12.77MB / list 4.84MB / item 10.09MB / cart 4.11MB / guide 4.01MB（SP 12.16 / 4.80 / 8.41 / 4.19 / 4.12MB、解析・広告のタグ約 2.5MB は含まない）。トップの動画 5.2MB・詳細の mp4 3.4MB、JS 毎ページ 3.4〜4.7MB（Friendbuy 3本 約1.1MB・Osano・Refiner を空のカートと法務のページでも）。比べる画面の 37×36 の銀の見本 SVG が 608KB。
+
 ## 真似る型
-見本9つ（Our Place・BASE FOOD・Graza・Fellow・BALMUDA・teenage engineering・Craighill・バーミキュラ・Material）から。
+見本10（Our Place・BASE FOOD・Graza・Fellow・BALMUDA・teenage engineering・Craighill・バーミキュラ・Material・Mill）から。
 1. **買い方の選択肢は、幅いっぱいのラジオカードか行にし、選んだ1つに条件や次の選択を出す。**Our Place は単品／セット3枚（464px、未選択 113〜129px、選んだ1枚 195〜203px に色）、BASE FOOD は継続／一回の2枚（432px、305px／76px）、Graza は1回／定期便の2行（約56px・点線の区切り、行の右に値段）で、定期便を選ぶと頻度の選択が出る。未選択の枠は 3:1 以上にする（Our Place #D2D5D8 1.47・BASE FOOD #c8c8c8 1.67 は足りない。Graza は #3C422E の 1px で足りる）。
 2. **選ぶ段を「形 → 数 → 買い方」と同じ形のカードで重ね、最初の画面（PC 900px）に全部入れる。**Graza：形 215×95 の2枚・数 4枚・買い方 2行・ボタン y=838。数のカードは「1・2・3・6組」、上の札に得を書く。札は実際に安くなる率か円にする（Graza は2つの率を足した数で 1〜1.5 ポイント大きい）。
 3. **金額は、比べる元を打ち消し線か「Value」で横に置き、選ぶたびに通信なしで言い直す。ボタンの文字にも合計を入れる。**Our Place「$239.95（$284 Value）」、BASE FOOD「¥3,060（打ち消し）¥2,448、2回目以降 ¥2,748」、Graza「Subscribe – $87.96 $77.40」（0.05秒）。比べる元は、実際に別々に買う合計にする（Graza の $43.98 は単品2本の合計 $42.98 より $1 高い＝反面教師）。
@@ -171,6 +185,12 @@
 30. **固定の帯に、名前・品ごとに選んだ色・「選び直す」・値段入りのボタンを1本で出す。**Material：PC 809×96、SP 390×151、translateY .4s。品切れの組の言葉は購入の列と同じにし（Material は Notify me と Out of Stock で割れる）、足では引っ込める。
 31. **値段はボタンの中（「● 元の値段 今の値段」）と、名前の下の行の両方に書く。**Material はボタンの中だけで、SP の最初の画面に値段が無い（ボタン y=832／844）。
 32. **一覧のカードの「すぐ入れる」は、押してもカートに入れず、カードの中で見本と値段入りのボタンを開く。組の多いセットは見本を並べず「12通り」と書いて詳細へ。**Material：Quick Add → 21px の見本と 409×60 のボタン、または「Available in 12 Colorways - View Full Details」。開いたら閉じられるようにする（Material は閉じられない）。
+
+33. **いちばん上の選択（機種・大きさ）を選ぶまで、下の段（色・保証・ボタン）を薄くして押せなくする。薄さは字が読める .4 までにし、ボタンに何を選ぶかを書く。**Mill：.15×.4（.06）で眠らせ、カードを押すと 120〜157ms で開く。本家は読めず、ボタンも「Add to Cart」のまま（rules の13）。
+34. **色の値段の段を見本の上に「Classic｜Premium」と書き、差額を見本の下と読み上げに出す。比べる画面の丸にも同じ差額を。**Mill：見本 44px、「Stainless Steel, +$150 upcharge」。最初の色は定番の安い方に（Mill はステンレス＝高い方で開く）。
+35. **品が2〜3つの比べる画面では、写真の品を実寸の比で並べ、底をそろえ、下に同じ行を左右同じ位置に。**Mill /compare：266:221（実寸 27:23）、底 y=629／621、5行。Buy now は機種と色を URL で組み立ての画面へ渡す。
+36. **消耗品の定期便は、本体の買い方の中の1行にし、本体の値引き・消耗品の割引・頻度・払う時・止め方を同じ行に書く。最初は選ばない。**Mill：「Mill + Filter Subscribe & Save from $1,099 <s>$1,149</s>／Save 10% on every filter／new one sends every 12 months／Pay when we send it, cancel anytime」。本家は最初から選ばれ、開くたびに出たり出なかったりする（反面教師）。
+37. **保証は「含まれる年数」を選んだカードと、延長の値段を書いたカードの2枚にする。選んだ組（機種・色・保証・定期便）は全部 URL に。**Mill：2 Years Included／4 Years $199、?product=…&bin_color=…&warranty=…&filter_sub=none。値の名前は中身どおりに（warranty=2-year が4年を指すのは直す）。
 
 ## 反面教師
 - 売り切れの色を画面から消し、入荷通知も無い。8色中3色が見えない（Our Place）。丸を残して斜線、選んだら入荷通知に（Allbirds の型）。
@@ -227,3 +247,7 @@
 - 付け足しの値段の箱がそのままカートに入れるボタンで、画面に「Add」の語が無い（読み上げだけ）（Material）。
 - 「Filter」が3つのリンクで絞れず、一覧に件数が無い。Quick Add を開いたら閉じられない（Material）。
 - 送料無料の条件が「$100 or more」「over $100」「$100+」「on Material collection items」と4通り、$100 未満の送料の金額はどこにも無い（Material）。
+- 定期便の組が開くたびに出たり出なかったりし（17回中10回）、出ない回はボタンが $50 高い。出た回は最初から選ばれている（Mill）。
+- 同じ $999 の月々が、組み立てとトップは $83（0% APR）、比べる画面は $95（Mill）。
+- 4年の保証を入れても、カートの帯は「2 year warranty」、保証の行の名前は本体と同じ「Mill Plus」、URL は warranty=2-year（Mill）。
+- 「90-day returns」の条件のページが無く、sitemap の90日返金の条件は会員向けの古い文。カートの数量は「1」の字だけで変えられない（Mill）。
