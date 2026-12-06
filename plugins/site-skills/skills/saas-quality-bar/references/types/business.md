@@ -128,8 +128,20 @@
 - **見た目の値**：字 #0c021c（1,301回）・#5318eb（439）・#280f62（122）・#c6a5ff（88）・#ebe3fe（77）・#c4ee87（27）。Mark Pro（題）・Eina 03（本文、描画の 79%）・Space Mono（札 14〜16px・字間 .5px・大文字）。字間は -0.04em と -0.02em の2つ、行間 120%・160%・90%。角 12・20・24・32・100px。動き：color 180ms ease、opacity 100ms ease-out、filter＋opacity .2s（語ごとのぼけ）、数字の桁のロール、押し込み 500ms cubic-bezier(.34,1.56,.64,1)。
 - **データと重さ**：PC で top 8.99MB / features 7.10MB / pricing 6.34MB / customers 6.44MB / help 2.61MB。どのページも JS が6割、足元の光（colorflow の iframe 1440×1294）に 2.45MB・three.js 456KB を3回。Intercom を全ページ（SP 1,056KB）。JSON-LD は WebPage・WebSite・Thing・Organization だけ（料金の FAQ 5問に FAQPage なし）。料金ページに h1 なし。計測 28〜29ホスト。
 
+### Cal.com（日程調整：予約リンク・振り分け・チームの当番、海外）https://cal.com/ — 2026-12-06
+- **最初の画面**：h1「Where people find the time to meet」Cal Sans 700・80px／86.4px・字間 -0.01em・#242424（SP 42px・3行）。語の間に人の写真（約4.5秒ごと）・予約のチップ「Intro call 30m」（時刻 → 橙 #cc4510 の「✓ Booked」、約1.5秒ごと、hp-swap 200ms）・見る人の時間帯の時計を挟む。h1 は aria-label に平文、部品は全部 aria-hidden。一文 20px／500・#6a6e78（5.10:1）。行動は「Sign up with Google」312×64px・角 14px（塗り）と Microsoft（白）、その下の1行に「Sign up with email.」「No credit card required.」「For Agents: Read cal.com/auth.md」（コピーのボタン）。
+- **製品画面**：画像は0。Mac のメニューの帯・Safari の窓・受信箱・insights の画面・ChatGPT の窓まで DOM。窓の中の人と会社（Northwind の Clara・担当の Lena Brandt・Felix）はトップ・機能・料金の模型で使い回す。最初の章は左の手順3つ（メールで1週間 → 1つのリンク → 相手が選ぶ）を押すと右の受信箱が替わる。
+- **機能の並べ方**：/routing は「One lead, start to finish.」で1人のリードが予約を終えるまでの6手順（フォーム → route → 当番 → 予約ページ → Salesforce → Cal.ai で試す）。左の文は約700px おき、右は sticky 853×680px・top:88px の図。読んでいない手順は opacity .35（2.12:1）。FAQ 7問の最後の行「Ask anything else」は Cal.ai へ。
+- **料金表**：カード4枚とも 311.75×598px・角 14px・線 #dee1e6、おすすめは Organizations の地 #242424 だけ（札なし）。年払いで開き（Teams $12・Organizations $28、月払い $16・$37）、切り替えの role=switch 30×18px が2枚のカードに1つずつあり連動、ラベルは月払いでも「YEARLY」、名前なし。「Save 25%」は Organizations では 24.3%。USD・税の語なし。料金ページに FAQ 0。
+- **比較表**：div の格子で8区分75行（Features 10・Advanced 22・Teams 8 は開き、Set meeting limits 8・Customization 5・Data management & security 9・Integrations 8・Support & service 5 は閉じて始まる＝見えるのは40行）。頭は sticky top:0 で全列にボタン、ただし値段はカードの切り替えに追随しない。「無い」は空欄。行の名前はホバーで説明（span tabindex=0）。SP は sticky の4つのタブで1列、初めは Organizations。
+- **試すまで**：Google／Microsoft（app.cal.com/auth/sso/…）へ1手、メールは /signup。Teams・Organizations の「Try for free」は 14日の試用で、登録の後にチームを作る画面へ redirect。
+- **事例と信頼**：/customers は47件を紙のカード（地 #fbfaf7・角 3px・内側 12/12/24px・影 0 0 0 .5px／0 1px 2px／0 3px 8px -3px）で3列、上端を 384・433・388px とずらす。題に算用数字が入るのは18件。絞り込み・検索なし。詳細（Deel）は dl（業種・規模・創業・Web）＋h2 8＋引用3。締めに評価3つ（4.5 Trustpilot・4.8 Product Hunt・4.5 G2、時点なし）。
+- **ドキュメント**：/docs → /docs/api-reference/v2/introduction（Mintlify、Inter・Paper Mono、Ask Assistant Ctrl+I・Copy page）。使う人のヘルプは /help/welcome。robots.txt に Content-Signal（ai-train=no, search=yes, ai-input=yes）と Agentmap。
+- **見た目の値**：字・ボタン・黒いカードは #242424 だけ、灰 #6a6e78、線 #e5e7eb・#dee1e6、面 #f3f4f6、影は紺 #0f234b の 5〜7%。書体は Cal Sans の可変 1つ（144KB）で見出しも本文も。段は 80／72／56／40／20／19／16／15／14／11px。角 14（カード・大ボタン）・12（ボタン）・3（紙）。動き：Tailwind 150ms (.4,0,.2,1) が大半、--ease-hp (.19,1,.22,1)、帯 30s・ホバーで止まる、reduce の規則 23 でトップの 15 → 0。
+- **データと重さ**：PC で top 5.23MB / features 5.35MB / pricing 4.70MB / customers 7.90MB / docs 2.24MB（解析を除く）。全部の通信では top 約8.3MB・19ホストで、GTM 1,596KB と Facebook 1,043KB が 32%。どのページも JS 約2.7MB・CSS 661KB の1枚、ヘッダーの /enterprise を 266KB 先読み、事例一覧は47件の RSC 先読みで 2,375KB。JSON-LD は全ページ同じ6種で Offer は 0／12／28 USD（期間なし）、FAQ があっても FAQPage なし。チャットのウィジェットは無く、右下は自前の Ask Cal.ai。
+
 ## 真似る型
-見本10（Backlog・コドモン・Linear・Attio・Plain・Ramp・Clay・Dovetail・Notion・Pitch）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
+見本11（Backlog・コドモン・Linear・Attio・Plain・Ramp・Clay・Dovetail・Notion・Pitch・Cal.com）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
 1. **行動の数は、試す入口の有無で決める**：試せる製品は「試す」を主に（Backlog は試す＋資料、Linear は Get started と Contact sales）、試せない製品は資料請求＋問い合わせ（コドモン）。主は塗り、副は白地か枠か半透明。Linear のように最初の画面から行動を消さない（ヘッダーの 73×32 だけでは小さい）。
 2. **実績の数字には時点と数え方**：Backlog「2026年6月末」、コドモン「2026年10月1日時点」＋※の数え方と調査元。Linear は「40,000」を3通りに言い、時点なし（真似ない）。
 3. **料金は規模で決める**：Backlog は「31人以上か」を診断の1問に、コドモンは定員3段、Linear と Attio は per user/month の4列（Attio は 4列とも同じ 271×398 のカード）。人数で決まるなら、入力させる前に段を見せ、大きく出す価格は1つ（コドモン 88px、ほか 30px）。
@@ -180,6 +192,11 @@
 42. **プランの段を、サイト全体の色の段にする**：Pitch は #ebe3fe → #c6a5ff → #5318eb → #280f62 を Free→Business の帯・比較表の列の頭・SP のピルに当て、同じ4色を告知の帯・ヘッダー・ボタンにも使う。おすすめの札もボタンの塗りも無く、上の段ほど濃い色で重みを見せる。
 43. **比較表の全部の行に説明のボタン、区分は人数の区分だけ開いて始める**：Pitch は50行に「i」（aria-label="Info about …"）、Teams（席の上限・ゲスト）8行だけ開く。決め手の区分を開き、残りは閉じて長さを抑える。
 
+44. **題の語のあいだに、製品の部品を挟む**：Cal.com は h1 80px の中に写真の枠・予約のチップ（時刻 → Booked）・見る人の時間帯の時計。h1 は aria-label に平文、部品は aria-hidden、reduce ではチップも時計も止める。部品は製品の最小の単位（予約1件）にする。
+45. **機能ページは名前のある1人を最後まで通し、架空の会社と人をサイト全体で使い回す**：Cal.com /routing は Northwind の Clara が Lena の月曜 10:30 に入るまでの6手順、sticky の図 853×680px。読んでいない手順は薄くするが、opacity .35（2.12:1）では読めないので 0.55 前後に。
+46. **比較表は、よく比べる区分だけ開いて始め、SP は黒いカードの列から**：Cal.com は8区分75行のうち3区分40行だけ開き、SP は4つのタブで初めは Organizations。真似るときは、頭の値段もカードと同じ切り替えから描き、「無い」は「—」を置く（Cal.com は頭が追随せず、無いは空欄）。
+47. **事例の一覧は紙のカードで縦にずらす**：Cal.com は #fbfaf7・角 3px・内側 12/12/24px・3段の薄い影、3列の上端を約 0・49・4px ずらす。47件あるなら絞り込みを足す（Cal.com は無い）。
+
 ## 反面教師
 - 商談予約ウィジェットを全ページで読み込み、どのページでも一番重いファイルにする。診断の途中で日時の枠を開いて結果と重ねる（Backlog）。
 - カルーセルの複製で同じ事例見出しの h2 を3回ずつ出す（Backlog トップ）。
@@ -205,3 +222,4 @@
 - 下へ 63〜65% で告知のダイアログを開き、事例の絞り込みのボタンを覆う。チャット（Intercom Fin）は読み込みから 4〜6秒で3択を開く。事例一覧の h1 を読み込みごとに違う顧客の引用にし、字を打つ演出で最初は空、同じ文を h1 に2回（Dovetail）。
 - 「Save up to 20% with yearly」の20%は値段を出さない Enterprise の率で、見えるプランは 16.7%。トップ・料金と、機能・事例・ヘルプで見た目の組み（書体・ボタンの色と角）が違う。SP で比較表が丸ごと無い。機能のブロックに Tab が届かず、事例の絞り込みは Apply まで効かない。/product/ai は「per member」、/pricing は「per seat」（Notion）。
 - 年払いの札「17% saving」1つで、Plus の本当の得は 13.3%。席数を範囲外にしても Team の値段を 25席のまま見せ、帯の色だけで知らせる。PC は「month」、SP は「/ seat / month」で、スライダーは SP に無い。比較表の行の値がカードと1行ずれる。料金ページに h1 が無い（Pitch）。
+- 年払いの切り替えをカードごとに置いて連動させ、ラベルは月払いでも「YEARLY」・名前なし、「Save 25%」は Organizations で 24.3%、比較表の頭は月払いにしても年払いの値段、比較表の「無い」は空欄、料金ページに FAQ 0、事例47件に絞り込みなし、GTM と Facebook で全部の通信の 32%（Cal.com）。

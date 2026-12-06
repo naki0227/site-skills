@@ -20,7 +20,7 @@ description: SaaS・ソフトウェア・アプリの製品サイトを作る・
 | 下位タイプ | 向く題材 | 見本（解剖したサイト） | ファイル |
 |---|---|---|---|
 | 開発者向け | API、開発ツール、インフラ、ヘッドレスCMS、ノーコードのWeb制作、データベースの基盤、配信と AI の基盤、サーバー監視、使った秒で払うデプロイ基盤、料率で払う決済 API、製品ごとの無料枠と段の単価で払う分析の基盤、SaaS に SSO・SCIM を足す認証の API（製品ごとのスライダーで段ごとに足す） | Resend、microCMS、Studio、Supabase、Vercel、Mackerel、Railway、PAY.JP、PostHog、WorkOS | `types/devtools.md` |
-| 業務SaaS | 営業・人事・会計・社内ツール・保育や学童などの現場・製品開発の課題管理・CRM・問い合わせ（サポート）の受付・法人カードと経費の精算・営業のデータ集めと自動化（使用量の2つの量で払う）・顧客の声を集めて AI に渡す（基盤＋件数のクレジット）・チームとエージェントの共有ワークスペース（基本と AI の2つの箱）・チームで作るプレゼン（席数で払う） | Backlog、コドモン、Linear、Attio、Plain、Ramp、Clay、Dovetail、Notion、Pitch | `types/business.md` |
+| 業務SaaS | 営業・人事・会計・社内ツール・保育や学童などの現場・製品開発の課題管理・CRM・問い合わせ（サポート）の受付・法人カードと経費の精算・営業のデータ集めと自動化（使用量の2つの量で払う）・顧客の声を集めて AI に渡す（基盤＋件数のクレジット）・チームとエージェントの共有ワークスペース（基本と AI の2つの箱）・チームで作るプレゼン（席数で払う）・日程調整の予約リンクと振り分け（席数で払う・年払いで開く） | Backlog、コドモン、Linear、Attio、Plain、Ramp、Clay、Dovetail、Notion、Pitch、Cal.com | `types/business.md` |
 | AIプロダクト | 生成AI・AIを中心にした製品、会議や記録の AI（議事録）、コーディングのエージェント、動画・画像の生成（クレジット課金）、法人の議事録（録った時間で払う）、AI電話の受付（電話をかけて試す）、AI作曲（選ぶだけで生成して試す）、文章や資料から動画を作る AI（見本の帯とクレジットを本数で） | Nani翻訳、Granola、Cursor、Rimo、Notta、Runway、LINE WORKS AiNote、アイブリー、SOUNDRAW、NoLang | `types/ai.md` |
 | 個人向けアプリ | スマホ・PC のアプリ、個人で使う道具、共有カレンダー、家計簿・資産管理、プリペイドカードと家計簿（ふたり・子どもと使う）、家族で写真を共有するアルバム（ストアと Web で値段が違う）、Mac のランチャー（無料＋AI の段）、お絵描き・マンガのアプリ（端末×グレード×買い方）、語学の学習アプリ（コース×プラン×パック、無料の終わりを日付で） | Todoist、TimeTree、マネーフォワード ME、Moneytree、くふう Zaim、ワンバンク、みてね、Raycast、CLIP STUDIO PAINT、スタディサプリENGLISH | `types/app.md` |
 

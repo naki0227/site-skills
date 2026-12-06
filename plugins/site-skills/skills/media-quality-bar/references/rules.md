@@ -84,3 +84,6 @@
 
 
 62. レシピの節（材料・つくり方）へ飛ぶ入口は、送っても画面に残し、いまの節か手順を示す。手順の多いレシピでは手順の点、短いレシピでは節の札にする（キャンプ飯：手順の数だけ縦の点・いまの点を scale(1)、AJINOMOTO PARK：材料／つくり方の札に赤 5px の点・SP は左 40px の縦書きの列を sticky。どちらも SP で消さない作りが必要で、キャンプ飯は SP で display:none。2026-12-05）。
+
+63. 本文から抜き出した引用は、本文と別の書体（題と同じ表示用の書体か、太いサンセリフ）で中央に組む。本文と同じ書体の斜体にしない。解剖した2サイトとも書体を替えていた（Emergence Magazine：本文 Bradford に対して GT America 900 32px／40px・中央・幅 1253px、Noema Magazine：本文 IvarText に対して題と同じ EksellDisplay 25px／31.25px・字間 1.25px・中央・649px、2026-11-28・2026-12-06）。
+64. 読む人の画面に、CMS の編集用の JS を配らない。公開のテンプレートで編集の部品を読み込み、記事の重さの大きな部分を占めたサイトが続いた（ProPublica：訪問者に編集用の JS 2.8MB、Noema Magazine：wp-includes/js/dist の 51本〔editor 1,538KB・block-editor 1,378KB・components 817KB ほか〕、2026-10-25・2026-12-06）。
