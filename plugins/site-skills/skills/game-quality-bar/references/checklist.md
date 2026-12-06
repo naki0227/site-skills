@@ -276,3 +276,9 @@
 - [ ] 1人のページの前後のボタンに、行き先の人の名前を入れた（ツイステは「Prev」「Next」だけ）
 - [ ] フォーカスの枠の色を地の色と比べ、3:1 以上ある（ツイステは黒の地に rgb(16,16,16) で 1.1:1）
 - [ ] 固定の告知の帯・バナーが、告知の日付を過ぎたまま残っていない（ツイステは発売から3か月後も「2026.08.26 Release」）
+- [ ] 公開するページの本文に lorem・ipsum・仮の文が残っていない（Summer Game Fest の FAQ：18問のうち17問が Lorem ipsum）
+- [ ] 読み込みの演出の幕は、終わったら display:none にし、残っても pointer-events:none。どのページでも画面の中央を `elementFromPoint` で確かめ、幕に当たらない（Summer Game Fest の /games：z-index 20000 の透明な幕で全クリックが止まる）
+- [ ] 番組・回の時刻を、見る人の町の時刻で出し、本番の地域の時刻も添える（Summer Game Fest：8地域を持ちながら PT・ET だけ）
+- [ ] 番組表の札に日付と時刻を入れ、日付順に並べ、種類があれば絞れる（Summer Game Fest：17枚に日付なし・種類3つで絞り込みなし）
+- [ ] 外の登録の欄（iframe）は1ページに1つにし、ロボット確認は欄に触れてから読む（Summer Game Fest：3つの iframe で Turnstile と reCAPTCHA×6）
+- [ ] 欄の文言に、ほかの催し・ほかのサイトの名前が残っていない（Summer Game Fest の電話欄：「The Game Awards events」）

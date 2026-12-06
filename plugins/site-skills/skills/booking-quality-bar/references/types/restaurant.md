@@ -143,8 +143,24 @@
 - **動き**：GSAP SplitText で語ごとに y→0・0.5s・stagger 0.15、scrub で大きな語を x ±200%、雲と鳥は left・top を動かす。reduce の指定なし。
 - **重さ（PC / SP）**：トップ 35.22 / 35.09MB（ニュースの写真 10.8MB の1枚）、一覧 25.41 / 25.41MB、詳細 31.50 / 31.34MB、予約 16.41 / 15.07MB、FAQ 7.25MB。予約の段の無いトップ・FAQ でも embed.js 2,337KB を読む。
 
+### BAO London（https://baolondon.com/ ＋ 予約 SevenRooms https://www.sevenrooms.com/explore/baokingscross/reservations/create/search ・カラオケ https://www.sevenrooms.com/explore/baoktv/reservations/create/search?venues=baocity,baoborough,baomary,baonoodleshop,baobattersea ・2026-12-06・ロンドンの台湾料理7店〔予約を取らない Soho を含む〕とカラオケ個室6部屋）
+条件：2026/12/10（木）、人数 2・4・6・8・9（Kings Cross）と 2・4・6・12・20（カラオケ）。時間帯 Europe/London、計測は 01:10〜02:30。空きは本家の面が読むのと同じ SevenRooms の公開の GET（`/api-yoa/availability/ng/widget/range`・`/widget/experiences/range`）。時刻の升は押していない。PC 1440 と SP 390。
+- **店の一覧（/bookings/bookings/）**：題 59px（SP 38px）の下に「We take bookings of up to 6 people.」と、歩いて来る客の席を多く残す1文、橙の枠の「Go to group bookings」。7店のカード（写真 317×234・角 12px、3列、SP 1列）の右上に赤 #f20000 の丸い札 61×26（SP 54×23）。予約を取らない Soho だけ札の言葉が「Walk-in only」（同じ赤・同じ形）。店の名前 22px、住所 14px #999（2.7:1）。札を押すと店ページへ行かずに SevenRooms の iframe（PC 1216×729、SP 354×721）を幕 rgba(0,0,0,.2) の上に開き、開くだけで 10.8MB（SP 11.7MB）。
+- **店ページ（/restaurant/bao-kings-cross/）**：頭に7店の建物の絵の札 84×84（角 12px、名前 12px）を白い板に並べ、店から店へ直接移れる。動画の全面（Mux の HLS、PC だけ 2.0MB）に店名 59px。次の面に建物の等角の絵と住所、丸い枠の「Book a table・Delivery・Click & collect」（#7d7d7d、3.9:1）、月〜日の7列の営業時間（「12-10pm All Day」）。個室の面は部屋の等角の絵・「View in VR」・「Capacity and duration：12名・2時間」・「Call for Service」のボタンの説明・黒い「Book the Mezzanine room」320×46。
+- **予約の面（SevenRooms）**：人数・日・時刻の丸い帯 920×67、その下に店の1文「up to 8 guests in the main restaurant and 16 in the Private Dining Room」と「Availability, Allergens and Accessibility」の札。升は黒 221×55・角 12px の4列で、同じ時刻に4つ（Christmas Menu・Counter - Christmas Menu・Counter Seating・Main Dining Room）。2名の 12/10 は 33時刻×4＝132本。API の request（満席）16本（12:45〜13:45・18:30・21:45・22:00）は升ごと消え、12:30 の次が 14:00。6名・8名は Counter の2種が消えて39本、上に「For your party size, we offer group booking spaces, which can be booked below.」。9名は Group Dining の4本だけ。
+- **席の時間**：API の duration は2名で 60分（〜16:45）・75分（17:00〜17:45）・90分（18:00〜）、6名は終日 120分。画面には出ない。pacing_covers_remaining は 6〜20 で、升は同じ黒。
+- **カラオケ（baoktv の GROUP DINING のタブ）**：5店を1つの面で探し、店の名前の下に部屋の札（等角の部屋の絵 320×224・部屋の名前・「Fully Private」・「10 Seated • 10 Standing」・説明3行・「Min Spend: £35」・時刻の升 178×55 を4つ＋「9 More times」）。同じ部屋が人数で2つの札に分かれる（Off Peak 2〜4名・Peak 5〜10名）。人数を替えても13の札は全部残り、札ごとに3通り：時刻の升／「No availability on this date」＋「Next available date Sunday 13 Dec」と次の日の升／「Select a party size of 5 or higher to view availability」（20名では「10 or lower」）。最後の升は「Contact Us」。2名：升のある札1・人数で外れる8・空きなし4。6名：6・5・2。20名：1・12・0。店の並びは升のある店が上に来る（2名は Battersea、20名は City が先頭）。タブを押すと API を42〜62本。
+- **カラオケの値段**：£35 を1人の最低の飲食代として先に払い、2時間の中で飲食に充てる（部屋代なし）。FAQ には「木〜土の4名以下は1組 £150」。子どもの会の札だけ £15。
+- **予約前の不安**：FAQ は店の取り消し「1時間前まで」、遅れは15分。SevenRooms の各升の cancellation_policy は「no less than 3 hour prior」。カラオケは24時間前まで全額返金（3〜5営業日）、24時間を切ると返金なし、人数を減らしても最初の人数の最低額。予約できる人数は一覧「6名まで」、FAQ「Marylebone・Borough 6名、City・Shoreditch 8名」、Kings Cross の予約の面「8名」、部品の設定 max_guests 16。受付は FAQ「3か月先まで」、部品の maxDaysOut 90。
+- **部屋の定員の食い違い**：公式の部屋の札「Max」と FAQ と SevenRooms の札で、New York 10／12／12、Paris Texas 16／14／16、Pixel 14／12／14、Control 10／8／10。Taipei の最少は公式「11」、SevenRooms「15 or higher」。
+- **日の境目**：ロンドン 01:13 に開くと日の欄が「5 Dec」で「We are closed on Sat 5 Dec. Book one of these upcoming dates.」、下に「Today 6 Dec」の行（Dishoom・sketch・The Fat Duck と同じ SevenRooms の振る舞い）。
+- **データ**：JSON-LD 0（公式・SevenRooms とも）。地図は SevenRooms の面で Google Maps の埋め込み。
+- **見た目**：地 #f9f9f5、字 #000（19.9:1）、札の赤 #f20000 に白（4.4:1）、group の橙 #ffa800（1.83:1）、カラオケは黒の地に放射状の赤→黄（#f20000→#ffc700）を字に切り抜いた題 36px。書体は Brown（自前の woff2 6本）1つ、大きさは clamp() で 11〜59px。予約の面は SevenRooms の Polymath。
+- **動き**：トップは main の scroll-snap（y mandatory、面ごとに 100lvh）で5面。hover は opacity 0.15s cubic-bezier(.4,0,.2,1)。FAQ は Radix の開閉（高さの keyframes）。reduce は transition を消す1か所だけ。
+- **重さ（PC / SP）**：トップ 2.94 / 2.43MB（うち JSON 1,531KB＝ほかのページのデータの先読み 10本以上）、一覧 3.07 / 2.75MB、店 6.81 / 3.62MB（動画 2.0MB は PC だけ）、予約の面 11.55 / 11.53MB（JS 9.1MB、Stripe 1,210KB・Maps・FullStory 310KB）、FAQ 2.73 / 2.41MB。
+
 ## 真似る型
-見本：TableCheck・Resy・ポケットコンシェルジュ・Dishoom・Septime・Disfrutar・Padella・sketch・The Fat Duck。
+見本：TableCheck・Resy・ポケットコンシェルジュ・Dishoom・Septime・Disfrutar・Padella・sketch・The Fat Duck・BAO London。
 
 1. **一覧のカードに、その日の空き時刻を4つのボタンで並べ、「+」「…」で残りへ。** 押すと日付・時刻・人数を持って予約へ進む（TableCheck 118×36・SP 71×36／Resy 101×40・SP 3つ）。時刻を指定したら、その前後の4つに入れ替える（Resy：7:00 PM で 6:15〜7:00 PM）。ポケットコンシェルジュはカードに時刻を出さず件数だけ減らす（97→53件）ので、作るときは時刻のボタンの型にする。
 2. **席の種類で在庫が分かれるなら、時刻ボタンの2行目に席の名前を書く。**（Resy：11px「Dining Room／Bar／Patio」。TableCheck は予約フォームでカテゴリーを先に、ポケットコンシェルジュは時刻の下の「座席指定」チップ 96×34 で選ぶ）
@@ -187,6 +203,12 @@
 35. **1名だけの席（カウンター・厨房の前）は、人数を1にしたときだけ出る別の枠にし、含むもの（飲み物・サービス料）を枠の1行目に書く。**（The Fat Duck：3/3 は1名だけ Top Seat £650 の1枠）
 36. **人数で前払いの割合が変わるなら、升の額は献立の値段のままにし、人数の欄のそばと合計の面に「今払う額・当日払う額」を出す。**（The Fat Duck：4名から升が £182.50〔半額〕に替わり、理由は窓の本文の太字1文だけ）
 37. **献立ごとのページに置く予約の部品は、その献立を選んだ状態で開き、献立の札には「次に空いている日」と時刻を出す。**（The Fat Duck：3ページに同じ iframe〔date=2025-09-18 の固定〕。EXPERIENCES のタブだけ「Next available date Thursday 14 Jan」）
+
+38. **予約を取らない店も一覧から外さず、予約の札と同じ場所・同じ形に「Walk-in only」と書く。**（BAO London：7店のカードの右上の札 61×26、Soho だけ言葉が替わる。Padella の店先の待ちと同じ考えで、押した先は店ページか並ぶ案内にする）
+39. **店ページの頭に、ほかの店へ移る札を建物の絵で並べる。**（BAO London：7店の札 84×84・名前 12px を白い板に並べ、一覧へ戻らずに店を替える）
+40. **人数で部屋が使えないときは札を消さず、使える人数の範囲を札の中で言う。**（BAO London のカラオケ：「Select a party size of 5 or higher to view availability」「10 or lower」。空きなしは「No availability on this date」と次の空きの日の升で、言い分けが3通り）
+41. **同じ部屋を人数で値段や時間の違う2つの枠に分けるなら、名前に「Off Peak／Peak」を付けて並べ、人数の範囲を札に書く。**（BAO London：Off Peak 2〜4名・Peak 5〜10名。札の「10 Seated • 4 Standing」のように範囲と定員が混ざると読めない）
+42. **最低の飲食代で部屋を売るなら、1人の額・何時間か・部屋代が無いこと・飲食に充てることを札の1行にまとめる。**（BAO London：「2-hour session with NO ROOM HIRE / Simply £35/person min spend on food & drink」。FAQ だけにある「木〜土の4名以下は £150」は札に入れる）
 
 ## 反面教師
 - 数量を選んでも合計を出さない（TableCheck の予約フォーム）。人数×単価の合計（税サ込）を時刻の下に常に出す。
@@ -239,3 +261,7 @@
 - 人数で前払いの割合が変わるのに、升の額を前払いの額に替えて献立の値段に見せる（The Fat Duck：4名で £182.50）。
 - FAQ の値段の幅・前払いの割合・サービス料・受付の月が、予約のデータと食い違う（The Fat Duck：£285〜£365 と £265〜£650、全額と半額、15% と 12.0、「1・2月」と 3/31 まで）。
 - 予約の iframe を高さ 800px 固定にして中を 1,602px にし、升を枠の中で送らせる（The Fat Duck）。
+- 予約できる人数の上限・部屋の定員・取り消しの締めを、一覧・部屋の札・FAQ・予約の部品に別々に書いて食い違う（BAO London：上限 6／6・8／8／16、New York の部屋 10／12／12、取り消し「1時間前」と「3時間前」）。1か所の値から全部を出す。
+- 予約の札を押すと店ページを飛ばして 10.8MB の予約の部品を開く。札は 61×26（SP 54×23）で 44px に届かない（BAO London）。
+- 満席の時刻（API の request）を升ごと消し、昼の 12:45〜13:45 が抜けた理由を言わない（BAO London の SevenRooms。sketch と同じ）。
+- 席の時間（2名 60・75・90分、6名 120分）をデータに持つのに、升にも確認の文にも出さない（BAO London）。

@@ -6,7 +6,7 @@
 ## 下位の型
 同じ「イベント」でも、見本で別れた。作るものがどちらに近いかを先に決める。
 - **チケット制のフェス・ライブ**（Lollapalooza、Primavera Sound、Tomorrowland Thailand、Flow Festival、Le Guess Who?、Øyafestivalen、Montreux Jazz Festival、Way Out West）：最初の画面は出演者のポスターかチケット、出演者の一覧と時間割が中心、購入ボタンが全ページに。
-- **配信が主の授賞式・ショーケース**（見本は The Game Awards）：会場の券は少なく、主な行動は「カレンダーに入れる・どこで見るか」。中心は本番までの日数・候補と受賞者・過去の回。トップは本番の前・最中・後で形を替える。
+- **配信が主の授賞式・ショーケース**（見本は The Game Awards、Summer Game Fest）：会場の券は少なく、主な行動は「カレンダーに入れる・どこで見るか」。中心は本番までの日数・候補と受賞者・過去の回。トップは本番の前・最中・後で形を替える。
 - **入場無料か少額の、日本の地方の催し**（陶器市・祭り・マルシェ。見本は笠間の陶炎祭）：買うボタンは無い。中心は会場図・出店者一覧・行き方と駐車場・雨の扱い。出店者は数十〜数百件、会場図は印刷物（PDF）が正本になりやすい。
 
 ## 見本の実測
@@ -56,6 +56,20 @@
 - **ニュース**：2件。年の絞り込みは button `role=combobox`・`aria-haspopup=listbox`（ALL／2026／2025）、選んで 53〜87ms、PC は URL が `?year=2025`。カードに日付が無い。
 - **文字**：gellix（自前 woff2 400／600／700、Arial に size-adjust 104.87% の代わり）と、名前が `"ABC Arizona Serif Unlicensed Trial"` の serif（年 100px・日付 56px・About の h1 100px #f2a366）。章の題 75px／82.5 大文字（SP 36〜40）、本文 20px／22px。transition は .2s ease が96回、ボタンのホバーは `inset 0 0 0 2px #fff`。フォーカスは変数1つ（白 2px・offset 3px）。
 - **重さ**（展開後）：top PC 14.26MB／SP 10.12MB（動画を流すと PC 転送 12秒で 17.4MB）、about 7.88／3.19、faq 7.31／4.62、rewind 5.73／2.73、news 5.35／3.64。各ページの背景を PNG のまま（top の poster 8,333KB と登録の帯 3,169KB、faq 5,003KB、about 3,368KB）。Rewind の絵は w=1920 の webp を 196px で。全ページで BugHerd（不具合報告）の embed.js を2回、SP は Firebase の認証 iframe 283KB。JSON-LD 0件、`lang="en"` のみ。`tools/inspect.js` は top で FAIL 0／WARN 13（Cookie の帯を含む）。
+
+### Summer Game Fest 公式（https://www.summergamefest.com/ ・ 2026-12-06 解剖、本番 2026-06-05 の半年後の「配信後」。Webflow・制作 Psychoactive。歩いたページ：/・/events・/events/xbox-games-showcase-2026・/games〔ニュースの代わり。どこからもリンクされない〕・/frequently-asked-questions〔券の代わり〕）
+- **枠**：ナビは Home・Events の2つだけで、ニュースと券のページは無い。ヘッダーは fixed の白いピル 1109×56（角 999px）、右に Set reminder（AddEvent）と Sign up（`href="#"` で登録の幕）。地 #f4f4f4・字 #24182c（16.91:1）・白い札の角 1.75rem。
+- **最初の画面**：中央の縦長の動画 634×793 を、左右の 288×833 のパネル（`rotateY(±20deg)`・perspective ≒1200px）が挟む3D の舞台。字は「RETURNS 2027」「STREAMING LIVE」の SVG 2枚（後ろの alt は空）とボタン Watch the replay 208×59 の1つだけ。来年の日付・会場は0か所。CMS の条件の部品 `w-condition-invisible` が top に37個（告知・配信中・配信後の出し分け）。
+- **動画の制御**（ページ内の手書きの JS）：背景の動画の src を MutationObserver で外し、絵が揃うか 4,000ms で戻す。中央の動画は currentTime 2.4s（poster と同じコマ）に合わせ `requestVideoFrameCallback` の後に opacity .25s。見えている間だけ再生（IntersectionObserver・rootMargin 300px）。それでも戻すときに中央の2本とも `preload="auto"`＋`load()` で、PC で SP 用（0×0）3,310KB を取る。reduce 0件。
+- **番組表**：17枚の札（sitemap の /events/ は19件）266×345、種類の印 Flagship 4・Partner 4・Community Spotlight 8・印なし1。札全体を覆う空の `a`（名前なし）＋Rewatch 44px。なぞると絵 scale 1.1・影 0 16px 48px rgba(7,1,19,.12)・約300ms。札に日付が無く日付順でもない。絞り込みなし。
+- **1番組**：1件1URL、title・h1 とも番組名。Date & Time は HTML に PT・ET・CEST・BST・JST・CST・AEST・BRT を持つのに、町（timezoneId）を替えても PT と ET だけ。Where to watch は YouTube・Twitch の2行で、リンクの字が URL そのもの。前後なし。
+- **見る・行く**：FAQ 18問（Finsweet の accordion、開く部品は div で Tab 不可）のうち17問の答えが同じ 801字の Lorem ipsum。本物は「my timezone」の1問だけ（6都市の時刻とカレンダーのボタン）。会場の券（Ticketmaster）へは /games のフッターの Get tickets だけ。
+- **登録**：Laylo の iframe を本文・フッター・Sign up の幕に。1つごとに Cloudflare Turnstile と reCAPTCHA を取り、top PC で challenges.cloudflare.com 6,133KB・gstatic 5,193KB（recaptcha__en.js 841KB×6）・Apple Music の JS 1,202KB。電話欄の見出しが「Get notified about The Game Awards events」。読み込み時に勝手に出す幕は CSS で止めてある（コメントつき）。
+- **/games**：読み込みの演出 `.transition`（fixed・1440×900・z-index 20000・pointer-events auto）が残り、マウスでは何も押せない（Tab と Enter は動く）。
+- **ナビ・安全**：いまのページは内側の影と字のグラデーション（aria-current なし）。SP の開閉は div#menuHamburger で Tab 不可・Esc で閉じない。動画の幕は Esc で閉じず、embedly の YouTube を読み込み時に置く（4,585KB）。top の h1 は 1×1 の見えない字。OneSignal の新旧2つの SDK でスクリプトのエラー。
+- **文字**：Roobert（自前 400・500・600）。html の字を `calc(.5rem + .30vw)`（1440 で 12.32px）にして全部 rem、PC の本文 12.32px・見出し 92.4px、SP は 15.26px・45.77px。Montserrat 18面を読み込むが使っていない。
+- **部品の値**：ボタンは角 999px・6段の淡い影（0 .5px .5px #25477408 … 0 5px 5px -2.5px #132e7108）・内側の光（inset 0 8px 24px -4px）、青 linear-gradient(#038cfc,#3903fc)、桃 repeating-radial-gradient(circle at 50% 0,#ff6fa5,#fc0367 42%,#e3464e)、transition .3s ease-out。
+- **重さ**（展開後・解析タグ除く）：top PC 37.35MB／SP 40.22MB、/events 28.43／31.42、1番組 22.36／27.32（サイト自身は 2,201KB＝8.8%）、/games 20.07／19.29、FAQ 15.94／17.47。
 
 ### Tomorrowland Thailand 公式（https://thailand.tomorrowland.com/en/welcome/ ・ 2026-11-08 解剖、本番 2026-12-11〜13 の33日前・4券種とも売り切れ。歩いたページ：/en/welcome/・テーマの世界 consciencia.tomorrowland.com・/en/line-up/・stories.tomorrowland.com/news・/en/tickets/festival-passes/）
 - **枠**：Thailand は Next.js、テーマの世界と Stories は Webflow。全体のナビ・フッター・出演者の一覧を components.tomorrowland.com の web component（`tml-footer`・`tml-live-lineup event="TL26TH"`）で4フェス共通に差し込む。PC のナビは 72px の帯1本（点9つ 38×38・ロゴ・8項目 europa 16px・言語・アカウント）、いまのページは 700＋下線 2px。SP は全体の帯 56px＋フェスの帯 72px。
@@ -174,11 +188,16 @@
 
 - （チケット制のフェス）券のページは「券種1つ＝1行」にし、形・種類・年齢・入れる場所・税込（手数料込）の値段・状態を横に並べ、値段は文字で（Way Out West：10行・「3595 SEK incl. all fees」33px、Øyafestivalen の店：段ごとの値段と売り切れの disabled、Primavera Sound：券種1行・FROM＋値段 22px＋「+ fees」）。売り切れの行は消さずに押せない形にする（Way Out West は押せて同じ店へ飛ぶ反面教師）。
 - 会期と会場を、ヘッダーか左右の帯で全ページの同じ場所に置く（Way Out West：PC は左右 66px の縦の帯、SP は上の帯の下の 32px の横の帯、Lollapalooza：ヘッダーのロゴの横に3行）。
+- （配信が主のショーケース）主な行動を「カレンダーに入れる」にし、ナビ・最初の画面・番組表・FAQ の答えの4か所から同じ道具（AddEvent）へ（The Game Awards：ADD EVENT TO CALENDAR 283×62、Summer Game Fest：ナビの Set reminder・番組表の Remind me about all events・FAQ の答えの中）。作るときは配信の番組ごとにも置き、見る人の町の時刻で書く（SGF は8地域を持ちながら PT・ET だけ）。
+- （配信が主のショーケース）最初の画面は絵（動画）とボタン1つにし、告知・本番中・終了後の3状態を同じ部品の出し分けで持つ（The Game Awards：home-hero の class 3つ、Summer Game Fest：CMS の条件の部品37個）。どちらも年と時刻を最初の画面に文字で出していないので、作るときは足す。
+- （配信が主のショーケース）番組（または年の回）を1件1URL にし、題と h1 をその名前に、中に「いつ・どこで見る」の欄を持つ（TGA の Rewind：/rewind/year-2025、SGF：/events/xbox-games-showcase-2026 の Date & Time と Where to watch）。一覧の札には日付を入れる（SGF は札に日付なし）。
 
 ## 真似る候補（見本1つ）
 - トップの最初の画面を「告知・本番中・終了後」の3状態で持ち、同じ部品の class だけを替える（The Game Awards：`home-hero--announcement／--live／--post-show`）。
 - 過去の回は1年1URL で、年の一覧（放送日・視聴数）から入り、ページ内は sticky の章ナビ3つに `aria-current="location"`（The Game Awards の Rewind）。受賞はカードをリンクにし、候補も並べる。
-- 「どこで見る・行けるか」を FAQ の最初の段に置く（The Game Awards の THE EVENT 5問）。ただし値段・配信先は表で。
+- 「どこで見る・行けるか」を FAQ の最初の段に置く（The Game Awards の THE EVENT 5問）。ただし値段・配信先は表で。（Summer Game Fest も FAQ の最初の7問が何・いつ・どこ・だれ・どう観る・無料か・行けるか。ただし答えは Lorem ipsum のまま）
+- 背景の動画を「絵が揃うまで待つ → poster と同じコマから始める → 見えている間だけ回す」の3段で制御する（Summer Game Fest：4,000ms・2.4s・requestVideoFrameCallback・IntersectionObserver 300px）。見えない方は src を入れないところまでやる。
+- 中央の動画を、rotateY(±20deg)・perspective 1200px のパネル2枚で挟み、全面にせず奥行きを出す（Summer Game Fest の top）。
 - 会場・日付を、固定ヘッダーのロゴの横に常時置き、右に購入ボタンを1つ置く（Lollapalooza）。
 - 出演者の名前にホバー・タップすると、一覧の上に写真のカード（名前・プロフィールへ）を重ね、一覧から離れない（Primavera：68ms・約 296×220）。フォーカスでも出し、色ではなく下線で示す。
 - 1組の紹介を決まった問いで書く（Primavera：どこから聴くか／知っておくこと／知らなくていいが面白いこと／なぜ出るのか／これが好きなら）。
@@ -228,6 +247,9 @@
 - 協賛の帯を PC は下に固定して下りで隠し上りで出し（1308×99・700ms ease-in-out）、SP は流れの中に置く（Way Out West）。
 
 ## 反面教師
+- 公開中の FAQ の答えが仮の文のまま（Summer Game Fest：18問のうち17問が同じ 801字の Lorem ipsum）。公開前に lorem・ipsum を検索で弾く。
+- 読み込みの演出の幕が透明なまま画面を覆い、マウスで何も押せない（Summer Game Fest の /games：fixed・z-index 20000・pointer-events auto）。
+- 登録の欄（外の iframe）を全ページに3つ置き、1つごとにロボット確認を取る（Summer Game Fest：top PC で Turnstile 6,133KB＋reCAPTCHA 841KB×6）。
 - 最初の画面の行動を「カレンダーに入れる」だけにし、配信先・券・値段をどこにも表で出さない（The Game Awards：配信先の名前0・値段0、時刻は FAQ の文の中）。
 - 背景を PNG のまま置き、poster の PNG と動画の両方を取る（The Game Awards：top PC 8,333KB＋mp4 6,296KB）。本番に不具合報告の道具（BugHerd）を残す。
 - ラインナップ・時間割を画像1枚で出し、alt を空にする（Lollapalooza）。検索・読み上げ・出演者ごとのURLが無い。

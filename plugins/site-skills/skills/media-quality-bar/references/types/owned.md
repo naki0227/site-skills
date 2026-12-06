@@ -138,8 +138,24 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/・7,563px）、分�
 - **データ**：BlogPosting（headline・image・datePublished「2026-09-08T08:00:00」時差なし・dateModified・publisher は name だけ・articleSection）。author・BreadcrumbList は無い。トップ・一覧は JSON-LD 0、トップの h1 は空。ダーク・文字の大きさは無い。
 - **重さ**（measure.js・PC／SP）：記事 4.02／3.92MB（75件）・対談 5.42／5.45MB・一覧 9.29MB・トップ 18.29MB（PNG 8,598KB）。全部込み・展開後は記事 7.29MB（GTM 2,612KB・Facebook 885KB・X 514KB・Marketo 436KB）。広告枠と同意のバナーは無い。
 
+### Noema Magazine（https://www.noemamag.com/ ・2026-12-06 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ（/・7,025px）、分類「Technology & the Human」（/article-topic/technology-and-the-human/・269本を12本ずつ）、エッセイ（/the-sounds-of-invisible-worlds/・3,128語・14,882px）、特集（/the-mars-delusion/・7,258語・30,820px）。Berggruen Institute の雑誌。WordPress（親 twentytwenty＋自前テーマ EOS）。選んだ理由：題の半分＋動く絵の半分の扉、題と引用に同じ表示用セリフ、棚ごとの淡い地。運営は 2025年の LA Press Club の賞で24（部門の内訳は確かめられなかった）。
+- **本文**：IvarText 21px／30.996px（1.476）・649px・#000、1行 約58〜64字。段落の間 35px。SP 18／25.2（1.4）・350px・約36字。h2 は Inter var 700 24px／30px・字間 −0.9975px（SP も 24px）、前に hr 580px・1px #6d6d6d（article の5つ全部）。リンク #190000＋下線。文字の大きさ・ダークは無い。
+- **記事の頭**：左の半分の縦の中央に題 EksellDisplay 61.75px／70.33px・字間 1.25px・#333・中央とリード IvarText 21／31.5 #333、右の半分に絵の mp4 649×813（autoplay・loop・poster 無し）。SP は絵が先（367×460）・題 30px。その下の中央に 種類｜分類 14px → BY 著者 20px → 日付 15px（いずれも Unica77 大文字）→ 共有の丸 5つ。書き手の紹介は右の欄外 x=1105・320px・18／27（SP は「CREDITS」13px #999 で畳む）。
+- **目次**：無い。読む時間・進み具合も無い。h2 の id は article で5つ中1つ、long は8つとも（エディタの自動）。
+- **部品**：引用は EksellDisplay 25px／31.25px・字間 1.25px・中央・649px、下に Facebook・X・メールの丸 35px（article 5・long 5）。写真は本文の列から全幅 1440px へ、2枚組は半分ずつ・説明は1つに。キャプション Unica77 13.62px #999（2.85:1）。朗読は Noa の iframe 580×110。表・コード・注は 0。
+- **記事の終わり**：最後の段落の ::after に錬金術の「土」の記号 20px（.remove-symbol で消せる）→ 上下に黒 1px の罫で挟んだ斜体 21px「Enjoy the read? Subscribe…」→ 80px あけて上下 #c3c3c3 の罫で「MORE FROM NOEMA MAGAZINE」16px 大文字・中央、カード3枚 352×235（3:2）。3枚は新しい順で記事と関係が無く、次の記事は無い。
+- **一覧**：罫で挟んだ絞り込みの帯（SEARCH・SORT BY DATE・SORT BY TOPIC〔select2〕・SORT BY TYPE、札 11px、入力欄 #f2f2f2・角 4px・171×45）→ 分類名 24px・説明 24px #999 → 「SHOWING 12 OF 269 RESULTS」→ 3列 352px・間 22px → 四角 50×50 のページ番号（いまは黒地、ほか #7c7c7c 4.17:1）。/page/2/ はあるが rel=next 無し。h1 0。カードは札の行 10px・字間 .75px（種類を左・分類を右）→ 題 IvarText 24／28 → 著者 16px 大文字。
+- **トップ**：扉（最新の1本）→ 3枚の段 ×8 の間に MOST READ（#e5f3fc）・EDITORS’ PICKS（#f9f0f0）・BEST OF THE ARCHIVE（#fafae8）の横送り（slick）、棚の名前は 18px 大文字・中央 → ニュースレター #ebebeb。見出しは扉の h2 1つ。カードの題だけ Ivar が当たらず端末のセリフ（inspect：Liberation Serif 38%）。
+- **ヘッダー**：sticky 129px（77px＋#8b0000 の帯 50px・画面の 14%）、送っても隠れない。三本線は label（tabIndex −1）で Tab が届かない。押すとヘッダーが下へ伸びて本文を押し下げる（PC 231px・SP 413px）。帯を閉じても覚えない。
+- **色**：CSS の上位は #fff 86・#000 79・#6d6d6d 20、親テーマの #cd2653・#dcd7ca が使われずに残る。灰は #333（12.63:1）・#6d6d6d（5.17）・#7c7c7c（4.17）・#999（2.85）。記事の色の選択 eos-text-blue #006eb5（5.39:1）を38か所に用意。
+- **文字**：EksellDisplayWeb-Large（.woff 29KB）・IvarText-Regular（.otf 100KB）・Unica77LL-Regular（.otf 67KB）・Inter var（.woff2 219KB、h2 と入力欄だけ）。html 10px の rem。題は calc(4.5rem + 1.1*(100vw − 45rem)/65) を @media (min-width:110rem) で 5.6rem に替えるが、@media の rem は 16px なので 1759px の 67.2px から 1760px で 56px に落ちる。
+- **動き**：GSAP 3.12.5＋ScrollTrigger・ScrollSmoother・MorphSVG・ScrollTo を全ページで読み、見た4ページでは使っていない（ScrollTrigger 0）。transition は all .1s ease-out（16）・メニュー .3s。自前の keyframes は spin だけ。prefers-reduced-motion は main.min.css に 0、mp4 は reduce でも再生を続け、止めるボタンも無い。
+- **広告と同意**：広告の枠 0・同意のバナー 0。帯と終わりの1行が紙の雑誌の販売。GTM・X の広告タグ・Parse.ly・Mixpanel を最初から読む。CLS PC 0.032・SP 0.054。
+- **データと重さ**：Yoast の @graph（WebPage・BreadcrumbList ほか）と別の NewsArticle（url が http://、articleSection "Uncategorized"、dateModified 2026-05-28 は画面に無い）。measure.js で記事 PC 18.81／SP 18.84MB（mp4 10,258KB・JS 7,667KB）、特集 25.55／22.81MB、一覧 13.94MB、トップ 38.84／69.64MB（SP の mp4 57,977KB）。外部 JS 73本のうち 51本が wp-includes/js/dist（editor 1,538KB・block-editor 1,378KB・components 817KB ほかエディタの部品）。「もっと読む」の1枚目に最新の記事の mp4 5,108KB を毎ページ。
+
 ## 真似る型
-見本9つ（北欧、暮らしの道具店・Quanta Magazine・YAMAP MAGAZINE・ほぼ日・Works in Progress・Linear Now・Google Design・Emergence Magazine・サイボウズ式）から。
+見本10（北欧、暮らしの道具店・Quanta Magazine・YAMAP MAGAZINE・ほぼ日・Works in Progress・Linear Now・Google Design・Emergence Magazine・サイボウズ式・Noema Magazine）から。
 1. **本文は細い列に、行間 1.75〜2.0**：518px・16/28（北欧）、560px・16/30（Quanta）、728px・18/36・字間 1px（YAMAP）、490〜700px・16/32・字間 .05em（ほぼ日、PC は手で 20〜26字に改行）。段落の間は行の高さ以上（北欧 PC 32px、Quanta 30px、YAMAP 60px、ほぼ日 32px、Emergence 32px＝行の高さ）。英文のセリフ体で大きく組むなら Emergence の 22.8/32（1.40）・684px・1行約65字（SP 17/22・約46字）。補足は列の外に出し、本文の幅を変えない（Quanta：右 64px あけて 300px、YAMAP：書き手は左 100px・共有は右 45px）。
 2. **色は墨と灰に、ブランドの色を1つだけ**：北欧は灰の変数 #444 が 242回で橙 #f39800 はカートだけ、Quanta は #1a1a1a・#fff と橙 #ff8600 を線と点にだけ、YAMAP は #222・#545454・#fafafa で、赤はロゴの印とストアへのリンクだけ。ブランドの色を白地の小さな文字に使わない（Quanta の橙は 2.42:1）。
 3. **運営の関わりを札と本文の外で言う**：北欧は「SPONSORED」の札、Quanta は記事の終わりの編集注記、YAMAP は記事の頭と一覧のカードの右端に「Sponsored」とタグ「PR」。札はすべてのカードに（YAMAP は関連のカードで抜けた）。
@@ -175,6 +191,13 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/・7,563px）、分�
 30. **一文を拾うマーカーは地だけ塗る**：サイボウズ式は #bef1fb（12.29:1）を span に。ただし記事1本 17か所は多く、拾う意味が薄れる。節に1〜2か所。
 31. **作った人を役ごとの帯で毎回**：サイボウズ式は「執筆」「撮影・イラスト」「編集」の帯 80px ごとに 160px の顔・名前 19px・紹介・その人の記事へのリンク。編集者まで顔を出し、会社の読みものの書き手を見せる。
 32. **ヘッダーと下の共有の帯を対で出し入れ**：サイボウズ式は下へ送ると上 135px（SP 70px）と下 75px（SP 65px）を両方隠し、戻すと両方出す（transform .3s）。戻したときだけ共有を出すので、読む間は画面を覆わない。
+
+33. **記事の頭は「題の半分＋絵の半分」、SP は絵が先**：Noema Magazine は左の半分の縦の中央に題 61.75px・中央とリード、右の半分に縦長の絵 649×813（0.798）。題の上に何も置かない点は Emergence Magazine（型26）と同じで、絵を題の上でなく横に置く形。
+34. **メタは題の下の中央に縦の列で、書き手の紹介は本文の右の欄外へ**：Noema Magazine は 種類｜分類 14px → BY 著者 20px → 日付 15px → 共有の丸、紹介は x=1105・320px を本文の1段落目と同じ高さに（SP は「CREDITS」で畳む）。Emergence Magazine（型24）が左の余白に畳むのと逆の側。
+35. **見出しの前に細い罫を1本、見出しは本文と別のサンセリフ**：Noema Magazine は hr 580px・1px #6d6d6d → Inter 700 24px（本文は IvarText 21px）。セリフの本文の中で、節の始まりを罫と書体の2つで言う。
+36. **最後の段落に終わりの印を打ち、罫で挟んだ1行、罫で挟んだ「もっと読む」**：Noema Magazine は ::after に 20px の記号（.remove-symbol で消せる）→ 黒 1px の罫で挟んだ購読の1行 → 80px あけて #c3c3c3 の罫に3枚。ほぼ日の「（つづきます）」（型9）と同じ「ここで終わり」を印で言う。3枚は記事と関係のある続きにする（Noema は新しい順で、真似しない）。
+37. **カードの札の行は種類を左・分類を右に両端そろえ、同じ部品を一覧・トップ・記事の終わりで**：Noema Magazine は 10px・字間 .75px・大文字 → 題 24／28 → 著者 16px 大文字。
+38. **メニューは重ねずにヘッダーを伸ばして押し下げる**：Noema Magazine は PC 231px・SP 413px。閉じれば読んでいた位置に戻る。ただし開く部品は button にする（Noema は label で Tab が届かない）。
 
 ## 反面教師
 - 日付を記事の最後に置く。頭では「いつの話か」が分からない（北欧、暮らしの道具店：編集部のおすすめの下に 12px）。
@@ -235,3 +258,10 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/・7,563px）、分�
 - メニューを a href="#" にし、名前も開閉の状態も無く Esc で閉じない（サイボウズ式）。
 - 執筆・編集の帯は画面にあるのに JSON-LD に author が無い。日付に時差が無い。更新日は画面に出さない（サイボウズ式）。
 - 共有を各社の公式の部品で全記事に読む（サイボウズ式：fbcdn 544KB・platform.twitter.com 453KB ほか）。同意の窓なしで広告のタグを読む。
+- 長い特集（7,258語・30,820px）に目次・読む時間・進み具合が無く、h2 の id も記事によって無い（Noema Magazine：article は5つ中4つ無し）。
+- 三本線のメニューを label で作り、Tab が届かない（Noema Magazine：tabIndex −1・名前無し）。
+- 扉と「もっと読む」の mp4 を poster も preload も無く autoplay し、reduced-motion でも止めず、止めるボタンも無い（Noema Magazine：SP のトップ mp4 57,977KB、もっと読むの1枚目に最新の記事の 5,108KB を毎ページ）。
+- 公開の画面にブロックエディタの JS を 51本配り、GSAP の5つも使わずに読む（Noema Magazine：editor 1,538KB・block-editor 1,378KB）。
+- 流れる大きさの式を rem で書き、@media の rem（16px）と html の rem（10px）が食い違って、1760px で題が 67.2px → 56px に落ちる（Noema Magazine）。
+- トップのカードの題だけ書体の指定が抜け、端末のセリフで描く（Noema Magazine：Linux で Liberation Serif が画面の字の 38%）。
+- 薄い灰の補足（Noema Magazine：写真の作者と一覧の説明 #999 2.85:1、ページ番号 #7c7c7c 4.17:1、Go 2.37:1）。NewsArticle の url が http://・articleSection "Uncategorized"・更新日は画面に無い。

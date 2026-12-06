@@ -136,10 +136,21 @@
 - **データ**：Product の JSON-LD は読める（color は10色を読点でつないだ1つの文字列、itemCondition「新品」、Offer は1つで InStock）。色・サイズごとの Offer なし。一覧は BreadcrumbList だけで、カードは JSON（206KB）から JS で描く。詳細の写真36枚の alt が全部同じ文。
 - **重さ**：top 23.54MB（コーディネートの PNG 800×1600 を 270×540 で8枚・0.69〜1.15MB）/ list 9.91MB（SP 4.82MB）/ item 14.40MB（recaptcha__ja.js 846KB を6回・gstatic 5.10MB）/ cart 2.64MB / guide 4.51MB（PC）。書体は TypeSquare で毎ページ 0.5〜0.7MB。
 
+### Mame Kurogouchi（https://www.mamekurogouchi.com/ ・2026-12-06 計測・服（コレクションの服・ニット・バッグ・靴）・日本（東京・長野）・Shopify の古いテーマ Slate を自前で作り替え、jQuery 3.4.1＋Swiper 6.8.4。Cookie localization=JP・cart_currency=JPY で円の画面）
+- **位置づけ**：デザイナーのブランドの直営。トップは店でなく入口で、445×759／604×759 の写真の2枚組が11枚（白い Garamond の題1行だけ）、店は「Online Store」の1枚。字は全部 #666（54回、5.74:1）と #999（45回、2.85:1）の2つの灰、色相0。書体は adobe-garamond-pro・EB Garamond・Sawarabi Mincho の1系統で太さ 400 だけ、字間は全部 .5px、本文 11px。PC は左に 230px の白いメニュー列を固定。
+- **一覧**（/collections/all?filter.p.tag=MM26FW）：PC 1440px で4列 280px（間 30px・カード 280×404・写真 280×350＝4:5 の小さい版を lazysizes、60枚で 338KB）、SP 2列 164px。カードは写真・名前（品名＋「 - black」）・値段「143,000 yen」だけ、11px #999・中央寄せ。品切れは値段の後ろに「 - SOLD OUT」（同じ字、写真の濃さは 1）。指を乗せると写真 opacity .7（.3s）。60件ずつ6ページ・件数と並べ替えなし、h1「ALL ITEMS」は 0×0。26FW は307品中245品が品切れ（ページごとに 37・45・53・49・58・3）で在庫の順にしない。**PC では main（x=40）が左の列の下から始まり、1列目のカードが隠れる**：1024px で 168px・1280px 40px・1440px 115px・1680px 150px・1920px 185px。
+- **絞り込み**：季節（26FW・26SS・25FW）×種類（DRESS・TOPS・OUTER・BOTTOMS・ACCESSORIES）＋BAG・SHOES・BASICS・OTHER を Shopify のタグ filter.p.tag の URL へのリンクで、押すと読み直し（SP で 26SS：+1.44MB・200本）。PC は左の列に19行（10px #999、いまの行 #666）、右上に「ALL | IN-STOCK」（filter.p.m.stock.ec=instock）。**SP は画面の下に 390×112 の帯を固定**：季節8つと種類6つの2段の横送り（12px、端に 18px の白いぼかし）と右下に ALL | IN-STOCK。前回から 100px 以上動き 200px より下で下向きなら header・メニューのボタン・帯に .slide（帯 translateY(400px)、transition transform 1s）、上へ戻すと外す。季節×種類を重ねた URL（filter.p.tag=…&filter.p.tag=…）は自分の robots.txt が禁じている。
+- **詳細**（All-Over-Fringe Oversized Jacket - black 154,000 yen）：PC は写真 455×589（4:5）と列 455px の2列で、パンくず（10px、最後に品名なし）→ 品番 MM26FW-JK060（10px）→ 名前 16px y=172 → 値段 13px y=224「(tax in)」10.2px → 説明4行 11px → MATERIAL・SIZE の開閉（10px の h3、上に 1px #e5e5e5、slideDown 300ms＋opacity 1000ms）→ SIZE・QUANTITY の select（地 #fafafa）y=526 → ADD TO CART 455×50 y=612（白地・1px #d3d3d3・角 0・12.6px、指を乗せると地 #999・白字 2.85:1・.3s）→「Aoyama店の在庫状況につきましては…」の mailto（件名・品番・品名入り）。SP は写真 348×455 の横送り（11の点）・名前 y=587・値段 y=639 までが最初の画面、SIZE y=943・ボタン y=1,063、固定の帯なし。写真は 1300×1625 を11枚（物8枚→着た姿3枚）、Swiper の loop で33枚、PC は jquery.zoom で 2.86倍、lazysizes が同じ写真を2つの URL で2回読む。
+- **サイズと色**：サイズは select（name="id"）で「SELECT／1 (SOLD OUT)（disabled）／2」、選んでも値段・URL・ボタンは変わらない。SELECT のまま押すと span.size-err に「※SIZEを選択してください。」（#cc0000・11px）を出し return false。数量の select は「1」だけ。寸法は SIZE の開閉に6項目（着丈・肩巾・袖丈・バスト・ウエスト・裾）×サイズ、サイズ3の寸法は HTML のコメントの中。**色は別の商品**（…jk060bk・…jk060gr）で、詳細に見本もリンクも0本。black はサイズ2・green はサイズ1だけ在庫と逆。
+- **カートに入れる**：data-cart-enable-ajax="false" で、form（POST /cart/add）の submit → /cart。引き出し・小窓なし（テーマの文言「商品がカートに追加されました！」は使われない）。flow.js は submit で止まり、空のカート（「※現在カート内に商品はございません。」「お買い物を続ける」）を記録。
+- **買う前の不安**：詳細に送料・返品・納期は0行。フッターの STORE GUIDE（PC y=954）から1手の /pages/service に、国内の送料無料・お客様の都合の返品と交換は受けない（不備は到着後7日以内）・届け日の指定は購入日から6日〜2週間・土日祝は発送しない・ラッピングなし・支払い4つ（カード一括・Shop Pay・Apple Pay・PayPal）。SIZE GUIDE のリンクは 0×0。
+- **データ**：Product の JSON-LD は Offer 1つで "price": "0.0"・OutOfStock（サイズ2は在庫あり）。BreadcrumbList は microdata。詳細の写真11枚の alt は全部品名。
+- **重さ**：top 7.90MB（スライドの動画 934KB）/ list 5.83MB / item 10.09MB（写真 4.8MB）/ cart 4.97MB / guide 5.36MB（PC）。毎ページ JS 約4.1〜4.7MB で、checkout-web 1.66MB が全ページの最大。jQuery を ajax.googleapis.com と code.jquery.com の2系統から。和文は Sawarabi Mincho の Google Fonts のサブセットで 0.1〜0.6MB。
+
 ## 真似る型
-見本は Allbirds・Tracksmith・土屋鞄製造所・ASKET・VEJA・SOU・SOU・スキマ・minä perhonen・AURALEE・45R の10。2つ以上で同じだったことを型にする（値はどれのものかを添える）。
+見本は Allbirds・Tracksmith・土屋鞄製造所・ASKET・VEJA・SOU・SOU・スキマ・minä perhonen・AURALEE・45R・Mame Kurogouchi の11。2つ以上で同じだったことを型にする（値はどれのものかを添える）。
 1. **品切れのサイズ・色は消さずに斜線で残し、押せるようにする。押したら購入のボタンを入荷通知に替える**（Allbirds：14個の四角に斜線＋薄く、押すと「NOTIFY ME」。Tracksmith：50×32 の枠に 1px の斜線、押すとメールか電話の欄。土屋鞄：34px の丸に斜線、押すと「在庫なし」と白の「売り切れ」＋藍の「入荷お知らせ登録」413×48）。ASKET：丈の格子で打ち消し線（灰）＋黒の「Notify Me」、押すと「Available: Spring 2027」）。VEJA：#888 の枠で残して押せ、押すと黒の「NOTIFY ME」（斜線なし・3.54:1＝斜線は足す）。入荷の時期を書いたのは ASKET だけ（季節で）。作るときは時期を書き、メールマガジンの登録を最初からチェックしない（ASKET は未チェック、土屋鞄は入っている）。 45R：サイズの行に「Thank you Sold out ×」と書いて残し、選ぶとボタンが「次回入荷のお知らせを受け取る」（#436381）に替わる。
-2. **サイズを選ぶまで、購入のボタンに何を選ぶかを書いて押せなくする**（Allbirds・Tracksmith とも「SELECT A SIZE」）。選ぶと URL にバリエーションを残す（Allbirds ?size=…&variant=…、Tracksmith ?sku=…、土屋鞄 ?variant=）。VEJA は押せるまま、押すとサイズの下に「*Please select a size」11px #d80000（13px 以上にする）。押せない状態の文字は読めるように（Tracksmith は opacity .2 で 1.28:1、ASKET は「Add to cart」のまま #b2b2b2 に白で 2.12:1 で、何を選ぶかも言わない＝反面教師）。
+2. **サイズを選ぶまで、購入のボタンに何を選ぶかを書いて押せなくする**（Allbirds・Tracksmith とも「SELECT A SIZE」）。選ぶと URL にバリエーションを残す（Allbirds ?size=…&variant=…、Tracksmith ?sku=…、土屋鞄 ?variant=）。VEJA は押せるまま、押すとサイズの下に「*Please select a size」11px #d80000（13px 以上にする）。押せない状態の文字は読めるように（Tracksmith は opacity .2 で 1.28:1、ASKET は「Add to cart」のまま #b2b2b2 に白で 2.12:1 で、何を選ぶかも言わない＝反面教師）。 Mame Kurogouchi：ボタンは押せるまま「ADD TO CART」で、押すと「※SIZEを選択してください。」11px #cc0000 を出して止める（VEJA と同じ形。字を 13px 以上にし、欄へ戻す）。
 3. **色は丸い見本、選んだ色の名前を上の行で言い直す**（Allbirds 36px の丸を2色に斜めに塗り分け、Tracksmith 36px（SP 40px）に「COLOR: NAVY/IVORY」、土屋鞄 34px に「Color: 【数量限定色】シェードウォームグレー」）。色ごとに写真が替わる。見本には枠を付ける（土屋鞄のアクアグリーン #88bfbf は白に 2.05 で溶ける）。
 4. **一覧は1ページに出し切り、画像は lazy**（Allbirds 39件・69/83、Tracksmith 79枚・164/173、土屋鞄 42品・89/105）。VEJA は 36枚ずつ「LOAD MORE (36/297)」で足し 144/159 lazy、件数はボタンの中だけ。件数をカードの数と合わせて一覧の上に出す（Allbirds の JSON-LD 148、Tracksmith の「145 RESULTS」はずれる、土屋鞄・ASKET は件数そのものが無い＝反面教師。ASKET は20枚・107/123 lazy）。
 5. **絞り込みで選んだ条件を結果の上に × つきで並べ、まとめて外すボタンを置く**（Allbirds：SP の APPLY FILTERS の後のチップ、Tracksmith：TEES × と CLEAR、土屋鞄：「× 鞄カテゴリー: 防水バッグ」と「全てをクリアする」）。Tracksmith・土屋鞄は選ぶたびに一覧だけ差し替え、ページを読み直さない。ASKET は URL に ?filterColor=Blue が付くだけで一覧が絞られず、チップも出ない（反面教師）。
@@ -166,6 +177,11 @@
 26. **押せる言葉の形を1つにそろえる**（AURALEE：( LOG IN )・( Search )・( Reset )・( View Bag )・( Remove ) と括弧で囲む。字の色を #6c6c6c の1つにしても押せる物が分かる）。ただし購入のボタンだけは地の色の面にする（ADD TO BAG は #666 の面）。
 27. **色の選択肢を、その色の品か生地の写真で見せる**（minä perhonen：50×50 の生地の写真に色名、45R：プルダウンの 81px の行の右に、その色の品の写真を直径 60px の丸に切った小窓、欄にも 20px の丸）。「23-グレーツイードトップ」「72-さざなみトップ」のような名前だけでは分からない色を、行で見分けさせる。
 28. **サイズの行の右に在庫の言葉を書き、品切れの行も残して選べるようにする**（SOU・SOU：「※残り在庫数：8」、売り切れの行は打ち消して「再入荷確認中」、45R：「残りわずか △」「Thank you Sold out ×」、品切れを選ぶとボタンが入荷のお知らせに）。色ごとにサイズの行を持ち、色を替えたらその色の行に入れ替える（45R は39組の在庫を HTML に持ち、選んでも通信しない）。
+
+29. **PC の詳細は写真と購入の列を同じ幅の2列にし、名前からボタンまでを最初の画面に収める**（Mame Kurogouchi：455px と 455px、名前 y=172・SIZE y=526・ADD TO CART y=612。説明4行で止め、素材と寸法は開閉に入れる。AURALEE も PC の最初の画面にボタンまで、45R は y=781）。SP では入らないので、型7の固定の帯を足す（Mame は SP のボタン y=1,063 で帯なし）。
+30. **SP の絞り込みは画面の下の固定の帯にし、項目を開かずに横送りで並べ、下へ送ると隠して上へ戻すと出す**（Mame Kurogouchi：390×112 に季節8つ・種類6つの2段と「ALL | IN-STOCK」、100px 以上動いて 200px より下なら translateY(400px) を 1s）。押したら件数を言い直す（本家は件数なし）。
+31. **品切れが多い季節の一覧には「在庫ありだけ」の切り替えを頭に置き、品切れのカードは値段の横で言う**（Mame Kurogouchi：右上「ALL | IN-STOCK」、カード「143,000 yen - SOLD OUT」。26FW は307品中245品が品切れ）。切り替えの状態は URL に残し、件数と在庫の順の並べ替えを足す。
+32. **字を灰の2段と書体の1系統で組み、押せる物だけに枠と面の変化を持たせる**（Mame Kurogouchi：#666 と #999、Garamond＋明朝・太さ 400 だけ、ADD TO CART だけ 1px の枠で指を乗せると面が埋まる。AURALEE：#6c6c6c の1色と括弧の言葉＝型26）。補足の灰は白に 4.5:1（#767676）まで濃くし、本文は 13px 以上にする（Mame は #999 で 2.85:1・11px、AURALEE は #a5a5a5 で 2.38:1）。
 
 ## 反面教師
 - 有料の返品保証（$4.98）を込みにした金額を、いちばん目立つ購入ボタンに出し、保証なしを文字リンクにする（Allbirds）。
@@ -216,3 +232,7 @@
 - ボタン「バッグに入れる」・窓「My Bag」・ページ「ショッピングカート」と、同じ物を3つの名前で呼ぶ。支払いを「7種類」と書いて6行（45R）。
 - 一覧に件数が無く、「在庫ありのみ」と並べ替えが読み直し 4.0秒・+1.8MB。品切れの字 #f17676 は 2.51:1、SOLD OUT の札は 10px（SP 8px）で 2.77:1（45R）。
 - 送料 500円・返品1週間・返送料700円が詳細に0行でヘルプだけ。中身の無い 50px の灰の帯を全ページの頭に置く。詳細で reCAPTCHA の JS を6回読む（5.1MB）（45R）。
+- PC の一覧で、1列目のカードが左の固定のメニュー列（230px）の下に潜る。1024〜1920px のどの幅でも 40〜185px 隠れる（Mame Kurogouchi）。
+- 色ごとに別の商品にして、詳細から隣の色へ0本。black はサイズ2・green はサイズ1と在庫が逆なのに互いに行けない。品切れのサイズは select の「1 (SOLD OUT)」だけで次の手なし（Mame Kurogouchi）。
+- お客様の都合の返品を受けないことが、詳細にもカートにも無くご利用ガイドだけ。Product の JSON-LD が "price": "0.0"・OutOfStock。入れると /cart へ移り、数量は「1」だけで理由なし（Mame Kurogouchi）。
+- 一覧の名前・値段・SOLD OUT が 11px の #999（2.85:1）、指を乗せたボタンの白字も #999 の地で 2.85:1。トップで jQuery.easing のエラー3回、reduced-motion の対応0（Mame Kurogouchi）。

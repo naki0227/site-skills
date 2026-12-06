@@ -293,3 +293,9 @@
 - [ ] 手順の写真の sizes が表示の幅に合っているか（AJINOMOTO PARK：sizes 50vw で 320px の表示に 800w）
 - [ ] 和文の Web フォントを local() で端末から先に探すなら、端末に無い場合に読む量を測ったか（AJINOMOTO PARK：Noto Sans JP 100..900 を 36〜50ファイル・743〜1,030KB、CSS 114KB）
 - [ ] 同じ部品（手順）を、レシピのページと読みものに埋め込んだ版で同じ要素（ol）にしているか（AJINOMOTO PARK：レシピは ul・読みものは ol）
+- [ ] 流れる大きさの式（calc の vw）を、端の @media で固定の値に切り替えるとき、両側の値がつながっているか。@media の rem は 16px で、html の font-size を変えても変わらない（Noema Magazine：html 10px の式が 1759px で 67.2px、@media (min-width:110rem)＝1760px で 56px に落ちる）
+- [ ] 同じカードの部品を、トップ・一覧・記事の終わりのどこでも同じ書体で描いているか（Noema Magazine：トップだけ題が端末のセリフ）
+- [ ] 扉やカードの動画に poster があり、prefers-reduced-motion: reduce では再生せず、止めるボタンがあるか（Noema Magazine：どれも無い）
+- [ ] 開閉のメニューが button で、Tab で届き、aria-expanded が替わるか（Noema Magazine：label で届かない）
+- [ ] 記事の終わりの「もっと読む」が、その記事と関係のある続き（同じ分類・同じ書き手）か（Noema Magazine：新しい順の3本で、どの記事でも同じ）
+- [ ] 帯（セール・お知らせ）を閉じたら、次のページでも閉じたままか（Noema Magazine：何も残さず毎回出る）
