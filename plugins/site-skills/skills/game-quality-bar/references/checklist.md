@@ -282,3 +282,10 @@
 - [ ] 番組表の札に日付と時刻を入れ、日付順に並べ、種類があれば絞れる（Summer Game Fest：17枚に日付なし・種類3つで絞り込みなし）
 - [ ] 外の登録の欄（iframe）は1ページに1つにし、ロボット確認は欄に触れてから読む（Summer Game Fest：3つの iframe で Turnstile と reCAPTCHA×6）
 - [ ] 欄の文言に、ほかの催し・ほかのサイトの名前が残っていない（Summer Game Fest の電話欄：「The Game Awards events」）
+- [ ] 版の札を替えたあと、Tab で進む先が見えている札の中だけか（オクトパストラベラー0：見えない9枚の札のリンク42個に Tab が届く）。選んでいない札は hidden か inert
+- [ ] 機種×版×店の組み合わせを1つの表にし、店の名前・行き先が機種と合っているか全部の札で確かめた（オクトパストラベラー0：PS4 のダウンロード版が PS5 版の商品ページへ、Switch の Amazon が「Amazon.com」）
+- [ ] 発売・予約の状態が変わったとき、ボタンの絵の文字と alt と aria-label を一緒に替えた（オクトパストラベラー0：「好評発売中」の絵に alt「予約受付中 PRE-ORDER」）
+- [ ] 値段を API から入れるなら、1回の通信で全部取り、HTML か仕様の表にも文字で書いた（オクトパストラベラー0：skuId ごとに26回、HTML の値段は空）
+- [ ] `<picture>` の WebP を使うなら、読み込み待ちのライブラリが PNG の予備を取り直していないか、通信の一覧で同じ絵の2つの形を探した（オクトパストラベラー0：imagesLoaded の `proxyImage.src=this.img.src` で PNG 72,898KB も）
+- [ ] BGM のボタンは button と aria-pressed で、入／切を文字で出す（オクトパストラベラー0：a の中の on／off の絵の alt がどちらも「bgm」）
+

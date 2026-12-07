@@ -130,7 +130,17 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - **見た目**：色は white-100〜600・black-0〜900・blue-100〜800 のトークン（lab()）。文字 #1c1d1f（白で 16.87:1）・補助 #6f7988（4.41:1）・薄い #a4adba（2.27:1）・ボタン #202124・暗い区画 #101010・差し色 #266df0。書体は自前の inter・interDisplay・tiemposText・JetBrains Mono、太さは 500 と 600。速さは既定 .15s (.4,0,.2,1)、ボタン .3s (.2,0,0,1)、求人の行のホバー 50ms。keyframes 22、reduce の CSS 7か所で、reduce の端末ではトップの動き 16→1。
 - **重さ（PC/SP）**：top 14.12/10.55MB、about 16.08/15.81、business 18.43/17.55（Intercom のメッセンジャー 約2.7MB）、careers 20.12/19.17（Cloudflare の確認 2,826KB）、blog 17.23/11.36。どのページも JS 約10MB（共通の 1,867KB）、見えたリンクの先読み 13〜16本・約1.1MB（/pricing だけで 431KB）、recaptcha__ja.js 846KB を3回、Intercom 586KB。写真は avif、書体は自サイトの woff2 308〜348KB。
 
-## 真似る型（LayerX・Mistral AI・Linear・Mercury・Runway・Clay・Resend・Oxide・PostHog・Attio の10で確かめた）
+### Ramp（https://ramp.com/ 、2026-12-07 解剖。選んだ理由：ニューヨーク〔フッター「Ramp Business Corporation, 28 West 23rd Street」〕の法人カード・経費・支払いの会社。読み込むたびに進む決済の割合の札、最初の画面の下端の「AGENTS AT WORK TODAY」の流れる帯、6群×3項目＋Featured のメガメニュー、したことの1文つきの人の札と 15チーム 185件の求人を作り込んでいる。事例集・Web の賞は確かめられなかった）
+見たページ：トップ・/about-us・/platform・/careers・/press。Next.js（RSC）＋Tailwind v4、書体は自前の TWK Lausanne 1本・太さ 400 だけ。
+- **ナビ（PC）**：62px・白・隠さない。Products▾・Customers▾・Partners▾・Resources▾・Pricing（14px）、右に Sign in・See a demo（#e4f222）・Get started（#1a1919）、ボタン 34px・角 6px。Products▾ は x64〜1376・高さ 530px の板に、群の名前 10px 大文字・字間 .18px の6群×3＝18項目（項目 56px・padding 8・角 6、アイコン地 40×40 rgba(33,33,33,.05) 角 3px、名前 14/20＋説明 14px rgba(33,33,33,.6)）、右に灰の地の FEATURED（新製品 Glass）。開くとほかの項目が 60%・下に暗幕、板は clip-path .3s cubic-bezier(.45,.05,.55,.95)・opacity .24s。ホバーで開く。**About・Careers・Newsroom はヘッダーに無い**：Careers と Newsroom は Resources▾ の3列目 CONNECT、About us はフッターの1列目だけ（フッターのリンク 136、6列 10・15・10・8・4・15）。パンくず無し。
+- **トップの順番**：「US CORPORATE PAYMENTS PROCESSED BY RAMP:」10px＋札 1.0288548%（NumberFlow。読み込むたびに進み 23:40→23:48 UTC で 1.0288677%、ページの中では止まる）→ h1「Time is money. Save both.」64/64 -.01px（SP 40/42）＋1文 18px 灰 → メール欄＋Get started for free 52px・角 8px → 製品の画面（請求書の照合の webm）→ 高さ 40px の帯「AGENTS AT WORK TODAY」に名前つきの数6つ（ACCOUNTING FIELDS CODED 1,290,057…）が流れる（1440×900 で y=862）→ 「Join 85,000…」＋ロゴ 11 → One platform の札5枚 → 推薦の欄 → 物語の動き → 顧客の動画 → 機能の段5 → h1 と同じ文の CTA。会社・採用・ニュースの区画は無い（13,799px）。
+- **信頼の材料**：85,000 をトップ h2・About・Press・フッターの4か所で同じ値（rules.md 30 の反対の例）。About は数4つ（27M+ Hours saved・$12B+・85,000+・200+ Countries、40/42px＋14px 灰）・G2 の札3つ（FALL 2024）・Our values 6つの開閉（閉じた行 60%・開いた行 40/42px・.3s ease-in-out・右の写真が替わる）・報道の札6枚・出資者のロゴ。会社概要の表・沿革・代表の言葉は無く、所在地はフッター、創業者の名前は Careers の手紙、JSON-LD は Organization の name・url・logo だけ。Press は h1「What is Ramp?」＋決まり文＋数3つ 64px（Hours は「eliminated」で About の「saved」と揺れる）＋Media resources の Download。
+- **採用**：/careers の h1 は sr-only、見える大きな「We only hire builders」は別要素。人の札5枚は名前の札（16px・地 rgba(33,33,33,.1)・角 6px）＋したことの1文 28/32px（David O.「Manages $55M in marketing spend at age 23」・Sabrina N.「Launched our first International market」）、真ん中だけ大きい。創業者2人の「応募しないよう説得する手紙」（紙＋ポラロイド風の写真）、FAQ 4問に webm。求人は All teams・All locations・検索＋15チームの開閉に件数（Sales 88・Engineering 36・Marketing 12…合計 185、合計は画面に無い）、行は職名と場所、押すと jobs.ashbyhq.com/ramp。
+- **ニュース**：/press の In the press は外の媒体の記事5件を「CNBC, July 2026」の形で送る（題 18/24 2行・要約 14/20 灰）。About の報道の札6枚は最新 2025年6月で、Press と1件も重ならない（rules.md 51）。トップにニュースは無い。
+- **見た目**：字 #0c0a08（lab 2.84）・灰は字の 60%（白で 5.24:1）・地 #fff と #f4f2f0・ボタン #e4f222（字と 16.02:1）と #1a1919・フッター #1a1919。▾の説明 rgba(33,33,33,.6) は白で 4.29:1。段は 64・48・40・28・24・20・16・14・13・10px、太さは全部 400。動きの既定 .3s (.4,0,.2,1)、CSS の曲線は (.16,1,.3,1) が 29回。reduce の CSS は 17か所あるが、最初の画面の webm と mp4 は reduce でも流れる。
+- **重さ（PC/SP）**：top 19.82/19.55MB（動画3本 5,081KB、dotLottie の wasm 1,771KB を2回）、about 9.99/10.01、platform 10.60/10.71、careers 17.03/16.15（HTML 4,564KB・webm 4本を2回ずつ）、press 8.35/8.31。外の7つ（Chili Piper 2,206KB・GTM 2,120・Facebook 1,966・AdSense 888・Segment 860・Hotjar 691・TikTok 640）がどのページにも約 9.4MB。Lausanne の woff2（40,556B）は content-type が application/x-www-form-urlencoded で返る。inspect：FAIL 1（pageerror「No visitor ID available.」）・WARN 15。
+
+## 真似る型（LayerX・Mistral AI・Linear・Mercury・Runway・Clay・Resend・Oxide・PostHog・Attio・Ramp の11で確かめた）
 - 会社サイトは「志・事業の地図・ニュース・連絡先」に絞り、事業は1ページ（LayerX：アンカー、Mistral：/products/ のタイル5枚・2,344px、Linear：トップの柱4本＋柱ごとのページ、Runway：トップの3製品の3列＋製品ごとのページ）で並べ、プロダクトの本体と採用の応募は外へ渡す（LayerX：別ドメインと外部ATS、Mistral：Ashby、Linear：募集の詳細は自サイト・Apply だけ Ashby、Runway：Ashby と Google フォーム）。
 - ヘッダーの右端に、目立つ形の行動を置く（LayerX：Join Us の丸いボタン、Mistral：黒の Login と Get in touch、Linear：#e5e5e6 の Sign up）。ヘッダーは隠さない（Mistral 48px、Linear 73px・blur(20px)・下線 白8%、Runway 68px・白95%＋blur(12px)、上の告知の帯 48px だけ送ると流れる）。下がり窓は、項目が8つ以下なら1列の小さな窓（LayerX 5項目、Mistral 1行 57px）、段階と1語の項目が混ざるなら1枚の板（Linear：860px に2行4つ＋1語4つ＋「New と最新の更新」の行、opacity と scale(.98→1) .16s、大きさの替わり .22s）。
 - トップは1文で始め、数字の帯を置かない（LayerX：h1 60px、Mistral：96px の1文＋最新の1件、Linear：h1 64px＋1文＋「New Loops →」、Runway：動画の上に h1 56px＋1文 16px＋ボタン1つ）。1文は h1 にし、最初から見える状態で HTML に置く（Mistral は aria-hidden の p、Linear は JS を待って 6.4〜8.2 秒見えない）。
@@ -181,6 +191,12 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - 求人は場所×チーム×検索を URL に残し、群の名前に [件数]、0件に「どの条件で0件か」と Clear filters（Attio：?location=&team=&q=・125ms・「Engineering [9]」）。合計は画面にも出す（Attio は aria-live の sr-only だけ）。
 - ブログの分類に [件数] を付けて ?category= に残す（Attio：All articles [36]＝6分類の合計）。資金の総額は記事の合計と合わせる（Attio：$7.7m＋$23.5m＋$33m＋$52m＝About の $116M）。
 
+- 題の下に、会社の今の値を1つ置き、読み込むたびに新しい値にする（Ramp：「US CORPORATE PAYMENTS PROCESSED BY RAMP: 1.0288548%」10px のラベル＋札、NumberFlow、ページの中では動かさない）。最初の画面の下端に、名前つきの数を6つ並べて流す高さ 40px の帯（Ramp：AGENTS AT WORK TODAY）。帯はホバーで止め、reduce では止めて横に送れるようにする（Ramp は止まらない）。
+- ▾の板は「群の名前＋40px のアイコン地＋名前と1行の説明」の3列と、右の灰の地の Featured 1つ（Ramp：Products▾ 6群×3、項目 56px）。説明の灰は 4.5:1 まで上げる（Ramp は 4.29:1）。会社情報と採用は▾の「会社」の群の先頭に（Ramp はフッターと Resources▾ の奥。rules.md 55）。
+- 同じ数は全部のページで同じ値（Ramp：85,000 を4か所）。言い方もそろえ、時点を添える（Ramp は「Hours saved」と「Hours eliminated」、時点なし）。
+- 採用の人の札は「名前の札＋その人がしたことの1文（数つき）」にし、真ん中の札だけ大きく（Ramp：「Manages $55M in marketing spend at age 23」28/32px）。求人は15チームの開閉に件数＋チーム・場所・検索の3つ（Ramp：185件）。合計を画面に出す（Ramp は出さない。Attio と同じ穴）。
+- 報道の一覧は1つのデータから About と Press の両方へ出す（Ramp：About の6枚が 2025年6月で止まり、Press の5件と重ならない）。
+
 ## 反面教師
 - 会社概要に規模の数字（社員数・資本金）が無く、導入社数が本文に埋もれる（LayerX）。数字は会社概要かトップに置く。
 - 見出しを1文字ずつ span に分けて動かし、読み上げで切れて見える。PC 用と SP 用の見出しを二重に置く（LayerX）。
@@ -220,3 +236,5 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - About がヘッダーの板に無くフッターだけ、会社概要の表・設立年・所在地が無く、JSON-LD もトップの Organization（住所なし）だけ。採用がトップの本文に無い（Attio）。
 - ブログの日付「OCT '26」に日が無く #a4adba で 2.27:1、分類と沿革の段の選んだ印が色だけ、トップに h1 が2つ・ブログに0（Attio）。
 - recaptcha__ja.js 846KB をメールの欄ごとに3回、先読み 約1.1MB、Intercom を全ページで最初に読み、どのページも 14〜20MB（Attio）。
+- 会社情報・採用・報道がヘッダーに無く（About はフッター、Careers・Newsroom は Resources▾ の3列目）、About に会社概要の表も無い（Ramp）。careers の h1 が sr-only で、見える大きな題は見出しでない（Ramp）。
+- reduce の CSS を17か所持ちながら、最初の画面の動画は reduce でも流れる。日程のチャット（Chili Piper 2,206KB）を全ページで押す前から読み、dotLottie の wasm 1,771KB を2回読む（Ramp）。

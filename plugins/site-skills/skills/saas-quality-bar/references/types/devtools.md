@@ -124,8 +124,18 @@
 - **ドキュメント**：Astro＋Radix Themes の別の作り（太さ 700・#6565ec・角 6px）。⌘K 検索、Ask WorkOS（AI）、npx のコピー、カード 31。/docs/llms.txt・各ページの .md・/pricing.md（画面の試算と同じ値）。
 - **データと重さ**：PC top 3.86 / features 1.82 / pricing 1.58 / customers 4.82 / docs 3.36MB（解析除く。SP 2.77 / 1.76 / 1.56 / 2.72 / 3.36MB）。GTM 2,036KB が全ページに乗り、料金ページでは通信の 56%。customers は RSC の先読み 20本 1,101KB、docs の CSS 776KB。試算は自前の ES module 37KB で React なし。JSON-LD は Corporation・Person（docs だけ SoftwareApplication）。Webflow の CSS に reduce 0、Next 2、Astro 12。
 
+### MagicPod（株式会社MagicPod、AI のテスト自動化・国内）https://magicpod.com/ — 2026-12-07
+- **最初の画面**：h1 はロゴの img（alt「AIテスト自動化ツール MagicPod」）、見えている題は p 54px/700/行 1.18・#2a3037 の2行で「AIエージェント」の1語だけ #0ba360。上に「Webとモバイルアプリをサポート」26px・字間 1px、下に箇条3つ 17px/600。主「お問い合わせ」300×57（#0ba360 に白 3.27:1）、副「無料トライアルを始める」310×57（#f9f9fd・縁 #d5d5dc）。SP は題 26.3px・SVG を下へ。下に「500 社以上の導入実績」64.4px（時点・数え方なし）＋slick のロゴの帯。
+- **製品の見せ方**：HTML に直書きの SVG（viewBox 2200×1400・330要素・画像0、字は灰の角の丸い棒）を GSAP 3.13.0 の1本の時間割で。intro 1.55s（窓の明るさ 1.15s power1.out、1回だけ）＋ loop 9.568s（repeat -1）：アイコンを押す → 暗幕 .35・窓 0.55s power3.out → 打つ 0.0011s/px → 送る → 吹き出し2つ back.out(1.6) → 閉じる 0.25s → 8行を slide 110・dur 0.44・gap 0.10 → 16本の線（長さ 1.00〜0.70 の6通り）→ 表を 0.45s で消す。reduce は pause して `generate − 0.2s`（会話が描き終わった1コマ、7.478s）へ seek。JS が失敗しても CSS の keyframes で 2s 後に SVG を見せる。
+- **機能の並べ方**：/features は機能別 97機能・5区分（テスト作成 52・実行 19・メンテナンス 12・エンタープライズ 7・その他 7）。区分ごとにモバイル／ブラウザの切り替え（44×24、つまみ .28s）で並べ直し、先頭3件だけ表に、残りは「その他の機能を見る」（height .38s ease）。行の右に端末の印2つ、使えない側は灰 #d5d5dc。外箱が role="tablist" で中は aria-pressed のボタン。
+- **料金表**：2枚（スタンダード ¥39,800 年契約／¥54,800 月契約・税別 32px、税込 14px、エンタープライズ「応相談」）、おすすめの札なし・緑と紺で分ける。年契約で開き、札「月契約よりも27%お得!」→ 月契約で灰の「年契約の方が27%お得になります!」（実際 27.4%）。入れ替えは CSS の `:has(#pricing-toggle-input:checked)` だけで JS 0。checkbox は幅0・名前なし（Tab 15回目で届くが輪が見えない）、月契約の地 #c4cbd4 は 1.64:1。比較表は div の15行（3行＋開閉12行）、HTML は閉じた形で JS が読み込みで開き、閉じると見出しまで 800ms のスクロール（reduce の分岐なし）、頭は sticky でない。追加オプション6は単価と上限を1行に（100テストケース ¥10,000・合計500まで）。Q&A 3問は div でキーボードから開かない。
+- **試すまで**：全部の「無料トライアル」が trial-request へ。項目4（会社名・名前・メール・パスワード）、14日・カード不要は試用ページとトップの下の「MagicPodを導入する」（セミナー／無料トライアル／導入相談の3つの道）だけ。
+- **事例と信頼**：/customer-stories は特集4件（slick 5,000ms）＋12件×4ページ、札はテスト対象（モバイル・ブラウザ）、絞り込みなし。ロゴの帯は speed 3500 linear・pauseOnHover false で reduce でも流れる。フッターに status.magicpod.com・セキュリティ概要。右下の HubSpot のセミナー告知 300×283 が全ページに出て料金のカードに重なる。
+- **ドキュメント**：support.magic-pod.com（Zendesk）。最初の区分が「リリース」で版 1.71.0〜1.76.0 がほぼ14日ごと。AI への質問欄なし。
+- **データと重さ**：PC top 4.01 / features 3.25 / pricing 3.86 / customers 3.40 / docs 0.86MB（解析除く。SP 3.71 / 3.13 / 3.81 / 3.27 / 0.86MB）。料金ページはタグ込みで57ホスト・GTM 3,519KB・Facebook 920KB。a-blog cms の vendor.js 288KB・管理画面の CSS 255KB・jQuery UI 249KB を全ページで。料金の絵が PNG 561KB・352KB。JSON-LD は BreadcrumbList だけ。和文は "Noto Sans JP" と書くが読み込まず端末の書体（Roboto は可変1本 16KB）。
+
 ## 真似る型
-見本10（Resend・microCMS・Studio・Supabase・Vercel・Mackerel・Railway・PAY.JP・PostHog・WorkOS）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
+見本11（Resend・microCMS・Studio・Supabase・Vercel・Mackerel・Railway・PAY.JP・PostHog・WorkOS・MagicPod）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
 1. **行動は「試す」が主、副は読み手で決める**：Resend は「Documentation」（開発者がそのまま読む）、microCMS は「ビジネス職向けページ」（決める人を分ける）。Studio は「製品資料をダウンロード」（決める人へ渡す資料）。主は塗り、副は枠か文字（Studio は副を青い絵のボタンにして、主より目立つ）。登録の欄はメールとパスワードほどに少なく、カード欄なし（microCMS は「＼ クレジットカードの登録不要 ／」をボタンの直前に）。
 2. **コードをどこに置くかを先に決める**：使う人が開発者だけなら2画面目に言語の切り替えのあるコード欄（Resend 13言語）。編集者や決める人も読むなら、トップは「管理画面 → API」の1枚にして、コードはドキュメントへ（microCMS は4ページでコード0、機能のカードの最後にドキュメントの「設定方法」）。
 3. **料金は4枚、最後は「お問い合わせ」**：Resend（Free・Pro・Scale・Custom）、microCMS（Hobby・Team・Business・Enterprise）。個人と法人の両方が使うなら、Studio のように最初の切り替えを「ビジネス利用／個人利用」にして3枚ずつ（Enterprise は法人側の最後）。入口の文言は3枚で同じ。従量の単価と、上限を超えたらどうなるか（Resend の超過 $0.90/1,000通、microCMS の「超過時はAPI停止」「+20円/GB」）を表の中に書く。
@@ -180,6 +190,12 @@
 44. **1機能のページの下に、料金ページと同じ試算の部品を置く**：WorkOS /single-sign-on の「Transparent pricing」は /pricing の SSO のカードそのもの。
 45. **事例のロゴの壁の検索は「その会社がいるか」を1つ照らして答える**：WorkOS /customers（縁で照らし残りを .35、sticky の帯の下へ送る）。0件・2件以上は文と件数で返す（WorkOS は何も起きない）。
 
+46. **製品画面は字を棒にした SVG の模型で「頼む → できる」の1往復だけを回し、入りは繰り返しの外に**：MagicPod の intro 1.55s＋loop 9.568s、画像0・330要素。字を棒にすると言語や UI の細かい変更で作り直さずに済む。
+47. **行が入る動きは slide・dur・gap の3つの値にまとめ、gap < dur で重ねる**：MagicPod は 110・0.44・0.10 で8行 1.14s、「＋追加」の行も同じ時間とイージングで下げる。
+48. **機能一覧は「端末（対象）で絞る → 先頭3件 → その他」**：MagicPod /features の97機能・5区分。使えない対象の印を灰で残す。切り替えは名前と今の状態を持つボタン群にし、role="tablist" は付けない。
+49. **年払いの札は選んだ側で文を替え、率は値から計算して合わせる**：MagicPod「月契約よりも27%お得!」（緑）／「年契約の方が27%お得になります!」（灰）、27.4%。入れ替えは :has() で JS なし。
+50. **最後の帯は検討の段で3つ（学ぶ・試す・相談）**：MagicPod「ご検討状況にあわせてお選びください」のセミナー／2週間の試用（カード不要）／導入相談。
+
 ## 反面教師
 - 実績「17,000社以上・継続率99%」に時点・数え方なし。10月28日のトップに3月・2月のセミナーを「終了」の印なく出す（microCMS）。
 - 比較表の × #adb5bd が 2.07:1、? の説明32個がホバーだけ、SP は 1024px の横スクロールで行の名前が消える。SP の本文 14.2px・注 12.4px（microCMS）。
@@ -224,3 +240,6 @@
 - 同じ Annual Credits の箇条が上のカードと下の帯で違い、Slack の付く段が画面・帯・/pricing.md で3通り（WorkOS）。
 - 声の顔の画像を 1440×1440 のまま 64px に（1枚 132〜362KB）、本番の HTML に localhost:3000 の script が2本（WorkOS）。
 - #8f96bd の肩書き・TRUSTED BY が 2.89:1、スライダーの目盛り 3.30:1、Enabled の札 2.84:1（WorkOS）。
+- トップの h1 がロゴの img で、題 54px は p。料金の checkbox は幅0・名前なしで輪が見えず、月契約の地 1.64:1。比較表は HTML が閉じた形で JS が開き、閉じると reduce でも 800ms のスクロール、頭は sticky でない。Q&A は div（MagicPod）。
+- 「Noto Sans JP」を font-family に書くが @font-face も Google Fonts も無い。公開ページで CMS の管理画面の CSS 255KB と jQuery UI 249KB、料金の絵を PNG 561KB（MagicPod）。
+- 「カード不要」がボタンの近くに無く、トップの下と試用ページだけ。「500社以上」に時点なし。右下のセミナーの告知 300×283 が料金のカードに重なる（MagicPod）。
