@@ -156,6 +156,20 @@
 - **見た目**：地 #fff、字 #111（18.88:1）・本文 #212529、ナビの上の段 #757575（4.61）、告知の帯 #8d0319、小窓と下の地 #f9f8f6、Psst #f7e4d6。書体は Gotham の Medium と Light（自前の woff2、235KB）だけで、題 60px（SP 30px）から印 10px まで。ボタンは大文字・字間 1.48px・角丸なし・影なし。動きはボタン .15s、引き出し .25s、SP の帯 .3s。prefers-reduced-motion はテーマの CSS に0か所。
 - **重さ**：PC で top 17.91MB・list 16.21MB・item 15.10MB・cart 10.73MB・guide 12.39MB（SP 10.93〜17.90MB）。JS が毎ページ 9.2〜11.1MB（購入手続きの先読み 1.68MB・Rebuy 841KB・Forms 756KB・Redo 397KB）。トップは 1.63MB の HTML を2回。詳細の HTML 754KB は13色の商品の JSON を含む。写真は一覧 2.9MB・詳細 1.9MB。
 
+### Tekla（https://teklafabrics.com/ ・2026-12-07 計測・寝具とタオルと寝間着・デンマーク コペンハーゲン・Next.js（App Router）＋Medusa の API＋Contentful の自前の作り・送り先 US／USD で表示）
+- **位置づけ**：掛けカバーは1色＝1つの商品（Percale duvet cover は23色・23の URL）。1つの商品の中は寸法14（JSON-LD の ProductGroup に14の Product、値段 $230〜$455）。/cart は 404 で、カートは右の引き出しだけ。
+- **一覧**（/bed/duvet-covers、34件）：PC 4列（340×425・4:5・間 16px）、SP 2列（171×214）。3枚目に 2×2 の部屋の写真の枠（右下に 48px の「+」）。カードは印（New・Bestseller 12px）・名前 14px・値段の幅「$230 - $455」・「23 colours」。**名前に色が無く、34件中24件が「Percale duvet cover・$230 - $455・23 colours」**。alt も同じ名前。指を乗せると寄りの2枚目（ラベルとボタンの接写）と ‹ ›（1枚に4枚）。「Showing 32 of 34 products」「Show more」。写真は avif 384w・lazy で計 565KB。
+- **絞り込み**：「Filter」で右から 628px の窓（SP 全面）、後ろはぼかし。Sort 4・Colour 10（系統名を2列の四角）・Pattern 4・Fabric 5・Size 15（cm）・Price。選んでも一覧は替えず、**1.56秒でボタンを「View 9 products」に言い直し、札「Blue ×」をボタンの上に**。押すと 2.0秒で 34 → 9件、URL ?color=blue、入口は「Filter (1)」。
+- **詳細のファーストビュー**：PC は左 678×848 の写真5枚、右の列にパンくず y=92・名前 18px/300 y=145 と値段の幅（同じ行の右端）・色の名前の行 y=212・見本3段 y=253/314/375・勧める寸法 y=509/569/629（行 60px）・View all sizes y=670・ボタン 452×44 #5c5c5c y=754・約束4行 y=806〜970（12px）。SP は写真 390×488 の下端 y=604 に 306×44 の「Select size」の帯を重ね、名前は y=703。帯は送ると vy=95 → 16（sticky）で画面の上に付き、押すと寸法の窓が下から。
+- **見本**：Solid 12・Stripes 8・Checks 3 の段、写真 26×26 を 36×37 の a に、選んだ色に 1px #181818 の下線。**指を乗せると色の名前の行（「French Blue – Light dusty blue shade」）と大きな写真だけその色に替え、値段・寸法・URL は替えない**。離すと戻る。詳細は開いた時点で23色のページを ?_rsc= で先読み（1本約 390KB・計 9,049KB）。押すと別の商品のページへ。
+- **寸法**：US では「Recommended sizes (in):」に Twin/Twin XL $360・Full/Queen $440・King/Cal King $455 の3行（国の名前）。残り11はインチ（55x79 $230 〜 102x87 $440）で「View all sizes」の 628px の窓（SP は窓の中の「View more sizes +」）。**行を押すと値段の幅 → $360、ボタン「Select size」→「Add to cart」、URL ?size=179x226、行の右端に 28px の − 1 ＋**。ボタンの地は選ぶ前も後も #5c5c5c。
+- **カートに入れる**（入れるところまで。手続きには進まない）：ボタンは何も言わず、Medusa の POST /store/carts（74ms）→ POST line-items（715ms）→ GET（1,540ms）の後、2.01秒（SP 1.32秒）で右上に 376px のトースト「Added to cart!」と「See the cart」（toast-bounce-in .36s cubic-bezier(.22,1,.36,1)）。小計・送料は言わない。メルマガの窓（Klaviyo）が寸法の窓の上に出てボタンをふさいだ。
+- **引き出し**：628px、**骨組み3組で開いて中身まで 2.72秒（SP 2.53秒）**。「Cart (1)」「You qualify for free shipping!」（ゲージなし）、行は写真 140×175・Colour・Size・Price（12px）・− 1 ＋・Move to wishlist。＋で約2.5秒後に小計 $720.00、行の「Price:」も $720.00 に。合計は Subtotal (incl. import duties)・Estimated shipping cost Free・Tax「To be determined」#707070・Duties「Included – No extra fees for import to the U.S.」、ボタン「Checkout ／ Estimated total: $360.00」。
+- **買う前の不安**：ボタン直下の4行で0手：Estimated delivery: 10-12 December／Free shipping over $250 - all duties and tariffs included／Complimentary gift wrapping／Free exchanges／Need assistance?。案内（/shipping-and-returns）に US の FedEx Standard 15 USD・Express 35 USD、年末の締め切り（12:00 CET：Denmark 12/22・Express Nordic/EU 12/21・Express outside EU 12/18・Economy EU 12/17・Economy outside EU 12/16）、返品・交換は30日（交換は送料無料、返品はラベル代を返金から引く、11/4〜12/25 の注文は 1/31 まで）。
+- **データ**：ProductGroup（productGroupID PD-HS・variesBy size）に14の Product、各 Offer に値段・USD・InStock・url ?size=。BreadcrumbList あり。AggregateRating・MerchantReturnPolicy なし。詳細の写真5枚の alt は空、見本の写真は色の名前。
+- **見た目**：地 #f6f6f6、字 #181818（16.43:1）、ボタン #5c5c5c に白字（6.69:1）、補足 #707070（4.58:1）、線 #ececec・#e3e3e3、押せない − #c4c4c4。色相0。書体は unica77（自前の woff2、300 と 400、142KB）で題 32px から印 12px・規約 10px まで太さ 300。動きは .15s cubic-bezier(.4,0,.2,1)・開閉 .3s ease-out・トースト .36s。prefers-reduced-motion は3か所。
+- **重さ**：PC で top 11.72MB（1080p の動画 5,957KB）・list 5.50MB・item 14.25MB（RSC の先読み 9,049KB）・guide 4.61MB（SP 4.39〜12.56MB）。毎ページ gtm.js 692KB・同意の otBannerSdk.js 510KB・Nosto・Klaviyo。
+
 ## 真似る型
 （見本10：中川政七商店・Iittala・Ferm Living は色ごとに別の商品（Ferm Living は大きさまで別）、KINTO は色を1つの商品の選択肢にしている。ほぼ日手帳はカバーと本体を組で売る。Snow Peak は器は色ごとに別の商品、服は色×サイズを1つの商品にして窓の行で選ばせる。East Fork は釉薬の色×組（4・8個）を1つの商品にし、単品は別の商品。Heath Ceramics は釉薬ごとに別の商品にして見本でつなぎ、釉薬の系統（Limited・Core）で値段が違う。Schoolhouse は金物を仕上げ×長さで1つの商品にし、仕上げで値段が違う。Hawkins New York は卓上の布を1色＝1つの商品にして、詳細の丸・一覧の Quick Add・引き出しのおすすめの3か所でほかの色へつなぐ）
 1. **色や柄の違いは、一覧では色ごとに1枚のカードにする**。名前に色の名前まで入れる（中川：ふきん94点、Iittala：「Vase 160mm clear」と「Vase 160 mm Finnish sand」を別のカード）。カードからそのまま入れられるようにする（中川：222×40 の「カートに入れる」、Iittala：ホバーで出る袋の印 20×40、SP は常に）。
@@ -206,6 +220,13 @@
 39. **品切れの色の丸を描き分けるための在庫は、もう詳細の HTML にある**（Hawkins：13色の available を JSON で持つ）。丸に斜線と読み上げの「品切れ」を付け、選んだらボタンを別の見た目の入荷の手にして時期を書く（型3・21 と同じ）。
 40. **件数は画面に出す**（Hawkins：「Showing 25 of 25 products.」は sr-only だけ）。読み上げの文と同じ値を、題の横に「162品中 25品」で。
 41. **店じゅうの色の名前と色の値を1か所の辞書にする**（Hawkins：/pages/swatches から全ページで style を作る。Olive #6c6c4f、Sky #b2dbe2 など）。同じ色名がどの品でも同じ丸になる。明るい色（White #e7e7e7・Ivory #edede3）には 35% 以上の縁を足す（Hawkins は 1.24:1・SP で 1.00:1＝直す）。
+
+42. **色を柄の段（無地・縞・格子）に分け、段の名前を見本の行頭に置く**（Tekla：Solid 12・Stripes 8・Checks 3、見本 26×26、段の間 61px）。23色を1列に並べず、柄で先に絞らせる。
+43. **見本に指を乗せたら色の名前の行と大きな写真だけをその色に替え、値段・寸法・URL は押すまで替えない**（Tekla：「French Blue – Light dusty blue shade」。Heath Ceramics の型26と同じ）。色の名前に短い説明を「–」で添える。先読みは指を乗せた見本だけにする（Tekla は23色を全部先読みして 9,049KB）。
+44. **寸法が多い品は、送り先の国の名前で3行だけ勧め、残りは窓で寸法の数字のまま。行ごとに値段**（Tekla の US：Twin/Twin XL $360・Full/Queen $440・King/Cal King $455、残り11はインチ）。
+45. **寸法を選んだら、値段の幅を1つの値段に、ボタンの言葉を「選ぶ」から「入れる」に、URL に ?size= を、選んだ行の中に数の − 1 ＋ を出す**（Tekla：$230 - $455 → $360・?size=179x226）。ボタンの地も選ぶ前と後で変える（Tekla は両方 #5c5c5c）。
+46. **絞り込みの窓は選んでも一覧を替えず、窓のボタンに件数を入れて言い直し、選んだ条件を札にしてボタンの上に置く**（Tekla：「View 9 products」と「Blue ×」、押すと 34 → 9件・?color=blue・入口「Filter (1)」）。
+47. **購入のボタンの直下に、届く日・送料無料の額と関税・包装・交換・相談を1行ずつ置いて0手で読ませる**（Tekla：Estimated delivery 10-12 December ほか4行、12px）。カートでは小計・送料・税・関税を行で分け、ボタンに見込みの合計を入れる（「Checkout ／ Estimated total: $360.00」）。
 
 ## 反面教師
 - 色の見本を押すとページごと読み直す（Iittala：3.51秒・2,868KB）。見本の上の名前を系統名にして品の色とずらす（calluna を「Red」）。
@@ -267,3 +288,6 @@
 - 引き出しが「Your cart is empty!」で開いて 189ms 後に品の行。主のボタンが返品の保険込みの「Checkout+ | $24.98」、数を増やすとボタンの金額が4秒遅れ、行の値段は1つの値段のまま（Hawkins New York）。
 - 送料無料までの残りをカートのページにだけ書き、引き出しでは言わない（Hawkins New York）。
 - Product の JSON-LD 2つが改行入りで読めず、MerchantReturnPolicy の returnFees が空（Hawkins New York）。
+- 一覧のカードの名前に色が無く、34件中24件が「Percale duvet cover・$230 - $455・23 colours」。alt も同じ（Tekla。Hawkins New York と同じ）。
+- カートに入れてもボタンが何も言わず、API 3本を待って 2.01秒後にトースト。See the cart の引き出しは骨組みで 2.72秒、＋で小計が替わるまで約2.5秒。行の「Price:」が数2で合計になる（Tekla）。
+- 詳細が23色のページを全部先読みして 9,049KB（14.25MB の63%）。メルマガの窓が寸法の窓の上に出て、カートのボタンをふさぐ（Tekla）。

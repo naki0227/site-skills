@@ -153,8 +153,26 @@ PC 1440×900 / SP 390×844。見たページ：号のトップ（/・第19号 Pl
 - **広告と同意**：広告・同意の窓・外のタグとも 0。ホストは increment.com と images.ctfassets.net の2つ。絵は .u-Art の padding-top 56.25% の箱に absolute で入れ、CLS は PC top 0.0032・list 0.0039・記事 0（SP 0）。絵は 250ms 以内に届けば動かさず、遅れたものだけ opacity＋blur(10px) を .5s ease-out で外す。
 - **データと重さ**：Article の JSON-LD（author 無し・日付が ISO でない・image の先頭に空白と &#x3D;）、canonical・og:url・mainEntityOfPage が http://localhost:3000、publisher の logo.png が 403、lang 無し、h1 が1ページに 20〜21（フッターの号の名前まで）。reduced-motion 0、:hover 33 に (hover:hover) 0。重さ PC top 9.39MB / list 2.71MB / article 4.04MB / long 1.98MB / topics 1.69MB（SP 3.64 / 2.04 / 2.60 / 1.94 / 1.69MB）、19〜24件。印刷版の帯の切り抜き 1,303KB＋マスク 123KB を全ページで読む（topics の 84%）。書体 woff2 は記事 232KB（4本 preload）。
 
+### pixiv inside（https://inside.pixiv.blog/ ・2026-12-07 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ、分類「技術」の一覧（/archive/category/技術・50本／ページ）、ふつうの記事（/2026/04/13/170000・BigQuery の ARRAY・h3 6・コード3・表3・PC 13,353px）、長い記事（/2026/05/11/170000・Self-Hosted Sentry・h3 11・コード7・PC 15,884px）。はてなブログ（Pro）の上に自前のテーマ（CSS 82KB・JS 54KB）を被せた技術・社内ブログ。
+- **分類の色**：分類4つを色で固定し、頭のナビ（絵文字 24px ＋ 14px 800）・カードの [分類]（14px 700。[ ] は rgba(0,0,0,.08)）・記事の頭で繰り返す。技術 #0096fa・ビジネス #7056db・カルチャー・制度 #ffaf0f・イベント #ff7076。白地で 3.11・5.19・1.84・2.68:1。ナビのアイコンは文字の絵文字（工具・ネクタイ・星・旗）。
+- **本文**：640px（約35字）、p 18px／36px・400、段落の間 32px。SP も 18px／36px（359px・約20字）。.entry-content を 16px・700 にして p だけ 18px・400 に戻すので、**箇条書き・目次・表が 16px（表 14.4px）の太字**になり、本文より強く見える。h2 を使わず h3 24px／36px（SP 22px）から、左に 4px #0096fa（角丸 2px）。見出しの前は 40px で同じ、後ろだけ h3+* 24px・h4+* 16px・h5/h6+* 8px。Noto Sans JP（Google Fonts 4太さ・CSS 448KB）、font-family の2番目に YakuHanJPs。
+- **記事の頭**：パンくず 14px #0096fa → [技術]（左）と日付 12px #858585（右）→ 題 28px／44.8px（SP 24px／38.4px）→ 顔 28px ＋「Article by 名前」→ 64px あけてアイキャッチ 800×420・角丸 16px・影 0 0 12px rgba(0,0,0,.1)（SP は全幅・角丸なし）。更新日・リードは画面に無い。はてなの h1 は display:none にし、テーマの JS が DOMContentLoaded で分類・日付・書き手を並べ直す。
+- **アイキャッチ**：記事ごとに作る題入りのテンプレート（青・桃・橙・緑・紺の地に道具の線画の模様、白い太字の題、透かしのロゴ）。一覧の枠は aspect-ratio:360/189・角丸 8px・上に rgba(0,0,0,.04) を重ねる。写真の記事と図の記事が同じ顔になる。
+- **目次**：書き手が [:contents] を置いた記事だけ（article は有り・long は h3 11 でも無し）。枠 1px #dfe5e7・内 16px 16px 16px 32px・16px／32px 700 の下線つき。固定もいまの位置も無い。SP では高さ 642px（画面の76%）。
+- **コード**：Monokai（#272822／#f8f8f2・13.94:1）14px／21px・内 14px 16px・角丸 8px・pre-wrap・class="code lang-sql"。**幅 672px で本文より左右 16px はみ出し、SP は画面の端から端まで（391px）**。言語ラベル・コピー無し。文中のコードは 14.4px 700 の赤 #f00・地 #f7f8f9（3.76:1）。
+- **表**：14.4px／32px 700・枠 #dfe5e7・見出しの地 #f7f8f9。SP は 359px に押し込んで折り返す（横に送らない）。
+- **記事の終わり**：書き手の札（本文に HTML で書き手が置く。顔は Slack の 512px の画像・紹介 12px・リンク先はトップ）→「関連記事 Related Articles」10枚。**10枚は技術の一覧の先頭10本と同じ記事・同じ順**。→ 採用の帯3枚 → フッター。次の記事・購読は無い。PC は右下（right 40・bottom 40）に縦書きのタグのピル 32×94 と X・Facebook 32px を固定、SP は記事の終わりに横並び。
+- **節の見出し**：新着・関連・分類の頭で同じ形。和文 40px／64px 700（白い地で点線の背景画像を切る）・上に放射線の画像 112×48・下に Caveat 700 24px #0096fa の英字（New Articles・Related Articles・Tech Articles。CSS の content）。SP は 24px・18px。分類の頭には説明の1文 18px 500 を content で足す。
+- **一覧**：12列の grid に span 3（4列）・列の間 32px・行の間 64px・左右 64px、SP 1列。カードはアイキャッチ → [分類] → 題 18px／28px 500 → 日付 12px #9aa5ab（2.52:1）→ タグのピル 12px。50本／ページ・次は ?page=2（rel="next"）。カードの題が h1 で、一覧に h1 が50個。公開30日以内（2592e6 ms）のカードに JS が赤い斜めの「NEW」の帯（64×64 の SVG）を付ける（トップと関連記事）。
+- **一覧の画像**：HTML は 500×500 の切り抜き（cdn.image.st-hatena.com）だが、JS（replaceThumbToOriginalImageOnArchive）が style の URL から元の画像の URL を取り出して差し替える。50枚で 28.6MB、**一覧 30.93MB**（PC・SP 同じ）。トップの「もっと見る」（/archive）は PC +14.0MB・SP +18.9MB。
+- **トップ**：分類「ManualArticle」の3本を、大1枚（976×563）と右2枚（304×160）に。JS が Fisher–Yates で並べ替え、順番と時刻を localStorage に残して24時間は同じ順で出す。新着12枚 → #333・640px・角丸 32px・16px／48px の「もっと見る」→ タグの雲 26個（件数つき）→ 採用の帯 → フッター（#f5f5f5）。
+- **頭と動き**：頭は position:fixed の 110px（SP 40px）。下へ送ると .is-hide-header で top:-110px（transition .3s・scroll の listener）、上へ戻すと出る。**#content を opacity:0 にして DOMContentLoaded で 1 にする（.5s）ので、JS を切ると本文が出ず、FCP が DOMContentLoaded とほぼ同じ**（article PC 2,000／2,067ms）。keyframes・prefers-reduced-motion は 0。
+- **広告と同意**：広告・同意の窓とも無い。GTM・GA は同意を待たずに読む（解析タグ込みの記事 10.70MB のうち GTM 4.16MB）。
+- **データと重さ**：Article の JSON-LD に author が無く、description が本文の頭（目次の文字の羅列）。og:type が article と website の2つ。h1 が2つ（1つは非表示）・h2 を飛ばして h3。ダークモード無し。重さ（解析タグを除く・展開後）top PC 10.48MB／SP 9.88MB、list 30.93MB、記事 5.54MB／4.85MB、長い記事 4.45MB。LCP 記事 2.57秒（アイキャッチ）、CLS PC 0.005・SP 記事 0.124。
+
 ## 真似る型
-見本10（メルカリエンジニアリング・LINEヤフー Tech Blog・DeNA Engineering・Smashing Magazine・SmartHR Tech Blog・The Fly Blog・CyberAgent Developers Blog・Josh W. Comeau・Visional Engineering Blog・Increment）から。作るときの出発点。
+見本11（メルカリエンジニアリング・LINEヤフー Tech Blog・DeNA Engineering・Smashing Magazine・SmartHR Tech Blog・The Fly Blog・CyberAgent Developers Blog・Josh W. Comeau・Visional Engineering Blog・Increment・pixiv inside）から。作るときの出発点。
 - 本文の箱は 780〜790px、16〜18px、行間 1.75〜2.0、段落の間は 20〜35px。1行は約43〜49字（メルカリエンジニアリング 780px・18px／36px、LINEヤフー Tech Blog 790px・16px／28px・字間 -0.4px）。DeNA Engineering の 870px・17px は約51字で長い。
 - 本文の色は題より1段薄い灰にし、比は 6:1 以上を保つ（LINEヤフー Tech Blog：本文 #616161 6.19:1・題 #1f1f1f 16.48:1）。
 - 節の切れ目は罫でなく上の余白で見せる（メルカリエンジニアリング：h2 の上 120px＋60px、DeNA Engineering：h2 の上 100px＋左 4px の線、LINEヤフー Tech Blog：h2 の上 40px）。h3 は h2 より一段小さく（DeNA Engineering は h2 と同じ 33px で崩れる）。SP でも h1 を一番大きく。
@@ -212,6 +230,14 @@ PC 1440×900 / SP 390×844。見たページ：号のトップ（/・第19号 Pl
 - 先読みはかざした時だけ1本、同じ URL は2度足さない（Increment：mouseenter で link rel=prefetch、`preloadedLinks` で覚える）。横断ルール45 の守れている見本。
 - 記事の終わりは 紹介 → 分野 → 自社の誘い1回 → 暗い地の続き9本（Increment：#262626・3列×3段・各カードに号の札）。
 - 絵は比率の箱に入れて場所を先に取り、250ms 以内に届いた絵は動かさず、遅れたものだけ .5s で出す（Increment：.fadeArt を 250ms 後に付ける）。
+
+- 分類を4つまでにして色を固定し、頭のナビ・カードの [分類]・記事の頭の3か所で同じ色を繰り返す（pixiv inside：#0096fa・#7056db・#ffaf0f・#ff7076、14px 700〜800）。字に使う色は白地で 4.5:1 まで濃くし、本家の明るい色は帯や点に回す（本家は 1.84〜3.11:1 が3色）。
+- 写真の記事も図の記事も、アイキャッチを「地の色＋白い太字の題」のテンプレートと 360:189 の枠にそろえる。一覧の見た目がそろい、枠を先に取るので CLS も出ない（pixiv inside：aspect-ratio:360/189・角丸 8px、CLS 0.005）。題材に写真が無い会社なら、テンプレートの地を分類の色にしてもよい。
+- 節の見出し（新着・関連・分類の頭）を1つの形にして使い回す（pixiv inside：和文 40px 700 ＋ 英字の副題 24px ＋ 飾り ＋ 点線、SP 24px／18px）。分類の頭には「何が書いてあるか」の1文を置く（18px 500）。
+- 見出しの前の余白は段で同じにし、後ろの余白を段ごとに変えて、見出しを下の段落に付ける（pixiv inside：前 40px、後ろ h3 24px・h4 16px・h5 8px）。
+- コードの塊だけ本文より左右 16px はみ出させ、SP は画面の端から端まで広げる（pixiv inside：640px に対して 672px、SP 391px）。Smashing Magazine の break-out・The Fly Blog の 32px と同じ考えの小さい版。
+- NEW の札は公開日から自動で付けて自動で外す（pixiv inside：30日＝2592e6 ms）。手で外し忘れない。
+- 大きく見せたい記事が3本あるなら、訪問者ごとに並べ替えて24時間は同じ順にする（pixiv inside：Fisher–Yates・localStorage）。
 
 ## 反面教師
 - コードの言語を書かずに自動判定させ、全言語分の色づけ JS を全記事で読む（メルカリエンジニアリング：1.2MB、判定も外れる）。言語は書き手が指定し、使う言語だけ読む。
@@ -277,3 +303,7 @@ PC 1440×900 / SP 390×844。見たページ：号のトップ（/・第19号 Pl
 - 号の色1値を明るい地と暗い地の両方に使い、Continue Reading の号の札が 1.35:1（Increment：#29386a on #262626）。
 - 印刷版の帯の雑誌の切り抜き PNG 1,303KB とマスク 123KB を全ページで読み canvas で合成する（Increment：topics では 1.69MB の 84%）。
 - フッターの号の名前まで h1 にして、1ページに h1 が 20〜21（Increment）。lang も無い。
+- 一覧で、プラットフォームが出す縮小版を JS で元の画像に差し替える（pixiv inside：50枚で 28.6MB・一覧 30.93MB）。切り抜きが嫌なら、縮小の指定（横長・幅 720px）を変える。
+- JS が終わるまで本文を opacity:0 にする（pixiv inside：JS を切ると本文が出ない・FCP≒DOMContentLoaded）。並べ替えはテンプレートで済ませる。
+- 箇条書き・目次・表を、本文の入れ物の font-weight:700 から受け継いで太字にする（pixiv inside：li 16px 700・表 14.4px 700、段落 18px 400）。
+- 「関連記事」の中身が分類の新着（pixiv inside：10本が一覧の先頭10本と同じ順）。名前どおりに選ぶか、名前を変える。
