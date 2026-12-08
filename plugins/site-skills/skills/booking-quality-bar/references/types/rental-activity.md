@@ -149,8 +149,22 @@
 - 動き：段の切り替えは framer-motion の横滑り（進むと右から・戻ると左から、spring 0.7秒）。prefers-reduced-motion は予約の段で0か所。
 - 重さ：場所のページ PC 16.25MB（4K の .mov から作った HLS 4.76MB、SP も同じ）・トップ 11.5MB／8.28MB・予約の段 4.68MB（Stripe v3 1.21MB と場所の写真の原寸 1.00MB を何も選ぶ前に）。構造化データは WebSite・WebPage・BreadcrumbList だけで Offer・LocalBusiness は0。
 
+### LAAX（https://www.laax.com/en ・2026-12-08・スイスのスキー場のリフト券〔1日券・午後券・2〜14日券〕。券の店 shop.laax.com、値段は PriceNow の日ごとの動的価格 api.pricenow.dev）
+条件：PC 1440 と SP 390。公式トップ → 店の入口 → 1日券 → 複数日券 → 規約。Next は POST /api/checkout でかごを作るので flow.js で止めた（次の段 Additional offers の頭と「Total Amount Incl. Tax CHF 130.00」まで見えた）。
+- 入口：公式トップは動画の上に「Tickets ｜ LAAX Map」の箱と「Book now and get the best price.」、下に LAAX Live「Opens at 08:30.」「In 6 h 20 min」・LIFTS PLANNED 9・FIRST LIFTS 08:30・SNOW DEPTH 40 cm・FRESH SNOW 0 cm、線ごとの「Opens 18 December 2026」、雪崩 1 Low。店の入口は券のタブ5つと、選ぶ前から「Tue, Dec 8, 2026 ／ 1 adult ／ Edit ／ CHF 72.00 ／ Next」を入れた即買いの箱。券のカード8枚に値段は無い。
+- 暦：1か月、升 52×52・角 4px、日付 16px 500 の下に値段 12px 400 #51525c（CHF は付けず、下に「Prices shown in CHF for 1 day」12px）。値段は選んだ人数・年齢・長さの合計（大人1の 12/19 は 74、大人2の午後券は 130、大人2子ども2は 200.00）。過ぎた日 opacity .6。升の aria-label に値段（「Saturday, December 19th, 2026, CHF74.00」）。受付は今日〜2027-04-11（季節の終わり）、5〜7月も送れて数字だけの升。在庫は unlimited で売り切れの升は無い。
+- 値段：1日券 大人の125日は CHF 57.00〜97.00（12月 60〜97・2月 77〜97・4月 57〜68.5）、曜日の平均は月 75.9〜土 81.8。午後券（11:45 から）は 12/31 で 97 → 87.5。年齢の比（12/8〜10）は Teen 0.67・Senior 0.90・Child 0.35。店の年齢は Adult 18〜63・Teen 13〜17・Senior 64〜99・Child 6〜12、規約は6歳未満無料でシニアの段なし。
+- 値段の札：合計の右に 60px の3段の帯（左20% #f6dedd・中 #dd9a97・右20% #b43c41）と縦の印（interpolatedPercent で translate、.3s ease-in-out）、「A rather low / normal price」12px（言葉だけ赤）と ⓘ。言葉は percentile と境 0.2・0.8（1日券 大人は 73.00／113.50、午後券 66.00／102.00、2日券 136.50／208.50）。12/16 の 60.00 は rather low、12/8 の 72.00 は percentile 0.20 で normal。今季の最高 97.00 は上の境に届かず「rather high」は出ない。
+- Price statistics の窓（ⓘ）：「CHF 72.00 is a normal price」、境の帯と値、「Prices on the validity date typically range between CHF 73.00 and CHF 113.50. The earlier you book, the lower the price.」、過去30日の棒（11/7 の 55.50 → 12/7 の 72.00、軸 0〜80）、理由の札2枚「… the closer the usage date gets」「… the higher the expected or realized demand」。PC は真ん中の窓、SP は下からの引き出し。
+- 複数日券：開いたときから今日〜明日の2日を選び、升は「その日から始める2日券」の合計。範囲の両隣の升だけ値段が札（#fbefee・赤い縁・角 9999px・30.97×16・12px）、凡例「Additional day」。12/19〜21・大人2の 474.00 に 12/18「+93」・12/22「+181」。始まりだけ押した時点の札（+134.5・+152.5）は足す額でなく合計で、合計の欄は前の範囲の 127.50 のまま、Next は disabled（opacity .6）。
+- 人：行ごとに ± の数（40px）・年齢の選択（下に「Ages between 18 and 63」）・ごみ箱、「Add person」は点線の帯。SP は暦を「Configuration ／ Tue, Dec 8, 2026 ／ 1 adult ／ Edit」の1行に畳み、Edit で下から引き出す（245ms）。
+- データ：validities（1か月の minPrice・isAvailable・capacity、4.9KB）・form（説明・proceedButton の色）・distribution（0.2KB）・development（30日）。URL の ?formState= に日・人・長さ。日を押して 170ms・+9KB、終わりの日を押すと +74KB。Offer の構造化データは price 0・priceValidUntil 今日。
+- 予約前の不安：券の面（約1,300字）に cancel・refund・Flex・weather・keycard が0語。規約（BGB Tickets、ドイツ語の PDF だけ）：券は日付固定、日付の変更は Flex+（オンラインで 1名1日 CHF 5）を付けたときだけで、同じ季節に同等以上を買い直して申し出る。買い間違いは24時間以内。悪天候・運休は返金も延長もなし。けが・病気は医師の証明で返す。キーカードが無いと別に費用。季節の外れ（11/29〜12/18・4/6〜14）は「Further information」の窓だけ。
+- 書体と色：公式は GeistSans（h1 72px 600 -1.8px、SP 28px）、店は Inter（h1 36px 700・合計 18px 600）。店の赤は primary の段（選んだ日 #b43c41・Next #9f1f2b・範囲 #fbefee）、公式の赤は #b30019。Next の色は券ごとに CMS（1日券 灰 #f4f4f5・複数日券 赤）。
+- 重さ：公式トップ PC 10.18MB（古いサイトの JS 1.7MB・CSS 821KB を同時に）・店の入口 7.53MB・1日券 4.51MB・複数日券 4.68MB（券のページごとに入口の RSC を4本先読み）・規約 1.63MB。
+
 ## 真似る型
-（見本：Othership・チームラボプラネッツ・Lost Shore Surf Resort・東京スカイツリー・はとバス・SHIBUYA SKY・地中美術館・アンネ・フランクの家・Sky Lagoon・GoBoat。2つ以上で同じだったことを先に、1つだけの型は出典を添えて書く。）
+（見本：Othership・チームラボプラネッツ・Lost Shore Surf Resort・東京スカイツリー・はとバス・SHIBUYA SKY・地中美術館・アンネ・フランクの家・Sky Lagoon・GoBoat・LAAX。2つ以上で同じだったことを先に、1つだけの型は出典を添えて書く。）
 
 1. **枠は時刻順に全部並べ、満員・過ぎた枠も消さずに残す。** 1日なら時刻の行（Othership：23行・行の間 117px／プラネッツ：26行・492×55）、1週間を見せるなら行＝時刻・列＝7日の升（Lost Shore：1時間 45px・升 40×40）。満員・過ぎた枠の文字は 4.5:1 以上にする（プラネッツ #e0e0e0＝1.32:1、Lost Shore の opacity .5 で白字 1.62〜1.85:1 は直す）。
 2. **在庫が場所で分かれるなら、場所ごとに別の行・別の升にする。** Othership：Sauna 1〜6 を別の行／Lost Shore：Reef Left・Reef Right・教室を別の升（423px、頭の帯に名前と色）。日付より先に場所を選ばせる形もある（Othership の店）。SP は升を幅に収めて場所をタブで替える（Lost Shore の横 2,531px は反面教師）。
@@ -199,6 +213,13 @@
 39. **暦の日の数字の下に、空きの割合の細い帯（12×4px）を3色で。境の数と凡例を暦の真下に。**（GoBoat：<30 橙・<60 黄・以上 緑、凡例なし。Pod の12月は全部 81.8 以上で差が出なかった）。境は題材の混み方に合わせ、全部の日が同じ色になる境にしない。
 40. **合計の面は最初の画面から同じ場所に貼り、値の欄を「-」で待たせて1行ずつ埋める。紙の券の形（切り込み・点線）にする。**（GoBoat：乗船券の形の面、Extras の段で出航〜帰着の時刻まで入る）。
 41. **追加の品を選ばせる前に枠を押さえ、残り時間を合計の面に秒で出す。押さえが始まることは、押させる前のボタンの真上に1行で。**（GoBoat：Extras に入ると10分の押さえと時計。前の段の Next の上には何も無い）。
+
+42. **日ごとに値段が替わる券は、暦の升に「選んだ人数・年齢・長さの合計」を出し、人を足すたびに全部の升を替える。単位の行も人数で替える。**（LAAX：大人1の 12/19 は 74、大人2の午後券は 130。単位の行は「for 1 day」のままで反面教師）。型8（升に大人1名の最安）は人数を選ぶ前の形、こちらは人数を選んだ後の形。
+43. **その日の値段が「安いか高いか」を、同じ券の値段の幅の中の位置で言う。言葉3段（安め・ふつう・高め）と細い帯の印、境の値を数で。**（LAAX：60px の3段の帯、境 20%・80%、1日券は 73.00／113.50）。作るときは境を今季の値段から取り、全部の段が出る境にする（LAAX は上の境 113.50 が今季の最高 97.00 より上で「高め」が出ない）。
+44. **値段の札から、その日の券の過去30日の値段の推移と、上がる理由2つを開ける。**（LAAX：55.50 → 72.00 の棒31本、「the closer the usage date gets」「the higher the expected or realized demand」、「The earlier you book, the lower the price.」）。作るときは軸を値の幅で取り、上がった額を数で書く（LAAX は軸 0〜80 で差が見えない）。
+45. **続けて使う日数の券は、範囲の両隣の升に「1日延ばすと足される額」の札。**（LAAX：12/19〜21・大人2の 474.00 に +93・+181、凡例「Additional day」）。終わりを選ぶ前は合計を「—」に、札は足す額だけにそろえる（LAAX は始まりだけのとき前の範囲の 127.50 と、合計の値に「+」を付けた札）。
+46. **入口に今日の運行を数で：開く時刻と残り時間・動く線の数・雪。線ごとに「◯月◯日から」。**（LAAX：Opens at 08:30.・In 6 h 20 min・9・40 cm・0 cm、Fuorcla – Vorab Opens 18 December 2026）。
+47. **店の入口に、今日・1名を入れた即買いの箱を置き、合計と次へを最初から出す。**（LAAX：Tue, Dec 8, 2026 ／ 1 adult ／ Edit ／ CHF 72.00 ／ Next）。
 
 ## 反面教師
 - 枠の行にも詳細にも、値段・必要な券・取り消し期限が無い（Othership）。枠を選んだら、合計と「◯月◯日 ◯時まで無料」を同じ枠の中に出す。
@@ -255,3 +276,8 @@
 - 公式の値段（£65・£89・£199、「Per person from £10」）が予約の段の From（£49・£84・£99…）と合わない（GoBoat）。
 - 暦の帯の境（30・60）が混み方に合わず、Pod の12月は29日とも緑。帯 #77a846 は白の上 2.81:1、「1 left」は白字 on #e55457 3.66:1・14px、段の帯の字 10px（GoBoat）。
 - 予約の段で何も選ぶ前に Stripe v3 1.21MB と場所の写真の原寸 1.00MB、場所のページは 4K の動画から作った HLS 4.76MB を SP にも（GoBoat）。
+- 1日券の 72.00 が下の境 73.00 より安いのに「normal」、上の境 113.50 は今季の最高 97.00 より上で「rather high」が125日のどこにも出ない（LAAX）。
+- 複数日券で始まりだけ押すと、合計の欄が前の範囲の 127.50 と「rather low」のまま、両隣の「+134.5」「+152.5」は足す額でなく合計（LAAX）。
+- 暦の単位の行「Prices shown in CHF for 1 day」が人数を言わない（升は2名の合計）。季節の外れ（リフトと斜面が少ない）は「Further information」の窓だけで、升に印なし。季節の後の5〜7月も送れて理由なし（LAAX）。
+- 取り消し・Flex+（CHF 5）・悪天候は返さない・6歳未満無料・キーカードの費用が券の面に0語、規約はドイツ語の PDF だけ。Next は言葉なしにかごを作る。Next の色が券で違う（灰と赤）（LAAX）。
+- 過ぎた日 opacity .6（約 2.6:1）、SP の値段・注記 12px が本文の70%。Offer の price が 0。英語の店の Cookie の窓がドイツ語（LAAX）。
