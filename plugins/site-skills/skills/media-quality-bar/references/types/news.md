@@ -174,6 +174,21 @@ PC 1440×900 / SP 390×844。見たページ：トップ、調査の一覧（/ca
 - **動き**：all .3s ease が16か所、タグの下線を translate3d(-100%) → 0 の .3s。テーマに reduced-motion 0。記事の GIF 16枚が止まらない。
 - **データと重さ**：Article（wordCount・keywords・articleSection・author の @id）・BreadcrumbList・Person。twitter:label に読む時間 18 minutes。ダークモード無し。転送 top 11.39MB／list 1.72MB／article 51.69MB（SP 46.05MB・GIF 16枚で 45,573KB＝86%、1枚 3〜5.7MB、表示 426×240）／long 9.16MB（Instagram・X で 15ホスト）。フッターの GIJN のロゴ SVG 824KB を全ページで読む（SP は display:none でも取得）。
 
+### Kontinentalist（https://kontinentalist.com/ ・2026-12-08 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ、話題の一覧（/topics/culture）、ふつうの記事（What's in an Asian name?・1,382語・13,718px）、長い記事（Thirsty, Tired, Wired・22,891px・地図と Flourish）、特製の記事（Bollywood falls out of love・全体が iframe 1枚）。シンガポールのアジアのデータ報道（Nuxt 2＋Vuetify）。選んだ理由：記事ごとに描いた絵の表紙、本文 760／図 1156／全幅 1440 の3段、名前の探索や「1 of 3 case studies」の作り込み。Sigma Awards 2025 の最終候補と検索で出たが、元のページは開けず確かめられなかった。
+- **本文**：760px（x340）・LL Akkurat Pro 20px／32px（SP 16px／28px・358px）。段落の間 24px、図の前 48px。#2a2929 on #fbf9f7（#f9f5f2 の 60% を白に重ねた地）13.81:1。強調は strong 700。
+- **節の見出し**：Gordita 700 34px／48px #13402f（11.10:1）を 1156px の箱の左端 x142 に置き、本文より 198px 左へ出す。上 96px 下 64px（SP 30px／44px・上 48px）。小見出し 20px／32px #245a4a。どちらも div で id 無し。
+- **記事の頭**：絵（記事ごとに依頼）の全面 1440×749 に #2a2929 の 50% の幕 → 中央に 題 60px／68px（SP 48px／56px）→ 副題 34px／48px 400 → by（address 700 16px）→ 日付（time・datetime 無し）→ 罫＋共有4つ → デック 24px／32px 500 → Read story ↓（1px 白の枠）。更新日・読む時間は無い。
+- **目次**：無い。頭が送ると「Reading＋題」に入れ替わるだけ（scrollY 100・translate3d(0,-76px,0)・.35s ease、上へ戻すとナビ）。PC は左右の端に縦書きの Previous／Next（fixed・18px／28px 700）。
+- **部品**：自前の探索・図は S3 の iframe を全幅 1440px（高さ 602〜877）、Flourish は 1156×800 か 760×648、本文幅の地図画像 760×478。figcaption 0件・blockquote 0件。事例の箱は #ebe3d6・角 16px・「1 of 3 case studies」と 40×40 の前後ボタン。
+- **記事の終わり**：資料5本 → Disclaimer → Methodology and references（#eeece2・開閉・#ff5b28 で 2.62:1）→ #タグ8つ（1px #ff5b28 の枠・12px）→ 書いた人（名前／肩書・紹介）→ Credits（Research／Interactive design／Illustration／Code／Editing）→ RECOMMENDED（#374529・9本・左に縦の流れる札 2.5s）→ LATEST（4本）。おすすめに、いまの記事と重なり2本が入る。
+- **一覧・カード**：正方形の絵 265×265（中央の大 562）＋ skew(-20deg) の話題の札（#e0c6ec・12px 700・9.30:1）＋題 24px／32px 700 に #ff845e の 2px 下線、副題 400 #8c8a88（3.13:1）を同じ行に続ける。ホバーで絵に #13402f 80% の幕と「Read」の線を描く（stroke-dash 3s linear＋塗り .6s）。話題の頁は #13402f の頭にタブ7つ・h1 96px／88px、4列×3段の12本と「You've viewed 12 out of 44 stories」＋ Load more（PC 反応 65ms・+920KB、骨組み無し）。同じ記事の札が場所で違う（トップで Culture、おすすめで People）。
+- **トップ**：Lottie のロゴ → Latest Stories（265・562・265 の3列）→ ランダムの箱（#e9daf0・Randomize! を押すと1本入れ替わり Randomized! に、75ms・+438KB）→ Editor's Choice（#374529・縦の送り 1px で横に 1px、最大 -438px・白抜きの線の題10段・回る円の文字 8s）→ Kawan と Studio → Get in touch。
+- **広告と同意**：広告 0。同意の帯は「見続けたら同意」と OK だけ（PC 72px・SP 176px＝21%）。googletagmanager 987KB・Hotjar・Twitter の広告タグを帯の前から読む。
+- **色**：アジアの物の名の8族（kontiorange・nyonyapurple・bluepea・ecru・jade・orchidpink・pandangreen・sand）に lighten／darken／neon。頭の字 #ff5b28 は #f6ecdf で 2.65:1。フッターはページで色を替える（トップ #13402f・記事 #ba531c）。
+- **動き**：リンクの下線は 2枚の linear-gradient の background-size を入れ替え .5s ease-in-out。カーソルを 8px の円（2px #ff845e）に替え .15s で追う。prefers-reduced-motion 0回。
+- **データと重さ**：JSON-LD 0件・og:type website・lang 無し・alt 無し top 14／17。どのページも CSS 643KB を HTML に埋め込み、JS a0c7b80.js 5,117KB（gzip 1,319KB・mapbox／lottie／vuetify 入り）。展開後 PC top 13.83MB／list 11.78MB／article 13.21MB／long 25.19MB／project 29.30MB（SP 14.38／11.80／12.48／24.60／39.26MB）。
+
 ## 真似る型
 ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利の報道）と Tansa（日本の非営利の探査報道）、東洋経済オンライン（日本の出版社の経済ニュース・広告あり）、nippon.com（日本の財団の8言語のニュース）、Bellingcat（オランダの公開情報の調査報道）、The Pudding（米国のデータと絵の報道）から。
 1. **本文は 600〜754px・18〜22px・行間 1.6〜1.7・段落の間を取り、SP で縮めすぎない**。字下げ無し。SP は The Markup が 18px、Grist が 22px のまま、ProPublica は 16px。段落の間は 18〜32px（Grist は上 18px＝行間の半分）。
@@ -219,6 +234,13 @@ ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利�
 38. **本文の途中の案内（関連・寄付・ニュースレター）は、本文の横の空いた列へ浮かせる**（Bellingcat：float:left・margin-left:-348px・最大 428px・内 43px 38px・#fff1ce、上 51px 下 66px。SP は端まで広げて本文の中へ）。書き手の列や目次と同じ列に置くなら、重ならない位置か z-index を決める。
 39. **図は2つの幅に決める：資料の写しは細く中央に、地図・写真は列いっぱい**（Bellingcat：426px 中央・斜体の出典／725px・左寄せ 14px で「Left: … Right: …」）。
 40. **書き手を横の列に置くなら、SP では題の下に名前を1行残す**（Bellingcat は SP で書き手が本文の後ろへ落ち、記事の頭に名前が無い。直す側の型）。
+
+41. **記事ごとに描いた絵（か記事の図）を全面の表紙にし、幕を敷いて中央に 題 → 副題 → 書き手 → 日付 → 一言 → 本文へ を並べる**（Kontinentalist：1440×749・#2a2929 50%・題 60px／68px・副題 34px／48px・デック 24px／32px。絵を描いた人を Credits に書く）。
+42. **幅を3段（本文・図・全幅）に決め、節の見出しを図の幅の左端に出す**（Kontinentalist：760／1156／1440、見出し x142 と本文 x340。Canary Media の「本文の列は狭く図だけ広げる」と同じ考え）。見出しは h2 にして id を付ける（本家は div）。
+43. **記事の終わりで、作った人を役割ごとに並べる**（Kontinentalist：Research／Interactive design／Illustration／Code／Editing。その前に Disclaimer と Methodology の開閉）。
+44. **トップに「迷ったら1本引く」箱を置く**（Kontinentalist：#e9daf0・xs のカード1本・押すと入れ替わり、ボタンの字が Randomized! に。新着でも人気でもない入り口）。
+45. **カードは題と副題を1行に続け、題にだけ色の下線を引く**（Kontinentalist：題 24px／32px 700＋#ff845e 2px、副題 400 灰。話題の札は skew(-20deg) で、字だけ逆に傾けて戻す）。
+46. **一覧の Load more の前に「何本のうち何本見たか」を出す**（Kontinentalist：「You've viewed 12 out of 44 stories」）。足す間は骨組みを出す（本家は無く、+920KB の間並びが空く）。
 
 ## 反面教師
 - 編集用 JS（block-editor・editor・components で 2.8MB）を訪問者に配り、1ページ 10〜13MB になる（ProPublica）。
@@ -284,3 +306,9 @@ ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利�
 - canonical の末尾のスラッシュが2つ、og:site_name が記事の題（The Pudding の article）。
 - 本文の資料の写しを動く GIF のまま置き、記事1本が 51.69MB になる（Bellingcat：GIF 16枚で 45,573KB、reduced-motion でも止まらない）。動画か要の1コマの静止画に。
 - トップの区画の見出しが全部 h1（Bellingcat：15個）。
+- 節の見出しを div で作り、h 要素は題と副題だけ。13,718px・22,891px の記事に目次も id も無い（Kontinentalist）。
+- おすすめ9本に、いま読んでいる記事と、同じ記事の2回目が入る。同じ記事の話題の札が場所で違う（Kontinentalist：Culture と People）。
+- どのページにも CSS 643KB を HTML に埋め込み、地図・Lottie 入りの JS 5,117KB を地図の無いトップでも読む（Kontinentalist）。
+- JSON-LD 0件・og:type website・html に lang 無し・トップの絵 17枚中14枚に alt 無し（Kontinentalist）。
+- 同意の帯が「見続けたら同意」と OK だけで、計測と広告のタグを帯の前から読む（Kontinentalist：SP で画面の 21%）。
+- 頭の字・開閉の見出しを #ff5b28 にして 2.62〜2.65:1、カードの副題 3.13:1（Kontinentalist）。

@@ -293,3 +293,8 @@
 - [ ] 比較表の開閉は、HTML の時点で見せたい状態（開いた形）にしてある。JS で読み込み後に開かない。閉じたときのスクロールは reduce で即時（MagicPod は HTML が閉じた形で JS が開き、800ms のスクロールが reduce でも走る）
 - [ ] 機能の絞り込みの切り替えに role="tablist" を付けるなら中を role="tab" にし、ボタンなら名前と今の状態（aria-pressed）を持たせた（MagicPod は tablist の中に aria-pressed のボタン、つまみのボタンは今の状態を持たない）
 
+- [ ] 料金の計算機が勧めるプランの境を、比較表の「含まれる量」と同じ値にした（ElevenLabs は Minutes included ~10・~30・~121・~600・~1,800・~6,000 と、計算機の16点がすべて合う）
+- [ ] 年払いに替えたカードに、年額・定価・月相当の3つが1行で出て、月相当×12 が年額と合う（ElevenLabs「Billed yearly, $60 a year／regular price $6, now $5」）
+- [ ] 「試す」の生成が失敗したとき、何が失敗したかと次の手（もう一度・登録して続ける）を書いた（ElevenLabs の Run code は「Something went wrong… Please try again later.」だけ）
+- [ ] ナビの「事例」のリンク先で、事例だけが選ばれた状態で開く（ElevenLabs は /blog?category=customer-stories でもタブが Featured のまま）
+- [ ] 期限つきの告知の締め切りを、全ページで同じ書き方にした（ElevenLabs は日付・別の告知・残り時間の3通り）

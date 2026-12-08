@@ -125,8 +125,20 @@
 - **見た目**：地 #fbfaf5、字 #01403a と黒の 55%（4.02:1）、ナビと新規登録 #15b887（2.42〜2.55:1）。Noto Sans JP（next/font の @font-face 744個）＋数字の Montserrat。Astro 側は Zen Kaku Gothic New・#1a1a1a・#475569（7.58:1）・ボタン #087f5b／#06543d で、2つの作りでヘッダーも違う。
 - **データと重さ**：PC で top 19.84MB（mp4 10,145KB・HTML 2,960KB）/ feature 1.07MB / pricing 6.85MB（アプリの枠ごと、JS 4,350KB）/ usecase 4.03MB（cards.json 990KB）/ tutorial 2.17MB（書体 912KB）。SP は top 13.69MB（mp4 3,929KB）。Mantine の CSS を @layer あり・なしで2本（各 230KB）。JSON-LD は Organization・SoftwareApplication（価格なし）、Astro 側は BreadcrumbList・ItemList まで。解析は GTM・Google 広告・bzr.openai.com で 11ホスト。
 
+### ElevenLabs（ElevenLabs, Inc.、声の生成・声のエージェント・API、海外）https://elevenlabs.io/ — 2026-12-08
+- **最初の画面**：上に告知の帯 48px「Get your first month for only $1｜Ends December 15」。h1「Bringing／technology to life」44px/48px・Waldenburg 300・字間 -0.88px（SP 36px/42px）、何をする道具かは右の列の一文だけ。ボタンは Sign up（黒 97×44）と Contact sales（白・縁 143×44）、角 9999px。すぐ下に幅 1178px の箱、タブ3（ElevenCreative／ElevenAgents／ElevenAPI、各 389×44・角 12px、react-aria の role=tab で選んだ1つだけ tabindex=0）。ブラウザの言語が ja だと右下に言語の窓（約 500×210）が出て、箱と料金のカードにかぶる。
+- **製品の見せ方（試す）**：Creative は声の球5つのカルーセル（中央だけ WebGL2 の canvas 256×256、球の中央に白い再生ボタン、名前は「Play Christopher - Smooth, Deep and Engaging preview」）、自動では送らない。Agents は球＋黒い丸の電話ボタン。API は TypeScript のコードの中に声の ID・文・言語の3つの入力が埋まり「Run code」で api.elevenlabs.io/v1/text-to-speech/…/stream/with-timestamps/anonymous に POST（未登録）。失敗の表示は右下のトースト「Something went wrong／It looks like there was an issue while generating. Please try again later.」。全ページ右下に自社の声のエージェント「Voice chat」（ドキュメントは「お困りですか？／通話を開始」）。
+- **機能の並べ方**：/text-to-speech は右半分が「Select a voice（黒）› Generate speech（#a59f97）」の2段、声の一覧 13件ずつ（色の球 28px・名前・用途、選んだ行だけ白い「Use voice」）、左に用途7で絞る。h1 は 15px の灰のラベルで、題 36px は h2。ボタンは「Log in with Google」＋「Convert Text to Speech」、下に 13px 斜体「Trusted by 1M+ users · Free to start」。章は 機能5 → 用途6 → 90+言語 → モデル4 → 料金 → セキュリティ3 → 使う場所3 → FAQ。
+- **料金表**：Creative は Free $0・Starter $6・Creator $22（Popular）・Pro $99、For Businesses は Scale $299・Business $990・Enterprise（Custom pricing）。クレジット 10k・30k・121k・600k・1.8M・6M。支払いは右上の select（Monthly で開く）。月払いのときだけ Starter・Creator に黒いピル「Until Dec 15」＋「$1 first month／Then $6 per month」。Yearly では「Billed yearly, $60 a year／regular price $6, now $5 /mo」、5プランとも 16.7%（10か月分）で率の札なし、FAQ に「two months free」。おすすめは Creator のカードの頭（262×200）だけ青と赤の質感の画像＋縁の札、ボタンは7枚とも同じ黒。カードは「Everything in free, plus ⤵」＋点線の行＋下に「30k credits per month」。「Prices exclude all taxes, levies and duties.」、通貨は USD（インドだけ INR）。SP はカードを横送り。
+- **計算機**：「Calculate your costs based on your usage needs」：①機能（チップ＋Add feature で17項目）②月に作る分数のつまみ（range 0〜100、名前なし）。値→分：10→2・25→10・30→15・40→40・50→95・60→240・70→600・75→900・80→1.5k・85→2.3k・90→3.6k・95→5.7k・99→8.2k・100→9k+。勧めるプランは比較表の Minutes included（~10・~30・~121・~600・~1,800・~6,000）を超えたら次、40分で Starter を飛ばして Creator、8.2k で Enterprise。カードは「$11 <s>$22</s>／First month 50% off」（Starter は 83% off）、年払いでは「$18.33 <s>$22</s>／2 months free」。
+- **比較表**：製品ごとの12タブで1度に1製品（Text to Speech は区分の帯1＋12行：Minutes included ~10〜~6,000・Extra minute ~$0.36〜~$0.17・声の枠 3〜2,200・同時 2〜25 など）。列は Free〜Business の6で Enterprise なし。div の格子・点線の区切り・無いは灰の ×。sticky はページに0。SP は列を select で1プラン（最初は Free）。
+- **事例と信頼**：ロゴ18社を灰1色・6列×3段。ヘッダーの Customers は /customers → 308 → /blog?category=customer-stories だが、開くとタブは「Featured」のまま事例でない記事が並ぶ。事例 /blog/klarna は 題「Klarna reduces Time to Resolution by 10X with ElevenAgents」→ 書いた人2人・日付 → 「Listen to this article 4:17」＋Contact Sales／Learn More → 左に目次6 → 太字の数字（35 million・10x）→ COO の引用。JSON-LD は Article＋SpeakableSpecification。
+- **ドキュメント**：Fern。最初の箱が「Get started with your coding agent. No account or API key needed beforehand.」＋ Claude Code・Grok Build・Codex に貼る1文（npx -y @elevenlabs/cli@latest onboard init）＋ onboard のソースへのリンク。SDK のタブ8（＋CLI・cURL）、Copy page。告知はカウントダウン「Ends in 7 days 14:48:15」。
+- **見た目**：地 #fdfcfc、面 #f5f3f1、線 #ebe8e4、字 #000、灰 #777169（4.71:1）、薄い #a59f97（面の上で 2.37:1）、#2b7fff はフォーカスの輪だけ。見出し Waldenburg 300（自前）、本文 Inter、等幅 Geist Mono。カードの角 16px（SP 12px）、ボタン 9999px。transition .15s が62回・cubic-bezier(.4,0,.2,1) 74回、keyframes 45種、reduce の規則5。
+- **データと重さ**：PC で top 11.27MB / text-to-speech 23.06MB（YouTube 1,927KB・rive.wasm 1,710KB）/ pricing 10.46MB / 事例 9.83MB / docs 27.09MB（他ページの先読み HTML 14,051KB）。タグ込み 44〜53ホスト、同意の管理を2つ（Ketch 1,110KB・Cookiebot 119KB）、GTM を /h6v4/ で中継、hCaptcha 736KB を全ページ。トップの JSON-LD の SoftwareApplication に雛形の文「Override per page. Generic SoftwareApplication fallback…」が残る。
+
 ## 真似る型
-（Nani翻訳・Granola・Cursor・Rimo・Notta・Runway・LINE WORKS AiNote・アイブリー・SOUNDRAW・NoLangの10件から。AI が働く様子を、最初の画面で本物か本物に近い形で見せる。Rimo は静止画で、ここは真似しない。）
+（Nani翻訳・Granola・Cursor・Rimo・Notta・Runway・LINE WORKS AiNote・アイブリー・SOUNDRAW・NoLang・ElevenLabsの11件から。AI が働く様子を、最初の画面で本物か本物に近い形で見せる。Rimo は静止画で、ここは真似しない。）
 - **最初の画面の主役は、AI が働く製品そのもの。題はそれより小さくてよい。**登録なしで動く入力欄（Nani翻訳：textarea 741×158px）か、DOM で組んだ画面の1巡（Granola：約8.6秒、Cursor：1300×720px・15秒で13通り）。Cursor は h1 を 26px に抑え、窓に面積を譲る。画像や動画1本で済ませない。止めるボタンと reduce での停止は3件とも無い（足す）。
 - **窓の中は、本物らしい仕事の細部で埋める。**ファイル名・差分の行数・考えた秒数・結果の数字（Cursor「about-acme.md を読む」「思考時間 6秒」「+52 -0」「初回描画は 280ms」、Granola「Enhancing notes」）。訳した文と、訳さないコードを混ぜてよい。
 - **行動は1つか、端末で変える。**Nani翻訳はボタン型の「試す」無し、Granola は「Download for free」1つ、Cursor は PC が OS 名入りのダウンロード＋副「デモを依頼する」、SP は「始める →」で /login だけ（Granola は SP でも「Download for Mac」で、真似しない）。
@@ -157,6 +169,12 @@
 - **生成の AI は、最初の画面のすぐ下で、その製品で作った出力そのものを大量に流す**（NoLang：2段×36枚・280px、16:9 と 9:16 を混ぜ 81.6s／32s、ホバーで段ごとに止め、押すと元の動画と「これで作る」、reduce で動画まで止める）。止めるボタンを足し、データは見せる数だけ HTML に入れる（本家は1,769件を埋める）。
 - **機能一覧の頭を「手元にあるもの → できるもの」の表にする**（NoLang /feature：8行・1行 56px・点線のリーダー、行ごとに詳しいページ）。素材から入る人が、自分の行を1つ選べば済む。
 - **年払いは「〇円 / 月相当」を大きく、下に「年額〇円を一括払い・1年ごとに自動更新」を1行**（NoLang：2,680円 / 月相当・年額 32,160円、率 10.07% は札の「10%OFF」と合う）。
+- **試せる箱を「誰が試すか」で3タブに分け、どのタブも1手で本物が動く**（ElevenLabs：h1 の下 1178px の箱で、声の球の再生・電話・コードの Run code＝未登録の API に POST）。題で何の道具かを言わない分、箱が説明になる。失敗の文には原因と次の手を書く（本家は「Please try again later.」だけ）。
+- **計算機は使う量のつまみ1本で、比較表の「含まれる量」の境で勧めるプランを替える**（ElevenLabs：0〜100 を 0〜9k+ 分に曲げ、~10・~30・~121・~600・~1,800・~6,000 分を超えたら次、9k+ 手前で Enterprise）。少ない側の目盛りを細かくする。つまみには名前と値の読みを付ける（本家は無い）。
+- **比較表は製品ごとのタブで、1度に1製品・12行前後**（ElevenLabs：12タブ、TTS は12行、sticky なしで済む。SP は select で1プラン）。
+- **声の製品は、事例そのものを読み上げにする**（ElevenLabs「Listen to this article 4:17」＋ SpeakableSpecification）。問い合わせの窓口も自社の声のエージェント（右下「Voice chat」）。
+- **ドキュメントの1番目に、コーディングエージェントに貼る1文と、それが何をするか・ソースへのリンク**（ElevenLabs：アカウントもキーも先に要らない）。
+
 ## 反面教師
 - 主ボタンの白文字が地 #099bff で 2.94:1、PRO の名前 #24afff が 2.43:1、注記 #7f8b91 が 3.50:1（Nani翻訳）。
 - reduce で何も止まらない：声の帯 48s も FAQ の開閉 .27s もそのまま（Nani翻訳）。
@@ -191,3 +209,5 @@
 - 空のプロンプトでも主ボタンが押せ、入力のチェックより先に登録の窓が出る。主ボタンの白字が #51cf66→#22b8cf で 2.01〜2.38:1、ナビ #15b887 2.42:1（NoLang）。
 - 「初月半額」「期間限定 増量」に期限が無く、カード「約30本」と比較表「約30分」、Business の値が3ページで3通り、税の表記0。比較表に Business の列が無く SP では表ごと無い（NoLang）。
 - トップの HTML 2,960KB（見本1,769件と画面の辞書）、見本の動画を14本同時に再生して PC 10MB、Mantine の CSS を2本。「ユーザー数 No.1」「日本最大級」に注が無い（NoLang）。
+- ヘッダーの「Customers」が /blog?category=customer-stories へ飛ぶのに、開くとタブは「Featured」で事例でない記事が並ぶ。計算機のつまみに名前なし。機能ページの h1 が 15px の灰のラベルで題は h2。箱の中の説明 #a59f97 on #f5f3f1 2.37:1（ElevenLabs）。
+- 同じ日の告知がページで3通り（「Ends December 15」・「Meet Eleven v4」・「Ends in 7 days 14:48:15」）。同意の管理を2つ（1,229KB）、タグ込み 44〜53ホスト、ドキュメントは他ページの先読みで 27.09MB。SP のトップで横スクロール（ElevenLabs）。
