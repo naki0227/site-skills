@@ -161,8 +161,23 @@ PC 1440×900 / SP 390×844。見たページ：トップ、主菜の一覧（/se
 - **色と字と動き**：変数で持つ。--black #333（参照 235）・--gray-subtext #736868（118・白 5.37:1・#fceae1 4.60:1）・--gray-line #dedac8（98）・--ajinomotored #ee1c26（35・白 4.35:1 で「ログイン」などの字にも）。書体は「Local Noto Sans」（local("Noto Sans JP") を先に、無ければ Google Fonts の Noto Sans JP 100..900）と Poppins。:hover 229 に hover:hover 0、reduced-motion は Astro の画面遷移だけ、:focus-visible 97。
 - **重さ**：measure.js PC top 3.13MB／list 4.18MB／article 2.44MB／long 3.68MB（SP 2.33／3.36／2.11／2.76MB）。Noto Sans JP の woff2 が 743〜1,030KB（36〜50ファイル）、その CSS だけで 114KB。一覧は商品活用術の 960×540 PNG 661KB を preload。写真は全部 width/height 無しで LCP の写真も lazy、CLS は article PC 0.216・long PC 0.259。広告枠と同意のバナーは無い。
 
+### オレンジページnet（株式会社オレンジページ・https://www.orangepage.net/ ・2026-12-09 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ（12,604px）、食材「白菜」の一覧（/recipes/ingredients/野菜/葉もの/白菜・336件・16ページ）、レシピ「Bigライオンオムライス」（/recipes/305995・材料17行・手順5・PC 7,671px／SP 16,040px）、読みもの「黄金比率で作る『基本のタルトタタン』」（/food/series-food/golden-ratio-basic-sweet/335741・11,047px）。レシピは Next.js＋Tailwind v4（/recipes/_next・RSC）、トップと読みものは WordPress。選んだ理由：材料の灰の面・下準備と調理の時間の見出し・クックモード・SP 下の帯。事例集への掲載・受賞は確かめられなかった。
+- **記事の頭**：分類の札（12px・枠 1px）→ 題 40px／52px 600（SP 24px／32px 500）と下に 1px #000 の罫、題の右下に星「0(0件)」と「更新日 2026/12/8」（公開日は画面に無い）→ ハッシュタグ7（14px #727272）→ 広告 728×90 → 写真 600×500（6:5）＋「撮影 高杉純」「他の写真も見る」→ リード 600px 16px／24px（SP 14px／20px）→ 時間と栄養の箱 600×106 #f1f1f1（難易度・調理時間・下準備・費用目安・カロリー・塩分、札 12px・値 16px 300）と「※費用や栄養素は1/6量で算出しています。」12px（4〜6人分）→ 保存（件数）・印刷・共有・おすすめの献立のピル（高さ 34px・1px #727272）。作った人は PC 右列の枠（題を枠線に切り込む）、SP はクックモードの上。
+- **クックモード**：材料の面の直前・右寄せ。つまみ 42×24（#727272 → #fa8c42、丸 18px、background-color と transform 0.1s cubic-bezier(0.4,0,0.2,1)）、下に「画面が暗くなりません」13px。label の中の sr-only の checkbox。入れると navigator.wakeLock.request('screen') を呼ぶ（PC・SP で確かめた）。
+- **材料**：面 900×772・#f1f1f1・padding 10px 50px 30px（SP 20px 16px）、見出し「材料」32px 500＋（4〜6人分）20px。行は flex で名前と量を左右に、padding 10px 0 5px・下に 1px #fff、行 40px（SP 14px／20px・36px）。量は「茶碗4杯分(約600g)」「1枚(約300g)」。組（卵液・トッピング用）は h3 16px 600 と左に 1px #727272 の縦線・字下げ 16px。面の下に「安全に調理していただくために」・買い物リストに入れる・材料コピー（高さ 30px）。
+- **作り方**：h2「作り方」32px／48px と右へ伸びる 1px の罫 → h3「下準備 ⏱15分」（24px＋14px の時間）と「・」の行 → h3「調理 ⏱20分」→ li（padding 18px 0 16px 27px・下に 1px dashed #727272）に黒い丸の番号・h4 18px 500 の手順の題・文 16px／24px（幅 665px、SP も 16px）・右に写真 180×120（SP は文の下 334×223）。前の手順は「【2】」の字。コツは灰の箱の上辺に白い「Point」の札。最後に「初出 オレンジページ 2017年5/2売号」右寄せ。
+- **読みもの（WordPress）**：h1 が2つ（1つ目は連載の帯の画像 900×356 だけ）、日付 2026.12.2、題 32px／48px 700 #262626、黄 #ffe57a の帯に枠つきの h2「タルトタタンの黄金比率」50px／80px と4つの量の箱（#f9c158）、本文 16px／27.2px（SP 14px／23.8px）、h3 20px 700 を #f9c158（白地 1.64:1）・#f78da7（2.25:1）の字、手順は黄の丸の①と右に写真 299px（a〜d の字）。
+- **SP 下の帯**：390×50・#caddd4、保存する／材料を見る／レシピ検索／AIレシピ検索。「材料を見る」は材料の見出しへスクロールするだけ（y=1,293px）でシートは開かず、手順に戻る入口も無い。
+- **記事の終わり**：今、あなたにオススメ（Taboola 4列×2、他社の PR と自社のレシピが同じ形）→ Review（星・投稿）→ 質問 → 料理のきほん3枚 → 「鶏もも肉を使ったレシピ」「オムライスのレシピ」の横送り2本（材料の軸と料理の軸）→ おすすめ料理家・メニュー・食材。次の1本を1つに決めた導線は無い。右列は作った人・人気レシピランキング（順位は Barlow italic を写真の右上に重ねる）・Special topics（PR）・今日の献立（主菜1＋副菜・汁物、kcal つき、上を半円に切り出す）・雑誌の最新号。
+- **一覧**：h1 40px／52px 500 中央「白菜人気レシピ！…336選」→ 説明 600px → 絞り込みの札5 → 絞り込み検索（#fbf4e6）→「白菜のレシピ (336件) 更新日 2026/11/30」と価格の注記 → 新着順／人気順（a・?sort=pop、選んだ側 600 #262626）→ ページ送り 1〜5 … 16（数字は href の無い button、Next だけ a ?page=2#result）→ カード 3列 290×376（写真 aspect-ratio 6/5・ハートと保存数の白い丸・顔 46px と名前・題 16px／24px 500・時間 kcal 塩分 約○円 14px・タグ 12px）。ホバーは写真だけ scale(1.2) を 0.5s ease-in-out。
+- **広告と同意**：article PC は 728×90・材料の下に 300×250 ×2・右列 300×250 ×3・Taboola、SP は 390×325 ×3。読みもの PC は本文中 900×280 と画面下に固定 1440×90（SP 116px）、CLS PC 0.338（article は 0.021）。同意のバナーは出ない（fundingchoicesmessages 458KB は読む）。
+- **データ**：Recipe の JSON-LD に HowToStep 5つ（どれも image）、prepTime PT15M・cookTime PT20M・totalTime PT35M、nutrition は calories と sodiumContent "2.4 g"（画面の塩分）、recipeYield "その他"、recipeIngredient に組の名前と量の欠け。BreadcrumbList 5段。og:type website。読みものは Article＋Recipe で dateModified が datePublished より前。ダークモード 0、reduced-motion 6、:hover 162 に hover:hover 12。
+- **色と字**：変数 --color-text #262626・--color-subtext #727272（白 4.81:1）・--color-bgGray #f1f1f1・--color-lightOrange #fbf4e6・--color-orange #f60（CSS に7回、ロゴは画像）。CSS の色リテラル上位 #fff 120・#000 46・#727272 39・#5889ac 26（AIレシピ検索、白字 3.76:1）。書体は Google Fonts の css2 1本で Noto Sans JP 100..900・Jost・Barlow italic・Poppins・Montserrat・Zen Kaku Gothic Antique（その CSS 909KB）。見出しは「小さな日本語の札＋大きな英字（Jost）＋右へ伸びる罫」。
+- **重さ**：measure.js PC top 19.77MB／list 18.42MB／article 17.97MB／long 13.60MB（SP 18.42／17.62／16.73／12.94MB）。article PC は 84ホスト・598リクエスト・展開後 22.0MB（自社 9.6MB）。上位は Taboola loader.js 1,353KB と、画面で 0×0 の img が読む原寸 JPEG（1000×1200・789KB／687KB／619KB）。表示されるカードは ?w=316 で縮小して読む。本家トップの inspect は FAIL 1（pageerror）・WARN 15（ピル 76・1画面の塊 中央値17・変な折り返し 69）。
+
 ## 真似る型
-見本10（King Arthur Baking・白ごはん.com・Great British Chefs・Ottolenghi・dancyu・Nadia・キャンプ飯・ミツカン おうちレシピ・みんなのきょうの料理・AJINOMOTO PARK）から。作るときの出発点。
+見本11（King Arthur Baking・白ごはん.com・Great British Chefs・Ottolenghi・dancyu・Nadia・キャンプ飯・ミツカン おうちレシピ・みんなのきょうの料理・AJINOMOTO PARK・オレンジページnet）から。作るときの出発点。
 - 記事の頭に「時間」を大きく置き、その横に要約を開くボタン（King Arthur Baking：HANDS-ON／BAKE／TOTAL TIME の欄、白ごはん.com：「調理時間：40分」19px 700＋「大まかな流れをチェック」）。要約は工程を2組（下ごしらえ／調理と仕上げ）・8行前後に縮める（白ごはん.com）。
 - 工程を読みながら材料を見られるようにする。PC は材料の列を手順の横に（King Arthur Baking：材料 325px・手順の面 785px。固定はしない）、SP は右下の丸いボタン（60px）から下のシート（max 60vh）で呼び戻す（白ごはん.com）。作るときは PC の材料の列を sticky にする（2サイトとも固定していない）。
 - 工程の中で、その工程で使う量をもう一度書く。文の中に書いて地の色で目立たせる（白ごはん.com：.bg 地 #fffadf）か、手順の下に枠で書き直す（Great British Chefs：550px の枠・11手順のうち8）。合計の量は使う手順ごとに割る（同：14本 → 7本と7本）。
@@ -225,6 +240,13 @@ PC 1440×900 / SP 390×844。見たページ：トップ、主菜の一覧（/se
 - 棚（レシピ・一覧／読みもの）ごとに地の色だけを替え、部品は同じにする（AJINOMOTO PARK：#faf6ea／#fceae1）。
 - 題を行ごとの白い帯（padding 0 8px 2px・box-decoration-break:clone）にして写真や色の地に重ね、カードでは写真の下端に −13px 食い込ませる。分類は字を濃い灰のまま下に 8px の色の帯（AJINOMOTO PARK のトップ・読みもの）。
 
+- 作り方の中を「下準備」と「調理」の2つの見出しに分け、見出しの横に時間を書く。prepTime・cookTime と同じ値に（オレンジページnet：24px の見出し＋「15分」「20分」＝PT15M・PT20M。King Arthur Baking の HANDS-ON／BAKE、白ごはん.com の2組の流れと同じ考えを、手順の中の見出しにした形）。
+- 材料は灰の面（#f1f1f1）に白い 1px の罫、組は左 1px の縦線と字下げ（オレンジページnet：行 40px・padding 10px 50px 30px。ミツカンの #f5f5f5 と白い罫と同じ）。面の右上に「クックモード」のつまみと「画面が暗くなりません」（同：42×24・0.1s・Wake Lock）。
+- 栄養の注記に「何人分の何分の1か」を書く（オレンジページnet：「※費用や栄養素は1/6量で算出しています。」4〜6人分。みんなのきょうの料理の「＊1人分」、ミツカンの「※1人前の値」と同じ）。
+- SP の下の帯に「材料を見る」（オレンジページnet：390×50・#caddd4・4つ）。跳んだ後に「手順に戻る」を出す（本家は跳ぶだけ。作例 2026-12-09 で足した）。
+- 手順は点線 1px で区切り、番号は黒い丸、手順の題 18px を文の上に、写真は右 180×120・SP は文の下に全幅。コツは灰の箱の上辺に札を重ねる（オレンジページnet の「Point」）。最後に初出の号を1行（同：「初出 オレンジページ 2017年5/2売号」）。
+- 記事の終わりの横送りを「材料の軸」と「料理の軸」の2本にする（オレンジページnet：「鶏もも肉を使ったレシピ」「オムライスのレシピ」）。そのうえで次の1本を1つ大きく置く（本家には無い）。
+
 ## 反面教師
 - 単位のつまみが div role="button"・tabIndex -1、手順の文の中の量と温度は替わらない、換算が「7 1/16 oz」（Great British Chefs）。
 - 手順18・SP 15,224px で目次もいまの手順の印も無い。手順を div の番号で書き ol 0（Great British Chefs）。
@@ -279,3 +301,8 @@ PC 1440×900 / SP 390×844。見たページ：トップ、主菜の一覧（/se
 - レシピの画面に公開日・更新日が無く、JSON-LD は datePublished と dateModified が同じ 2020-06-22（AJINOMOTO PARK）。
 - LCP の写真に loading="lazy"、全部の写真に width/height 無しで CLS 0.17〜0.26。SP の手順とリードが 14px／21px（AJINOMOTO PARK）。
 - 15,311px の読みものの目次が頭に1回だけで固定もいまの節も無く、右の列は 2,200px で終わって残りが空く（AJINOMOTO PARK）。
+- 読みものの小見出しを淡い黄 #f9c158 の字（白地 1.64:1）・桃 #f78da7（2.25:1）にする（オレンジページnet）。
+- 画面で 0×0 の img が原寸の JPEG（1000×1200・789KB ほか）を読む。表示する側は ?w=316 を別に読む（オレンジページnet）。
+- 長い記事の PC で広告の差し込みが CLS 0.338、画面の下を 1440×90 の固定広告が覆う（オレンジページnet）。
+- Recipe の recipeYield "その他"・塩分を sodiumContent・組の名前を材料に・dateModified が公開より前（オレンジページnet）。
+- 他社の PR（海外の出会い・保険）を自社のレシピと同じカードの形でレシピの直後に並べる（オレンジページnet の Taboola）。

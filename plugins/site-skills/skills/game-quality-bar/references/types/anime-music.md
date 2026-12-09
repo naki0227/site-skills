@@ -153,6 +153,18 @@
 - **動き**：分類のカード scale(1.1) .2s、項目の絵 scale(1.1) .5s ease-in-out、矢印 opacity .333s、ボタン all .3s。reduce は外部 CSS に4件で、図鑑の動きは止めない。
 - **重さ**（measure.js）：top PC 19.76／SP 19.76MB、world 40.04／39.38MB（JPEG 21,681KB：297 幅のカードに 1920×1080 の JPEG。画像の配信は `&width=640` で 795,087→109,355B、−86%）、chara 20.64／19.63、news 23.04／25.04、buy 26.86／26.77MB。world の HTML 2,832KB のうち状態の JSON 2,615KB。CSS 3,276KB は Disney 共通（theme-starwars 2,869回・theme-incredibles 2,742回・theme-avatar 2,103回）。recaptcha__ja.js 846KB と login.disney.com の l10n.js 511KB をどのページも2回。lazy 0。
 
+### 劇場版『チェンソーマン レゼ篇』公式（https://chainsawman.dog/movie_reze/ ・2026-12-09 解剖。MAPPA。2025年9月公開、上映後で Prime Video の見放題独占配信中。同じドメインに TV（/tvseries/）・刺客篇（/assassin/）・ポータル（/）・作品をまたぐニュース（/news/、WordPress）。歩いた5ページ：/movie_reze/・/movie_reze/story/・/movie_reze/character/・/news/・/movie_reze/streaming/、ほかに /movie_reze/ticket/ とポータル）
+- 重さ：top PC 4.29／SP 4.22MB、story 0.20、character 3.15／3.16、news 4.20／4.14、streaming 0.20／0.21MB、ticket 1.74MB、ポータル 3.41MB（うち読み込み時の YouTube 1,219KB）。動画を置かず、解剖した映画の特設で一番軽い。story と streaming は本体 119〜125KB より Google タグマネージャー 175KB が重い。
+- 最初の画面：PC は 1440×2036 の縦長の KV（2048px の WebP、Swiper 8 の fade・3枚・autoplay 9000ms）。初回だけ（sessionStorage の visited なし）ページを KV の下端 1,271px へ飛ばし、2.4s 後に 900ms easeInOutExpo で 150px、さらに 1,000ms で 305px（KV の 15%）に止める。2回目と `#skip` はすぐ 305px。左上 30,165 に KV のサムネ 90×126 を3つ：灰＋ノイズの画像を mix-blend-mode:exclusion、なぞる・選ぶと色と 1px の赤 #f1140c の枠（all .4s ease）。ただしサムネは 2048px の JPEG（3枚 1,131KB）。縦書きのコピーと「Prime Videoにて見放題独占配信中」は絵の中の字。SP は KV 390×551、サムネ 60×85 は下、演出なし。
+- 予告：YouTube のサムネ（maxresdefault）を背景にした札と PLAY。押すと幕を fadeIn 500ms、100ms 後に iframe の src（?autoplay=1&rel=0）、2.5s で +4,321KB。閉じると 500ms 後に src を空に。Esc では閉じない。
+- 世界観：STORY はあらすじ6行だけ。20px・行間 3・字間 0.1em・`transform:scaleY(1.2)` で縦に伸ばし、人名など4か所だけ #f21b0e（地 #10021c に 4.73:1）。後ろに白抜きの「STORY」、ヘッダーにページ名の白い箱 200×50。題の帯は #6f0000（STORY・CAST・CHARACTER）と #395900（INTRODUCTION・STAFF）。SP は 12px。
+- 人物：16人を1ページの Swiper 7 の横の帯（題名の人レゼは最後）。白抜きの縦の英字の名前（SVG）・立ち絵 PNG・縦の日本語の名前 22px と CV. 18px。帯をなぞると全員 grayscale(1)、なぞった1人だけ色（filter .5s cubic-bezier(0.18,0.63,0.19,0.98)）。押すと幅を width .5s ease で広げ、500ms 後に札 480px（16px・行間 2.5）。URL は変わらず、Esc・閉じるボタン・ボイスなし。← → は帯を送るだけ。SP は札の文の左端が画面の外に切れる。立ち絵 16枚 2,801KB を全部取る。
+- ナビ：fixed 135px、17項目を3段。字は SVG の mask（nav_news.svg 40×16）、li の ::before の白い帯 16px が translateX(-110%)→0 を .3s ease、字の地が白→黒。いまのページも同じ反転とページ名の箱。ヘッダーとフッターは include/header.html を $.ajax で差し込み、HTML にナビ0。`*:focus{outline:none}`。
+- ニュース：作品をまたぐ198件（2022.08.05〜2026.12.04）を HTML 165KB に全部入れ、10件ずつ More。PC は1件目と10件ごとに grid-row span 2 の大きな札。絞り込みなし、More は URL に残らない。日付は Oswald 14px（SP 10px）。
+- 買う・見る：TICKET は前売券7種を左の白い札（↘）から #sec1〜#sec7 へ、どれも発売日・販売価格・販売場所・注意の同じ表で、値段は文字（1,500円(税込)・11,200円・4,910円 など）。上映後もナビの2番目で、日付に年なし・終了の印なし。STREAMING は「Prime Videoにて見放題独占配信中」20px と白いボタン 398×70 だけ。
+- 表記：PG12 100×63 と HELLO! MOVIE（音声ガイド・日本語字幕）174×70 の画像を top の KV の下に並べる（y=2216）。© はフッター 10px（SP 9.36px）。日本語だけ。
+- 配色・文字・動き：CSS は #fff 37・#000 26 回、地は 10×10px の点の JPEG（rgb(16,2,28) 前後）。Noto Sans JP と Oswald 500（Google Fonts）、英字の題とナビは全部 SVG。PC 本文 16px、SP は body 12px で注意 9.36px（#666 で 3.51:1）。曲線は cubic-bezier(0.18,0.63,0.19,0.98) 85回、ani-fadein（translateY 60px・0.8s・0.05s ずつ）。reduce 0件。jQuery と easing を CDN とローカルで2回読む。
+
 ## 真似る候補（見本1つ。2つ目で確かめたら「真似る型」へ上げる）
 - 入口で音の有無を選ばせ、音なしを文字のボタンにする（Wicked：72px の丸＋192×48）。音のファイルは「音あり」を押してから取る。
 - 世界観は場所の単位で URL を切り、どの場所にも同じ入口（ようこそ＋地名＋操作の説明3つ＋始める）を置く（Wicked：5部屋）。
@@ -196,9 +208,12 @@
 - 図鑑の分類ごとに色を1つ決め、カードの上の 4px の帯・入口の縁・なぞった名前の色に（avatar.com：5色）。SAKAMOTO DAYS の陣営の色と同じ考えで2つ目。紺の上の名前の色は 4.5:1 を確かめる（RDA 2.72:1）。
 - ボタンの形を1つ決め、全ボタンにそろえる（avatar.com：角 `20px 0` の葉の形 240×48）。見本1つ。
 
+- KV を3枚にし、左上の小さなサムネ（灰＋ノイズ → なぞると色と赤い 1px の枠）で選ばせる（チェンソーマン レゼ篇：90×126・9秒の fade）。サムネは小さい絵で。
+- 人物の横の帯で、なぞった・選んだ1人以外を grayscale にする（チェンソーマン レゼ篇：filter .5s）。選んだ人は URL の #名前 に。
+- ナビのいまとなぞりを、左から入る帯の反転1つで示す（チェンソーマン レゼ篇：translateX(-110%)→0 .3s）。フォーカスにも同じ反転を。
 ## 真似る型（Wicked と SAKAMOTO DAYS の2つで確かめた）
 - 「いま何ができるか」をロゴの近くに日付で出し、時期で替える（Wicked：「ON SALE NOW. DIGITAL, 4K UHD & BLU-RAY.」12px、SAKAMOTO DAYS：「2027.01.ON AIR」1402×273）。どちらも弱点があった（Wicked は 12px、SAKAMOTO DAYS は画像で最初の画面の外）ので、文字で組み、最初の画面に入る大きさで、日・曜日・時刻まで書く。
-- 予告の一覧は押すまで埋め込みを作らず、押すとモーダルか同じ場所で音つき再生（SAKAMOTO DAYS /movie/：3本・題名つき、Wicked /videos：自前の mp4 14本だが題名なし）。題名と長さを文字で出す。トップでも同じにする（SAKAMOTO DAYS の top は開くだけで YouTube 4,761KB）。
+- 予告の一覧は押すまで埋め込みを作らず、押すとモーダルか同じ場所で音つき再生（SAKAMOTO DAYS /movie/：3本・題名つき、Wicked /videos：自前の mp4 14本だが題名なし）。題名と長さを文字で出す。トップでも同じにする（SAKAMOTO DAYS の top は開くだけで YouTube 4,761KB）。（追記 2026-12-09 チェンソーマン レゼ篇：top の PLAY を押すまで YouTube はサムネ 100KB だけ、押すと +4,321KB。閉じると src を空に。ただし Esc では閉じない）
 - 見る・買う先（配信・店）は「版や先行の別」を先に分け、店ごとに文字のリンクで並べる。2つとも第2期・発売後のページは弱く（Wicked：ロゴの格子で値段・版なし、SAKAMOTO DAYS：第2期 ON AIR はリンク0件）、手本は SAKAMOTO DAYS 第1期の ON AIR（先行配信 Netflix を先頭、残り28件を五十音順、TV 20局を開始日・曜日・時刻つき）。
 - 人物はページの単位で URL を持つ（Wicked：人物の部屋 /tour/glindas-quarters、SAKAMOTO DAYS：`?chara=taro`）。前後の移動はどちらにも無いので足す。
 
@@ -270,3 +285,5 @@
 - 見えている1話・1人のために、24話の場面・21人の立ち絵・キャストの写真を全部取り、トップが 55.41MB（ダンジョン飯）。
 - hash で1件を開く仕組みがあるのに、押しても hash を書かず、共有できない（ダンジョン飯：#Ms14・#BD3）。
 - トップのニュース5件のために news.html（395KB）を丸ごと AJAX で取る（ダンジョン飯）。
+- 上映を終えて配信に移っても、ナビの2番目に TICKET を残し、日付に年の無い前売券の表を終了の印なしで出す。配信のページは1行とボタン1つ（チェンソーマン レゼ篇）。
+- KV のサムネ 90×126 に本番の KV の 2048px の JPEG を使う（チェンソーマン レゼ篇：3枚 1,131KB）。
