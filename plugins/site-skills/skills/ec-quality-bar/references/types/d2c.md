@@ -148,8 +148,24 @@
 - **見た目と動き**：地 #fffef9・字 #240d02／#0e0501・補足 #7c6e67・枠 #edeae0・ボタン #0a5c3a（白 8.06:1）と #0b8150、札 #d6f4dd。CSS の変数は ds- の8系統 95色。書体は Rhymes Text（トップの題 80px）・MNKYJane（買う所）・Jane（ナビ）。字間はほぼ全部が負。reduced-motion は3か所だけ。トップは約10〜11秒で「Tell us what brought you to Mill, and get $50 off.」の窓。
 - **重さ**：PC top 12.77MB / list 4.84MB / item 10.09MB / cart 4.11MB / guide 4.01MB（SP 12.16 / 4.80 / 8.41 / 4.19 / 4.12MB、解析・広告のタグ約 2.5MB は含まない）。トップの動画 5.2MB・詳細の mp4 3.4MB、JS 毎ページ 3.4〜4.7MB（Friendbuy 3本 約1.1MB・Osano・Refiner を空のカートと法務のページでも）。比べる画面の 37×36 の銀の見本 SVG が 608KB。
 
+### Ghia（https://drinkghia.com/ ・2026-12-09 計測・ノンアルコールの食前酒と缶のスプリッツ・US・Shopify の自前テーマ（t/243、Tailwind）＋ Klaviyo・Rebuy）
+- **位置づけ**：瓶の食前酒（Original・Berry）と缶の Le Spritz 5味・Le Fizz・組と小物。缶は味ごとに別の商品で、1つの商品の中に本数のバリエーション 12・16・24・48・96（$60・$80・$108・$192・$360）。/cart は中身を持たず、カートは右のドロワー。どのページも開いて数秒で全面の割引の窓（Klaviyo）とクッキーの窓が重なる。
+- **一覧**（/collections/le-spritz）：12件を1ページ、件数・送り・絞り込みなし。PC 4列（カード 320×413、写真 320×320）・SP 2列（175×320）。カードは 写真（黒い地）・札（#f0e87b 9px 高さ21、右に切り欠き 7.8px）・名前（FHA 22px 大文字）・値段 13px（PC は名前の右、SP は下）・一言 12px・星 12px。6枚目の後に2列分の宣伝の面。上に7つのカテゴリの札（高さ28・11px、押すと別のコレクションへ読み直し）と SORT BY（FEATURED 初期・BEST SELLING・PRICE 2つ）。
+- **カードからその場で**：PC は指を乗せると写真の下に小窓（How Many 12〜96・One Time $60／Subscribe & Save 15% $51・ADD TO CART、字は 12px）。SP は写真の右下 32×32 の＋で下からシート（最大 80dvh・角 14px 14px 0 0・translateY .3s cubic-bezier(.32,.72,0,1)）に、詳細と同じ 札・名前・味の見本・本数・買い方・View full details・ADD TO BAG。
+- **詳細の最初の画面**：PC は左半分に写真 720×828（8枚）、右の列 540px に 札・h1 44px（y=191）・副題と ★5 (3)・味の見本・本数・買い方のカード2枚・ADD TO BAG（540×42、y=532）まで入る。SP は写真 390×390、h1 36px y=561、ADD TO BAG y=973（画面の外）。名前の横に値段は無く、値段はカードの中だけ。
+- **味の見本**：a の中の SVG 48×48 を5つ。mask で缶の写真を味ごとに違う形（四つ葉・ひし形・盾など）に切り抜き、外の縁（#651c32）を stroke-opacity 0→1 .25s で出す。押すと別の商品のページへ読み直し、本数は既定の12に戻る。見本の名前は title だけ。
+- **本数の札**：50×36・15px・枠 #651c3266、選ぶと地 #651c32（.15s）。札の上の1行を「12 Picnic ready ($5.00/Can)」「16 Soirée savior ($5.00/Can)」「24 One for every hour of the day ($4.50/Can)」「48 Should last a while, probably won’t ($4.00/Can)」「96 Vroom vroom ($3.75/Can)」と言い直し、URL に ?variant=。定期便を選ぶと1缶の値段も割り引いた値（96本 $3.18/Can）。PC の反応 51〜53ms。
+- **一回と定期便**：白のカード 540×44 を2枚（間 6px・角 2px）。定期便は「Save 15%」の札（#2f4be5・11px・18px 高）と「$51 <s>$60</s>」。選ぶと「15% off this order ◆ Free shipping ◆ Skip or cancel anytime」と間隔の select（2・4（初期）・6・8 weeks・2・3 Months）が開く。変更の締め切りは詳細に無い。
+- **固定の帯**：購入の列が画面の外で、フッターが見えていないとき、下から translateY .3s。PC 89px（写真 60・名前 32px・「$60 · How many: 12 · One-time purchase」・CHANGE ▾ 180px・ADD TO BAG）、SP 119px。CHANGE で帯の上に本数と買い方のパネル（aria-expanded、外を押すか Escape で閉じる）。検知は scroll と resize（IntersectionObserver ではない）。
+- **カート**：右のドロワー（opacity .15s・中身 translateX .3s・後ろ黒 .4）。頭 62px「YOUR CART」、その下に「You’re $60 away from free shipping.」13px、ゲージ 高さ6・地 rgb(101 28 50/.12)・塗り #cf355b、右端に 20px の丸とトラックの絵、下に 11px「Free shipping $60+」。定期便の品が1つでもあれば額によらず送料無料にする（handleRewards のソース）。空なら YOUR CART IS EMPTY と SHOP BESTSELLERS の3品（$38・$115 <s>$165</s>・$75）と◇の＋。入れると先にドロワーを開いてから /cart/add を送り、返ってきた sections で描き直す（ソース。form の submit なので押していない）。
+- **品切れ**：缶は全部在庫あり。組の色（After Hours Set の Positano）が品切れで、select の行に印なし。選ぶとボタンが同じ #cf355b の「NOTIFY ME WHEN AVAILABLE」になり、「$148 $125」の行が消える。入荷の時期なし。
+- **買う前の不安**：$60 の額はドロワーにだけ。$60 未満の送料の額はどのページにも見当たらない。FAQ：NJ と NV から出荷・多くは1〜3日、年末の締め切りを地域ごとに（本土48州 Wed 12/16・2-Day Fri 12/18 など）、返品は受けない（傷む品のため）、送り先は US 50州。上の帯「Order by Dec 16 to arrive by Christmas」。
+- **データ**：テーマの ProductGroup に Offer 1つ（$60・InStock）と AggregateRating 5.0／3。hasVariant なし（$80〜$360 と定期便の値は出ない）。Okendo の Product に review 3件。パンくずなし。一覧・トップ・カート・FAQ に JSON-LD なし。
+- **見た目と動き**：地 #fef6ee・字 #651c32（11.12:1）・ボタン #cf355b（生成りの字 4.55:1、ホバー #c42953）・上の帯 #b6cfd0・札 #f0e87b・Save の札 #2f4be5。星の件数は 60% の色で 3.71:1。書体は FHA Condensed French NC（題・品名、大文字）と Vivey 22 Positive（本文）で、どちらも base64 で HTML の <style> に（20KB・17KB）。選ぶ部品 .15s cubic-bezier(.4,0,.2,1)、帯・ドロワー .3s、流れる帯 40s linear。reduced-motion で全体を .01ms にし流れる帯を止める。「Pause all motion」のボタンあり。
+- **重さ**：PC top 13.27MB / list 11.13MB / item 25.53MB / cart 10.30MB / guide 10.72MB（SP 14.63 / 12.08 / 25.55 / 9.69 / 10.98MB）。詳細の説明の段の GIF 3枚で 11.6MB（SP 12.5MB）。JS は毎ページ約 9MB（Shop Pay の checkout-web 1,684KB・Rebuy 851KB・506.io 477KB・Klaviyo 約 2.2MB）。
+
 ## 真似る型
-見本10（Our Place・BASE FOOD・Graza・Fellow・BALMUDA・teenage engineering・Craighill・バーミキュラ・Material・Mill）から。
+見本11（Our Place・BASE FOOD・Graza・Fellow・BALMUDA・teenage engineering・Craighill・バーミキュラ・Material・Mill・Ghia）から。
 1. **買い方の選択肢は、幅いっぱいのラジオカードか行にし、選んだ1つに条件や次の選択を出す。**Our Place は単品／セット3枚（464px、未選択 113〜129px、選んだ1枚 195〜203px に色）、BASE FOOD は継続／一回の2枚（432px、305px／76px）、Graza は1回／定期便の2行（約56px・点線の区切り、行の右に値段）で、定期便を選ぶと頻度の選択が出る。未選択の枠は 3:1 以上にする（Our Place #D2D5D8 1.47・BASE FOOD #c8c8c8 1.67 は足りない。Graza は #3C422E の 1px で足りる）。
 2. **選ぶ段を「形 → 数 → 買い方」と同じ形のカードで重ね、最初の画面（PC 900px）に全部入れる。**Graza：形 215×95 の2枚・数 4枚・買い方 2行・ボタン y=838。数のカードは「1・2・3・6組」、上の札に得を書く。札は実際に安くなる率か円にする（Graza は2つの率を足した数で 1〜1.5 ポイント大きい）。
 3. **金額は、比べる元を打ち消し線か「Value」で横に置き、選ぶたびに通信なしで言い直す。ボタンの文字にも合計を入れる。**Our Place「$239.95（$284 Value）」、BASE FOOD「¥3,060（打ち消し）¥2,448、2回目以降 ¥2,748」、Graza「Subscribe – $87.96 $77.40」（0.05秒）。比べる元は、実際に別々に買う合計にする（Graza の $43.98 は単品2本の合計 $42.98 より $1 高い＝反面教師）。
@@ -192,7 +208,15 @@
 36. **消耗品の定期便は、本体の買い方の中の1行にし、本体の値引き・消耗品の割引・頻度・払う時・止め方を同じ行に書く。最初は選ばない。**Mill：「Mill + Filter Subscribe & Save from $1,099 <s>$1,149</s>／Save 10% on every filter／new one sends every 12 months／Pay when we send it, cancel anytime」。本家は最初から選ばれ、開くたびに出たり出なかったりする（反面教師）。
 37. **保証は「含まれる年数」を選んだカードと、延長の値段を書いたカードの2枚にする。選んだ組（機種・色・保証・定期便）は全部 URL に。**Mill：2 Years Included／4 Years $199、?product=…&bin_color=…&warranty=…&filter_sub=none。値の名前は中身どおりに（warranty=2-year が4年を指すのは直す）。
 
+38. **同じ品の量の違いを札にし、札の上の1行で「量・その量の名前・1単位の値段」を言い直す。定期便を選んだら、1単位の値段も割り引いた値に替える。**Ghia：「12 Picnic ready ($5.00/Can)」→「96 Vroom vroom ($3.75/Can)」、定期便の96本で $3.18/Can。合計はカード、単位はこの1行と分ける。量の名前は、その量で何ができるか（ピクニック・夜会・1日）にする。
+39. **固定の帯は、選んだ組を「値段 · 量 · 買い方」の1行で言い直し、「選び直す」で帯の上に同じ札を開く。**Ghia：PC 89px・SP 119px、CHANGE ▾ は aria-expanded、外か Escape で閉じる、フッターが見えたら隠す。型27（バーミキュラ）・型30（Material）と同じく、帯にも選んだものを書く。検知は IntersectionObserver で（Ghia は scroll の検知）。
+40. **味（色）ごとに別の商品にした品は、見本の輪郭を味ごとに変える。**Ghia：48×48 の SVG の mask 5形。写真の色が似ていても輪郭で見分けられる。名前は title だけでなく、見本の左の行を指を乗せたときに言い直す（Ghia は言い直さない）。
+41. **一覧のカードの「すぐ入れる」は、PC は指を乗せた小窓、SP は＋で下からのシートにし、どちらも詳細と同じ選び方（量・買い方）を同じ順で出す。**Ghia：小窓の字 12px、シート最大 80dvh・.3s cubic-bezier(.32,.72,0,1)・View full details。小窓の字は 14px 以上に（Ghia は 12px）。
+
 ## 反面教師
+- 品切れの組の色を select の中で印なしに並べ、選ぶとボタンが同じ赤のまま「NOTIFY ME WHEN AVAILABLE」に替わり、値段の行が消える。入荷の時期も無い（Ghia：After Hours Set の Positano、2026-12-09）。
+- 送料無料の額（$60）をドロワーにだけ書き、$60 未満の送料の額をどこにも書かない（Ghia）。
+- 説明の段の動く絵を GIF 3枚（11.6MB）で置く（Ghia）。動画にして画面に入ったときだけ再生する。
 - 売り切れの色を画面から消し、入荷通知も無い。8色中3色が見えない（Our Place）。丸を残して斜線、選んだら入荷通知に（Allbirds の型）。
 - 一覧に件数が無い。44点を12点ずつ LOAD MORE、絞っても何点か出ない（Our Place）。
 - セットを選んでも主写真が単品のまま（Our Place）。

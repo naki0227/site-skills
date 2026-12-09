@@ -153,7 +153,23 @@
 - **動き**：ほぼ無い。Tailwind の .15s cubic-bezier(.4,0,.2,1)、進みの線 opacity .3s。CSS の prefers-reduced-motion は決済の1か所だけで、reduce でも動画4本が回る。
 - **重さ（PC/SP）**：top 23.12/21.81MB（動画 8,313KB・JS 8,898KB）、history 19.44/15.45、production 14.60/12.51、jobs 27.99/27.05（onlyfy の commons.js 14,123KB）、media 12.47/11.59。どのページも _app.js 3,928KB と、同じ getPageSettings（643〜1,389KB）を3回。
 
-## 真似る型（竹中庭園緑化・由紀精密・Vitsœ・能作・玉川堂・HOSOO・Heath Ceramics・Pentagram・Snøhetta・FREITAG の10サイトから）
+### Fairphone（https://www.fairphone.com/en/ 、2026-12-09 解剖。選んだ理由：Odoo の上に、9色相×12段の色・12〜160px の18段の文字・300ms／60ms／12px の動きを名前つきの変数で重ね、店・会社・採用を同じ部品で組む。事業のページを3つの柱とモーダルに分け、批判の窓口と「限界」の章を置く。受賞は本家のフッターの NL 向けの印「2025 website van het jaar・Juryprijs・Consumentenelektronica」で確かめた。主催側では確かめていない）
+アムステルダムの、直して使い続けるスマートフォンの会社（FairPhone B.V.、2013年から）。土台は Odoo、書体は Google Fonts の Bricolage Grotesque（題 600）と DM Sans（本文）。
+- **ナビ（PC）**：72px。左に太字3つ（Shop・About・Fairphone Stories、16px／600）、右に細字3つ（Keep Club・Business・Support、400）。Shop と About は乗せると白い板（Shop y=72〜574：群4つ＋サムネイル 48px の行 56px＋右端 #f0f0ee の推しのカード。About y=72〜453：行は About us・Our impact の2本と写真）。下の画面は rgba(0,0,0,.6)＋blur(15px)。群名 #aaa は 2.32:1。a に aria-expanded なし、Tab では開かない。下へ送るとヘッダーは translateY(-72px)、上へで出る。
+- **SP**：☰ は span（名前なし）、Esc で閉じない。行は商品6つ（48px）＋Smartphones for kids・About・Our impact・Keep Club・Business・Support（32px）。Stories と Careers は無い。
+- **フッター**：#1f2021・lime のロゴ・印3つ（B Corp・EcoVadis・NL だけの受賞）。群6：PRODUCTS 9・SERVICES 4・BUSINESS 6・FAIRPHONE 11（About Us・Stories・Impact Report・Careers・Forum・Press・Investor Relations ほか）・SUPPORT 8・CONNECT。社名・住所・VAT・KvK は最下の1行。
+- **トップの順番（PC 8,557px）**：動画の最初の画面 900px（題は動画の中の絵、h1 は高さ 1px、もう1つの h1 は大きさ 0）→ 主力の機種のカード（「12 replaceable parts. Five-year warranty. Software support till 2033.」・€749）→ 付属品4 → /e/OS の機種 → Audio 2 → Repair over Replace → 数字のタイル4つ → Keep Club → Stories 3（日付なし）→ メールの登録。会社の1文・採用・会社概要の区画は無い。
+- **数字のタイル**：数 32px＋何の数か＋年を1枚に（角 24px、lime・forest・淡い緑の地）。About は 2022年の値にたとえ（999 tons＝2,597 flights from Amsterdam to Rome）、Impact とトップは 2025年。living wage bonuses がトップ €1.25M・Impact $1.25M、raw material がタイル 15 tons・本文 14.7 tons、About は 83.803 と点で桁を区切る。
+- **事業（/impact）**：h1 80px の下に「…fair to you ↓ …fair to people ↓ …fair to the planet ↓」→ 写真｜文を左右交互の柱3つ（札 12px・題 40px）→ LEARN MORE（全部で7）で幅 約904px のモーダル（動画＋h3 4〜5本）。「Concerns or criticism about our supply chain?」に3分類と Speak Up の窓口、端末の質問は Customer Support へ。「Making tech fair has limits.」の章。
+- **会社（/about-us）**：h1 が3つ（120px・72px・120px）。会社の1文 56px、年表なし（「For over a decade」の文と動画）、会社概要の表なし。経営陣6人は採用ページの最後。
+- **採用（/team、入口は PC のフッターの Careers だけ）**：h1 40px「Join our team」→ 福利5枚 → 社員の声7つ（約5秒ごとに自動、止める釦なし）→ 求人10件（Personio の XML と同じ。カード 574×172・角 40px・影 0 0 80px .08、職名・雇用形態・場所。部門・件数・給与・絞り込みなし）→ 選考6段（丸に数 56px と線）と「社内の採用チームだけ、外部なし」の注 → 経営陣。
+- **ニュース（/stories）**：9枚×3列、Search と Filters（右半分の引き出しにチェック11、件数なし）。APPLY で /stories/category/&lt;slug&gt; へ移り「分類 ×」の札（4,523ms・7.2MB）。LOAD MORE は /stories/page/N に移って全部を描き直す（/page/2 で 18枚・5.5MB、/page/20 で 177件＝全部）。一覧・トップ・Related の札に日付0、件数0。記事の中だけ「24 April 2026」。
+- **トークン**：色 forest・lime・sand・sky・purple・red・orange・green が 100〜1200 の12段（forest-900 #00433d・lime-900 #d8ff4f・sand-300 #f0f0ee）、文字 --fontsize-12〜160 の18段、動き --fp-anim-dur 300ms・--fp-stagger-step 60ms・--fp-anim-dist 12px（reduce で止める）。題の一語に lime の地（Join・Lasts）、#00433d との比 9.80:1。
+- **データ**：JSON-LD は top（WebSite＋Organization）と about（AboutPage）だけ。本文 14px／行間 1.4。inspect（トップ）FAIL 0／WARN 6。
+- **動き**：transition all .6s ×33・all .4s ×32、easeOutCubic。reduce で動画6本のうち1本（3,551KB）が回り続ける。
+- **重さ（PC/SP、展開後）**：top 18.97/18.91MB（動画 4,645KB）、about 13.21/13.04、impact 14.57/14.51、team 13.65/13.33、stories 15.81/15.76。どのページも JS 9,174KB・CSS 2,865KB・recaptcha__ja.js 846KB を3回。転送はトップ 17.08MB・team 4.47MB。
+
+## 真似る型（竹中庭園緑化・由紀精密・Vitsœ・能作・玉川堂・HOSOO・Heath Ceramics・Pentagram・Snøhetta・FREITAG・Fairphone の11サイトから）
 - 会社概要は表で全部書く。右上に「（YYYY年MM月現在）」、従業員は部門別の内訳と合計（竹中庭園緑化 34行）。取引先は業界ごとに3〜5社＋「その他、約N社」、認証は範囲と登録番号まで（由紀精密）。3サイトとも数字の帯が無い（Vitsœ は表も無く、年数は本文だけ）。作るときは数字4つを表の上に、どれにも日付を添える。
 - 沿革は全部の年を1ページに並べる（竹中庭園緑化 49行、由紀精密 20行、Vitsœ 48年）。長いなら Vitsœ のように年の帯を貼りつけ（65px・今の年に下線）、押した年を URL（#1976）に残す。最後の行は今年か「今日」。
 - 何をしている会社かは、事業の名前より「客の言葉」か「事例」か「割り算」で見せる。竹中庭園緑化は悩みの吹き出し6つ、由紀精密は事例36件を材質と加工の札で、Vitsœ は値段を年と週に割る（£520→£52／年→£1／週）。
@@ -195,6 +211,11 @@
 - 工程（作り方）を番号つきの章（文｜写真を左右交互）と、全体の番号の凡例の2段で見せる（FREITAG production：5章＋1〜15）。章で物語を、凡例で全部を。作るときは章と凡例の番号をつなぐ（FREITAG は別々）。
 - 見学は人数・曜日と時刻・所要・言語・料金・支払い方法と、予約なしの個人枠まで数字で書く（FREITAG：10〜25人・月10時／水13時・60〜90分・4言語・CHF 250、個人は第1水曜 13時・CHF 20）。能作・玉川堂の見学の表と同じ向き。
 - 報道の窓口は地域ごとに会社名・担当者・メール・電話、資料の使い方の条件を上に（FREITAG：5地域。Snøhetta の15人、Vitsœ の窓口の表と同じ向き）。
+
+- 事業は3つの柱に分け、事業ページの h1 の下に3つへの飛び先を置く。柱は写真｜文の左右交互、詳しさは柱ごとのモーダル（h3 4〜5本）に逃がしてページの長さを保つ（Fairphone：fair to you／people／planet、LEARN MORE 7つ、モーダル 約904px）。作るときはモーダルを Esc と × で閉じ、押したボタンへ戻す。
+- 批判・告発の窓口を事業ページの中に分類つきで置き、製品の質問の窓口と分ける。できないことを自分から書く章を置く（Fairphone：労働条件・材料・環境の3分類 → Speak Up、「Making tech fair has limits.」）。
+- 数字のタイルは「数＋何の数か＋年」を1枚にし、たとえを添える（Fairphone：2,083 tons／of CO₂e avoided in 2025、999 tons＝2,597 flights from Amsterdam to Rome）。全ページのタイルを1つのデータから出し、年と通貨をそろえる（Fairphone は About だけ 2022年、€ と $ が混ざる）。
+- 選考の段を丸と数で並べ、採用の進め方を1行で約束する（Fairphone：6段・数 56px、「社内の採用チームだけ、外部なし」）。Vitsœ の「1日いっしょに働く」と同じく、どの段で職場を見られるかも書く。
 
 ## 反面教師
 - 会社のこと（会社概要・採用・報道）をフッターと MISSION の奥だけに置き、PC のナビを商品と使命の2つにする（FREITAG）。採用は件数つきでヘッダーに、会社は板の群に（rules.md 55・58）。
@@ -246,3 +267,7 @@
 - 受賞の表が 2025 で止まり、ニュースにある 2026年の受賞が入らない（Snøhetta）。
 - 設定は作ったのに端末の設定に従わず、reduce でも送りが4秒ごと、送りに止める釦なし。補足の #949494 が 3.03:1（Snøhetta）。
 - フッターの山の印の動き1つに 401KB（lottie＋JSON）。軽さを掲げたサイトで、トップを最後まで読んだ量の 17%（Snøhetta）。
+- 採用（Careers）を PC のフッターにだけ置き、ヘッダー・About の板・SP のメニューのどれにも無い。SP のメニューにはニュース（Stories）も無い（Fairphone）。
+- 最初の画面の題を動画の中の絵にし、h1 は高さ 1px と大きさ 0 の2つ。SP の最初の画面に社名も何の会社かも無い（Fairphone：inspect で最初の画面の字 0字）。
+- ニュースの「LOAD MORE」がページを移って全部を描き直し、札に日付も件数も無い（Fairphone：/page/2 で 5.5MB、177件）。
+- 求人10件に部門・件数・給与・絞り込みが無い。採用システム（Personio）の XML には部門7種があるのに出さない（Fairphone）。
