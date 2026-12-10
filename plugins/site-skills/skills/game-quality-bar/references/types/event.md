@@ -5,7 +5,7 @@
 
 ## 下位の型
 同じ「イベント」でも、見本で別れた。作るものがどちらに近いかを先に決める。
-- **チケット制のフェス・ライブ**（Lollapalooza、Primavera Sound、Tomorrowland Thailand、Flow Festival、Le Guess Who?、Øyafestivalen、Montreux Jazz Festival、Way Out West）：最初の画面は出演者のポスターかチケット、出演者の一覧と時間割が中心、購入ボタンが全ページに。
+- **チケット制のフェス・ライブ**（Lollapalooza、Primavera Sound、Tomorrowland Thailand、Flow Festival、Le Guess Who?、Øyafestivalen、Montreux Jazz Festival、Way Out West、Sónar Barcelona）：最初の画面は出演者のポスターかチケット、出演者の一覧と時間割が中心、購入ボタンが全ページに。
 - **配信が主の授賞式・ショーケース**（見本は The Game Awards、Summer Game Fest）：会場の券は少なく、主な行動は「カレンダーに入れる・どこで見るか」。中心は本番までの日数・候補と受賞者・過去の回。トップは本番の前・最中・後で形を替える。
 - **入場無料か少額の、日本の地方の催し**（陶器市・祭り・マルシェ。見本は笠間の陶炎祭）：買うボタンは無い。中心は会場図・出店者一覧・行き方と駐車場・雨の扱い。出店者は数十〜数百件、会場図は印刷物（PDF）が正本になりやすい。
 
@@ -152,6 +152,17 @@
 - **表記と安全**：lang en-US（記事の URL・alert はスウェーデン語）、JSON-LD は Yoast の WebPage など（Event 0）。年齢は券種ごとに文字。`body *{outline:0}` で Tab の10手とも枠なし、名前の無いリンク（ロゴ・黒い帯・協賛 14個は href=""）。reduce 0件。
 - **重さ**（解析タグ除く）：top PC 14.32／SP 14.12MB、world 14.46／14.27、line-up 14.59／14.40、news 13.56／13.19、tickets 13.88／13.69。どのページも JS 7,795KB（Permutive 2,571KB・Ketch の SDK 1,109KB と設定 1,016KB・recaptcha__ja.js 846KB×4）。解析タグ込みの top は 18,869KB で自社は 21%。書体は Ano の OTF 6本で計約 113KB。
 
+### Sónar Barcelona 公式（https://sonar.es/en ・ 2026-12-10 解剖、Sónar 2027〔2027-06-17〜19・Fira Gran Via〕の約6か月前・最初の30組を発表・早割を販売中。歩いたページ：/en・/en/about/what-is-sonar・/en/programme/line-up・/en/news・/en/tickets と、/en/activity/bonobo・/en/about/sonar-image）
+- **枠**：Next.js＋Strapi（CMS は production-cms.sonar.es）、CSS は stitches の変数。地 `--colors-primary-300` #ECEDED、字 primary-900 #171A1D（14.90:1）、補い primary-600 #616364（5.15:1）、線 primary-400 #D8DBDF（top の CSS で36回参照）。年の色（2027 はミント #54E6B8）はロゴの SVG の四角2枚だけ。Web フォントなし（"Helvetica Neue", -apple-system, system-ui）。字の段は変数7つ：PC 48/64・40/60・29/45・24/36・16/24・14/20・12、SP（1264px 未満）30/45・24/36・20/30・18/27・16・14・12/13。
+- **ヘッダー**：sticky の2段（PC 1440×129）。左にミント 60×60 の四角2枚、「Music / Innovation / & Creativity」と「17.18.19 / June 2027 / Barcelona」を 12px・行間 12px・900 の3行にし、箱の四隅に 4×4 の点。会期を全ページの同じ場所に文字で。日の数字は見る人の言語で描き直し、ja-JP では「17日.18日.19日 June 2027」（サーバーは 17.18.19、React の #418・#425）。
+- **最初の画面**：CMS の告知3枚（写真 1200×512＋題 48/64・500＋副題 24/36・300）を 5,006ms ごとに送る。止めるボタンなし、reduce でも送る、点 12×12 は title="page 0" から。写真は next/image で sizes="100vw"・lazy、alt はファイル名（Hero_1.png）。
+- **出演者**：top・Tickets の下に、20組＋「& many more」を li の横の流れで（29px・300・#000、li の右に padding 24px と 1px の線、行の間 59px、なぞると #616364 に 0.2s）。/programme/line-up は30組の3列 24/36・300（SP 1列 18/27）と、右上の 56×56 の切り替え2つ（リスト／格子、名前なし・aria-pressed なし）。格子は 288×314 の札4列。切り替えは URL に残らず読み込み直すとリスト。日・時刻・ステージはまだ null。
+- **1組**：/en/activity/<slug>。Back → 名前 48px → 写真 1200×600 → 国 24px → 左に紹介・右に YouTube 2本（読み込み時）→ Buy tickets（button・新しいタブ）。前後の組への移動なし。
+- **買う**：/en/tickets は段の見出し（「SonarPass: full packages」29/45・300）の下に 332×491 のカード（1px #D8DBDF・内側 24px）。題 29/45 → 説明3行で切って More info → 選択肢の行（radio 20×20・名前 16px・300・値段 16px・tabular-nums）→「PVP, expenses and taxes included*」12/18 → ボタン 40px（#171A1D に #F9FAFA、16.71:1）。SonarPass 160€／Flex 182,09€／+D 175€／+D Flex 199,09€、VIP 275〜342,09（€ なし）、by Night 135€／153,9€、Night VIP 235€／267,9€。Flex は「2027年2月28日まで全額払い戻し」で +13.5〜14.0%。選択肢12個の URL は全部同じ店の URL、radio に name なし・輪なし。説明に「値段は会期が近づくと上がる」。
+- **ニュース**：先頭2件を 588×768 の大きな札（写真・抜き出し）、残りを 588×240 の小さな札（日付 DD/MM/YYYY 14/20・題 24/36）。先頭は 03/11 → 09/12 で日付順でなく、固定の印なし。Load more は Strapi に「先頭2件を除き date:desc・10件・page=2」、URL は /en/news のまま。先頭の札の GIF 7,147KB を 522px に、本文の YouTube の iframe 6個を読み込み時に。
+- **世界観**：What is Sónar は4段落と YouTube 1本だけ。毎年の画像を /en/about/sonar-image に33件（1994〜2026 と25周年の展示）並べる。
+- **表記と安全**：ES・EN・CA。cookie の帯（CookieFirst）は端末の言語で、英語のページでも ja-JP ではスペイン語。JSON-LD 0件。左下に UserWay 44×44。reduce は CSS に0件。
+- **重さ**（measure.js）：top PC 5.31／SP 5.13MB、world 12.72／13.22、line-up 4.49／4.49、news 61.13／60.98、tickets 4.49／4.49。文字だけのページでも JS 3,716KB（/api/sst/ の3本 1,793KB・会員 SDK 609KB）。転送量では top 2.2MB のうち sonar.es 1,586KB。
 ### 笠間の陶炎祭（ひまつり）公式（https://www.himatsuri.net/ ・ 2026-10-26 解剖、第45回 2026-04-29〜05-05 の約5か月半後。歩いた5ページ：/・/about/・/syutten/・/blog/・/access/ と、会場図・ハウツー・バス路線図の PDF 3本）
 - **下位の型**：入場料 1日500円（18歳以下無料）の地方の陶器市。会場は笠間芸術の森公園、来場8万人（閉幕あいさつ）。
 - **最初の画面**：黒 #000 のヘッダー 70px（SP 56px 固定）→ 写真4枚のフェード 80vh（PC 720px・SP 591px）。日付・時刻・会場はその下にロゴ画像と横並びで、PC は日付 18px が y=892px（1440×900 の折り目の下）、SP は 34px（時刻・会場 24px）が y=734px。曜日は 6px（SP 12px）の黒い札。入場料は上下 3px double の囲み。
@@ -173,7 +184,7 @@
 ## 真似る型
 - 日付・会場は、PC・SP とも最初の画面に**文字で**入れる（Lollapalooza はヘッダーに常時。陶炎祭は PC で折り目の下、Primavera はポスター画像の中とメガメニューの中だけ。The Game Awards は文字だが年と時刻が無い。Tomorrowland Thailand は h1 の真下に 14px・700・字間 3px・大文字の1行で PC y=327・SP y=282、ただし曜日・時刻なし）。年・曜日・開始時刻（地域の時刻）まで書く。
 - 本番までの「いま」を、固定ヘッダーの中の帯に全ページで出す（Lollapalooza：ヘッダーに会場・日付の3行、The Game Awards：54px の帯に「38 DAYS UNTIL LIVE SHOW」を CMS の日付から毎回計算）。文・色・リンクは CMS で替え、当日と後の文も決めておく（TGA は 0 のときの文の出し分けが JS に無い）。
-- （チケット制のフェス）出演者は「全員の名前の一覧」を1ページ持ち、1組1URL にする。一覧は文字で組む（Primavera の A-Z：150組・30px／50.7px の流れ・1組ずつ a）。ポスター・時間割を画像だけで出すと名前が読めず押せない（Lollapalooza：ラインナップ・時間割が alt 空の画像、Primavera：トップのポスターの alt が画像の URL）。Tomorrowland Thailand は1つの JSON（124件に日・ステージ・開始・終了・写真・SNS）から日の流れと A-Z を作り、日・見え方・1組を query（`?day=`・`?page=artists`・`&artist=`）に残す。1組1URL は別ページでなく query でもよいが、そのときは重ねを dialog にする（Tomorrowland の重ねは Esc 不可・閉じる 14×14 で名前なし）。
+- （チケット制のフェス）出演者は「全員の名前の一覧」を1ページ持ち、1組1URL にする。一覧は文字で組む（Primavera の A-Z：150組・30px／50.7px の流れ・1組ずつ a）。ポスター・時間割を画像だけで出すと名前が読めず押せない（Lollapalooza：ラインナップ・時間割が alt 空の画像、Primavera：トップのポスターの alt が画像の URL）。Tomorrowland Thailand は1つの JSON（124件に日・ステージ・開始・終了・写真・SNS）から日の流れと A-Z を作り、日・見え方・1組を query（`?day=`・`?page=artists`・`&artist=`）に残す。1組1URL は別ページでなく query でもよいが、そのときは重ねを dialog にする（Tomorrowland の重ねは Esc 不可・閉じる 14×14 で名前なし）。 Sónar Barcelona も名前の流れ（29px・300・li の右に 1px の線と padding 24px、20組＋「& many more」）を top と券のページの下に置き、写真の格子は 56×56 の切り替えの先の別の見え方にする（Primavera の 30px の流れと同じ考え。どちらも名前を先に読ませる）。
 - （チケット制のフェス）チケットのページは「券種・値段」の上に、販売前・販売中・終了後の段階を決めて出し分ける。終了後も次回のお知らせ登録を残し（Lollapalooza の /tickets）、販売中は券種1行に「名前｜状態の札｜値段＋手数料｜BUY」（Primavera：64px・On Sale／VIP の札・FROM €350.00 + fees）。売り切れても値段の文字は残し、行に SOLD OUT の札を並べる（Tomorrowland Thailand：4種とも ฿ 12500.00 などを文字で、表の下に「*Prices include VAT and service fees」）。売り切れの後の次の一手（リセールの日時・次回の登録）も行の下に書く（Tomorrowland は歩いたページに無かった）。
 - （チケット制のフェス）購入の入口を全ページの同じ場所に置く（Lollapalooza：固定ヘッダー右の TICKETS 117×56、Primavera：ヘッダー右の TICKETS と、メガメニューの祭りの名前の下の黒い丸）。
 
@@ -186,13 +197,16 @@
 - （チケット制のフェス）出演者の検索は、見出しの横に件数を出し、絞り込みの札にも件数を付ける（Øyafestivalen：「SØK ETTER ARTIST (16)」→ (1) → (0)、Rock (7)）。年・ページは URL に（Øya：`?year=2026`・`?page=2`。Le Guess Who? の `#friday` と同じく開いたときに読む）。0件のときは文と「条件を外す」を出す（Øya も Arknights: Endfield も白紙だった）。
 - （チケット制のフェス）券の店は、段の札を URL の違うリンクにし、今の段に `aria-current="step"`（Øyafestivalen の店：/festival-pass → /oppgradering）。値段は文字で、売り切れた段も消さずに disabled で並べる（Øya：Prisnivå 1 3,499kr Utsolgt／Prisnivå 2 3,999kr。Flow Festival の店も値段を文字で、1回の上限を券ごとに）。
 
-- （チケット制のフェス）券のページは「券種1つ＝1行」にし、形・種類・年齢・入れる場所・税込（手数料込）の値段・状態を横に並べ、値段は文字で（Way Out West：10行・「3595 SEK incl. all fees」33px、Øyafestivalen の店：段ごとの値段と売り切れの disabled、Primavera Sound：券種1行・FROM＋値段 22px＋「+ fees」）。売り切れの行は消さずに押せない形にする（Way Out West は押せて同じ店へ飛ぶ反面教師）。
-- 会期と会場を、ヘッダーか左右の帯で全ページの同じ場所に置く（Way Out West：PC は左右 66px の縦の帯、SP は上の帯の下の 32px の横の帯、Lollapalooza：ヘッダーのロゴの横に3行）。
+- （チケット制のフェス）券のページは「券種1つ＝1行」にし、形・種類・年齢・入れる場所・税込（手数料込）の値段・状態を横に並べ、値段は文字で（Way Out West：10行・「3595 SEK incl. all fees」33px、Øyafestivalen の店：段ごとの値段と売り切れの disabled、Primavera Sound：券種1行・FROM＋値段 22px＋「+ fees」）。売り切れの行は消さずに押せない形にする（Way Out West は押せて同じ店へ飛ぶ反面教師）。（追記 2026-12-10 Sónar Barcelona は行でなく「種類のカード」332×491 の中に版の選択肢〔ふつう・Flex・+D〕を radio で2〜4つ並べ、値段を右に 16px の文字で、カードの下に「PVP, expenses and taxes included*」。カードの形でも値段の文字と込みの注記は同じ。ただし選んだ版が店の URL に渡らない反面教師で、作るときは選んだ値をボタンの字と href に入れる）
+- 会期と会場を、ヘッダーか左右の帯で全ページの同じ場所に置く（Way Out West：PC は左右 66px の縦の帯、SP は上の帯の下の 32px の横の帯、Lollapalooza：ヘッダーのロゴの横に3行、Sónar Barcelona：ロゴの四角の右に「17.18.19 / June 2027 / Barcelona」を 12px・900 の3行と四隅の点）。日の字はサーバーで決めた固定の文字で出し、見る人の言語の書式で描き直さない（Sónar は ja-JP で「17日.18日.19日 June 2027」になり、React の描き直しの警告も出た）。
 - （配信が主のショーケース）主な行動を「カレンダーに入れる」にし、ナビ・最初の画面・番組表・FAQ の答えの4か所から同じ道具（AddEvent）へ（The Game Awards：ADD EVENT TO CALENDAR 283×62、Summer Game Fest：ナビの Set reminder・番組表の Remind me about all events・FAQ の答えの中）。作るときは配信の番組ごとにも置き、見る人の町の時刻で書く（SGF は8地域を持ちながら PT・ET だけ）。
 - （配信が主のショーケース）最初の画面は絵（動画）とボタン1つにし、告知・本番中・終了後の3状態を同じ部品の出し分けで持つ（The Game Awards：home-hero の class 3つ、Summer Game Fest：CMS の条件の部品37個）。どちらも年と時刻を最初の画面に文字で出していないので、作るときは足す。
 - （配信が主のショーケース）番組（または年の回）を1件1URL にし、題と h1 をその名前に、中に「いつ・どこで見る」の欄を持つ（TGA の Rewind：/rewind/year-2025、SGF：/events/xbox-games-showcase-2026 の Date & Time と Where to watch）。一覧の札には日付を入れる（SGF は札に日付なし）。
 
 ## 真似る候補（見本1つ）
+- 払い戻せる版（Flex）を、券のカードの選択肢の1つとして同じ場所に置き、期限を説明に書き、告知の帯とニュースでも同じ言葉で案内する（Sónar Barcelona：基本の +13.5〜14.0%、「2027年2月28日まで全額」）。
+- 色は灰の段の変数（primary-100〜900）でサイト全体をそろえ、その年の色はロゴの絵の中だけにする。年が替わっても CSS を替えない（Sónar Barcelona：2027 のミント #54E6B8 は SVG の2か所だけ。毎年の画像は /about/sonar-image に33件）。
+- ニュースは大事な2件だけを大きな札（Sónar：588×768）にし、残りを日付と題だけの小さな札（588×240）にする。作るときは大きな2件に「固定」と書く（Sónar は印なしで日付順が崩れて見えた）。
 - トップの最初の画面を「告知・本番中・終了後」の3状態で持ち、同じ部品の class だけを替える（The Game Awards：`home-hero--announcement／--live／--post-show`）。
 - 過去の回は1年1URL で、年の一覧（放送日・視聴数）から入り、ページ内は sticky の章ナビ3つに `aria-current="location"`（The Game Awards の Rewind）。受賞はカードをリンクにし、候補も並べる。
 - 「どこで見る・行けるか」を FAQ の最初の段に置く（The Game Awards の THE EVENT 5問）。ただし値段・配信先は表で。（Summer Game Fest も FAQ の最初の7問が何・いつ・どこ・だれ・どう観る・無料か・行けるか。ただし答えは Lorem ipsum のまま）

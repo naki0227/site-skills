@@ -318,3 +318,10 @@
 - [ ] 表示されない（0×0・display:none の中の）img が原寸の写真を読んでいないか（オレンジページnet：1000×1200 の JPEG 789・687・619KB）
 - [ ] 画面の下に固定する広告が、手順を読む画面を覆っていないか・広告の差し込みで CLS が上がらないか（オレンジページnet 読みもの PC：1440×90・CLS 0.338）
 - [ ] dateModified が datePublished より後か（オレンジページnet 読みもの：更新 12-01 が公開 12-02 より前）
+- [ ] 画面に固定する小窓・広告が、PC でも SP でも本文の列に重なっていないか（MUBI Notebook：347×110 が列に 34px、SP で本文5行）
+- [ ] 本文のそろえ（左・両端）をテンプレートで1つに決め、CMS の段落ごとの inline の text-align を残していないか（MUBI Notebook：article は34段落中32が justify、座談会は左）
+- [ ] 扉の写真を lazy にしていないか・本文の img に width と height があるか（MUBI Notebook：扉も lazy・4枚とも寸法なし）
+- [ ] 白い題を写真に重ねるなら、どの写真でも読める幕があるか（MUBI Notebook：明るい鉛筆の絵に白い題 30px、幕なし）
+- [ ] 回線の速さを測るための空のファイルを、再生しないページで読んでいないか（MUBI Notebook：blip/1MB.data 1,024KB）
+- [ ] og:url が言語のパスまで含む絶対 URL か（MUBI Notebook：/notebook/posts/… の相対で /en/ も無い）
+- [ ] 写真の拡大はキーボードで開けて、Esc で閉じ、押した写真にフォーカスが戻るか（MUBI Notebook：img のクリックだけ）
