@@ -154,8 +154,23 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/・7,025px）、分�
 - **広告と同意**：広告の枠 0・同意のバナー 0。帯と終わりの1行が紙の雑誌の販売。GTM・X の広告タグ・Parse.ly・Mixpanel を最初から読む。CLS PC 0.032・SP 0.054。
 - **データと重さ**：Yoast の @graph（WebPage・BreadcrumbList ほか）と別の NewsArticle（url が http://、articleSection "Uncategorized"、dateModified 2026-05-28 は画面に無い）。measure.js で記事 PC 18.81／SP 18.84MB（mp4 10,258KB・JS 7,667KB）、特集 25.55／22.81MB、一覧 13.94MB、トップ 38.84／69.64MB（SP の mp4 57,977KB）。外部 JS 73本のうち 51本が wp-includes/js/dist（editor 1,538KB・block-editor 1,378KB・components 817KB ほかエディタの部品）。「もっと読む」の1枚目に最新の記事の mp4 5,108KB を毎ページ。
 
+### MUBI Notebook（https://mubi.com/en/notebook ・2026-12-10 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ（/en/notebook・4,920px）、タグ Interviews（/posts/tag/Interviews・24本ずつ・29ページ）、記事（/posts/letter-from-tokyo・2,713語・12,821px）、座談会（/posts/persona-non-grata-a-roundtable-on-you-can-see-everything・24,575px）、紙の雑誌（/notebook/magazine）。映画配信の MUBI の読みもの。Next.js＋emotion。選んだ理由：細い 300 の Riforma 17px／1.8 の本文、記事に出る映画を右の欄に並べる、写真を白い幕に拡大。紙の『Notebook』Issue 4 が D&AD 2024 の Wood Pencil（ウェブの受賞は確かめられなかった）。計測の途中でサイトがこの環境のブラウザを止めたので、値は止められる前の measure.js・保存した HTML と CSS から。
+- **本文**：Riforma 300 17px／30.6px（1.8）・#323232（12.82:1）。列は 768px〜 75%、1148px〜 58.33%＋左 16.66%、1528px〜 43.75%＋左 25%（1440px で 659px・1行 約86字、SP 360px・約43字）。段落の間 21px（行の高さより狭い）。CMS が段落ごとに style="text-align: justify;" を付け（article 34段落中32）、座談会は左そろえ。hyphens 無し。本文の中に見出し 0（h1〜h6 の規則は 34px）。リンク #001489 下線なし・ホバー #001aaf。文字の大きさ・ダーク無し。
+- **記事の頭**：分類 h2 24px／24px 500 中央（「Notebook」#9b9b9b 字間 −0.7px＋「Festival」黒）→ 題 h1 41／50（SP 36／42）500 −0.6px #000 → リード 17／25（SP 15／20）#9b9b9b（2.78:1）→ 書き手 14px 500 黒「•」日付 12／18 字間 .4px 大文字 #9b9b9b → header の下 1px #eaeaea・下 40px → 扉の写真 659×461（本文の最初の段落の img、lazy・寸法なし）→ キャプション 14／25.2 #9b9b9b 上 −12px。右に検索 188×38 と Related Films（静止画 188×105・題 14px 大文字・監督 12px、article 3・long 4）。書き手7人の long では「•」と日付が次の行の頭に落ちる。更新日・読む時間なし。
+- **目次**：無い（article・long とも）。ヘッダー 50px は固定、右の欄は固定しない。
+- **部品**：写真 100%・上下 26px・cursor:zoom-in、押すと白い幕（opacity .3s）に transform .3s cubic-bezier(.2,0,.2,1) で拡大、reduced-motion で transition:none。img を押すだけでキーボードでは開けない。引用は padding-left 23px・斜体・1.6・::after の 4px #323232 の縦棒。座談会は段落の頭に「KATIE KADUE:」（strong・大文字）。表・コード・注の規則は 0。
+- **記事の終わり**：ニュースレター（#f6f6f6・最低 224px・18px 600 大文字・紺の JOIN）→ Tags 8（14px 300 #9b9b9b）→ Facebook・X とコメント数 → コメント（書くのは会員）→ PREVIOUS FEATURES 4（新しい順・記事と関係なし）→ 足（編集方針・寄稿の案内 pitching guidelines・編集部のメール）。書き手の紹介・次の1本は無い。
+- **一覧**：白い帯に「Notebook Interviews」24px → #eaeaea の地に白いカード 366×177、写真 183×177 を左半分に「Interview」の札を白で → 3列・間 16px（768px〜 2列、1528px〜 4列）→ ‹ 1〜6 … 29 ›。HTML は空で、API（630KB）から JS で描く。
+- **トップ**：「Notebook」42／45 → 一行 13px #9b9b9b → 検索 500px → 扉 1130×450（題 30／38 白・大文字を明るい絵にじかに。幕なし）→ 紙の雑誌の帯 1130×183 → 新着 33.3% のカード（写真に種類の札、題 24／28・説明 14／19.6・書き手 12px 500・日付 12px 大文字）→ ニュースレター → SHOW MORE（枠 1px #666・ホバー opacity .6）→ FEATURED → POPULAR TAGS。
+- **色**：#323232 55・#C8C8C8 50・#9B9B9B 34・#001489 28・#EAEAEA 27・#666 21・#7D7D7D 18・#F6F6F6 11（HTML と CSS の出現）。色は紺1つと灰の段。
+- **文字**：Riforma LL（Regular・Medium・Bold・Heavy 850・Italic・MediumItalic）、KCompress、Tiempos Text・Headline。使うのは Riforma の 300 と 500。フォールバックを寸法合わせ（Riforma Fallback＝local(Arial)・size-adjust 106.70%・ascent 90.91%・descent 25.30%）。
+- **動き**：ナビの項目 opacity 400ms（reduce でも止めない）、写真の拡大 .3s、SHOW MORE opacity .6。スクロールで起きることは無い。
+- **広告と同意**：広告 0。配信の誘いの小窓 347×110 を左下に固定し、本文の列（x=343〜）に 34px 重なる（SP は本文5行を覆う）。同意の帯は出ない（足に Your Privacy Choices）。
+- **データと重さ**：JSON-LD 0（5ページ）。og:url が相対（/notebook/posts/…・/en/ なし）。time は公開日だけ（ISO・Z）。measure.js で記事 PC 12.52／SP 10.92MB（JS 7,552KB・60%）、long 13.08／11.93、一覧 11.65／9.12、トップ 10.38／11.40、雑誌 16.60／14.63（mp4 1,997KB）。読むだけのページで reCAPTCHA の同じファイル 846KB を3回・Stripe 1,216KB・映画の再生器 castlabs 589KB・回線の測定 blip/1MB.data 1,024KB・登録後の絵 newsletter-success.png 305KB を読む。
+
 ## 真似る型
-見本10（北欧、暮らしの道具店・Quanta Magazine・YAMAP MAGAZINE・ほぼ日・Works in Progress・Linear Now・Google Design・Emergence Magazine・サイボウズ式・Noema Magazine）から。
+見本11（北欧、暮らしの道具店・Quanta Magazine・YAMAP MAGAZINE・ほぼ日・Works in Progress・Linear Now・Google Design・Emergence Magazine・サイボウズ式・Noema Magazine・MUBI Notebook）から。
 1. **本文は細い列に、行間 1.75〜2.0**：518px・16/28（北欧）、560px・16/30（Quanta）、728px・18/36・字間 1px（YAMAP）、490〜700px・16/32・字間 .05em（ほぼ日、PC は手で 20〜26字に改行）。段落の間は行の高さ以上（北欧 PC 32px、Quanta 30px、YAMAP 60px、ほぼ日 32px、Emergence 32px＝行の高さ）。英文のセリフ体で大きく組むなら Emergence の 22.8/32（1.40）・684px・1行約65字（SP 17/22・約46字）。補足は列の外に出し、本文の幅を変えない（Quanta：右 64px あけて 300px、YAMAP：書き手は左 100px・共有は右 45px）。
 2. **色は墨と灰に、ブランドの色を1つだけ**：北欧は灰の変数 #444 が 242回で橙 #f39800 はカートだけ、Quanta は #1a1a1a・#fff と橙 #ff8600 を線と点にだけ、YAMAP は #222・#545454・#fafafa で、赤はロゴの印とストアへのリンクだけ。ブランドの色を白地の小さな文字に使わない（Quanta の橙は 2.42:1）。
 3. **運営の関わりを札と本文の外で言う**：北欧は「SPONSORED」の札、Quanta は記事の終わりの編集注記、YAMAP は記事の頭と一覧のカードの右端に「Sponsored」とタグ「PR」。札はすべてのカードに（YAMAP は関連のカードで抜けた）。
@@ -198,6 +213,14 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/・7,025px）、分�
 36. **最後の段落に終わりの印を打ち、罫で挟んだ1行、罫で挟んだ「もっと読む」**：Noema Magazine は ::after に 20px の記号（.remove-symbol で消せる）→ 黒 1px の罫で挟んだ購読の1行 → 80px あけて #c3c3c3 の罫に3枚。ほぼ日の「（つづきます）」（型9）と同じ「ここで終わり」を印で言う。3枚は記事と関係のある続きにする（Noema は新しい順で、真似しない）。
 37. **カードの札の行は種類を左・分類を右に両端そろえ、同じ部品を一覧・トップ・記事の終わりで**：Noema Magazine は 10px・字間 .75px・大文字 → 題 24／28 → 著者 16px 大文字。
 38. **メニューは重ねずにヘッダーを伸ばして押し下げる**：Noema Magazine は PC 231px・SP 413px。閉じれば読んでいた位置に戻る。ただし開く部品は button にする（Noema は label で Tab が届かない）。
+
+39. **段落の間を行の高さより狭くし、見出し無しの長い文を続けて読ませる**：MUBI Notebook は 17px／30.6px に段落の間 21px（行の 0.69 倍）。北欧・Quanta・Emergence（型1）の「段落の間＝行の高さ以上」と逆の選び方で、手紙や批評のように段落が続いて1つの論になる文に。
+40. **本文の列を画面幅の割合で段ごとに**：MUBI Notebook は 768px〜 75%、1148px〜 58.33%＋左 16.66%、1528px〜 43.75%＋左 25%（1440px で 659px）。広い画面ほど割合を下げて、行が伸びすぎないようにし、空いた右に 188px の欄を置く。
+41. **区画の名前は「灰のサイト名＋黒の分類名」の1部品を、記事の頭と一覧の頭で共有**：MUBI Notebook の「Notebook Festival」「Notebook Interviews」（24px 500・中央）。パンくずを置かずに、どの棚にいるかを1行で言う。
+42. **記事に出る物（映画・商品・場所）を右の欄に並べる**：MUBI Notebook の Related Films（188×105・題 14px 大文字・監督 12px、3〜4本）。運営のサービスにある物へ、記事の途中で寄り道できる。YAMAP の写真の説明の終わりのリンク（型6）より目立ち、本文を割らない。
+43. **写真を押すと、地と同じ白の幕に拡大し、reduce では動かさない**：MUBI Notebook は幕 opacity .3s・写真 transform .3s cubic-bezier(.2,0,.2,1)・z-index 10／11。Linear Now（型14）の窓と同じく、押すものは button にして Esc で戻す（MUBI は img で、キーボードで開けない）。
+44. **一覧のカードは、灰の地に白いカードで写真を左半分に**：MUBI Notebook は #eaeaea に 366×177、写真 183×177・札を写真の左上に白で。3列でもカードの中は横組みなので、題が4行まで入る。
+45. **座談会は話し手の名前を太い大文字で段落の頭に**：MUBI Notebook の「KATIE KADUE:」（7人）。ほぼ日の dt の色（型8）・サイボウズ式の吹き出し（型29）より小さな仕掛けで、人数が多いときに向く。
 
 ## 反面教師
 - 日付を記事の最後に置く。頭では「いつの話か」が分からない（北欧、暮らしの道具店：編集部のおすすめの下に 12px）。
@@ -265,3 +288,8 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/・7,025px）、分�
 - 流れる大きさの式を rem で書き、@media の rem（16px）と html の rem（10px）が食い違って、1760px で題が 67.2px → 56px に落ちる（Noema Magazine）。
 - トップのカードの題だけ書体の指定が抜け、端末のセリフで描く（Noema Magazine：Linux で Liberation Serif が画面の字の 38%）。
 - 薄い灰の補足（Noema Magazine：写真の作者と一覧の説明 #999 2.85:1、ページ番号 #7c7c7c 4.17:1、Go 2.37:1）。NewsArticle の url が http://・articleSection "Uncategorized"・更新日は画面に無い。
+- 読む文字（リード・日付・キャプション・タグ）を #9b9b9b（2.78:1）に（MUBI Notebook）。
+- 配信の誘いの小窓 347×110 を左下に固定し、本文の列に 34px 重なる。SP では本文5行を覆う（MUBI Notebook）。
+- 両端そろえを CMS が段落ごとに inline で付け、記事ごとに揃え方が変わる。hyphens 無しで SP 43字の行に穴（MUBI Notebook）。
+- 扉の写真まで loading="lazy"・寸法無し。白い題を明るい絵の扉にじかに重ねる（MUBI Notebook）。
+- 読むだけのページで reCAPTCHA を3回（2,538KB）・Stripe・映画の再生器・1MB の回線測定を読む。一覧を JS だけで描き HTML は空。JSON-LD 0・og:url が相対（MUBI Notebook）。

@@ -1,7 +1,7 @@
 # 飲食（レストラン、カフェの席予約）
 
 ## この下位タイプで特に見ること
-時間帯の選び方、コースと席のみ、人数の上限、席を開ける時刻（毎朝◯時に◯日先）と人数で変わる空きの見せ方、1年先まで受け付ける店の営業日の暦と待ちの名簿、予約しない店の順番待ちの時刻と今日の日付の品書き、1つの建物に部屋がいくつもある店の入口（物で部屋を選ぶ）とほかの部屋の空き
+時間帯の選び方、コースと席のみ、人数の上限、体験を先に選ぶ5段の帯と体験で変わる人数の升・待ちの名簿の時刻の段、席を開ける時刻（毎朝◯時に◯日先）と人数で変わる空きの見せ方、1年先まで受け付ける店の営業日の暦と待ちの名簿、予約しない店の順番待ちの時刻と今日の日付の品書き、1つの建物に部屋がいくつもある店の入口（物で部屋を選ぶ）とほかの部屋の空き
 
 ## 見本の実測
 
@@ -159,8 +159,23 @@
 - **動き**：トップは main の scroll-snap（y mandatory、面ごとに 100lvh）で5面。hover は opacity 0.15s cubic-bezier(.4,0,.2,1)。FAQ は Radix の開閉（高さの keyframes）。reduce は transition を消す1か所だけ。
 - **重さ（PC / SP）**：トップ 2.94 / 2.43MB（うち JSON 1,531KB＝ほかのページのデータの先読み 10本以上）、一覧 3.07 / 2.75MB、店 6.81 / 3.62MB（動画 2.0MB は PC だけ）、予約の面 11.55 / 11.53MB（JS 9.1MB、Stripe 1,210KB・Maps・FullStory 310KB）、FAQ 2.73 / 2.41MB。
 
+### Central（https://centralrestaurante.com.pe/ ＋ 予約 mesa 24/7 https://central.mesa247.pe/reservas/central ・2026-12-10・リマ・バランコの1店、体験2つ〔Menú Degustación 1630 PEN・Inmersión Central 3653 PEN〕）
+条件：Menú Degustación・2名・2026-12-17（木）。人数 1・2・4・6 と Inmersión は予約の画面が読むのと同じ公開の GET（`/reservas/_api/v2cal/flexible-search`・`/v2cal/search`）で読んだ。時刻を押した先の個人情報の面までを、GET 以外の通信を止めて見た。計測 01:00〜02:00 UTC（リマは 12/9 の夜）。PC 1440 と SP 390。
+- **段**：体験 → 人数 → 日 → 時刻 → 個人情報の5段。API は Zona（Sala 1・Sala 3 Nueva・Sala 2・Privado）も返すが、面は飛ばす。URL は5段とも `/reservas/central` のまま。PC は帯 1440×76（ぼかし 30px）に5つの段の名前を等分に置き、選び終えた段は名前が値に替わる（「Menú Degustación」「2 Personas」「Jueves, 17 de Diciembre」「12:45 PM」）。SP は帯 390×80 に「Hora 4/5」（16px Bold＋12px #7a7a7a）と「Menú Degustación · 2 Personas · Dic 17 · Elige Hora」（12px）。押して次の面まで 41〜100ms、通信は体験 2KB・時刻 5〜10KB・暦 79KB。
+- **体験と人数**：体験のカード 800×105（2px の白い輪・角 15px、名前 Manrope 20px、説明 16px、値段は説明の文の末尾「1630 PEN」で API の price は "0.00"）。体験を選ぶと `available_paxs` が Menú [1〜6]・Inmersión [2〜6] で、人数の丸 40×40（SP 38×38）をその数だけ出す。7名以上は升を作らず、体験と人数の面の下に1行でメールへ。
+- **暦**：v-calendar 2.4.1、PC は2か月・SP は1か月、日の升 36×36・18px。空き＝白い輪、休み・過ぎた日・満席＝rgba(135,135,135,.6) の取り消し線（同じ見た目、約2.1:1）、凡例なし。日の状態は 2026-07-01〜2027-04-30 の304日を一度に取る（79KB）。Menú・2名は空き 113日・待ちの名簿だけ 6日（12/9・12/26・12/28〜30・1/2）・待ちも無い満席 4日（12/24・25・31・1/1）。人数で待ちの日が 1名 9日・4名 5日・6名 7日と変わる。Inmersión は1名だと 119日すべて待ちだけ（升に1が無いので出会わない）。
+- **待ちの名簿**：暦の右上の「Ver lista de espera」（目の印・1px の白い輪の丸い枠）で待ちの日を足す。足した日は空きと同じ白い輪になり、ボタンは「Ocultar lista de espera」（目に斜線）に替わる。
+- **時刻**：日を押すと同じ面の暦の下に2段。「Hora」は1行の升（PC 250×36・SP 102×36、角 22px、15px／30px）、「Hora con lista de espera」は2行の升（246×55.8・SP 98×48.6、下に「Lista de espera」）。色は同じで、見出しと2行目の言葉で分ける。12/17・2名は昼 12:45〜13:30 の4枠が空き、夜 19:00〜20:30 の7枠が待ち、18:45（満席・待ちなし）は升ごと消す。ホバーは地を黒に。升を押すと確かめの面なしに個人情報の面へ。
+- **締め**：枠ごとに `max_bookable_timestamp`。昼の4枠は 10:45（最初の 12:45 の2時間前）、夜は各回の1時間前で最後は 18:15、Inmersión（10:00・16:00・17:30）は48時間前。画面には書かず、過ぎた枠が消える。
+- **予約前の不安**：個人情報の1つ目の面（居住国・都市・言葉・アレルギーが必須で、入れる前から赤い枠）の「CONTINUAR」の先に、`schedule-data` の「Políticas de Cancelación de Reservas: Menú Degustación」「S/ 3,260.00」（2名×1,630）、7日前（cancellation_hours 168）からの変更・取り消しは1名 S/ 1630、カードは保証だけ・確かめに S/ 1 か USD 1 を一時的に引く、当日の支払いは自由。決済は Izipay（payment_type "D"）。入力の面は5分で作り直す（「04:43 min」）。規約のリンク /terminos-y-condiciones.html は 404、公式の /terms に取り消しの語0。
+- **公式との食い違い**：公式の /reservations は体験3つ（Theobromas Lab を含む）・1〜6名・「Reservas disponibles hasta finales de Marzo 2027」、予約の画面は体験2つ・Inmersión 2〜6名・4/30 まで空き。営業の夜は公式 19:00 から、枠は 18:45 から。
+- **データ**：公式は Restaurant（award 3件・openingHoursSpecification 昼 12:45〜13:30／夜 19:00〜20:30・OfferCatalog の Offer 3つ〔eligibleQuantity 1〜6、price なし〕・acceptsReservations に予約の画面の URL）。予約の画面は Restaurant＋ReserveAction（priceRange "S/ 568"）。入力 14 のうち 11 がラベルなし、画像 6 つとも alt なし。
+- **見た目**：公式は地 #f2f2f2・字 #222（14.21:1）、PP Editorial New Ultralight（本文 14px／20px・題の斜体 32px）と PP Editorial Sans（10px・字間 1.5px の大文字）。予約の画面は頭 #000 67px、海・岩・雪・苔の4枚の写真の背景（webp 314KB）に、rgba(0,0,0,.3) の面＋backdrop-filter blur(30px)・角 24px・余白 40px、字 #fff、Manrope（TTF 4本）。
+- **動き**：公式は動画4本（autoplay・muted・loop なし・poster なし・preload auto）、reduce 0。予約の画面は Bootstrap の .15s ease-in-out の色の切り替えだけで、段の差し替えに動きなし。
+- **重さ（PC / SP）**：公式トップ 17.00 / 17.54MB（動画 16.1MB、開いて12秒で 26MB）、/reservations 10.60 / 10.61MB（動画 9.6MB）、予約の画面 4.25 / 4.34MB（Izipay で払う店なのに Kushki 623KB・Culqi 545KB を最初の面で読む）、/terms 1.18 / 1.15MB。
+
 ## 真似る型
-見本：TableCheck・Resy・ポケットコンシェルジュ・Dishoom・Septime・Disfrutar・Padella・sketch・The Fat Duck・BAO London。
+見本：TableCheck・Resy・ポケットコンシェルジュ・Dishoom・Septime・Disfrutar・Padella・sketch・The Fat Duck・BAO London・Central。
 
 1. **一覧のカードに、その日の空き時刻を4つのボタンで並べ、「+」「…」で残りへ。** 押すと日付・時刻・人数を持って予約へ進む（TableCheck 118×36・SP 71×36／Resy 101×40・SP 3つ）。時刻を指定したら、その前後の4つに入れ替える（Resy：7:00 PM で 6:15〜7:00 PM）。ポケットコンシェルジュはカードに時刻を出さず件数だけ減らす（97→53件）ので、作るときは時刻のボタンの型にする。
 2. **席の種類で在庫が分かれるなら、時刻ボタンの2行目に席の名前を書く。**（Resy：11px「Dining Room／Bar／Patio」。TableCheck は予約フォームでカテゴリーを先に、ポケットコンシェルジュは時刻の下の「座席指定」チップ 96×34 で選ぶ）
@@ -209,6 +224,13 @@
 40. **人数で部屋が使えないときは札を消さず、使える人数の範囲を札の中で言う。**（BAO London のカラオケ：「Select a party size of 5 or higher to view availability」「10 or lower」。空きなしは「No availability on this date」と次の空きの日の升で、言い分けが3通り）
 41. **同じ部屋を人数で値段や時間の違う2つの枠に分けるなら、名前に「Off Peak／Peak」を付けて並べ、人数の範囲を札に書く。**（BAO London：Off Peak 2〜4名・Peak 5〜10名。札の「10 Seated • 4 Standing」のように範囲と定員が混ざると読めない）
 42. **最低の飲食代で部屋を売るなら、1人の額・何時間か・部屋代が無いこと・飲食に充てることを札の1行にまとめる。**（BAO London：「2-hour session with NO ROOM HIRE / Simply £35/person min spend on food & drink」。FAQ だけにある「木〜土の4名以下は £150」は札に入れる）
+
+43. **コースや体験が人数・時刻・締めを決める店は、体験を1段目に置き、選んだ体験で人数の升の数を替える。**（Central：Menú 1〜6名・昼4枠と夜8枠・締め2時間前／Inmersión 2〜6名・10:00・16:00・17:30・締め48時間前。人数を先に聞くと、Inmersión の1名は119日すべて待ちの名簿だけの暦になる）
+44. **段の帯の名前を、選んだ値に置き換える。SP は「4/5」と、選んだ値を「·」でつないだ1行にする。**（Central：PC 1440×76 に「Menú Degustación／2 Personas／Jueves, 17 de Diciembre／12:45 PM」、SP「Hora 4/5」＋12px の1行。確かめの面が無くても選んだものが常に見える）
+45. **時刻の升を「空き」と「待ちの名簿」の2段の見出しで分け、待ちの升は2行目を言葉にする。満席で待ちも取らない枠だけ升を消す。**（Central：「Hora」250×36 と「Hora con lista de espera」246×55.8・2行目「Lista de espera」、18:45 だけ消す。Disfrutar の待ちの名簿〔型22〕を、時刻ごとに持つ形）
+46. **枠ごとに web の締めを持ち、締めの時刻を升か段の題の横に書く。**（Central：昼は最初の回の2時間前 10:45 に4枠いっせい、夜は1時間前・最後 18:15、Inmersión は48時間前。本家は書かずに消すだけ）
+47. **保証の額を「1名の取り消し料×人数」で出し、取り消しの締めと1つの面にまとめ、時刻の升のすぐ下（個人情報の前）に置く。**（Central：S/ 3,260.00・7日前から1名 S/ 1630・カードは保証だけ・S/ 1 の確かめ。本家は個人情報の面の先。型18 の Zenchef と同じく時刻を選んだ時点に）
+48. **待ちの名簿の日を切り替えで暦に足すなら、足した日を空きと別の見た目（点線の輪など）にし、凡例を暦の下に置く。**（Central：「Ver lista de espera」で足した日が空きと同じ白い輪になり、押して時刻の段を見るまで分からない）
 
 ## 反面教師
 - 数量を選んでも合計を出さない（TableCheck の予約フォーム）。人数×単価の合計（税サ込）を時刻の下に常に出す。
@@ -265,3 +287,8 @@
 - 予約の札を押すと店ページを飛ばして 10.8MB の予約の部品を開く。札は 61×26（SP 54×23）で 44px に届かない（BAO London）。
 - 満席の時刻（API の request）を升ごと消し、昼の 12:45〜13:45 が抜けた理由を言わない（BAO London の SevenRooms。sketch と同じ）。
 - 席の時間（2名 60・75・90分、6名 120分）をデータに持つのに、升にも確認の文にも出さない（BAO London）。
+- 取り消し料と保証の額を、個人情報の必須の欄の先の面にだけ置く。公式の規約に0語、予約の画面の規約のリンクは 404（Central の mesa 24/7）。
+- 待ちの名簿の日を足すと空きの日と同じ白い輪にし、休み・過ぎた日・満席を同じ灰の取り消し線（約2.1:1）にする。凡例なし（Central）。
+- 公式の体験の一覧と予約の画面で、体験の数・人数・受付の終わりが食い違う（Central：3 対 2、1〜6 対 2〜6、「3月末まで」対 4/30）。
+- まだ入れていない必須の欄を最初から赤い枠で出す（Central の個人情報の面）。
+- Izipay で払う店の予約の画面で、使わない Kushki と Culqi の JS 1.17MB を最初の面から読む（Central の mesa 24/7）。

@@ -140,8 +140,19 @@
 - **見た目の値**：字・ボタン・黒いカードは #242424 だけ、灰 #6a6e78、線 #e5e7eb・#dee1e6、面 #f3f4f6、影は紺 #0f234b の 5〜7%。書体は Cal Sans の可変 1つ（144KB）で見出しも本文も。段は 80／72／56／40／20／19／16／15／14／11px。角 14（カード・大ボタン）・12（ボタン）・3（紙）。動き：Tailwind 150ms (.4,0,.2,1) が大半、--ease-hp (.19,1,.22,1)、帯 30s・ホバーで止まる、reduce の規則 23 でトップの 15 → 0。
 - **データと重さ**：PC で top 5.23MB / features 5.35MB / pricing 4.70MB / customers 7.90MB / docs 2.24MB（解析を除く）。全部の通信では top 約8.3MB・19ホストで、GTM 1,596KB と Facebook 1,043KB が 32%。どのページも JS 約2.7MB・CSS 661KB の1枚、ヘッダーの /enterprise を 266KB 先読み、事例一覧は47件の RSC 先読みで 2,375KB。JSON-LD は全ページ同じ6種で Offer は 0／12／28 USD（期間なし）、FAQ があっても FAQPage なし。チャットのウィジェットは無く、右下は自前の Ask Cal.ai。
 
+### Basecamp（プロジェクト管理、海外）https://basecamp.com/ — 2026-12-10
+- **最初の画面**：ナビは左「Have an account? Sign in」・中央ロゴ・右「Want an account? Sign up free」（→ /pricing、246×37px）。題の上に目次リンク6本（1本は「◯ people are using Basecamp right now」の生きた数字）と「Take a 3-minute tour」の動画ボタン 292×57px。h1 は2文「Manage any project, coordinate every team. Master your company with Basecamp.」49.79px／800（SP 27.5px・4行）、一文 22.98px。最初の画面の中央にボタンは無く、ボタンは棚の下（y=1,487px）。
+- **製品画面**：例のプロジェクト32件の実画面（JPEG、light／dark と 480w／1440w）を2段の棚にし、自前の JS 約 9.7KB で横に無限に流す：16列、中央5列×2段に先頭10件、列の段差 STAGGER [1,0,2]×1.5em、6px 動いてから掴む、慣性 v×0.95^(dt/16)、追従 1−e^(−dt/70)、横ホイールだけ奪う、pagehide で位置を保存し back_forward で戻す、data-deferred は棚の左右 50% で読む。ホバーで scale 1.03（.4s cubic-bezier(.2,.9,.25,1)）と用途名の青い札（「Managing a website redesign」）。reduce は慣性なし（測った値：300px 引いて離した後 PC で +214.6px、reduce で 0）。タイルのリンク 64／64 が tabindex −1。行き先は /projects/<slug> の例のページ。
+- **機能の並べ方**：/features は機能別に h2 43本（道具17＋Basecamp 5 の新しい点26）、どれも「画面 → h2（#id のリンク）→ 一文」の visual-card、見出しは「Card Tables for tracking work through stages」の「道具＋for＋目的」。声のトリオを15回。画面の webp 43枚で 4,677KB。
+- **料金表**：Free（1 project・1 GB・3 users）、Freelancer $29（3・10 GB・5）、Pro $79（8・25 GB・10）、Pro Plus $99（12・100 GB・15）、Pro Unlimited $199/mo billed annually（無制限・1 TB・無制限）。どの段も「no per-user fees」。PostHog のフラグ pricing-package-layout で2版：control は左 305px の5つのラジオ（名前＋上限の1行、値段なし、Pro を選んで開く）と右の1つ（値段・ボタン・✓／× の行）、札は Pro「Not sure? Start here」（青 7.5%・#0263bd）と Pro Plus「The sweet spot」（#ca4f00・白 4.52:1）。Pro Unlimited を選ぶと yellow-light の面と紙吹雪 90個（reduce で0）。test は「Personal（無料1つ）／Business（30日）」の2枚＋4行の表（SP は 640px を横に流す）。決まるまで .main を visibility:hidden、5,000ms で control（測った値 約0.5秒）。月年の切り替えなし、税の記載なし。FAQ の「$329/month total on Pro Unlimited」と行の $199 billed annually が食い違う。
+- **試すまで**：top → /pricing → 段のボタン → app.basecamp.com/signup（名前・メール・組織・規約 → 「Next: Set a password」→ パスワード、hCaptcha）。30日の試用。カード不要を FAQ で「we couldn’t charge you even if we wanted to」と理由で言う。解約は「self-serve, no questions asked, no retention specialists」。
+- **事例と信頼**：ロゴの壁なし。量の札18（84 million accounts … 233 countries・52,000 cities・99.99% uptime は 37status へ）、/live_usage_total.json を 5,000ms ごと（画面にあり、タブが見えるときだけ、1本の取得を分け合う、number-flow）、canvas の地図 1195×571（直近4つを 3秒ごと→5秒ごと、札 1.5秒＋休み 0.5秒）。社長の手紙（署名・顔・メール）、社員2人の動画、/pricing に会社の6行（27 profitable years・Zero debt など）。/customers は1問「What changed for the better…」への答え 1,015件を column-width 10.5em の段組、mark 1,043、35〜776字（中央 151字）、絞り込み・写真なし、PC 64,352px・SP 109,275px。
+- **ドキュメント**：/help は「Which version of Basecamp can we help you with?」と版の3枚（Basecamp 5／2／Classic）、検索欄なし、1,613px。無料のクラス /classes.json を見る人の言語と時間帯で出す。
+- **見た目の値**：色は oklch の名前つきの値。字 ink-4（≒#29353c、白で 12.59:1）、注 ink-5（≒#646d72、5.26:1）、リンク ≒#146dc7、ボタンは地 #117af3 に #0067de→#146dc7 の 135° グラデーション（白 5.2:1）、✓ green ≒#1db847、mark は yellow の 50%。地は淡い5色（緑・紫・橙・青・赤み）を sessionStorage でセッションごとに引き、左下のボタンで順に替える。dark では全部 ink-1。角 0。書体は自前の Graphik（12の @font-face、描かれた字の 99%）、手書きのメモだけ Monaspace。字の土台 --font-size＝max(1.375rem, 2.1277vw)（64em 未満は max(1.25rem, 2.225vw)）で、h1 162.5%・本文 75%・ボタン 50%・料金のラジオ 43.75%（SP 8.75px）。動きは .15s ease と .3s ease、cubic-bezier は1つ。締めの h2「Have a … day!」を21通りから。
+- **データと重さ**：PC で top 4.30MB（SP 2.93MB）/ features 5.82MB / pricing 1.44MB / customers 1.51MB / help 1.38MB。JS は全ページ 609KB（PostHog の array.js 407KB）。通信のホストは basecamp.com と ph.basecamp.com の2つだけ（Plausible も自社ドメイン、広告の変換は cookie の同意の後）。ビルドなしの ES modules＋Stimulus、CSS 57ファイル。JSON-LD は WebPage・WebSite・ItemList・Organization の4種で、FAQPage・SoftwareApplication は無い。
+
 ## 真似る型
-見本11（Backlog・コドモン・Linear・Attio・Plain・Ramp・Clay・Dovetail・Notion・Pitch・Cal.com）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
+見本12（Backlog・コドモン・Linear・Attio・Plain・Ramp・Clay・Dovetail・Notion・Pitch・Cal.com・Basecamp）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
 1. **行動の数は、試す入口の有無で決める**：試せる製品は「試す」を主に（Backlog は試す＋資料、Linear は Get started と Contact sales）、試せない製品は資料請求＋問い合わせ（コドモン）。主は塗り、副は白地か枠か半透明。Linear のように最初の画面から行動を消さない（ヘッダーの 73×32 だけでは小さい）。
 2. **実績の数字には時点と数え方**：Backlog「2026年6月末」、コドモン「2026年10月1日時点」＋※の数え方と調査元。Linear は「40,000」を3通りに言い、時点なし（真似ない）。
 3. **料金は規模で決める**：Backlog は「31人以上か」を診断の1問に、コドモンは定員3段、Linear と Attio は per user/month の4列（Attio は 4列とも同じ 271×398 のカード）。人数で決まるなら、入力させる前に段を見せ、大きく出す価格は1つ（コドモン 88px、ほか 30px）。
@@ -197,6 +208,12 @@
 46. **比較表は、よく比べる区分だけ開いて始め、SP は黒いカードの列から**：Cal.com は8区分75行のうち3区分40行だけ開き、SP は4つのタブで初めは Organizations。真似るときは、頭の値段もカードと同じ切り替えから描き、「無い」は「—」を置く（Cal.com は頭が追随せず、無いは空欄）。
 47. **事例の一覧は紙のカードで縦にずらす**：Cal.com は #fbfaf7・角 3px・内側 12/12/24px・3段の薄い影、3列の上端を約 0・49・4px ずらす。47件あるなら絞り込みを足す（Cal.com は無い）。
 
+48. **製品画面は「用途の名前＋実画面」を何十件も棚にして、見る人に流させる**：Basecamp は32件×2段、自動では動かさず、ドラッグ（6px で掴む）・慣性 0.95^(dt/16)・横ホイールで流し、ホバーで用途の札、押すと1件ずつの例のページ。用途は会社の仕事（採用・引っ越し・年次報告）で、ソフト開発は1件。reduce では慣性を切る。原本のリンクは Tab で届くようにし、複製の列だけ aria-hidden（本家は全部 tabindex −1）。
+49. **段を「同時に動かす数・容量・人数」の3つの数で作り、人数あたりの料金を取らない**：Basecamp は 3／8／12／無制限 projects × 10／25／100 GB／1 TB × 5／10／15／無制限 users、どの行にも「no per-user fees」。現場の人や取引先を招くほど得になる業務に合う。
+50. **選ぶ欄と中身を分ける：左にラジオ、右に1つだけ**：Basecamp control は左 305px に名前＋上限の1行（値段なし）、右に値段・ボタン・✓／× の行。札は2種（入口「Not sure? Start here」は淡く、ちょうど良い段「The sweet spot」は塗り）。矢印キーで選べる（input は不透明度0で残す）。
+51. **カード不要は仕組みで言う**：Basecamp FAQ「We don’t ask for a credit card…, so we couldn’t charge you even if we wanted to.」。解約は「self-serve, no questions asked」。
+52. **信頼は会社の量と「いま」の数字、第三者のスクリプトは読まない**：Basecamp は量の札18・いまの人数（5秒ごと、画面にあるときだけ）・地図・稼働率のリンク・社長の手紙。通信のホストは2つ（解析は自社ドメイン経由、広告は同意の後）。
+
 ## 反面教師
 - 商談予約ウィジェットを全ページで読み込み、どのページでも一番重いファイルにする。診断の途中で日時の枠を開いて結果と重ねる（Backlog）。
 - カルーセルの複製で同じ事例見出しの h2 を3回ずつ出す（Backlog トップ）。
@@ -223,3 +240,4 @@
 - 「Save up to 20% with yearly」の20%は値段を出さない Enterprise の率で、見えるプランは 16.7%。トップ・料金と、機能・事例・ヘルプで見た目の組み（書体・ボタンの色と角）が違う。SP で比較表が丸ごと無い。機能のブロックに Tab が届かず、事例の絞り込みは Apply まで効かない。/product/ai は「per member」、/pricing は「per seat」（Notion）。
 - 年払いの札「17% saving」1つで、Plus の本当の得は 13.3%。席数を範囲外にしても Team の値段を 25席のまま見せ、帯の色だけで知らせる。PC は「month」、SP は「/ seat / month」で、スライダーは SP に無い。比較表の行の値がカードと1行ずれる。料金ページに h1 が無い（Pitch）。
 - 年払いの切り替えをカードごとに置いて連動させ、ラベルは月払いでも「YEARLY」・名前なし、「Save 25%」は Organizations で 24.3%、比較表の頭は月払いにしても年払いの値段、比較表の「無い」は空欄、料金ページに FAQ 0、事例47件に絞り込みなし、GTM と Facebook で全部の通信の 32%（Cal.com）。
+- 料金の A/B の版が決まるまで本文を visibility:hidden（最大 5,000ms）、SP の料金のラジオと札が 8.75px、test の版の表を SP で横に流して説明の列が切れる、FAQ の「$329/month total on Pro Unlimited」と行の「$199/mo, billed annually」が食い違う、棚のタイル 64／64 が tabindex −1、声 1,015件に絞り込みなし（SP 109,275px）、ナビの「Sign up free」が /pricing へ行く（Basecamp）。

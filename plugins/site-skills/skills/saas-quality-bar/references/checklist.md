@@ -305,3 +305,9 @@
 - [ ] 固定の帯（お知らせ＋ナビ）の高さを足して、SP の画面の何割をふさぐか測った（Gyazo は 68＋72＝140px、844px の 16.6%）
 - [ ] ヘルプの検索が、合う答えの無い語で「見つからない」と次の手を出す（Gyazo の Helpfeel は「zzqxv」でも「10 results out of 8,464」）
 - [ ] 料金ページのヘルプへのリンクと、ナビの「ヘルプセンター」が同じ言語のヘルプへ行く（Gyazo は料金の「他の質問を見る」だけ日本語、ナビは英語）
+- [ ] 料金の A/B の版を、決まるまで本文を隠して待たない（Basecamp は .main を visibility:hidden、最大 5,000ms）。版はサーバーで決めるか、control を先に出す
+- [ ] FAQ に書いた値段が、プランの行の値段と同じ（Basecamp は FAQ「$329/month total on Pro Unlimited」、行は「$199/mo, billed annually」）
+- [ ] 画面幅に比例する字の土台を使うとき、SP の最小の段（料金のラジオ・札・注）が 13px を割らない（Basecamp は 43.75% で 8.75px）
+- [ ] 横に流す棚・カルーセルの原本のリンクに Tab で届く（Basecamp は 64／64 が tabindex −1）
+- [ ] 「Sign up」の文のボタンが、申し込みか、文に合う行き先へ行く（Basecamp は /pricing へ）
+
