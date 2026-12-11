@@ -129,14 +129,26 @@
 - **重さ**：measure.js：top PC 106.33MB（400件）・SP 99.58MB、/about/ 67.29MB、人物 38.36MB、/news/ 12.07MB。top PC は PNG 72,898KB と WebP 17,127KB を一緒に取る：`<picture>` の WebP を選んでも、幕の imagesLoaded が `proxyImage.src=this.img.src`（PNG の予備）で取り直す（footer の bg.png 12,915KB と bg@pc.webp 2,972KB）。
 - **inspect（top）**：FAIL 4（グラデーションの字 7、SP の本文 12px・13px 未満 98%）・WARN 13。
 
-## 真似る型（Z-A・P3R・Expedition 33・Baldur's Gate 3・Sea of Stars・Cyberpunk 2077・FINAL FANTASY VII REBIRTH・ドラゴンクエストVII Reimagined・モンスターハンターワイルズ・スプラトゥーン3・オクトパストラベラー0の11で確かめた）
+### 『龍が如く 極３ / 龍が如く３外伝 Dark Ties』公式（https://ryu-ga-gotoku.com/kiwami3/ ・2026-12-11 解剖、2026-02-12 発売・国内〔セガ〕。1つのサイトでリメイクと外伝の2本を扱う。歩いた5ページ：/・/kiwami3-story/・ポータルの /info/cat_3/・/store/・/shops/。人物の専用ページは無く〔/cast/ は 404〕トップの CAST と dialog）
+- **枠**：Splide＋自前の JS（jQuery なし）。ナビ・フッター（仕様表・CERO）は /kiwami3/includes/include_ja.html を fetch で差し込む。大きさは全部 cqw（PC は 1280px 以上で 1920 幅、SP は 375 幅が基準）。書体は Google Fonts の Noto Sans JP と Fustat。
+- **最初の画面**：KV 1枚を左右 50:50 に分け、左＝極３ の赤 #c20909、右＝Dark Ties の黒。ロゴ2つ（352×174・254×221）は中央の線に寄せ、それぞれ作品の区画への a。左下に「好評発売中」45px 800 と「8,990円（税込）～」48px Fustat 800、右下にニュース2件（12px）。機種5つは左上の img。上端に作品の札 276×30×2、右上に買う入口 279×68（#ff8a00→#fff000）。SP は下端に札 195×46×2＋買う入口 390×47。
+- **動画と音**：MEDIA 14本は button[data-mvid] を押して youtube-nocookie の iframe を差し込む（押して 49ms、+17件・約1.2MB、閉じると iframe を remove）。BATTLE の2本は読み込み時に YT.Player を2つ作り（YouTube の通信 20件、base.js 1,949KB×2）、見えたら無音で自動再生。音なし。
+- **キャラクター**：名前の札（8人＋hidden 6人）→ 1つの dialog の Splide（type:"loop"、15枚・サムネ15）。押して 344ms（SP 279ms）、通信 0、Esc で閉じて押した札へ戻る。URL は変わらない。札の aria-label を JS で消し、15人の名前が全部 h1。Dark Ties の4人は区画に並べるだけ。
+- **ナビ**：作品ごとに同じ8項目のナビを2本持ち、札で切り替え、開いていない方と下の段は inert。PC は黒字 16.5px 900 on #c20909（3.34:1）。Tab は12手目で買う入口、outline 3px solid。SP は番兵でナビの中を回す。
+- **ニュース**：トップの NEWS は「何のページが増えたか」の記録 16行に a 30本以上、data-update から28日以内に NEW（端末の日付）。/info/cat_3/ は 12件×5ページ、3840×2160 や PNG 7,086KB×3 を 427px の札に lazy なしで 26.71MB。
+- **買う**：トップ PRODUCTS は形のタブ2（ダウンロード版／パッケージ版）→ 版の箱 → 版ごとの STORE LINK の dialog（機種5つ）。版の箱に値段は無く、パッケージ版のタブには店のボタンも無い。/store/ は shoplist.json（10,000B）からパッケージ版の店20×3機種＝60と特典の店2を描く（ボタン 244×35、字は機種名）。値段は全ページのフッターの仕様表（DX 11,440円・ST 8,990円・通常版 8,990円）と KV の「8,990円～」だけ。
+- **表記**：CERO D はフッターの仕様表と絵（alt あり）だけ。言語は 12 の select。JS なしではナビも CERO も出ない。
+- **重さ**：top PC 28.21MB（SP 23.88MB）・world 7.04MB・news 26.71MB・buy 2.28MB・shops 3.11MB。区画は opacity:1% のまま置いて見えたら slideBottom .3s、reduce は 0件（プレイスポットの 66〜81s の無限の横流れも動く）。
+- **inspect（top）**：FAIL 5（13px 未満 20%・枠線 34／33・グラデーションの字 4）・WARN 23。
+
+## 真似る型（Z-A・P3R・Expedition 33・Baldur's Gate 3・Sea of Stars・Cyberpunk 2077・FINAL FANTASY VII REBIRTH・ドラゴンクエストVII Reimagined・モンスターハンターワイルズ・スプラトゥーン3・オクトパストラベラー0・龍が如く 極３の12で確かめた）
 - **機種×版の値段・発売日・年齢区分を、1か所に文字で並べる。**Z-A は商品詳細の仕様表（14項目の定義リスト）、P3R は全ページ末尾の SPEC（7項目、価格は全版を1つの欄に）。どちらも値段と CERO が文字で読めるのはそこだけだった。作るときは、その表を購入の区画にも置き、年齢区分を値段の横に出す。
 - **パッケージの買う先は、ストアのボタン1つでなく店の一覧にする。**Z-A はダウンロードカード16チェーン＋ダウンロード番号6ショップの店名リスト、P3R は26店のカード（店舗オリジナル特典つき）を PS5／PS4 で切り替え。店ごとの特典があるなら、店のカードに特典名と版のボタンを入れる。ボタンの名前には店・版・機種を書く（P3R は117個とも名前が無い）。
 - **版は「パッケージ／ダウンロード」の2つのタブか区画で分ける。**Z-A は商品5枚を1つの詳細ページの `#anc01〜04` に分け、価格をパッケージ・DL・Switch 2 Edition の別に書く、P3R は 640×60 のタブ2つ。限定版の同梱物は版×品の ○×表にする（P3R：4版×6品）。
 - **トップの最初の数画面に「購入」への入口を置く。**Z-A は左の縦帯に「購入はこちら！」「予約はこちら！」、P3R は2画面目（y=1,139）に「BUY NOW!」。特設ページは「購入はこちら」を固定する（P3R：/expansion/ 300×97、/switch2/ 257×51）。 スプラトゥーン3 もトップと相関図の右下に固定の板 209×51（SP 156×72、地 rgba(6,8,10,.75) で KV の上でも読める、赤い点 9.48px）。字を mask の絵にすると名前が空になるので、字は HTML に。
 - **最初の画面の真下に機種のリンクを並べ、ヘッダーの右端に買う入口を1つだけ別扱いで置く。**Expedition 33 は AVAILABLE NOW の帯の直下 y=828 に機種4つ（234×91）、ヘッダーは他 15px に対して Out Now だけ 20px の札（132×56）で、▾ の button（aria-expanded）から店4つ（100×41、新しいタブ）。Baldur's Gate 3 も AVAILABLE NOW の下 y 745〜751 に機種5つ、ヘッダー右に Buy now 144×58。Cyberpunk 2077 も題の下 y=584 に機種のロゴ8つ（高さ 32px・2段）、ナビ右端に BUY NOW 140×38 だけ地を塗る。Z-A の縦帯・P3R の2画面目の BUY NOW! と同じく、入口は最初の数画面に。
 - **版×品の比較は、PC は表、SP は版ごとに開く。**P3R は 4版×6品の ○×（ul と背景の絵）、Expedition 33 は 4版×6品（PC は画像1枚、SP は 362×46 の button 4つで1つだけ開く）。どちらも表が文字の table でないので、作るときは table と `button[aria-expanded]` を同じデータから作る。
-- **トレーラーは押してから埋め込む。**Z-A はサムネの `<button>` を押して `iframe_api`、Expedition 33 は菱形の再生を押して `iframe_api` → `autoplay=1&mute=1`。どちらも押す前の YouTube の通信は 0（P3R は読み込み時に iframe で 1.5MB）。Baldur's Gate 3 も再生の輪を押して embed の iframe（押す前 0件、押して 1,155KB）。 Sea of Stars も `a.magnific-video` を押して 100ms で embed（押す前 0件、押して 1,406KB）。Cyberpunk 2077 は埋め込まず YouTube の watch へ新しいタブで（押す前 0件）。 FINAL FANTASY VII REBIRTH（2026-11-21）も押す前 0件、押して 150ms で embed（Magnific Popup）。
+- **トレーラーは押してから埋め込む。**龍が如く 極３ は MEDIA 14本を押してから youtube-nocookie の iframe（押して 49ms、閉じると remove）。Z-A はサムネの `<button>` を押して `iframe_api`、Expedition 33 は菱形の再生を押して `iframe_api` → `autoplay=1&mute=1`。どちらも押す前の YouTube の通信は 0（P3R は読み込み時に iframe で 1.5MB）。Baldur's Gate 3 も再生の輪を押して embed の iframe（押す前 0件、押して 1,155KB）。 Sea of Stars も `a.magnific-video` を押して 100ms で embed（押す前 0件、押して 1,406KB）。Cyberpunk 2077 は埋め込まず YouTube の watch へ新しいタブで（押す前 0件）。 FINAL FANTASY VII REBIRTH（2026-11-21）も押す前 0件、押して 150ms で embed（Magnific Popup）。
 - **人物は一覧の列と1人の詳細を同じ画面に置く。**Baldur's Gate 3 は右の縦の列 7人と能力の札（押して 35ms）、Sea of Stars は上にドット絵のタブ 6つ（150×146）と下に名前 52px の詳細（押して 73ms）。Cyberpunk 2077 は横一列の立ち絵 6人（240×540）の名前の札を押すと、その場で 350ms で名前 44px・文 22px が開く。3つとも URL がそのまま・札が button でないので、作るときは名前のある button と `?chara=`（pushState）を足す。
 - **買うは「版 → 機種 → 形 → 店」の段で選ばせ、版に無い機種・形は出さない。**Baldur's Gate 3 は版3つで同梱物と店が替わり Physical では Steam・GOG が消える、Cyberpunk 2077 は版3つ→機種（Ultimate 5・本編 6）→ Digital／Retail → 店（押して 58ms）。どちらも値段0件・選んだ値が URL に残らない・版の部品に Tab が届かないので、作るときは版と機種を button（aria-pressed）にし、値段を出し、`?edition=&platform=` に残す。 FINAL FANTASY VII REBIRTH（2026-11-21）は逆の「機種 → 版 → 店」で、機種4つごとに出ている版だけを残す（Switch 2 3・Xbox 2・PS5 6・PC 3）。機種が4つ以上で版の揃い方が機種ごとに違うときは機種を先に、版が主役（Ultimate・拡張）のときは版を先に。FF7 は値段を会社共通の API の23件から文字で入れており、値段0件の2つより一歩進んでいる。
 
@@ -154,6 +166,9 @@
 - **値段は会社共通の値段の表（API）から入れるなら、仕様の表にも全部の値段を文字で置く。**FINAL FANTASY VII REBIRTH は /pricelist/api/public/product/36 の23件、オクトパストラベラー0 は /product/33 を skuId ごとに26回（中身 22種）で、どちらも #spec の表に値段を文字で書く。作るときは API を1回で全部取り、HTML にも値段を書いて API は確かめにだけ使う。
 
 ## 真似る候補（見本1つ。2つ目で確かめたら「真似る型」へ上げる）
+- 1つのサイトで2本の作品を売るなら、作品ごとに地の色を1つずつ決め、最初の画面を左右 50:50 に割り、ナビの札も2つにする（龍が如く 極３：左 #c20909・右 #000、札 276×30、STORE の地も左右 #000／#920000）。
+- トップのニュースを「何のページが増えたか」の記録にし、増えたページへのリンクを文に埋め、28日以内は NEW（龍が如く 極３：16行に a 30本以上）。
+- 人物を1つの dialog の中で全員一周し、下にサムネを全員ぶん（龍が如く 極３：15枚の loop）。作るときは #cast-名前 を足す。
 - 版の札のすぐ下（店のボタンより上）に、間違えやすい注意を1行（オクトパストラベラー0：Switch 版の札に「Switch 2 版へアップグレードすることはできません」13px・行間 24px）。
 - 特典は中身を数で書く（オクトパストラベラー0：HP回復のブドウ（大）×5・SP回復のプラム（大）×5・全回復のジャム×2、e-STORE 特典のメモ帳 182mm×128mm）。
 - 人物の前後の矢印を端でつなぎ、下に全員の顔の札を並べていまの人に印（オクトパストラベラー0：01 の前は 17、103×103 が17枚。ただし札と矢印に名前が無い）。
@@ -191,6 +206,8 @@
 - 区画の動画を、今の幅の方（PC／SP）だけ `data-src` から手前 600px で取り、見えている間だけ再生し、幅の境をまたいだら読み直す（スプラトゥーン3：PC で SP の mp4 0本、最初の画面の転送に動画 0）。
 
 ## 反面教師
+- 戦闘の YouTube 2本を読み込み時に YT.Player にし、同じ base.js 1,949KB を2回取る（龍が如く 極３、押してから埋める MEDIA と同じページで）。
+- 区画を opacity:1% で置いて見えるまで描かない。全体のスクリーンショットや印刷が地の色だけになる（龍が如く 極３）。
 - 値段の画像と alt が食い違う（ドラゴンクエストVII Reimagined：画像 8,778円・alt 8,878円が8か所）。物語の8行を alt="" の画像にする（同 /story/、本文 0字）。
 - 閉じている購入の重ねの店リンク18個が、Tab の最初に入る（ドラゴンクエストVII Reimagined の会社共通ヘッダー）。閉じた重ねは inert に。
 - 買う導線に値段を1つも出さない。店のデータ70行にも値段の項目が無い（Cyberpunk 2077 の /buy）。版を選ぶ3つの箱が `div` で Tab が届かず、機種のボタン5つはロゴが背景の絵で名前が無い（同）。

@@ -170,8 +170,22 @@
 - **見た目**：地 #f6f6f6、字 #181818（16.43:1）、ボタン #5c5c5c に白字（6.69:1）、補足 #707070（4.58:1）、線 #ececec・#e3e3e3、押せない − #c4c4c4。色相0。書体は unica77（自前の woff2、300 と 400、142KB）で題 32px から印 12px・規約 10px まで太さ 300。動きは .15s cubic-bezier(.4,0,.2,1)・開閉 .3s ease-out・トースト .36s。prefers-reduced-motion は3か所。
 - **重さ**：PC で top 11.72MB（1080p の動画 5,957KB）・list 5.50MB・item 14.25MB（RSC の先読み 9,049KB）・guide 4.61MB（SP 4.39〜12.56MB）。毎ページ gtm.js 692KB・同意の otBannerSdk.js 510KB・Nosto・Klaviyo。
 
+### Labour and Wait（https://labourandwait.co.uk/ ・2026-12-11 計測・掃除と台所の道具・食品・浴室・服・文具など生活道具の店・英国ロンドン（店4か所）・Shopify の自前のテーマ（schema_name「Labour and Wait」、theme_store_id null）・GBP）
+- **位置づけ**：products.json で 651 品・10の売り場（Household・Kitchen・Larder・Bathroom・Outdoor・Clothing・Accessories・Stationery・Hobbies・Books）と Old Town の服。選択肢（Colour など）を持つ品は 120、Colour の選択肢は 30。色違いを別の商品にする品もある（Hurricane Lamp Red／Olive、Enamel Lampshade Black・Green・Grey）。
+- **売り場の色**：CSS の変数 --color-highlight を売り場の一覧のページでだけ替え、値段・左の売り場名と後ろの点（.35rem、opacity .12s）・カードの＋（23px）がその色になる（Household #704b09・Kitchen #bb021e・Larder #d7b3a3・Bathroom #0895a4・Outdoor #006730・Clothing #626768・Accessories #0d2682・Stationery #ff6927・Hobbies #ddb510・Books #673366）。詳細・カート・案内は初期値の #272324。**紙 #ECEDEA の上の比は Larder 1.64・Hobbies 1.67・Stationery 2.45・Bathroom 3.06 で、4色が値段の字として足りない**。
+- **一覧**（/collections/household、155品）：PC 3列（278×403、写真 278×278・角丸 15.44px・地 #CBCDC4、間 30.88px）、SP 2列（173×291、間 14.39px）。カードは写真・名前（Gill Sans MT Display Bold 15.44px・大文字・字間 3.24px）・＋・「Price ……… £90.00」の点線の値段だけ。名前の行に min-height 7ch で値段の行の高さをそろえる。＋は選択肢の無い在庫ありの品だけ（12枚中9枚）。**品切れ（Screwdriver Set）は＋が消えるだけで札は無い**。件数「155 products」は HTML にあるが隠す。並べ替えは無い（robots.txt が sort_by を禁止）。12枚ずつ下へ行くと読み足す（infinite-scroll）。
+- **絞り込み**：「FILTER +」（PC 116×40・SP 361×44）を押すと、同じ行に丸い札（枠 1px・大文字・字間 .21rem）が1行で横に流れる。項目は小分け1つで札16（Tools 42・Cleaning 37 …）。**押すとすぐ読み直し（2.56秒、?filter.p.m.filter.subcategory=Lighting、12→8枚）、適用のボタンも窓も無い**。札の件数「(8 products)」は読み上げだけ。
+- **詳細のファーストビュー**：PC は左 586×586 の写真（この品は1枚）、右の列に名前 y=281・値段 y=325・色の select y=355（278×35、枠 #777472、角丸 7.72px）・**ADD TO BAG の丸 100×100 y=421**。SP は写真 361×361、名前 y=483、ボタン 94×94 y=628〜722 で、**PC も SP も最初の画面にボタンまで入る**。数量は visually-hidden で選べない。
+- **色と在庫**：select の中で品切れの色（Bright Green、在庫0）に印は無い。選ぶとボタンが同じ丸の枠だけの「NOTIFY ME」になり、上に「OUT OF STOCK」と斜体の1文。?variant= に replaceState し、同じ URL を fetch して在庫の表だけ .32s で差し替える（8.06秒・+391KB）。写真は替わらない。
+- **店ごとの在庫**：詳細の下に「SHOP AVAILABILITY」を開いた状態で、Covent Garden・Marylebone・Shoreditch・Workroom の4行。字は Sold Out／Low／Good（見た4品で 0／1〜2／5以上）、右に 10px の red・orange・green の点。数は出さない。下に「確実なのはネットで買って店で受け取ること」の1文。
+- **カートに入れる**（ソースで確認。agents.md が台本での買い物の操作を禁じるので押していない）：/cart/add.js へ fetch、ページは移らない。**600ms 後に同じ丸を ADDED の輪（地を抜いて枠 .2rem）にし、4,000ms で戻す**。頭のかごの数に cartFill 1.8s。ドロワー・トーストは無い。入れた数が在庫と同じになると SOLD OUT。カートの画面に送料・送料無料までの残りは無い。
+- **買う前の不安**：詳細に送料・返品の字は無い。頭の INFORMATION（1手）の10の段（大文字の名前＋斜体の問い「Changed your mind?」）。英国本土の送料は注文額で7段：£29.99 まで £7.00・£49.99 まで £6・£74.99 まで £5・£99.99 まで £4・£124.99 まで £3・£149.99 まで £2・£150 から無料、1mを超える品は £20.00 の加算で無料にならない。返品は14日、11月18日からの購入は1月14日まで。
+- **データ**：詳細に Product・Brand と色ごとの Offer 4つ（OutOfStock を含む、?variant= の URL）。shippingDetails・hasMerchantReturnPolicy・BreadcrumbList は無い。トップと一覧は h1〜h3 が無い。
+- **見た目**：PC は外枠 #474442 の上に紙 #ECEDEA（角丸 2rem）を左右 72px あけて置く。字 #272324（13.21:1）。書体は Gill Sans MT の Medium と Display Bold（自前の woff2 2本 132KB）で、名前・値段・見出し・ボタンを全部 1rem（calc(14px + 0.1dvw)＝15.44px）にし、太さ・大文字・字間（.21rem と .0625rem）で分ける。動きは opacity の .12s・.18s・.32s・.8s（ease-in-out）とボタンの 240ms。
+- **重さ**：PC で top 6.32MB・list 5.94MB・item 5.15MB・cart（空）4.81MB・guide 5.03MB（SP 4.82〜6.19MB）。どのページも JS が 4.48〜4.67MB で、Shopify の checkout-web の1本 1,693KB が空のカートにも載る。テーマ自前の JS は約 115KB、一覧の写真は 643KB。
+
 ## 真似る型
-（見本10：中川政七商店・Iittala・Ferm Living は色ごとに別の商品（Ferm Living は大きさまで別）、KINTO は色を1つの商品の選択肢にしている。ほぼ日手帳はカバーと本体を組で売る。Snow Peak は器は色ごとに別の商品、服は色×サイズを1つの商品にして窓の行で選ばせる。East Fork は釉薬の色×組（4・8個）を1つの商品にし、単品は別の商品。Heath Ceramics は釉薬ごとに別の商品にして見本でつなぎ、釉薬の系統（Limited・Core）で値段が違う。Schoolhouse は金物を仕上げ×長さで1つの商品にし、仕上げで値段が違う。Hawkins New York は卓上の布を1色＝1つの商品にして、詳細の丸・一覧の Quick Add・引き出しのおすすめの3か所でほかの色へつなぐ）
+（見本12：中川政七商店・Iittala・Ferm Living は色ごとに別の商品（Ferm Living は大きさまで別）、KINTO は色を1つの商品の選択肢にしている。ほぼ日手帳はカバーと本体を組で売る。Snow Peak は器は色ごとに別の商品、服は色×サイズを1つの商品にして窓の行で選ばせる。East Fork は釉薬の色×組（4・8個）を1つの商品にし、単品は別の商品。Heath Ceramics は釉薬ごとに別の商品にして見本でつなぎ、釉薬の系統（Limited・Core）で値段が違う。Schoolhouse は金物を仕上げ×長さで1つの商品にし、仕上げで値段が違う。Hawkins New York は卓上の布を1色＝1つの商品にして、詳細の丸・一覧の Quick Add・引き出しのおすすめの3か所でほかの色へつなぐ）
 1. **色や柄の違いは、一覧では色ごとに1枚のカードにする**。名前に色の名前まで入れる（中川：ふきん94点、Iittala：「Vase 160mm clear」と「Vase 160 mm Finnish sand」を別のカード）。カードからそのまま入れられるようにする（中川：222×40 の「カートに入れる」、Iittala：ホバーで出る袋の印 20×40、SP は常に）。
 2. **詳細では、同じ形のほかの色に、写真か色の行で1手で届かせる**。色が10未満なら 40×40 の写真の見本を並べ、選んだ色に下線（Iittala）。色ごとに在庫とボタンを持たせたいなら、色ごとの行 356×118 にボタンを置く（中川）。どちらも、押してもページを読み直さずに写真・在庫・URL を替える（両店とも読み直す＝直す）。
 3. **品切れの色も消さない**。見本は薄く（Iittala：opacity .4）、行なら「在庫がありません」と書き（中川）、ボタンの場所を同じ幅の次の行動に替える（Iittala：灰 #ececec の「Notify me」344×51、中川：「店舗在庫を確認」356×48 から店ごとの在庫）。入荷の時期は両店とも書かないので、作るときは書く（Ferm Living は品切れの詳細で届く日の行を「Expected stock date: 27/11/2026」に替える。ただし見本は在庫ありと同じ見た目＝直す）。
@@ -227,6 +241,13 @@
 45. **寸法を選んだら、値段の幅を1つの値段に、ボタンの言葉を「選ぶ」から「入れる」に、URL に ?size= を、選んだ行の中に数の − 1 ＋ を出す**（Tekla：$230 - $455 → $360・?size=179x226）。ボタンの地も選ぶ前と後で変える（Tekla は両方 #5c5c5c）。
 46. **絞り込みの窓は選んでも一覧を替えず、窓のボタンに件数を入れて言い直し、選んだ条件を札にしてボタンの上に置く**（Tekla：「View 9 products」と「Blue ×」、押すと 34 → 9件・?color=blue・入口「Filter (1)」）。
 47. **購入のボタンの直下に、届く日・送料無料の額と関税・包装・交換・相談を1行ずつ置いて0手で読ませる**（Tekla：Estimated delivery 10-12 December ほか4行、12px）。カートでは小計・送料・税・関税を行で分け、ボタンに見込みの合計を入れる（「Checkout ／ Estimated total: $360.00」）。
+
+48. **売り場ごとに1色を決め、変数1つで一覧の値段・＋・売り場名の点だけを塗る。詳細とカートは土台の色に戻す**（Labour and Wait：--color-highlight を Household #704b09・Kitchen #bb021e など10色）。色は紙の上で 4.5 以上のものに限る（Labour and Wait の Larder 1.64 は直す）。
+49. **一覧の値段を「Price ……… £90.00」の点線でつなぎ、名前の行の高さをそろえて値段の行を同じ高さに置く**（Labour and Wait：min-height 7ch、3枚とも y=695）。値段の数字は太い字で、ラベルは細い字。
+50. **絞り込みの項目が1つ（売り場の中の小分け）なら、「FILTER +」1つで同じ行に札を横に流し、押せばすぐ絞る**（Labour and Wait：札16、2.56秒、窓・適用のボタンなし）。件数は札の中に見える字で出す（Labour and Wait は読み上げだけ＝直す）。
+51. **カートのボタンを直径 100px（SP 94px）の丸にして、PC・SP とも最初の画面に入れ、状態は同じ丸のまま地と枠で替える**（Labour and Wait：黒の地＝入れる、指を乗せる・ADDED＝地を抜いた枠、SOLD OUT＝灰の枠、NOTIFY ME＝黒い枠。ADDED は 600ms 後から 4秒）。
+52. **店を持つ店は、詳細の下に店ごとの在庫を1行ずつ「Sold Out・Low・Good」の言葉と点で出し、数は出さず、表の下に次の行動（ネットで買って店で受け取る）を1文で**（Labour and Wait：4か所、Low は 1〜2、Good は 5 以上。色を替えたら表だけ .32s で入れ替え）。Snow Peak の型19（地域のタブ）より店が少ない店に向く。
+53. **送料を注文額で細かい段にし、次の段までの差を小さくする**（Labour and Wait：£7 から £1 ずつ7段、£150 で無料、1m を超える品は £20 加算）。段はカートの合計の下に出す（Labour and Wait は案内のページの中だけ＝直す）。Hawkins New York の型38（定額・割合・無料の3段）と同じ考え。
 
 ## 反面教師
 - 色の見本を押すとページごと読み直す（Iittala：3.51秒・2,868KB）。見本の上の名前を系統名にして品の色とずらす（calluna を「Red」）。
@@ -291,3 +312,7 @@
 - 一覧のカードの名前に色が無く、34件中24件が「Percale duvet cover・$230 - $455・23 colours」。alt も同じ（Tekla。Hawkins New York と同じ）。
 - カートに入れてもボタンが何も言わず、API 3本を待って 2.01秒後にトースト。See the cart の引き出しは骨組みで 2.72秒、＋で小計が替わるまで約2.5秒。行の「Price:」が数2で合計になる（Tekla）。
 - 詳細が23色のページを全部先読みして 9,049KB（14.25MB の63%）。メルマガの窓が寸法の窓の上に出て、カートのボタンをふさぐ（Tekla）。
+- 売り場の色10色のうち4色が、一覧の値段の字として紙の上で 4.5 に届かない（Labour and Wait：Larder #d7b3a3 1.64・Hobbies #ddb510 1.67・Stationery #ff6927 2.45・Bathroom #0895a4 3.06）。
+- 一覧の品切れのカードに札が無く、＋が消えるだけ。件数も札の数も画面に出ない（Labour and Wait）。
+- 色の select の中で品切れの色に印が無く、選ぶまで分からない。カートの画面に送料も送料無料までの残りも無い（Labour and Wait）。
+- 空のカートの画面にも Shopify の手続きの JS 1,693KB が載り、どのページも JS が 4.5MB を超える（Labour and Wait。テーマ自前の JS は約 115KB）。
