@@ -171,8 +171,22 @@ PC 1440×900 / SP 390×844。見たページ：トップ、分類「技術」の
 - **広告と同意**：広告・同意の窓とも無い。GTM・GA は同意を待たずに読む（解析タグ込みの記事 10.70MB のうち GTM 4.16MB）。
 - **データと重さ**：Article の JSON-LD に author が無く、description が本文の頭（目次の文字の羅列）。og:type が article と website の2つ。h1 が2つ（1つは非表示）・h2 を飛ばして h3。ダークモード無し。重さ（解析タグを除く・展開後）top PC 10.48MB／SP 9.88MB、list 30.93MB、記事 5.54MB／4.85MB、長い記事 4.45MB。LCP 記事 2.57秒（アイキャッチ）、CLS PC 0.005・SP 記事 0.124。
 
+### Zenn（https://zenn.dev/ ・2026-12-11 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ、トピック「TypeScript」の一覧（/topics/typescript）、Publication の記事（Progate Tech Blog・h2 10・h3 11・リンクカード 28・mermaid 2・PC 13,723px）、コードの多い長い記事（DRESS CODE TECH BLOG・コード8・表1・図3・PC 20,983px／SP 28,088px）。書き手は多いが、記事のページは場が1つの CSS（.znc）で組む。
+- **記事のアイコン**：書き手が記事ごとに絵文字を1つ選び、一覧は 92×92px・角 14px・白の枠に 42px、記事の頭は 75px。Twemoji の画像と端末の絵文字を `body[data-use-twemoji=true]` で切り替える。写真の無い技術記事でも一覧に目印ができる。
+- **本文**：白い紙の内側 708px（SP 360px）、16px／30.4px（1.9）・#000000d1（13.58:1）、段落の間 `p+p{margin-top:1.5em}`、見出しの直後だけ `h2+p{margin-top:.3em}`。h2 24px（1.5em・SP 1.4em）に 1px #d6e3ed の下線・上 2.3em、h3 20.8px（1.3em・SP 1.2em）、li 1.7。1行 約44字。書体は端末の書体、英字のタブだけ Inter 600/700（35KB）。
+- **記事の頭**：地 #edf2f7 に中央で 絵文字 → 題 33px／49.5px 700（SP 24px、最大 780px・左そろえ）→「2026/12/09に公開」14px #65717b。書き手・トピックは頭に置かず、トピックの札は紙の一行目、書き手は右の柱。time は ISO＋時差。
+- **目次**：右の柱 300px（sticky top 24px）。h2 12px・h3 8px の点を 2px #e0efff の線でつなぎ、いまの節の点を #0f83fd（h3 にいるときは親の h2 も）。見出しの上端が画面の上 0〜60px に来ると切り替わる。押すと一気に飛び、見出しは上から 62px に止まる。SP は帯の右「目次」から 350px の窓、一番上に「↑ ページトップへ」。
+- **コード**：shiki github-dark（地 #151e2c、#e1e4e8 で 13.13:1）、.9em・内 1.1rem、SP .85em。ファイル名の札 #323e52・12px・内 6px 12px 20px・角 4px 4px 0 0 を margin-bottom −16px で潜らせ、pre の左上の角だけ 0。コピー（19px）と「右端で折り返す」は opacity 0 で、箱にホバーしたときだけ 1（:focus の規則なし）。
+- **部品**：`:::message` は地 #fff6e4・角 4px・左に 1.4rem の丸、alert は #fff0f0。`:::details` は 1px の枠・角 14px、開くと #f1f5f9。画像の直後の `*文*` をキャプション（中央・.92em・#65717b）。表は table 自身を `display:block;overflow:auto`（包む div 無し）、15.2px／1.5・セル 8px。
+- **一覧**：カード＝絵文字の枠 92px＋題 16.8px／1.5 700 を `-webkit-line-clamp:3; max-height:4.55em` で3行まで＋書き手 24px の顔・名前 12px・日付といいね 11.5px Arial #8f9faa（2.72:1）。題は :visited で #4b4f52。2列の間 52px／32px、SP 1列。並べ替え Trending／Alltime／Recent、ページ送りは「次のページへ→」で `?order=daily&page=2`。
+- **記事の終わり**：Publication の固定文（#ecf5ff）→ いいね・ブックマーク 50px → 「この記事の著者に直接聞けます」（質問・Web会議、非公開）→ 書き手（顔 80px）→ Publication → バッジを贈る → Discussion → 関連性が高い記事 → 人気の記事。次の1本まで本文の終わりから約 1,900px（long・PC）。
+- **テーマ**：ライト／ダーク（`data-theme="dark-blue"`、地 #081d35・本文 #ecf5ff 15.41:1）／システムの3択を localStorage に。prefers-color-scheme の CSS は 0。
+- **広告と同意**：どちらも 0。外のタグは GTM・GA4 の 396KB。
+- **データと重さ**：JSON-LD 0（4ページ）。og:image は Cloudinary の URL に題・書き手・顔を書いて焼く。記事の転送 2,690KB（mermaid 848KB を図のある記事だけ unpkg から）、long 2,165KB。リンクカードは 1枚ずつ iframe（Next.js の JS 235KB を毎回展開、measure.js の展開後 11.1MB）で、150px で置いて SP で 122px に縮み、article の SP CLS 0.368。トップに h1 無し・記事の題が h2・区画が h3。reduced-motion 0。
+
 ## 真似る型
-見本11（メルカリエンジニアリング・LINEヤフー Tech Blog・DeNA Engineering・Smashing Magazine・SmartHR Tech Blog・The Fly Blog・CyberAgent Developers Blog・Josh W. Comeau・Visional Engineering Blog・Increment・pixiv inside）から。作るときの出発点。
+見本12（メルカリエンジニアリング・LINEヤフー Tech Blog・DeNA Engineering・Smashing Magazine・SmartHR Tech Blog・The Fly Blog・CyberAgent Developers Blog・Josh W. Comeau・Visional Engineering Blog・Increment・pixiv inside・Zenn）から。作るときの出発点。
 - 本文の箱は 780〜790px、16〜18px、行間 1.75〜2.0、段落の間は 20〜35px。1行は約43〜49字（メルカリエンジニアリング 780px・18px／36px、LINEヤフー Tech Blog 790px・16px／28px・字間 -0.4px）。DeNA Engineering の 870px・17px は約51字で長い。
 - 本文の色は題より1段薄い灰にし、比は 6:1 以上を保つ（LINEヤフー Tech Blog：本文 #616161 6.19:1・題 #1f1f1f 16.48:1）。
 - 節の切れ目は罫でなく上の余白で見せる（メルカリエンジニアリング：h2 の上 120px＋60px、DeNA Engineering：h2 の上 100px＋左 4px の線、LINEヤフー Tech Blog：h2 の上 40px）。h3 は h2 より一段小さく（DeNA Engineering は h2 と同じ 33px で崩れる）。SP でも h1 を一番大きく。
@@ -238,6 +252,15 @@ PC 1440×900 / SP 390×844。見たページ：トップ、分類「技術」の
 - コードの塊だけ本文より左右 16px はみ出させ、SP は画面の端から端まで広げる（pixiv inside：640px に対して 672px、SP 391px）。Smashing Magazine の break-out・The Fly Blog の 32px と同じ考えの小さい版。
 - NEW の札は公開日から自動で付けて自動で外す（pixiv inside：30日＝2592e6 ms）。手で外し忘れない。
 - 大きく見せたい記事が3本あるなら、訪問者ごとに並べ替えて24時間は同じ順にする（pixiv inside：Fisher–Yates・localStorage）。
+
+- 写真の無い記事には、書き手が選ぶ記号1つを決まった大きさの枠に入れて記事のアイコンにする。枠の大きさを全部同じにすると一覧の列がそろう（Zenn：一覧 92px 角・角 14px・中 42px、記事の頭 75px）。pixiv inside のテンプレートのアイキャッチと同じ役目を、画像を作らずに果たす。
+- 段落の間を 1.5em にし、見出しのすぐ後ろの段落だけ .3em に詰めて見出しを下の段落に付ける（Zenn：p+p 24px・h2+p 4.8px）。pixiv inside の「前は同じ・後ろを段ごとに」と同じ考え。
+- 目次の点を段で大きさを変え（h2 12px・h3 8px）、2px の線でつなぎ、いまの節の点だけ色を変える。h3 にいるときは親の h2 も色を付ける（Zenn）。SP は帯の「目次」から窓を開き、窓の頭に「ページトップへ」。
+- コードの頭にファイル名の札を付け、札の下 16px をコードの裏へ潜らせて、pre の左上の角だけ 0 にする（Zenn：#323e52・12px・内 6px 12px 20px）。言語名より役に立つ（どのファイルの話かが分かる）。
+- 表は table 自身を display:block; overflow:auto にすると、包む div 無しで表だけ横に送れる（Zenn）。
+- 一覧の題は3行で止め（line-clamp 3）、読んだ題は :visited で色を変える（Zenn：#4b4f52）。
+- 記事の終わりに、公開のコメントと別に「書いた人に直接聞く」（非公開の質問・Web会議）を置く（Zenn の Publication の記事）。
+- 図の道具（mermaid・数式）は、その要素がある記事だけで読む（Zenn：mermaid は図のある article だけ、long は 0KB）。DeNA Engineering・Visional Engineering Blog の MathJax を全記事で読む形の逆。
 
 ## 反面教師
 - コードの言語を書かずに自動判定させ、全言語分の色づけ JS を全記事で読む（メルカリエンジニアリング：1.2MB、判定も外れる）。言語は書き手が指定し、使う言語だけ読む。
@@ -307,3 +330,8 @@ PC 1440×900 / SP 390×844。見たページ：トップ、分類「技術」の
 - JS が終わるまで本文を opacity:0 にする（pixiv inside：JS を切ると本文が出ない・FCP≒DOMContentLoaded）。並べ替えはテンプレートで済ませる。
 - 箇条書き・目次・表を、本文の入れ物の font-weight:700 から受け継いで太字にする（pixiv inside：li 16px 700・表 14.4px 700、段落 18px 400）。
 - 「関連記事」の中身が分類の新着（pixiv inside：10本が一覧の先頭10本と同じ順）。名前どおりに選ぶか、名前を変える。
+- リンクカードを1枚ずつ iframe にし、150px で置いてから中の高さ 122px に縮める。28枚の記事で SP の CLS 0.368、各 iframe が Next.js の JS 235KB を展開（Zenn）。カードはサーバーで HTML に描くか、幅ごとの最後の高さで先に取る。
+- mermaid を図2つのために unpkg から 3.09MB（転送 848KB）読む（Zenn）。図は書いたときに SVG にして保存する。
+- 主のボタン 白／#3ea8ff 2.55:1（Log in・バッジを贈る）、日付・いいね #8f9faa 2.72:1（11.5px）、本文のリンク #0f83fd 3.69:1（Zenn）。
+- コピーと折り返しのボタンを opacity 0 にしてホバーでだけ出す（Zenn：:focus の規則なし。横断ルール34 の3サイト目）。
+- トップに h1 が無く、記事の題が h2・区画の名前が h3（Zenn）。JSON-LD 0（4ページ）、alt は書き手まかせ（long 41枚中 23枚が空）、reduced-motion 0（keyframes 13）。

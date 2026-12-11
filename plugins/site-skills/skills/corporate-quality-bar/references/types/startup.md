@@ -140,7 +140,20 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - **見た目**：字 #0c0a08（lab 2.84）・灰は字の 60%（白で 5.24:1）・地 #fff と #f4f2f0・ボタン #e4f222（字と 16.02:1）と #1a1919・フッター #1a1919。▾の説明 rgba(33,33,33,.6) は白で 4.29:1。段は 64・48・40・28・24・20・16・14・13・10px、太さは全部 400。動きの既定 .3s (.4,0,.2,1)、CSS の曲線は (.16,1,.3,1) が 29回。reduce の CSS は 17か所あるが、最初の画面の webm と mp4 は reduce でも流れる。
 - **重さ（PC/SP）**：top 19.82/19.55MB（動画3本 5,081KB、dotLottie の wasm 1,771KB を2回）、about 9.99/10.01、platform 10.60/10.71、careers 17.03/16.15（HTML 4,564KB・webm 4本を2回ずつ）、press 8.35/8.31。外の7つ（Chili Piper 2,206KB・GTM 2,120・Facebook 1,966・AdSense 888・Segment 860・Hotjar 691・TikTok 640）がどのページにも約 9.4MB。Lausanne の woff2（40,556B）は content-type が application/x-www-form-urlencoded で返る。inspect：FAIL 1（pageerror「No visitor ID available.」）・WARN 15。
 
-## 真似る型（LayerX・Mistral AI・Linear・Mercury・Runway・Clay・Resend・Oxide・PostHog・Attio・Ramp の11で確かめた）
+### Railway（https://railway.com/ 、2026-12-11 解剖。選んだ理由：サンフランシスコ〔JSON-LD の legalName は Railway Corporation〕のクラウドの会社。夜空と新幹線の絵の上に製品の画面を HTML で組んで自動で送り、左を走る列車のレールと駅・区画ごとの色の札・「train crew」の言葉で、製品から会社・採用まで1つの世界にそろえる。会社▾の板に求人の件数と最新3職。事例集・Web の賞は確かめられなかった）
+見たページ：トップ・/about・/features（事業の代わり）・/careers（＋ /careers/full-stack）・/changelog（ニュースの代わり。ブログは blog.railway.com）。
+- **ナビ（PC）**：告知の帯 52px（#1f132a に #a667e4、4.80:1）＋ sticky 72px（地 #13111c、隠さない）。Product▾／Developers▾／Enterprise▾／Company▾／Pricing ｜ Sign in・Book a demo。Radix の NavigationMenu で、ホバーでも Enter でも開き、Tab で板の中、Esc で閉じて押した項目へ戻る。板は幅 540px の1枚（地 #000・縁 白10%・角 12px・2列・間 6px、fadeIn .2s・高さ .2s cubic-bezier(0,0,.2,1)）。どの▾も左に大きな札1つ＋右に2〜3つ。**Company▾ の左半分（260×288px）が Careers で、件数の札「16」（12px/500 #853bce、板の #000 で 3.51:1）と最新3職の灰の札（14px #a1a0ab）**、右に Partners・Affiliate program・About。SP は 66px・34×34 のボタン（aria-label なし）→ 全画面の窓で、1項目目の Product（y=112）がロゴの行の SVG の下に隠れる。フッター 6群 35本（Compare に Heroku・Render・Fly.io・Vercel）＋「All systems operational」。
+- **トップの順番**：h1「Let agents ship products as fast as they write code」IBM Plex Serif 54px/500・字間 -1.96px（SP 40px）＋20px 白80%の1文＋Deploy →（#553f83）と Agents（黒35%・縁 白25%）→ HTML で組んだ製品の画面（ログ・通知）とタブ5つ（594×42px、2.07・7.62・13.68・19.23・27.30・32.35秒で切り替え）→ 顧客ロゴ 12（6×2）→ 5章（札 14px・地は字の色の8〜12%〔白・#42946e・#eab38a〕→ h2 36px/48px の2行 → 18px 白65% → Learn more → 画面 → 3項目 → Alternative to）→ 声3つ＋つぶやき12件の流れ（120s）→ h2「263.8M+ deploys per month (and counting)」。左 x=170px の点線を列車が下り、駅は来るまで paused。数の帯・会社の話・採用の入口はトップの本文に無い。
+- **信頼の材料**：About は h1 56px＋1文 → 使命と信条の2枚（572×485px、路線図の絵）→「Meet the train crew」48人（写真 96px・角 8px・名前・役職・国旗の絵文字・X／GitHub／LinkedIn）＋空き札「Could be you? Check out /careers」→ 出資者18人（人の写真と肩書）→ 求人17行。会社概要の表・所在地は無く、設立 2020・legalName は JSON-LD だけ。Careers の 32px の段落「team of 48 across 18 countries」「2,000,000+ users」は、札48枚・国旗18種と一致（トップは「2M+ developers」）。
+- **採用**：/careers は h1＋See open positions → 32px のグラデーションの段落（InterDisplay・#7c47eb→#e935a1）→ 価値4 → 福利8（512×188px。数は「minimum 2 weeks and 1 full week at a time」「10yr exercise window」「99% coverage」）→ 合宿の写真6 → 求人17行・4群（Infrastructure 8・Product 2・Logistics 6・Design 1、行 677×67px・#1c1a28・「Remote (anywhere)」）。件数・絞り込み・給与の額なし。詳細は自サイトで、貼りつく目次7つ（top 48px）・JobPosting（datePosted 2022-05-31）・「How we hire / No tricks. No surprises.」3段と面接 60分の内訳（0-5・5-35・35-50・50-60分）・課題は自社の GQL API でコンテナを立てるアプリを Railway に出す。応募は4欄（Name・Email・Resume・Why Railway?、label 4・required 0・autocomplete 0・Turnstile）。
+- **問い合わせ**：Book a demo だけ（Features では href が #enterprise-calendar-embed と # の2つ）。サポートは station.railway.com、JSON-LD に ContactPoint 3（support・security・privacy）。
+- **ニュース（Changelog）**：「CHANGELOG」16px＋h1 48px「Weekly product updates since 2021」→ X・RSS（50件）→ 2列のカード24枚（560×386px、色の地のアイコンの絵 294px・角 12px、日付 14px #a1a0ab・time 24、題 20px serif）→ Page 1・Older →（?page=2）。詳細の h1 は「Changelog #0319」。分類・総数・検索なし。ホバーは絵 scale(1.05) .2s・層 .6 .15s。2枚目は URL 2026-11-27 と datetime 2026-11-26 で食い違う。
+- **データ**：トップは Organization（foundingDate 2020・ContactPoint 3・sameAs 5）・WebSite（SearchAction）・SoftwareApplication・Service。About・Careers・Features に BreadcrumbList。Features は h1 が7つ。トップは React の error #418。lang="en"、言語の切り替えなし、alt 無し 0。
+- **見た目の値**：地 #13111c（製品の画面 #0b0b0f、行 #1c1a28、板の中 #211f2d）、字 #f7f7f8（17.44:1）・#a1a0ab（7.23:1）・フッター 13px #8888a0（5.40:1）・画面の中の #6c6b7b（3.58:1）、紫 #853bce・#553f83（白 8.66:1）・#291839。書体は Google Fonts の IBM Plex Serif（h1・h2）・Inter（1,323要素）・JetBrains Mono（ログ）。速さ .15s×32・cubic-bezier(.4,0,.2,1)×47、@keyframes 67。
+- **動き**：CSS の prefers-reduced-motion は4か所で、reduce で開くと getAnimations() 0（ふだん12）。ただし最初の画面のタブは JS で reduce でも約6秒ごとに替わり、止めるボタンも無い。数え上げは HTML が「0+」で、見えて 0.8〜1.2秒後に 263.8M+。
+- **重さ（PC/SP、measure.js）**：top 11.26/9.47MB（JS 9,172KB）、about 8.36/7.82、features 8.23/7.44、careers 7.87/7.09、changelog 10.33/10.27（js.stripe.com 1,220KB＋m.stripe.network 88KB）。modal-*.js 2,084KB・index-*.js 895KB・globals.css 458KB を5ページとも。人の写真は cms の ?w=320&h=320&fit=cover&format=webp、つぶやきと駅は見えるまで paused。inspect.js：トップ FAIL 3（pageerror・本文 12px・13px 未満 81%＝縮めた製品の画面の字）・WARN 16。
+
+## 真似る型（LayerX・Mistral AI・Linear・Mercury・Runway・Clay・Resend・Oxide・PostHog・Attio・Ramp・Railway の12で確かめた）
 - 会社サイトは「志・事業の地図・ニュース・連絡先」に絞り、事業は1ページ（LayerX：アンカー、Mistral：/products/ のタイル5枚・2,344px、Linear：トップの柱4本＋柱ごとのページ、Runway：トップの3製品の3列＋製品ごとのページ）で並べ、プロダクトの本体と採用の応募は外へ渡す（LayerX：別ドメインと外部ATS、Mistral：Ashby、Linear：募集の詳細は自サイト・Apply だけ Ashby、Runway：Ashby と Google フォーム）。
 - ヘッダーの右端に、目立つ形の行動を置く（LayerX：Join Us の丸いボタン、Mistral：黒の Login と Get in touch、Linear：#e5e5e6 の Sign up）。ヘッダーは隠さない（Mistral 48px、Linear 73px・blur(20px)・下線 白8%、Runway 68px・白95%＋blur(12px)、上の告知の帯 48px だけ送ると流れる）。下がり窓は、項目が8つ以下なら1列の小さな窓（LayerX 5項目、Mistral 1行 57px）、段階と1語の項目が混ざるなら1枚の板（Linear：860px に2行4つ＋1語4つ＋「New と最新の更新」の行、opacity と scale(.98→1) .16s、大きさの替わり .22s）。
 - トップは1文で始め、数字の帯を置かない（LayerX：h1 60px、Mistral：96px の1文＋最新の1件、Linear：h1 64px＋1文＋「New Loops →」、Runway：動画の上に h1 56px＋1文 16px＋ボタン1つ）。1文は h1 にし、最初から見える状態で HTML に置く（Mistral は aria-hidden の p、Linear は JS を待って 6.4〜8.2 秒見えない）。
@@ -197,6 +210,14 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - 採用の人の札は「名前の札＋その人がしたことの1文（数つき）」にし、真ん中の札だけ大きく（Ramp：「Manages $55M in marketing spend at age 23」28/32px）。求人は15チームの開閉に件数＋チーム・場所・検索の3つ（Ramp：185件）。合計を画面に出す（Ramp は出さない。Attio と同じ穴）。
 - 報道の一覧は1つのデータから About と Press の両方へ出す（Ramp：About の6枚が 2025年6月で止まり、Press の5件と重ならない）。
 
+- 会社▾の板の半分を採用にし、件数の札と最新3職を並べる（Railway：Company▾ 540px の左 260×288px に「Careers 16」と灰の札3つ。Oxide・Linear の「板にその日の中身」と同じ考え。rules.md 46）。件数は一覧と同じデータから数え、札の字は 4.5:1 に（Railway は 16 と 17 で食い違い、#853bce は #000 で 3.51:1）。
+- 製品の画面を絵でなく HTML で組み、最初の画面でタブを約6秒ごとに送り、トップの章を「色の札＋2行の h2＋1文＋Learn more＋画面＋3項目」の同じ順で並べて、左のレールの駅でつなぐ（Railway：タブ5・章5・駅5）。止めるボタンを足し、reduce では最初から止める（Railway は止まらない）。
+- 規模の数は1つだけ、h2 の文の中で数える（Railway：「263.8M+ deploys per month (and counting)」40px）。HTML には本物の値を置く（Railway は「0+」）。
+- 会社のページに全員の札を置き、最後を空き札にして採用へ（Railway：48人＋「Could be you?」、出資者18人も人で）。人数と国の数を採用の1文と合わせる（Railway は合っていた）。
+- 求人の詳細と応募を自サイトに持ち、選考を全段と面接の分の内訳で書き、課題は自社の製品で作らせる（Railway：3段・60分を4つに・GQL API で作って Railway に出す・応募4欄）。給与の数と required を足す。
+- 更新は週刊の号数で積み、h1 に号数（Railway：「Weekly product updates since 2021」・「Changelog #0319」・RSS）。分類と件数を足す。
+- 製品の世界の言葉で会社と採用を語る（Railway：train crew・wagon of the train・Priority Boarding・Central Station）。
+
 ## 反面教師
 - 会社概要に規模の数字（社員数・資本金）が無く、導入社数が本文に埋もれる（LayerX）。数字は会社概要かトップに置く。
 - 見出しを1文字ずつ span に分けて動かし、読み上げで切れて見える。PC 用と SP 用の見出しを二重に置く（LayerX）。
@@ -238,3 +259,4 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - recaptcha__ja.js 846KB をメールの欄ごとに3回、先読み 約1.1MB、Intercom を全ページで最初に読み、どのページも 14〜20MB（Attio）。
 - 会社情報・採用・報道がヘッダーに無く（About はフッター、Careers・Newsroom は Resources▾ の3列目）、About に会社概要の表も無い（Ramp）。careers の h1 が sr-only で、見える大きな題は見出しでない（Ramp）。
 - reduce の CSS を17か所持ちながら、最初の画面の動画は reduce でも流れる。日程のチャット（Chili Piper 2,206KB）を全ページで押す前から読み、dotLottie の wasm 1,771KB を2回読む（Ramp）。
+- 件数を2か所に別々に持ち、▾の板と一覧で食い違う（Railway：16 と 17）。SP のメニューで1項目目がロゴの行の下に隠れる（Railway：Product）。数え上げの数を HTML で 0 にする（Railway：「0+ deploys per month」、React の error #418）。
