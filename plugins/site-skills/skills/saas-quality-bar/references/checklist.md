@@ -316,3 +316,8 @@
 - [ ] 題を Lottie・SVG で描くとき、h1 に字を残し、描く絵は aria-hidden にした（SkyWay は字が title 属性だけ）
 - [ ] reduce で Lottie の絵と無限の keyframes を止めた（SkyWay は揺れと SCROLL の丸が動き続ける）
 - [ ] フッターの認証の印・相談の窓の写真が、ページで一番重いファイルの上位に入っていない（SkyWay は isms.svg 489KB・顔写真 PNG 1,039KB を全ページ）
+- [ ] 「最大〇% お得」の率が、どれかのプランの実際の率（年払い÷月払い）と合う（Descript は「up to 35%」に対し最大 33.3%）
+- [ ] 主ボタンの字と地が 4.5:1 以上（Descript の白 on #f73b3b は 3.54:1）。事例の大きな数字を薄い灰にしていない（Descript 1.97:1）
+- [ ] 月年の切り替えで値段を動かすとき、reduce では即替えにし、買うリンクの期間の値も一緒に替わる（Descript は transform .7s・motion-reduce あり・selected_interval=year|month）
+- [ ] 事例の前後の対・数字を画像にせず HTML の文で組んだ（Descript は WITHOUT／WITH の対が画像2枚）
+- [ ] 最初の画面の製品の動画に止めるボタンがあり、reduce では poster で止まる（Descript の透過 webm 25.53秒は止まらない）

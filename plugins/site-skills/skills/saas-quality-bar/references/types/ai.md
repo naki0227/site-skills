@@ -137,8 +137,20 @@
 - **見た目**：地 #fdfcfc、面 #f5f3f1、線 #ebe8e4、字 #000、灰 #777169（4.71:1）、薄い #a59f97（面の上で 2.37:1）、#2b7fff はフォーカスの輪だけ。見出し Waldenburg 300（自前）、本文 Inter、等幅 Geist Mono。カードの角 16px（SP 12px）、ボタン 9999px。transition .15s が62回・cubic-bezier(.4,0,.2,1) 74回、keyframes 45種、reduce の規則5。
 - **データと重さ**：PC で top 11.27MB / text-to-speech 23.06MB（YouTube 1,927KB・rive.wasm 1,710KB）/ pricing 10.46MB / 事例 9.83MB / docs 27.09MB（他ページの先読み HTML 14,051KB）。タグ込み 44〜53ホスト、同意の管理を2つ（Ketch 1,110KB・Cookiebot 119KB）、GTM を /h6v4/ で中継、hCaptcha 736KB を全ページ。トップの JSON-LD の SoftwareApplication に雛形の文「Override per page. Generic SoftwareApplication fallback…」が残る。
 
+### Descript（Descript, Inc.、文字起こしで動画と音声を編集する AI の編集ソフト、海外）https://www.descript.com/ — 2026-12-12
+- **最初の画面**：地 #390a1a。h1 は札「AI VIDEO EDITOR」（Brett ドット 18px・字間 .72px・#f73b3b、4.58:1）で、題「AI-editing for every kind of video」88px（SP 48px）は h2（Gamuth Display 700・#fff8f4）。一文 18px/27px・幅 680px、ボタンは「Get started for free」1つ（209×56・角 12px・#f73b3b に白 3.54:1、ホバー #b81b1e）。副の行動（Book a demo）はページの最後だけ。
+- **製品の見せ方**：透過 webm 1312×725・25.53秒 loop（preload none＋poster webp・2,412KB を PC/SP とも）。左に文の編集、右に AI「Underlord」との会話が4往復し、そのたびに文と切れ目の帯が替わる。両脇に小さな動画6本（5〜19秒、ホバーで再生）。止める手段は無く reduce でも回る。
+- **機能の並べ方**：トップは仕事の5段のタブ（Record・Edit・Refine・Share・Multiply、44px・角 8px・選んだ1つ #5b142e、role=tab なし）＋カード min(1112px,74vw)・角 20px を左右の矢印 48px で送る。中は番号「01」・題 40px・2〜3文・機能の行4つ・右に窓。/underlord は頼みの文のカード（最大 286px・角 16px）を 150s の帯で流し（reduce で止める）、下に「Rather do it yourself? That’s easy too.」の章。
+- **料金表**：年払いで開く。Hobbyist $16（月 $24）・Creator $24（$35、MOST POPULAR：地 #ebebff・字 #0c0b5f）・Business $50（$65）・Enterprise Custom、Free $0 はカードの外の帯。得は 33.3%・31.4%・23.1% なのに文は「Saving up to 35%」。切り替えはピル 220×50・玉 .3s（left/right）、値段は高さ 54px の窓に年・月を縦に積み translateY(−54px) を .7s（motion-reduce で即）。買うリンクの selected_interval=year|month も替わる。税の表記・年額は無し、USD だけ。
+- **比較表**：18区分85行を開いたまま（div の格子、table 0）。頭（名前＋Get started 4つ）154px を top:94px に sticky。行の名前 61個に点線の下線と吹き出し（幅 200px・11px・#1a1a1a）、group-hover だけで Tab では出ない。SP は表ごと 0×0。
+- **試すまで**：どの「Get started for free」も web.descript.com/?sign_up=true → /authenticate（Google・SSO・メール1欄）の2手。カードの要否は料金の FAQ の1問だけ。
+- **事例と信頼**：事例 /customers/linkedin は全面 #390a1a、数字の箱3・引用・THE CHALLENGE／THE SOLUTION・h3 ごとに「WITHOUT／WITH DESCRIPT」の角を落とした札の対（画像2枚）。ナビの右端が Sign up から「Contact sales」に替わる。一覧8件・絞り込みなし。トップの事例の数字「50%」「116 HRS」「+100%」は Brett 72px #b8a5ad on #f1eaed＝1.97:1。認証は SOC 2 Type II・SAML SSO/SCIM・GDPR の印、G2 4.6（942件）。
+- **ドキュメント**：help.descript.com（Mintlify）。頭に検索 Ctrl K と「Ask Assistant」Ctrl+I。最初の面は「What are you trying to do?」の検索＋Popular 5つ＋ Underlord・MCP・API の3枚。PC 2.6MB。
+- **見た目**：色は変数で Maroon・Neutral・Red・Lilac など11系統×最大14段。灰にも赤み（#d1c7cb・#4c343e）。章ごとに地を #390a1a → #190308 → #180101 → #fff7fa と替え、カードは #f1eaed・影なし・角 12px。書体は Gamuth Display（題）・Booton（本文 16/18px）・Brett（札・数字）の自前3つ、size-adjust つきの代わりの書体。transition .15s cubic-bezier(.4,0,.2,1)。
+- **データと重さ**：PC で top 25.27MB（Wistia の .ts 13,557KB、SP は 11.53MB で読まない）/ underlord 15.66MB / pricing 5.22MB / 事例 9.21MB / help 2.60MB。全ページに Stytch 395KB・Google One Tap 280KB、料金にも Wistia の JS 680KB、80×80 の SVG 535KB。JSON-LD はトップ・料金が FAQPage（7問）、/underlord が SoftwareApplication＋AggregateRating 4.6／942＋Offer 4。
+
 ## 真似る型
-（Nani翻訳・Granola・Cursor・Rimo・Notta・Runway・LINE WORKS AiNote・アイブリー・SOUNDRAW・NoLang・ElevenLabsの11件から。AI が働く様子を、最初の画面で本物か本物に近い形で見せる。Rimo は静止画で、ここは真似しない。）
+（Nani翻訳・Granola・Cursor・Rimo・Notta・Runway・LINE WORKS AiNote・アイブリー・SOUNDRAW・NoLang・ElevenLabs・Descriptの12件から。AI が働く様子を、最初の画面で本物か本物に近い形で見せる。Rimo は静止画で、ここは真似しない。）
 - **最初の画面の主役は、AI が働く製品そのもの。題はそれより小さくてよい。**登録なしで動く入力欄（Nani翻訳：textarea 741×158px）か、DOM で組んだ画面の1巡（Granola：約8.6秒、Cursor：1300×720px・15秒で13通り）。Cursor は h1 を 26px に抑え、窓に面積を譲る。画像や動画1本で済ませない。止めるボタンと reduce での停止は3件とも無い（足す）。
 - **窓の中は、本物らしい仕事の細部で埋める。**ファイル名・差分の行数・考えた秒数・結果の数字（Cursor「about-acme.md を読む」「思考時間 6秒」「+52 -0」「初回描画は 280ms」、Granola「Enhancing notes」）。訳した文と、訳さないコードを混ぜてよい。
 - **行動は1つか、端末で変える。**Nani翻訳はボタン型の「試す」無し、Granola は「Download for free」1つ、Cursor は PC が OS 名入りのダウンロード＋副「デモを依頼する」、SP は「始める →」で /login だけ（Granola は SP でも「Download for Mac」で、真似しない）。
@@ -174,6 +186,10 @@
 - **比較表は製品ごとのタブで、1度に1製品・12行前後**（ElevenLabs：12タブ、TTS は12行、sticky なしで済む。SP は select で1プラン）。
 - **声の製品は、事例そのものを読み上げにする**（ElevenLabs「Listen to this article 4:17」＋ SpeakableSpecification）。問い合わせの窓口も自社の声のエージェント（右下「Voice chat」）。
 - **ドキュメントの1番目に、コーディングエージェントに貼る1文と、それが何をするか・ソースへのリンク**（ElevenLabs：アカウントもキーも先に要らない）。
+- **AI の製品画面は「頼む → 直る」の往復を窓で見せ、左右で同時に替える**（Descript：透過 webm 1312×725・25.53秒で会話4往復と文の変化。Granola・Cursor の DOM の1巡と同じ考え）。動画にするなら止めるボタンと reduce の静止画を付ける（本家は無い）。
+- **AI の機能ページは、頼みの文のカードを遅い帯で流し、下に「自分でやりたい人へ」の章を残す**（Descript /underlord：286px・150s で1組、reduce で止める）。止めるボタンを足す。
+- **月年の切り替えで、2つの値段を縦に積んで窓で転がす**（Descript：窓 54px・transform .7s・motion-reduce で即替え。買うリンクの interval も一緒に替わる）。得の率は計算できる値に（本家の「up to 35%」は最大 33.3% と合わない。rules 68）。
+- **事例は「WITHOUT／WITH」の対で、何が要らなくなったかを h3 ごとに並べる**（Descript /customers/linkedin）。対は HTML の文で組む（本家は画像）。事例のページだけナビの主の行動を「Contact sales」に替える。
 
 ## 反面教師
 - 主ボタンの白文字が地 #099bff で 2.94:1、PRO の名前 #24afff が 2.43:1、注記 #7f8b91 が 3.50:1（Nani翻訳）。
@@ -211,3 +227,6 @@
 - トップの HTML 2,960KB（見本1,769件と画面の辞書）、見本の動画を14本同時に再生して PC 10MB、Mantine の CSS を2本。「ユーザー数 No.1」「日本最大級」に注が無い（NoLang）。
 - ヘッダーの「Customers」が /blog?category=customer-stories へ飛ぶのに、開くとタブは「Featured」で事例でない記事が並ぶ。計算機のつまみに名前なし。機能ページの h1 が 15px の灰のラベルで題は h2。箱の中の説明 #a59f97 on #f5f3f1 2.37:1（ElevenLabs）。
 - 同じ日の告知がページで3通り（「Ends December 15」・「Meet Eleven v4」・「Ends in 7 days 14:48:15」）。同意の管理を2つ（1,229KB）、タグ込み 44〜53ホスト、ドキュメントは他ページの先読みで 27.09MB。SP のトップで横スクロール（ElevenLabs）。
+- 主ボタンの白字が #f73b3b で 3.54:1、MOST POPULAR の赤が #ebebff で 3.16:1、事例の大きな数字が #b8a5ad on #f1eaed で 1.97:1。h1 が 18px の札で 88px の題は h2（Descript）。
+- 得の文「Saving up to 35%」がどのプラン（33.3%・31.4%・23.1%）とも合わず、税の表記・年額が無い。比較表の説明 61個はホバーだけで、SP では表ごと出ない。事例の前後の対が画像（Descript）。
+- 最初の画面の透過動画 25.53秒に止める手段が無く reduce でも回り、ロゴの帯も style 属性で止まらない。トップ PC の半分 13,568KB が Wistia の動画の切れ端、全ページに Stytch 395KB と One Tap 280KB（Descript）。

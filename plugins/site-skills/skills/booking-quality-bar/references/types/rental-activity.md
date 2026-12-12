@@ -163,8 +163,23 @@
 - 書体と色：公式は GeistSans（h1 72px 600 -1.8px、SP 28px）、店は Inter（h1 36px 700・合計 18px 600）。店の赤は primary の段（選んだ日 #b43c41・Next #9f1f2b・範囲 #fbefee）、公式の赤は #b30019。Next の色は券ごとに CMS（1日券 灰 #f4f4f5・複数日券 赤）。
 - 重さ：公式トップ PC 10.18MB（古いサイトの JS 1.7MB・CSS 821KB を同時に）・店の入口 7.53MB・1日券 4.51MB・複数日券 4.68MB（券のページごとに入口の RSC を4本先読み）・規約 1.63MB。
 
+### Flight Club（https://flightclubdarts.com/ ・2026-12-12・英国のソーシャル・ダーツ〔レーン oche を60分・90分借りる、1レーン12人まで・2〜36人〕。予約は公式サイトの中の自前の Next.js の段 /uk/book/darts/、空きと値段は DesignMyNight）
+条件：PC 1440 と SP 390。トップ → 体験の4枚 /uk/book/ → 店 /uk/london-shoreditch/ → 予約の段 → FAQ。名前・電話・メールの欄に入れず NEXT STEP は押していない（2段目 Add Food & Drinks は見ていない）。時刻の札を押して右の合計が替わるまでを Playwright で確かめ、押さえ・カートの通信は出ていない。
+- 検索フォーム：Select location・Group size／Select date・Select time の2列（欄 294×52・間 24px・地 #f6eddb・枠なし・角 0、ラベル 14px 475）。SP は1列。店は select で英国17店を「London, Shoreditch」（町＋通り）。人数は 2〜36、37人からは Large Events の問い合わせ。時刻は30分ごとで店の営業時間から作る（Shoreditch の木曜 11:00〜00:30 の28個）。4つとも初期値は空。ボタン 612×64・角 32・#00a479。
+- 暦：react-datepicker の1か月（286×318、升 32×32・間 4px・角 0）。日を値段の段で塗る：Off-Peak は #fdecee の地に #892650 の枠と字、Standard は #eff7fa に #327295、凡例「● Off-Peak £ ● Standard £」を月名の下。2027年1月は日〜火が Off-Peak・水〜土が Standard、12月は27〜29日だけ Off-Peak。過ぎた日は押せない（aria-label「Not available …」）。
+- 時刻の升：選んだ店を先頭に同じ町の4店を行に（Shoreditch → Bloomsbury・Islington・Victoria）。5分ごと（1月12日 火 は 11:00〜23:00 の145枠×4店で札532枚、12月17日 木 は空きのある時刻だけ123枚）。札 106px（送り 114px）・枠 2px #f6eddb・角 6px、時刻 14px 太字の下に長さの丸い札2つ「90 mins / £14pp」「60 mins / £10pp」（78×48・枠 2px #d8b464・角 32px）。頼んだ時刻を真ん中に寄せて開く（15:00 なら 14:50〜15:10 の5枚、translate3d(-5265px)）。片方の長さだけ空かない札は opacity .4・pointer-events none で残す（12/17 で204枚中18枚）。ホバー地 #c0ddcf・押すと #00a479。
+- 値段：1人あたり。Shoreditch・4人・1/12（Off-Peak）90分 £14・60分 £10、6人・12/17（Standard）£17・£13。同じ日の中では時刻で替わらない。一覧の札「From £9pp」、店の「BOOK DARTS FROM £10PP」。
+- 合計：右の YOUR SELECTION（Where・Who・When・Time・Cost）。札を押すと Time「15:00 / 90 mins」・Cost「£56.00」（£14×4）。PC は lg:sticky top-8、SP は一番下で貼り付かない。
+- 空きが無いとき：12/17 19:00・6人は升の上に「No availability within 2hrs of your desired time at your chosen venue.」（i の丸＋#f6eddb の帯）と、21:30 からの札。同じ検索で姉妹の Electric Shuffle の窓（写真＋斜体「… our sister brand, Electric Shuffle, has availability for your group.」＋「LET'S SHUFFLE」）、裏で姉妹の3店の空きも同じ形で読む。12/15（火）・4人は4行とも「We only take Social Darts - One oche bookings of at least 6 on 15 December」（人数の欄は2から選べ、探してから言う）。
+- 人数の決まり（FAQ）：月火の16時から4人・水〜金の16時からと土曜終日は6人・12月は毎日6人。1レーン12人まで、13人から2レーン、25人から3レーン。
+- 答えの速さ：1/12・4人で 4.6秒、12/17・6人で 15.6〜23.7秒。待つ間は「Just a moment. We're checking availability for you...」の1行（骨組みなし）。札を押してから合計まで 4.1秒（server action fetchDurationOptionsForTimeslot）。URL に ?venue=…&groupSize=…&date=…&time=… が付くが、開いても自動では探さない。
+- 予約前の不安：探すボタンの下「Before you book, here's a few things to know.」から9行の窓（60か90分・家族の回・店ごとの値段・早めに来る・いつでも注文・48時間前まで取り消し変更で全額返金・現金不可・37人から Events・FAQ）。FAQ：遅刻は15分まで待ち、満席の日は枠を失い返金なし。前払いで内金だけの形は無い。17時から18歳以上。
+- 店のページ：「BOOK DARTS FROM £10PP」1つ。祭りの営業時間（7行）と特別な日（5行）の2つの箱、今日の曜日の行だけ #937a44・600。地図は Google の埋め込みでなく描いた webp（駅4つ・歩いて5分と10分の円）。構造化データは LocalBusiness/BarOrPub/EntertainmentBusiness・ReserveAction・Menu（PDF 2つ）・amenityFeature・paymentAccepted。
+- 書体と色：Bebas Neue（題 80px 700・章 88/64/52px）・Jost（本文 18/32 475・ボタン 16px 600 字間 2.4px）・斜体の Kepler Std（Adobe Fonts、28〜32px）。地 #f6eddb・箱 #fffaf3・金 #d8b464・緑 #00a479・ワイン #580d0f。緑のボタン #fffaf3/#00a479 は 3.07:1。prefers-reduced-motion は CSS に0。
+- 重さ：トップ PC 11.26MB（動画 3.08MB・JS 約4.97MB・Zendesk 1.31MB）、店 11.83MB、体験の一覧 5.52MB、予約の段 5.60MB（写真 73KB）、FAQ 6.56MB。空きの答えは 0.74MB（4店×5分の全時刻）＋姉妹の店 0.42MB。
+
 ## 真似る型
-（見本：Othership・チームラボプラネッツ・Lost Shore Surf Resort・東京スカイツリー・はとバス・SHIBUYA SKY・地中美術館・アンネ・フランクの家・Sky Lagoon・GoBoat・LAAX。2つ以上で同じだったことを先に、1つだけの型は出典を添えて書く。）
+（見本：Othership・チームラボプラネッツ・Lost Shore Surf Resort・東京スカイツリー・はとバス・SHIBUYA SKY・地中美術館・アンネ・フランクの家・Sky Lagoon・GoBoat・LAAX・Flight Club。2つ以上で同じだったことを先に、1つだけの型は出典を添えて書く。）
 
 1. **枠は時刻順に全部並べ、満員・過ぎた枠も消さずに残す。** 1日なら時刻の行（Othership：23行・行の間 117px／プラネッツ：26行・492×55）、1週間を見せるなら行＝時刻・列＝7日の升（Lost Shore：1時間 45px・升 40×40）。満員・過ぎた枠の文字は 4.5:1 以上にする（プラネッツ #e0e0e0＝1.32:1、Lost Shore の opacity .5 で白字 1.62〜1.85:1 は直す）。
 2. **在庫が場所で分かれるなら、場所ごとに別の行・別の升にする。** Othership：Sauna 1〜6 を別の行／Lost Shore：Reef Left・Reef Right・教室を別の升（423px、頭の帯に名前と色）。日付より先に場所を選ばせる形もある（Othership の店）。SP は升を幅に収めて場所をタブで替える（Lost Shore の横 2,531px は反面教師）。
@@ -221,7 +236,19 @@
 46. **入口に今日の運行を数で：開く時刻と残り時間・動く線の数・雪。線ごとに「◯月◯日から」。**（LAAX：Opens at 08:30.・In 6 h 20 min・9・40 cm・0 cm、Fuorcla – Vorab Opens 18 December 2026）。
 47. **店の入口に、今日・1名を入れた即買いの箱を置き、合計と次へを最初から出す。**（LAAX：Tue, Dec 8, 2026 ／ 1 adult ／ Edit ／ CHF 72.00 ／ Next）。
 
+48. **場所（店・レーン）を何か所も持つ体験は、店を1つ選ばせても同じ町の店を全部、行にして空きを並べる。選んだ店を先頭に。**（Flight Club：Shoreditch を選ぶと4店の行。飲食の Dishoom の13店の行〔restaurant 型12〕と同じ考え）。行はどれも頼んだ時刻を真ん中に寄せて開く（Dishoom は 08:00 から始まる）。
+49. **時刻の札1枚に、借りる長さの札を縦に2つ積み、1人あたりの値段を添える。空かない長さは消さず薄く残す。**（Flight Club：「90 mins / £14pp」「60 mins / £10pp」78×48、opacity .4）。作るときは「空きなし」と言葉も添える（薄さだけでは理由がわからない）。
+50. **暦の日を値段の段（安い日・ふつうの日）の色で塗り、凡例を月名の下に。値段そのものは時刻の札に。**（Flight Club：Off-Peak #892650／Standard #327295。日ごとの値段を升に書く LAAX の型42 と違い、段が2つなら色で足りる）。凡例に段ごとの「◯円から」を書く。
+51. **頼んだ時刻の前後2時間に空きが無ければ1行で言い、いちばん近い時刻から札を並べる。それでも無ければ系列のほかの店へ回す。**（Flight Club：「No availability within 2hrs …」の帯と 21:30 からの札、姉妹の Electric Shuffle の窓）。回すときは窓でふさがず、行の下に並べる。
+52. **人数の下限が曜日・時刻・月で替わるなら、理由の文に日付を入れて店ごとの行に出す。**（Flight Club：「… at least 6 on 15 December」）。作るときは、日と人数を選んだ時点で欄の下に出し、下限より少ない人数ではその時刻の札を押せなくする（本家は探した後に言う）。
+53. **探すボタンのすぐ下に、決まりの窓への1行を置き、取り消し・支払い・遅刻を数行に。**（Flight Club：「Before you book, here's a few things to know.」→ 9行、48時間前・現金不可）。窓に入れた決まりは、札を選んだ後の合計の下にも日時に直して出す。
+
 ## 反面教師
+- 空きの答えまで最大 23.7秒、待つ間は1行の文だけで骨組みなし（Flight Club、12/17・6人）。選んだ店の答えを先に出し、ほかの店は後から足す。待つ間は店の数だけ札の形の骨組みを。
+- 人数の下限（12月は6人から）を探した後に4行とも言う。欄では2人から選べる（Flight Club）。
+- 条件の入った URL を開いても探さない（Flight Club の ?venue=…&groupSize=…&date=…&time=…）。
+- 5分刻みで1店1日145枚の札を横に送らせる（Flight Club）。同じ値段なら15分か30分で見せる。
+- SP で合計の面が一番下（約3,300px 下）。札を押しても合計が画面の外（Flight Club）。SP は下に貼り付く1行の合計を。
 - 枠の行にも詳細にも、値段・必要な券・取り消し期限が無い（Othership）。枠を選んだら、合計と「◯月◯日 ◯時まで無料」を同じ枠の中に出す。
 - 安い時間帯の値段（Off peak $46、平日 7:00〜16:30）が時間割の枠に出ない（Othership）。対象の枠の値段に割引を自動で入れて見せる。
 - 残り3席と59席が同じ見た目（Othership、14px 700 #474747）。残りが定員の2割以下なら色と言葉（「あと3席」）を替える。
