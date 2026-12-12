@@ -189,6 +189,20 @@ PC 1440×900 / SP 390×844。見たページ：トップ、話題の一覧（/to
 - **動き**：リンクの下線は 2枚の linear-gradient の background-size を入れ替え .5s ease-in-out。カーソルを 8px の円（2px #ff845e）に替え .15s で追う。prefers-reduced-motion 0回。
 - **データと重さ**：JSON-LD 0件・og:type website・lang 無し・alt 無し top 14／17。どのページも CSS 643KB を HTML に埋め込み、JS a0c7b80.js 5,117KB（gzip 1,319KB・mapbox／lottie／vuetify 入り）。展開後 PC top 13.83MB／list 11.78MB／article 13.21MB／long 25.19MB／project 29.30MB（SP 14.38／11.80／12.48／24.60／39.26MB）。
 
+### The Spinoff（https://thespinoff.co.nz/ ・2026-12-12 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ、分類の一覧（/society）、ふつうの記事（/society/11-12-2026/a-short-history-of-the-new-zealand-santa-parade・PC 21,844px 次の記事込み）、長い記事（/society/25-11-2026/the-teacher-the-teenagers-and-the-trial・28,501px）。選んだ理由：分類の色のトークン7つを四角と帯だけに使う配色、AD BREAK の枠、記事の間の Keep going の帯。Voyager Media Awards 2019 の Website of the Year。React（TanStack）＋Tailwind の自前の組み。
+- **本文**：PC 827px（x=148）・Söhne 400 20px / 32px・段落 margin-bottom 24px・字下げ無し。SP 366px（左右 12px）・17px / 26px。リンクは 500＋下線・色 oklch(.21 .034 264.665)。小見出し h2 Söhne 600 24/32（SP 18/26）。長い記事のリード Domaine Display 500 28/36・下 40px。写真の説明 14/20 #717171（4.88:1）・上 12px。
+- **大きさのトークン**：--textsize-xs〜7xl と article を SP/PC の2組（article 17/26 → 20/32、5xl 28/36 → 48/56、6xl 32/40 → 60/68）。字間は全部 normal。
+- **記事の頭**：ふつうの記事は 題 48/56 左 → 28px 角の顔写真＋名前｜日付（縦 1px #d0d0d0）＋右端に分類の四角と 600 13px の大文字 → 写真 1143px → Share・Comment・Save・Prefer us on Google（14px 600）→ リード。長い記事は分類 → 題 60/68 中央 → 著者 → 写真 1440px（全幅）。日付は「11 Dec 2026」の文字だけで time 要素も更新日の表示も無い（JSON-LD に dateModified はある）。
+- **目次**：無い。長い記事の本文 13,814px で h2 は最後の Helplines 1つ、見出しに id 無し。節の切り替えは記事ごとに描いた横長の絵（figure・PC 827×101・元 720px、SP 366×45、高さ指定なし）。
+- **記事の終わり**：Read more（#f6f4ef・角 10px・3本）→ Tags → Back to top 104×24 / Share 85×36 → 著者紹介（写真 225px 角・名前 20/28 700・ボタン 192×48 #1dbf66 に黒い字 7.76:1）→ View all comments（828×40）→ Keep going の帯（#1dbf66・min-height 136px・Domaine 48px、黒い丸 136px が animation-timeline:view() で translateX(136px) rotate(360deg) → translateX(-100vw) rotate(-360deg)、range cover〜cover 70%、motion-reduce:hidden）→ 次の記事を丸ごと足す（DOM の article は最大2本）。下まで行くと URL は次の記事に替わるが document.title は前のまま残った。
+- **一覧**：分類の帯 1440×96・section の色・H1 Domaine 48/56 → 広告 728×90 → 主役（612px・左 #f6f4ef の文の面＋右の写真）→ 3列（間 32px・写真 3:2・題 18/26 600・著者｜日付 12px）を2行ずつ、間に会員の誘い 360px とニュースレター 400px → More（写真を右に置いた行）→ Load more 101×48 #1dbf66。H1「Society」が2つある。トップは h1 が無く、区画（Popular 等）も題も h3。
+- **ヘッダー**：PC 174px → 読み進めると 114px（padding .3s cubic-bezier(0,0,.2,1)）。ロゴ 408×60 → 327×48、分類のナビ Domaine 24px → 18px、四角 16px（角 4px）→ 12px（角 2px）。SP は 109px の sticky で DONATE を隠す。
+- **広告と同意**：枠は淡い緑の切り絵の柄（ad_bg.svg を -35°）＋左右に縦書きの「AD BREAK」11px #1dbf66（白で 2.41:1）。data-is-empty=true で hidden、届くと grid 16px auto 16px で開く。本文の中は 827×250 に 300×250。記事 PC で Google の vignette（全面の広告）がヘッダーの操作を奪った。同意バナーは日本から出ない。CLS（下まで）PC top 0.1477・article 0.1360・long 0.2145、SP article 0.7556・long 1.4444（段落ごとの 0.24 が4回とフッター 0.38）。
+- **色**：白・#121212・#f6f4ef（warm-white）の3つに、分類7色（politics #65b3d7・culture #6ecabf・society #bda0b6・kai #ffbd3a・ātea #f76668・business #eb8621・sport #7abb8f、黒字と 6.29〜8.01:1）を四角・札・帯・申し込みの面だけに。主のボタン #1dbf66（黒い字）、DONATE #f8a155、動画の帯 #fae76c、podcast の帯 #b1d4db。HTML 4ページのクラス：bg-black 671・bg-black-100 228・bg-warm-white-500 182・bg-section-society 115。ダークモード無し。
+- **動き**：keyframes 18・prefers-reduced-motion 11か所・(hover:hover) 19。DONATE のハートは heartbeat（scale 1→1.4 を2回）、リンクの矢印は @property の変数を 1→.6→1.15→1（.3s ease-out .1s）、フッターも view timeline で translateY と opacity。既定の transition は .15s cubic-bezier(.4,0,.2,1)、ばねは cubic-bezier(.34,1.56,.64,1)。
+- **データと重さ**：JSON-LD は NewsMediaOrganization・WebSite（SearchAction）・NewsArticle（datePublished・dateModified・articleSection・author）・BreadcrumbList。og:image はトップと一覧が icon-512.png。measure.js PC top 7.23MB / list 6.33MB / article 10.17MB / long 3.85MB（SP 6.57 / 5.13 / 9.56 / 3.82MB）。記事 PC の転送は下まで 4,713KB・230件・35ホスト、自社2ホストで 1,728KB（37%）、youtube-nocookie 1,178KB。上位は YouTube の player（1,949KB＋938KB＋549KB＋468KB）、自前の index.js 784KB、kargo の広告 503KB。書体は woff2 3本で 87KB。画像は webp・srcset・lazy（23/25）だが、元 720px を 827px に引き伸ばす。
+
 ## 真似る型
 ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利の報道）と Tansa（日本の非営利の探査報道）、東洋経済オンライン（日本の出版社の経済ニュース・広告あり）、nippon.com（日本の財団の8言語のニュース）、Bellingcat（オランダの公開情報の調査報道）、The Pudding（米国のデータと絵の報道）から。
 1. **本文は 600〜754px・18〜22px・行間 1.6〜1.7・段落の間を取り、SP で縮めすぎない**。字下げ無し。SP は The Markup が 18px、Grist が 22px のまま、ProPublica は 16px。段落の間は 18〜32px（Grist は上 18px＝行間の半分）。
@@ -241,6 +255,11 @@ ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利�
 44. **トップに「迷ったら1本引く」箱を置く**（Kontinentalist：#e9daf0・xs のカード1本・押すと入れ替わり、ボタンの字が Randomized! に。新着でも人気でもない入り口）。
 45. **カードは題と副題を1行に続け、題にだけ色の下線を引く**（Kontinentalist：題 24px／32px 700＋#ff845e 2px、副題 400 灰。話題の札は skew(-20deg) で、字だけ逆に傾けて戻す）。
 46. **一覧の Load more の前に「何本のうち何本見たか」を出す**（Kontinentalist：「You've viewed 12 out of 44 stories」）。足す間は骨組みを出す（本家は無く、+920KB の間並びが空く）。
+
+47. **分類の色は四角と帯と札にだけ使い、題・本文・リンクは黒のまま**（The Spinoff：7色を 12〜16px の四角・カードの札・一覧の帯 96px・申し込みの面に。7色とも #121212 の字と 6.29〜8.01:1 の明るさにそろえ、帯の上に黒い題を載せられる）。
+48. **節の区切りを、その記事のために描いた横長の絵にする**（The Spinoff：PC 827×101・SP 366×45。Santa の記事は焼き菓子の星、裁判の記事は五線紙と手書きの言葉）。高さを先に取る（本家は指定なし）。
+49. **記事と記事の間に、区切りと分かる色の帯を置いてから次の1本を丸ごと続ける**（The Spinoff：#1dbf66・136px・Domaine 48px の Keep going、印がスクロールに結んで転がり、reduced-motion で消す）。URL と題は同じ時に替える（本家は title が遅れた）。
+50. **広告の枠に縦書きの札と柄を付け、本文と取り違えない**（The Spinoff：AD BREAK 11px を左右の 16px の列に・淡い緑の柄）。札の字は 4.5:1 にする（本家は 2.41:1）。空のときも閉じない。
 
 ## 反面教師
 - 編集用 JS（block-editor・editor・components で 2.8MB）を訪問者に配り、1ページ 10〜13MB になる（ProPublica）。
@@ -312,3 +331,9 @@ ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利�
 - JSON-LD 0件・og:type website・html に lang 無し・トップの絵 17枚中14枚に alt 無し（Kontinentalist）。
 - 同意の帯が「見続けたら同意」と OK だけで、計測と広告のタグを帯の前から読む（Kontinentalist：SP で画面の 21%）。
 - 頭の字・開閉の見出しを #ff5b28 にして 2.62〜2.65:1、カードの副題 3.13:1（Kontinentalist）。
+- 空の広告枠を閉じ、届くと開く（The Spinoff：has-[data-is-empty=true]:hidden。記事 SP の CLS 0.7556・長い記事 SP 1.4444）。
+- 記事に全面の vignette 広告を出し、ヘッダーの操作を奪う（The Spinoff：#google_vignette）。
+- 長い記事（本文 13,814px）に目次も見出しの id も無く、h2 は最後の Helplines だけ（The Spinoff）。
+- 次の記事を足したとき URL だけ替え、document.title を前の記事のまま残す（The Spinoff）。
+- 広告の札を主の緑で 11px に書き 2.41:1（The Spinoff：#1dbf66 on #fff）。
+- 記事の YouTube 2本の player が転送の 1/4（1,178KB）・展開 3,904KB（The Spinoff）。
