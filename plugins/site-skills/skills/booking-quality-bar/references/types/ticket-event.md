@@ -179,8 +179,21 @@
 - **データ**：JSON-LD は歌舞伎美人・Web松竹・Etix とも0。Web松竹は面ごとに POST（thsel.do→kosel.do→varef.do）で URL を渡せず、有効時間は約10分。
 - **重さ**：歌舞伎美人 1.22〜7.98MB（トップ 7.98MB・JPEG 5.57MB、全ページで広告の JPEG 625KB と style.css 528KB）。Web松竹の3面 1.83MB。e-tix の入口 4.51MB（解析・Facebook・X で 3.6MB、自前 0.77MB）、Etix の一覧 3.08MB（AWS WAF 0.70MB）。
 
+### Berliner Philharmoniker（https://www.berliner-philharmoniker.de/en/ ・2026-12-13・オーケストラの自社サイト〔TYPO3＋Vue／Vite〕。席の画面 ticket.berliner-philharmoniker.de は robots.txt「Disallow: /」で見ていない）
+条件：トップ・演奏会の暦 /en/concerts/calendar/・公演ページ（大晦日の演奏会 /en/concert/calendar/57080/）・券の案内 /en/concerts/ticket-info/。同意は「Accept necessary cookies」。
+
+- **空きはボタンの言葉**：暦の行と公演ページの日付の行で、紫 #5a1dff（白の字 6.88:1・ホバー #2d00a7）の丸いボタン 43px・角 50px・16px 700 の文言を、presaleButton（9.2KB）が次の順で決める：開演を過ぎた→出さない／無料で埋まった→「Fully booked」／sold_out→「Sold out」／**開演まで1時間を切った→「Tickets available at the box office.」**／発売後で presale_status 1 かつ**残り 1〜100枚→「68 tickets remaining」（1枚は単数）**／発売後→「Buy tickets」／**発売まで24時間を切った→「Advance sales begin in 04:12:09」を1秒ごとに書き換え、0で押せるボタンに差し替え**／それより先→「Advance sales from 13 Feb 27」。押せないものは灰 #f3f3f4 の地・字は濃いまま（16.56:1）・券の絵なし。付け足しの文（「Only available by subscription」16件・「Register here」8件）はボタンの文を丸ごと置き換える。
+- **公開の JSON**：/api/presaleinformation/ に 2,431件（英独2言語で 3,297,949 バイト）。presale_status 1（売っている）211件のうち残り 1〜100枚が188件（1〜9枚が110件）。HTML には data-presalebutton と id・開演の時刻だけ置き、JSON が来たら置き換え、取れないと印ごと消す。
+- **暦の入口**：‹（44px の丸）・「December」160×43・› と、右に語の検索 470×45・「Filter +」。月の暦（v-calendar・日は直径 約44px の丸・今日は黒）に**催しの有無・空きの印は無い**。日を押すと「× from 24 Dec 26」の札と `#/?start=2026-12-24`、**その日から先**を並べる（2.59秒）。Filter は四角い札17枚（高さ 45px・角 0）で `&tag=…`。タブ「Berliner Philharmoniker／Guest events」で自分の主催と外の主催（券は Eventim 272件・musikadler 113件・Ticketmaster 66件）を分ける。語の検索は Enter まで何もしない（`#/?q=Petrenko`、候補なし、Typesense）。
+- **一覧の行**：写真 32%（575×460 の比）＋右に日時と会場 18px・出演者 25px（名前だけ 700）・曲・右下にボタン3つ（Stream 白に灰の枠・Read more 黒・券 紫）。値段は出さない。20件ずつ、下まで送ると＋20。12/13 の先頭20件：Read more 20・Buy tickets 13・N tickets remaining 4・Free admission 2・Stream 5・Register here 1・Sold out 2・Fully booked 1。
+- **公演ページ**：写真の上の左に「← Calendar」、右上に紫の「Dates and tickets」（下の券の段へ）。貼り付く跳び先4つ（78px）。Dates and tickets の行は日時 25px 700・会場・**値段の幅「66 to 233 €」25px**・右上に**「Introduction 19:15 with Frederik Hanssen」（開演前の解説）**・紫のボタン（29日 16 tickets remaining／30日 6 tickets remaining／31日 Buy tickets）。上演時間を日ごとに（「31 December ca. 2 hours and 10 minutes (no intermission)」）。
+- **トップ**：全面の写真の下に「Read more」と**「17. Dec」「18. Dec」「19. Dec」の紫の札（日付がそのまま買うボタン）**。
+- **予約前の不安**：手数料 1枚 €3、オンラインは Visa・Mastercard・PayPal、「tickets already purchased cannot be exchanged or refunded」・行けないときは人に譲る、売り切れの回の Standby は初日の2日前から窓口だけ。どれも券の案内の1ページで、暦・公演ページには無い。発売日の一覧（例 Sat, 13 February 2027, from 12 noon）は JSON の pre_selling_start（2027-02-13 11:00 UTC が48件）と合う。
+- **データ**：Organization・PostalAddress だけ。公演ページの JSON-LD は1つあるが読めない（Event・Offer なし）。bunny.net Shield（curl には確認の画面、続けて開くと止まる）。
+- **見た目と重さ**：地 #fff・字 #141419・線 #d0d0d1・灰 #727275（4.80:1）、券だけ紫、Offers の帯 #fc0、贈り物の札 #a30054。自前の書体 BPHSans21（見出し 400、h1 65px／SP 35px）と BPHSansText21（本文 18px・ボタン 16px 700）。動きは .6s cubic-bezier(.2,0,.15,1)（42回）、写真 .8s、prefers-reduced-motion の決まりなし。重さ PC 2.65〜8.71MB（暦 8.71MB・公演 5.36MB の最大は空きの JSON 3,221KB、トップ 6.02MB の最大は PNG 1,575KB）、SP 2.43〜7.73MB。
+
 ## 真似る型
-見本は DICE（販売サービス）・Shakespeare's Globe（劇場の自社サイト）・Philharmonie de Paris（コンサートホールの自社サイト＋SecuTix）・Barbican（芸術センターの自社サイト＋Spektrix）・Concertgebouw（コンサートホールの自社サイト＋Tix）・Oper Leipzig（歌劇場の自社サイト＋Eventim）・Wigmore Hall（室内楽ホールの自社サイト＋自前の席の画面＋Tessitura）の7つ。型31〜34 は劇団四季、型35〜38 はブルーノート東京（ライブとディナーのクラブ・自前の予約の段）、型39〜43 はプラネタリアTOKYO（プラネタリウムの自前の券の購入サイト）、型44〜49 は歌舞伎座（歌舞伎美人＋チケットWeb松竹＋一幕見席の Etix）。
+見本は DICE（販売サービス）・Shakespeare's Globe（劇場の自社サイト）・Philharmonie de Paris（コンサートホールの自社サイト＋SecuTix）・Barbican（芸術センターの自社サイト＋Spektrix）・Concertgebouw（コンサートホールの自社サイト＋Tix）・Oper Leipzig（歌劇場の自社サイト＋Eventim）・Wigmore Hall（室内楽ホールの自社サイト＋自前の席の画面＋Tessitura）の7つ。型31〜34 は劇団四季、型35〜38 はブルーノート東京（ライブとディナーのクラブ・自前の予約の段）、型39〜43 はプラネタリアTOKYO（プラネタリウムの自前の券の購入サイト）、型44〜49 は歌舞伎座（歌舞伎美人＋チケットWeb松竹＋一幕見席の Etix）。型50〜55 は Berliner Philharmoniker（オーケストラの自社サイトの暦と公演ページ・空きはボタンの言葉）。
 
 1. **値段は手数料込みで出し、含んだことを1文で添える**。DICE は「From £36.05」の下に「The price you'll pay. No surprises later.」、Globe は「£89–£29*」の * で「£3 per order・£1 per ticket を含む、立ち見は除く」を DETAILS と公演日の表の上の面（656×152）の2か所で言う。作るときは、合計の下に内訳の1行を置く。
 2. **公演日がいくつもある演目は、1行1回の表**（Globe：行 656×110、日付・時刻のボタン 120×43・値段の幅 13px 700、同じ日の2回は2行）。DICE は1公演1ページなので表が無い。作るときは、行に「日付・時刻のボタン・席種ごとの値段（と残り）」を並べ、配慮の回の印も行に入れる。
@@ -240,6 +253,13 @@
 47. **券の発売日を公演の日とは別の月の暦に置き、札から発売日と公演期間を予定に足せるようにする**（歌舞伎美人の発売カレンダー：札 122×55・#f2f2da、Googleカレンダーのボタン2つ）。作るときは会員の段も札にし、予定は 10:00 からの時刻つきに（本家は一般だけ・終日）。
 48. **上演時間を演目ごとの始まりと終わり・幕間の分で書き、1幕だけの安い席を観劇の前日の決まった時刻に全部の幕を一度に開く**（歌舞伎座：幕間35分、一幕見席は前日 12:00・1,500〜4,000円）。幕の開演は1つのデータから全部の画面に出す（本家は3画面で 12:00〜12:02 と食い違う）。
 49. **見えにくい席の番号と、客層の違う回（学校団体）を、買う前の画面に書く**（歌舞伎座：「３階東西１~１５番は…舞台の一部がご覧いただけません」は公演一覧の開閉、学校団体の日は公演ページ）。作るときは空席の表の行と客席表の席にも印を付ける。
+
+50. **空きを、買うボタンの言葉で言う。残りの数は少ないときだけ、線を決めて出す**（Berliner Philharmoniker：残り 1〜100枚で「68 tickets remaining」、101枚以上は「Buy tickets」、1枚は単数。○△× の凡例を読ませない）。席数の少ないホールは線を席数に合わせて下げる。
+51. **押せない状態もボタンの場所に残し、理由を言葉にする**（Berliner Philharmoniker：「Sold out」「Fully booked」〔無料の回〕「Tickets available at the box office.」〔開演1時間前から〕「Advance sales from 13 Feb 27」。灰 #f3f3f4・字は濃いまま 16.56:1・券の絵を外す）。売り切れの下に当日券（Standby）の1行を足す（本家は別ページ）。
+52. **発売の24時間前から、ボタンの中で秒読みし、0で押せるボタンに差し替える**（Berliner Philharmoniker：「Advance sales begin in 04:12:09」を setInterval 1000ms で字だけ書き換え）。24時間より先は日付だけ。
+53. **日付そのものを買うボタンにする**（Berliner Philharmoniker：トップの全面の写真の下に「17. Dec」「18. Dec」「19. Dec」を券のボタンと同じ紫で）。公演ページの右上の「Dates and tickets」と上の日付の札は下の日付の行へ跳ぶ。
+54. **日付の行に値段の幅・開演前の解説の時刻・上演時間を日ごとに**（Berliner Philharmoniker：「66 to 233 €」「Introduction 19:15」「31 December ca. 2 hours and 10 minutes (no intermission)」）。手数料と取り消しの決まりも値段の下に1行で（本家は券の案内だけ）。
+55. **暦のタブで、自分で売る催しと、ホールを借りた外の主催を分ける**（Berliner Philharmoniker：Berliner Philharmoniker／Guest events。外の主催は Eventim・Ticketmaster など別の店）。外の主催の行のボタンは「主催者の窓口へ」と行き先を言う。
 
 ## 反面教師
 - 残りが「LIMITED TICKETS」の一言だけで、SP は 8.32px。席種ごとの残りは席の画面まで出ない（Globe）。
@@ -302,3 +322,7 @@
 - 状態の字「チケット好評販売中」と買うボタンが #bfa45a と白で 2.42:1、条件から検索の黄 #e5a71c と白で 2.13:1。買う入口は公演ページの高さの75%の所で、SP に貼り付く入口なし（歌舞伎美人）。
 - 発売カレンダーに一般の発売日しか無く、Googleカレンダーの予定が終日（歌舞伎美人）。
 - SP の空席照会が11列を 336px に詰め、等級の見出し 26px 幅・日付が折れる（チケットWeb松竹）。部を先に選ばせて1部ぶんの表にする。
+- 空きの JSON を全件（2,431件・英独2言語・3.2MB）暦と公演ページのたびに読み、取れないとボタンごと消える（Berliner Philharmoniker）。見えている回の分だけ聞き、取れなければ「Buy tickets」に戻す。
+- 月の暦の日に催しの有無も空きの印も無い（Berliner Philharmoniker：どの日も同じ 約44px の丸）。
+- 取り消し不可・1枚 €3 の手数料・売り切れの後の Standby が、暦にも公演ページにも無く券の案内だけ（Berliner Philharmoniker）。
+- 語の検索が Enter まで何もせず候補も出ない。SP で「Need a gift?」の札が値段の行に重なる。prefers-reduced-motion の決まりが無い（Berliner Philharmoniker）。

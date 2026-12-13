@@ -68,3 +68,4 @@
 47. ナビ・フッターを JS の取得（include）で後から差し込み、JS が無い・遅いとナビも仕様表・年齢区分も出ない（劇場版『チェンソーマン レゼ篇』：ajax の include、龍が如く 極３：/kiwami3/includes/include_ja.html を fetch して #inc-nav・#inc-footer に入れ、CERO と値段の仕様表もその中）。作るときは HTML に書き、共通化はビルドの時にする。
 48. 1つのドメインで複数の作品を扱うサイトは、作品を切り替える帯か札を最上段に置く（FINAL FANTASY VII REBIRTH：3部作の帯 73px、ガールズバンドクライ：作品の帯 39px、龍が如く 極３：作品の札 276×30×2 で作品ごとのナビを入れ替え、閉じた方は inert）。作るときは、いまの作品を札で示し、作品ごとの色を札とページの地にそろえる。
 49. 運営の告知の中身を縦長の1枚の絵にし、字が検索・翻訳・読み上げに届かない（Arknights: Endfield 2026-11-22：版の予定表 1850×3146、alt は翻訳の鍵「calendar.content」。鳴潮 Wuthering Waves 2026-12-12：版の予告の記事の本文が 1080×11,809・11,411・12,454・10,185px の jpg 4枚〔各 11〜13MB、alt 空、loading auto〕で、記事1本 57.73MB）。作るときは、日付・報酬・条件の字は HTML の表に、絵は見出しの1枚と区切った小さな webp にし、alt に絵の中身を書く。
+50. 初回だけのオープニングを Cookie で覚える作りは多いが、`prefers-reduced-motion` で飛ばすサイトが無い（攻殻機動隊：7.9s・firstVisit、ダンジョン飯：cookie、アニメ「鬼滅の刃」公式ポータル：13.2s・`kimetsu_portal` 7日・CSS と JS に reduce 0件）。作るときは、reduce では開幕を出さない・SKIP と Esc で閉じる・2〜3s に縮める、の3つを最初から入れる。

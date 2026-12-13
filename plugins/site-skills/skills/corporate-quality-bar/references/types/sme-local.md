@@ -169,7 +169,22 @@
 - **動き**：transition all .6s ×33・all .4s ×32、easeOutCubic。reduce で動画6本のうち1本（3,551KB）が回り続ける。
 - **重さ（PC/SP、展開後）**：top 18.97/18.91MB（動画 4,645KB）、about 13.21/13.04、impact 14.57/14.51、team 13.65/13.33、stories 15.81/15.76。どのページも JS 9,174KB・CSS 2,865KB・recaptcha__ja.js 846KB を3回。転送はトップ 17.08MB・team 4.47MB。
 
-## 真似る型（竹中庭園緑化・由紀精密・Vitsœ・能作・玉川堂・HOSOO・Heath Ceramics・Pentagram・Snøhetta・FREITAG・Fairphone の11サイトから）
+### Carl Hansen & Søn（https://www.carlhansen.com/en/en 、2026-12-13 解剖。選んだ理由：王室御用達の文字を組んだロゴ、About を5つの話の板と沿革13章（1908〜2018、写真｜文の左右交互）に分け、メガメニューに「分類」と「デザイナー」の2つの入口と推し1つを並べる、細い1書体・色相0の組み。事例集は Maxi Best Of に掲載（検索で確かめた）。Web の賞は確かめられなかった）
+デンマーク・フュン島 Gelsted の家具の会社（Carl Hansen & Søn Møbelfabrik A/S、1908年から、CVR 26236231）。Next.js＋Tailwind、書体は自前の Basis Grotesque Pro（woff2 49KB の 300 の1面）。
+- **ヘッダー**：fixed・白。130px（上段の用事 12px：Configurator｜Professionals｜Bespoke lighting｜Press｜Language、下段 14px/300 の6項目 Products▸・News & Campaigns・Designers▸・Inspiration・About・Find dealer、間 32px）→ 130px 送ると 55px（上段とロゴの小さな字を消す）。パンくず無し。
+- **メガメニュー**：Products と Designers だけ button（押すと開く、ホバーは下線だけ）。Products は 1338×573px・y=131：Shop by category 7群（43リンク、群名 14px/700・行 14px/300）｜Shop by designer 9｜FEATURED の商品1つ。Designers は 33人を 11行×3列＋FEATURED。下の画面は rgba(0,0,0,.7)。開く動き無し、aria-expanded 無し、Esc で閉じない（外を押すと閉じる）。
+- **SP**：ロゴ・検索・☰（Open Menu）→ 検索欄 → 6項目 → 用事4 → Language → Useful links 8（Careers は8番目、行 28px）。
+- **トップの順番（PC 5,438px）**：季節の企画の写真 770px（h1「A Lasting Gesture」48px/300・白、Discover more 137×40 白地・1px #000）→ 写真の板3枚（16px/500 の大文字の題）→ 文｜写真 → YouTube 1338×753 → 写真の板3枚（うち2枚は題に「NEWS -」）→ メールの登録 → フッター。会社の1文・数字・採用は無い（何の会社かは title「Danish design since 1908」とロゴだけ）。
+- **About（7,211px）**：h1 48px/400「Every piece comes with a story」＋代表の言葉と「– Knud Erik Hansen, CEO and owner」→ 433px の文＋写真の左右交互5つ（brand video・沿革・職人・持続可能性・3代目）、h2 30px/300・黒い Find out more 128×36 → 記事のカード9 → 3つの約束（Danish design・Authentic experience・Up to a five-year warranty*＋注「屋内5年・屋外2年」）→ 電話とメール。社員数・拠点数・会社概要の表は無い。
+- **沿革（/about/chs-timeline、10,680px）**：h1「110 Years of History」、13章（1908・1915・1934・1949・1950・1958・1962・1963・2002・2013・2014・2014・2018）を「年: 題」の h2 30px と写真1枚で左右交互。目次なし。最後は 2018。
+- **事業（/collection）**：h1「OUR COLLECTION」30px → 絞り込みの button 6つ（40px・1px #000）→ デザイナーの群 44（h2 36px）× 商品カード 1,002 枚（433×500、名前は全部 h1 16px）。263,953px・画像 1,435。Designer を選ぶと /designers/<slug> へ移る（3.1秒）。
+- **採用（/careers）**：HR-ON の iframe（1338×854）だけ。中に h1「Available positions」60px/700、2件（店の販売・随時の応募、締め切り Ongoing／As soon as possible）、写真 250×225、Read more 140×42、Join our job agent。ページ自身の h1 は無い。詳細の hr-on.com は robots.txt で Disallow: /。
+- **ニュース（/inspiration/news）**：カード20枚を 2（659px）・4（323px）の段で交互に7段。分類の札 12px #9ca3af（2.54:1、News と NEWS が別）、題 14px/500。日付0・件数0・絞り込み0、2021年の催しの案内が残る。
+- **見た目の値**：字 #1a202c（描画 383）・#000（枠と黒いボタン）・白、面 #f5f5f5（フッター）、幕 rgba(0,0,0,.7)。色相0。大きさ 48・36・30・24・16・14・12（14px 194・16px 164）。太さは 300 が 349、500 が 86 だが、読み込まれた書体は 300 だけ（cdnfonts の 400・700 の宣言は unloaded）。ボタンは角0・1px #000、ホバーで白黒を .2s で入れ替え。keyframes は読み込み中と地図だけ。
+- **データ**：JSON-LD はトップの WebSite・SiteNavigationElement だけ。全ページの最初の h1 は画面の外の「Select country and language」。inspect（トップ）FAIL 1（React error #421）／WARN 13。
+- **重さ（PC/SP）**：top 8.01/7.83MB（YouTube 4,667KB、計測では「Video unavailable」）、about 3.67/3.61、collection 24.43/26.12（png 16.2MB・helloretail の JSON 2,572KB を2回）、careers 5.63/5.63（HR-ON 2,153KB）、news 3.72/3.67。全ページで同じ JS 3.2MB。画像は Cloudinary で幅 750・jxl。
+
+## 真似る型（竹中庭園緑化・由紀精密・Vitsœ・能作・玉川堂・HOSOO・Heath Ceramics・Pentagram・Snøhetta・FREITAG・Fairphone・Carl Hansen & Søn の12サイトから）
 - 会社概要は表で全部書く。右上に「（YYYY年MM月現在）」、従業員は部門別の内訳と合計（竹中庭園緑化 34行）。取引先は業界ごとに3〜5社＋「その他、約N社」、認証は範囲と登録番号まで（由紀精密）。3サイトとも数字の帯が無い（Vitsœ は表も無く、年数は本文だけ）。作るときは数字4つを表の上に、どれにも日付を添える。
 - 沿革は全部の年を1ページに並べる（竹中庭園緑化 49行、由紀精密 20行、Vitsœ 48年）。長いなら Vitsœ のように年の帯を貼りつけ（65px・今の年に下線）、押した年を URL（#1976）に残す。最後の行は今年か「今日」。
 - 何をしている会社かは、事業の名前より「客の言葉」か「事例」か「割り算」で見せる。竹中庭園緑化は悩みの吹き出し6つ、由紀精密は事例36件を材質と加工の札で、Vitsœ は値段を年と週に割る（£520→£52／年→£1／週）。
@@ -216,6 +231,12 @@
 - 批判・告発の窓口を事業ページの中に分類つきで置き、製品の質問の窓口と分ける。できないことを自分から書く章を置く（Fairphone：労働条件・材料・環境の3分類 → Speak Up、「Making tech fair has limits.」）。
 - 数字のタイルは「数＋何の数か＋年」を1枚にし、たとえを添える（Fairphone：2,083 tons／of CO₂e avoided in 2025、999 tons＝2,597 flights from Amsterdam to Rome）。全ページのタイルを1つのデータから出し、年と通貨をそろえる（Fairphone は About だけ 2022年、€ と $ が混ざる）。
 - 選考の段を丸と数で並べ、採用の進め方を1行で約束する（Fairphone：6段・数 56px、「社内の採用チームだけ、外部なし」）。Vitsœ の「1日いっしょに働く」と同じく、どの段で職場を見られるかも書く。
+
+- メガメニューに「分類」と「人（設計した人・作り手）」の2つの入口を並べ、右端に推しを1つだけ（Carl Hansen & Søn：Products は 分類7群 43リンク｜デザイナー9｜FEATURED 1、Designers は33人を 11行×3列、1338×573px・幕 .7）。由紀精密の材質×加工、Pentagram の分野×業種と同じ2軸を、ナビの板に置いた形。作るときは button に aria-expanded と Esc を（本家に無い）。
+- About の最初に代表の言葉と名前・役職、そのあとを「話の板」（沿革・職人・持続可能性・代替わり・動画）にし、1枚ずつ下層へ（Carl Hansen & Søn：5枚、433px の文＋写真を左右交互）。
+- 沿革は「年: 題」の章と写真1枚を左右交互に（Carl Hansen & Søn：13章）。玉川堂の代の1枚・Vitsœ の年の帯・Heath の生まれた年と並ぶ4つ目の形。作るときは年の目次と、今年の章を。
+- 1書体・1太さ・色相0：300 の1面、字 #1a202c、枠と地は #000 と白、面 #f5f5f5、段は大きさだけ（48・36・30・24・16・14・12）（Carl Hansen & Søn。Vitsœ の1書体4段と同じ向き）。使う太さは全部読み込む（本家は 300 だけ読み 500 を合成）。
+- 全ページの最後に「約束3つ＋電話とメール」の同じ段、約束の範囲は注で（Carl Hansen & Søn：Up to a five-year warranty* → 屋内5年・屋外2年）。竹中庭園緑化の問い合わせの帯と同じ向き。
 
 ## 反面教師
 - 会社のこと（会社概要・採用・報道）をフッターと MISSION の奥だけに置き、PC のナビを商品と使命の2つにする（FREITAG）。採用は件数つきでヘッダーに、会社は板の群に（rules.md 55・58）。
@@ -271,3 +292,8 @@
 - 最初の画面の題を動画の中の絵にし、h1 は高さ 1px と大きさ 0 の2つ。SP の最初の画面に社名も何の会社かも無い（Fairphone：inspect で最初の画面の字 0字）。
 - ニュースの「LOAD MORE」がページを移って全部を描き直し、札に日付も件数も無い（Fairphone：/page/2 で 5.5MB、177件）。
 - 求人10件に部門・件数・給与・絞り込みが無い。採用システム（Personio）の XML には部門7種があるのに出さない（Fairphone）。
+- 採用が PC ではフッターの Company の2番目だけ、中身は外部の iframe で2件・ページ自身の h1 なし（Carl Hansen & Søn。rules.md 58）。
+- 沿革の題「110 Years of History」の最後が 2018年（Carl Hansen & Søn。rules.md 21）。
+- 全商品 1,002 枚を1ページに積み（263,953px・24MB）、カードの名前を全部 h1 に（Carl Hansen & Søn）。
+- トップに YouTube 1338×753 を autoplay で埋め、見られないまま 4.7MB を読む（Carl Hansen & Søn）。
+- ニュースに日付0、2021年の催しの案内が残る、札 12px #9ca3af（2.54:1）（Carl Hansen & Søn。rules.md 18・68）。
