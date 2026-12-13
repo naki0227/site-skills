@@ -164,8 +164,24 @@
 - **見た目と動き**：地 #fef6ee・字 #651c32（11.12:1）・ボタン #cf355b（生成りの字 4.55:1、ホバー #c42953）・上の帯 #b6cfd0・札 #f0e87b・Save の札 #2f4be5。星の件数は 60% の色で 3.71:1。書体は FHA Condensed French NC（題・品名、大文字）と Vivey 22 Positive（本文）で、どちらも base64 で HTML の <style> に（20KB・17KB）。選ぶ部品 .15s cubic-bezier(.4,0,.2,1)、帯・ドロワー .3s、流れる帯 40s linear。reduced-motion で全体を .01ms にし流れる帯を止める。「Pause all motion」のボタンあり。
 - **重さ**：PC top 13.27MB / list 11.13MB / item 25.53MB / cart 10.30MB / guide 10.72MB（SP 14.63 / 12.08 / 25.55 / 9.69 / 10.98MB）。詳細の説明の段の GIF 3枚で 11.6MB（SP 12.5MB）。JS は毎ページ約 9MB（Shop Pay の checkout-web 1,684KB・Rebuy 851KB・506.io 477KB・Klaviyo 約 2.2MB）。
 
+
+### rhode（https://www.rhodeskin.com/ ・2026-12-13 計測・スキンケアと色もの（リップ・頬紅）・US・Shopify の自前テーマ（t/1335）＋ Rebuy・Okendo・Klaviyo）
+- **位置づけ**：45品。peptide lip tint は 9色×香りあり／なしで 15 の商品（どれも Default Title の1品番、$20）。大きさ違い（glazing mist big 2.7 oz $30／little 1.0 oz $20）だけ1つの商品のバリエーション。
+- **一覧**（/collections/shop）：45品を1ページ、絞り込みなし。PC 3列（432×523・列間 40px・行間 25px）と 2列（668×809）、SP 2列（175×289・間 8px）と 1列（358×458）を、件数「45 products」の横の四角の印で切り替え（未選択 opacity .5、読み直すと初期に戻る）。カードの左上に品の系統名（NN Rektorat Heavy の小文字、PC 約 48px）、右上に 10px の札（unscented・only at rhode・new）か賞の丸、写真の地 #f5f5f5、星と件数・名前（14px 太字大文字）と値段・一行の説明。SP の2列だけ説明の代わりに「BUY - $20.00」のボタン。PC で指を乗せると着けた写真に替わり、下に白い丸い札「BUY STRAWBERRY - $16.00」。1枚目は編集の写真のタイル。
+- **並べ替え**：featured（初期）・name a-z／z-a・price low/high・newest first の6つ。押すとその場で並び替え、URL は変えない。SP は下からのシート（後ろは白の半透明にぼかし）。カテゴリの札7つ（40px の丸い端、選んだ札だけ #67645e の地）は別 URL で、一覧を開いた時点でほかの6つの HTML（計 13.3MB）を先読みする。
+- **詳細の最初の画面**：PC は左に写真 727px（角 12px、縦の小窓4つ）、右の面 #f1f0ed に h1「peptide lip tint」57.6px（字間 −.04em）・賞の丸・一行・星 4.5 (16,770)・説明 15.3px／24.3px・「Shade: toast - rose taupe ▾」・見本2段・ボタン（563×49、y=689）・Afterpay の1行。SP は写真 337×459 と次の写真の端 21px だけで、名前 y=699・ボタン y=1151。
+- **色の見本**：32px の丸・間 12px を「Scented」9・「Unscented」6 の2段に（段の名前 16.2px）。選んだ丸は ::after で 125% の 1px #67645e の輪。押すと 250ms 以内に URL・題・説明・写真が替わり、読み直さない（兄弟の色の HTML 1.4〜3.8MB を詳細を開いた時点で先読み）。指を乗せても何も替わらない。
+- **ボタンの色**：購入ボタンの地を品ごとの色の値にする（HTML の style。toast #b37368・pbj #823b34・ribbon #e37998・pretzel #c38094・jelly bean #e99bc3・espresso #673f33・raspberry jelly #811b48）。字は白で、9色中6色が 4.5:1 に届かない（jelly bean 2.11・ribbon 2.82・toast 3.77）。文は「BUY LIP TINT - <b>$20.00</b>」。
+- **品切れ**：丸に 135° の三重の斜線（#67645e 1px・地 2px・#67645e 1px の linear-gradient）。押せて、その色のページでボタンが「SOLD OUT - $20.00」になる（地は色のまま、字だけ #67645e。sweet pea #f48ca2 で 2.56:1）。色の窓の行には「sold out」の札。HTML には waitlist・soldout・preorder_closed の3つの形がある。大きさの四角は枠と字を #67645e80 にして size-strike.svg を重ねる。
+- **固定の帯**：PC は「SCENTED PEPTIDE LIP TINT」18.88px・色の select（240×40）・「BUY - $20.00」（238×49、地は選んだ色）。translateY(120%)→0 を .7s cubic-bezier(.76,0,.24,1)。SP は「toast」と「BUY - $20.00」だけ。帯の select を開くと帯をしまって下から色の一覧（段の見出し・丸・名前・説明・sold out の札）。
+- **カート**：購入ボタンは submit なので押していない。空の引き出しは PC 右から max(42.5rem, 47.25vw)＝680px（transform .3s ease-in-out）、SP は四辺 16px 空けた 358×812 の角丸の面。上から「Your cart is currently empty」・ゲージ（481×10、1px #84827e の枠・角 5px）・「add $45.00 more for FREE shipping」（届くと「Free standard shipping unlocked」）・「Complete your rhode ROUTINE」の1品（色の select と「ADD - $24.00」）・subtotal・包み「rhode wrap / ADD GIFT BAG」・CHECKOUT。
+- **買う前の不安**：$45 は上の帯・ゲージ・FAQ の表の3か所。$45 未満の送料（米国本土 $6.95）は FAQ にだけ。FAQ は6つの札に38の問い：国ごとの送料と無料の額、出荷 1〜3 営業日、年末の締め切り（米国 12/9 8:59 AM PT など）、返品は30日以内に問い合わせ。詳細の購入の列の下に送料・返品の行は無い。
+- **データ**：Product の JSON-LD が2つ（片方の name が「… — Default Title」、price "20.00" と "20.0"）、AggregateRating 4.5／16770 は色をまたいで同じ数。shippingDetails・hasMerchantReturnPolicy なし。一覧に ItemList なし。
+- **見た目と動き**：字・線は #67645e（白で 5.9、#f1f0ed で 5.17）、面 #f1f0ed、地 #fff、選んでいない段の字 #acaaa5（2.04）。書体は Swiss（Swiss 721 系）と系統名の NN Rektorat Heavy の2つ。大きさは vw の式で連続して変わる。ボタンのホバーは上下左右の三角の当たり判定で、入ってきた辺から clip-path .25s ease で塗る。reduced-motion は2か所だけ。
+- **重さ**：PC top 30.06MB / list 45.38MB / item 52.57MB / cart 15.38MB / guide 15.98MB（SP 23.64 / 36.54 / 48.62 / 15.65 / 16.16MB）。詳細の HTML 25.9MB・一覧の HTML 20.9MB は先読みのため。JS は毎ページ約 9〜10MB（checkout-web 1,695KB・Rebuy 1,213KB・Kustomer 819KB・Osano 684KB・Seel 666KB）。
+
 ## 真似る型
-見本11（Our Place・BASE FOOD・Graza・Fellow・BALMUDA・teenage engineering・Craighill・バーミキュラ・Material・Mill・Ghia）から。
+見本12（Our Place・BASE FOOD・Graza・Fellow・BALMUDA・teenage engineering・Craighill・バーミキュラ・Material・Mill・Ghia・rhode）から。
 1. **買い方の選択肢は、幅いっぱいのラジオカードか行にし、選んだ1つに条件や次の選択を出す。**Our Place は単品／セット3枚（464px、未選択 113〜129px、選んだ1枚 195〜203px に色）、BASE FOOD は継続／一回の2枚（432px、305px／76px）、Graza は1回／定期便の2行（約56px・点線の区切り、行の右に値段）で、定期便を選ぶと頻度の選択が出る。未選択の枠は 3:1 以上にする（Our Place #D2D5D8 1.47・BASE FOOD #c8c8c8 1.67 は足りない。Graza は #3C422E の 1px で足りる）。
 2. **選ぶ段を「形 → 数 → 買い方」と同じ形のカードで重ね、最初の画面（PC 900px）に全部入れる。**Graza：形 215×95 の2枚・数 4枚・買い方 2行・ボタン y=838。数のカードは「1・2・3・6組」、上の札に得を書く。札は実際に安くなる率か円にする（Graza は2つの率を足した数で 1〜1.5 ポイント大きい）。
 3. **金額は、比べる元を打ち消し線か「Value」で横に置き、選ぶたびに通信なしで言い直す。ボタンの文字にも合計を入れる。**Our Place「$239.95（$284 Value）」、BASE FOOD「¥3,060（打ち消し）¥2,448、2回目以降 ¥2,748」、Graza「Subscribe – $87.96 $77.40」（0.05秒）。比べる元は、実際に別々に買う合計にする（Graza の $43.98 は単品2本の合計 $42.98 より $1 高い＝反面教師）。
@@ -213,7 +229,17 @@
 40. **味（色）ごとに別の商品にした品は、見本の輪郭を味ごとに変える。**Ghia：48×48 の SVG の mask 5形。写真の色が似ていても輪郭で見分けられる。名前は title だけでなく、見本の左の行を指を乗せたときに言い直す（Ghia は言い直さない）。
 41. **一覧のカードの「すぐ入れる」は、PC は指を乗せた小窓、SP は＋で下からのシートにし、どちらも詳細と同じ選び方（量・買い方）を同じ順で出す。**Ghia：小窓の字 12px、シート最大 80dvh・.3s cubic-bezier(.32,.72,0,1)・View full details。小窓の字は 14px 以上に（Ghia は 12px）。
 
+42. **色を別の商品にしても、詳細では見本を性質の段（香りあり／なし、本藍／生葉のように）に分けて1つの面に並べ、押したら読み直さずに URL・名前・説明・写真を替える。**rhode：32px の丸・間 12px、Scented 9／Unscented 6、250ms 以内に URL。段で値段は同じ（$20）。行き先を先読みするなら HTML 丸ごとでなく品の JSON にする（反面教師）。
+43. **購入ボタンと固定の帯のボタンの地を、選んだ色の値にする。字は白と濃い色のうち比の高いほうを色ごとに選ぶ。**rhode は字を白に固定して9色中6色が 4.5:1 未満（jelly bean 2.11・ribbon 2.82・toast 3.77）。真似るときは色ごとに比を計算する。
+44. **ボタンの文を「動詞＋系統＋値段」の1行にし、品切れも同じ形で動詞だけ替える。**rhode：「BUY LIP TINT - $20.00」（値段だけ太字）→「SOLD OUT - $20.00」、SP の一覧のカード「BUY - $20.00」。
+45. **選んだ丸は外に 125% の細い輪、品切れの丸は 135° の三重の斜線（線1px・地2px・線1px）。品切れの丸も押せるようにし、そのページでボタンを品切れの言葉に替える。**rhode の CSS。色の窓の行にも「sold out」の札を付ける。
+46. **一覧のカードの左上に品の系統名を大きな字（PC 約 48px）で置き、同じ形の容れ物が並んでも系統で見分けさせる。列の切り替えは PC 3⇄2・SP 2⇄1 にし、SP 2列では説明を外して値段入りのボタンを置く。**rhode の一覧（175×289 と 358×458）。
+
 ## 反面教師
+- 購入ボタンを品の色で塗るのに字を白に固定し、9色中6色で 4.5:1 に届かない。品切れの灰の字も 2.56（rhode）。色ごとに白と濃い字の比を比べて選ぶ。
+- 見本とカテゴリの札を読み直さずに替えるために、行き先のページの HTML を丸ごと先読みする。詳細 52.57MB（HTML 25.9MB、15色ぶん）、一覧 45.38MB（rhode）。差し替えに要る値（写真・説明・値段・在庫・色）だけを、指が乗ったときに読む。
+- SP の詳細の最初の画面が写真だけで、名前は y=699・ボタンは y=1151。固定の帯にも品名が無い（rhode）。
+- 星の件数 16,770 を色をまたいで同じ数で出し、色ごとの評価に見える（rhode）。
 - 品切れの組の色を select の中で印なしに並べ、選ぶとボタンが同じ赤のまま「NOTIFY ME WHEN AVAILABLE」に替わり、値段の行が消える。入荷の時期も無い（Ghia：After Hours Set の Positano、2026-12-09）。
 - 送料無料の額（$60）をドロワーにだけ書き、$60 未満の送料の額をどこにも書かない（Ghia）。
 - 説明の段の動く絵を GIF 3枚（11.6MB）で置く（Ghia）。動画にして画面に入ったときだけ再生する。

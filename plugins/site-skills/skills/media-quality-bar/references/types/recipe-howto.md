@@ -176,6 +176,19 @@ PC 1440×900 / SP 390×844。見たページ：トップ（12,604px）、食材�
 - **色と字**：変数 --color-text #262626・--color-subtext #727272（白 4.81:1）・--color-bgGray #f1f1f1・--color-lightOrange #fbf4e6・--color-orange #f60（CSS に7回、ロゴは画像）。CSS の色リテラル上位 #fff 120・#000 46・#727272 39・#5889ac 26（AIレシピ検索、白字 3.76:1）。書体は Google Fonts の css2 1本で Noto Sans JP 100..900・Jost・Barlow italic・Poppins・Montserrat・Zen Kaku Gothic Antique（その CSS 909KB）。見出しは「小さな日本語の札＋大きな英字（Jost）＋右へ伸びる罫」。
 - **重さ**：measure.js PC top 19.77MB／list 18.42MB／article 17.97MB／long 13.60MB（SP 18.42／17.62／16.73／12.94MB）。article PC は 84ホスト・598リクエスト・展開後 22.0MB（自社 9.6MB）。上位は Taboola loader.js 1,353KB と、画面で 0×0 の img が読む原寸 JPEG（1000×1200・789KB／687KB／619KB）。表示されるカードは ?w=316 で縮小して読む。本家トップの inspect は FAIL 1（pageerror）・WARN 15（ピル 76・1画面の塊 中央値17・変な折り返し 69）。
 
+### クラシル（運営会社のリンクは kurashiru.co.jp・https://www.kurashiru.com/ ・2026-12-13 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ（7,116px）、材料で探す ＞ 野菜（/video_categories/140・333ページ）、レシピ「白菜と豚肉のうま煮」（材料12行・手順9・PC 11,382px／SP 19,503px）、レシピ「材料5つでバラのアップルパイ」（12個分・手順5・11,265px）。React と vanilla-extract（ハッシュのクラス名）、Web フォント 0。
+- **記事の頭**：動画が先（PC 560×560 を記事の列 696px の中央・SP 390 角、poster・muted・preload="auto"・右上に「ミュートを解除」・右下に 0:46）→ h1 24px／31.2px 700「…　レシピ・作り方」（SP は 17px で動画の上、「レシピ・作り方」を外す）→ 14px #595959 の説明1行 →「調理時間 **20**分」「費用目安 **400**円」（数字だけ 17px 700）→ 星 16px×5・4.56・(3,200)・たべれぽの写真3 → 保存 292×52 #ededed のピル「保存 182.4K件」→ 紹介文 17px／25px（SP 14px／21px を2行で止め「すべて見る」）。画面に日付も書き手も無い（JSON-LD だけ datePublished 2018-11-24・dateModified 2026-12-12）。
+- **材料**：h2「材料（2人前）」20px 700＋2px #ededed の罫に ::after で左 30% の 2px #f3765e。直下に「分量の調整」（28px の丸・14px 700・−／「2人前」17px＋12px／＋、aria-label「人数を減らす／増やす」）と 12px #595959「料理の時間や火加減など、手順も分量に合わせて調整してくださいね。」。押して約1秒で量が替わり、見出しも「（3人前）」に。2→3人前で小さじ2→大さじ1・小さじ1/2→小さじ2/3・大さじ1/2→小さじ2と1/3、4人前でひとつまみ→ふたつまみ・大さじ1と1/3。手順の文の中の量・時間は替わらない。「12個分」のレシピには調整が出ない。行は flex で左右・padding 8px 0・2px dotted #ededed・17px／25px、名前は食材の分類か検索へのリンク。組「(A)」の行は左 12px 下げて 4px #ededed の帯。「代用OK」の札 10px 600 白／#f3765e（2.78:1）。
+- **手順の切り出し**：PC は grid 2列（338px・列 20px・行 32px）、SP は1列で文が先・動画が後。各手順に 338px 角（角 8px・地 #000）の video を preload="none" と背景の1コマで置き、56px の丸を押すと**レシピ全体の動画を startOffset から**流す（step-1 は 4秒から、currentSrc は全体の webm／SP は HLS master-high.m3u8）。手順ごとのファイルは無い。下に role="slider"（aria-valuemin 4・max 9.5）と残りの秒 12px 700、線は高さ 4px で --progress を境に白と #4e4d4d の linear-gradient、つまみ 12px は left:clamp(6px,var(--progress),calc(100% - 6px))。矢印キーでは進まない。JSON-LD の HowToStep 1〜8 に Clip（startOffset・endOffset・url "?t=4"）、区間は 4–9.5・9.5–12・12.5–20.5…43–46.5。手順の前に「調理の前に準備しましょう！」の箱（HowToStep 0・Clip 無し）。ポイントは #fff5e1・角 4px・12px の札 #f07d2d（2.53:1）を1行で止めて開く。
+- **台所の道具**：手順の見出しの直下に「料理モード」（28px の丸・14px 700・「ボタンを押すと、時間が経っても画面が暗くならなくなります。」12px・つまみ 56×28 角 30px #ccc→#f3775f、丸 22px を translateX(28px)、225ms cubic-bezier(.55,.085,.68,.53)）。押すと navigator.wakeLock.request('screen')。つまみは div で tabIndex −1。SP は見出しの右に「動画を非表示」163×34（1px #595959 のピル）：手順の区画 4,042px → 1,114px。SP の右下に 60×60 #f3765e の「材料」（bottom calc(5% + 100px)）→ 右から幅 351px の引き出し（頭 50px #ededed「材料／閉じる」、translateX(100%→0) 0.3s ease、中でも人数を替えられる）。role="dialog" 無し・フォーカスは移らない・Esc で閉じない。
+- **記事の終わり**：コツ・ポイント（1行）→ 栄養価（1人前）を2列 → たべれぽ：AI要約（#fff5e1 の面・「※ユーザーの声をAIが自動で要約しています」・要所を太字）→ 写真 216px 角の声3件（48px の顔・日付・星・「761人のユーザーが参考になった」12px #b2b2b2）→ よくある質問（もっと見る（5件）、FAQPage 無し）→ 関連・人気のカテゴリ。PC の右の柱 300px（sticky）：関連するレシピ5（85px 角）→ 記事をよむ → 人気ランキング（2・3位を blur して鍵）。SP は記事 9,941px の後に 8,831px の棚、パンくずは最後。
+- **一覧**：h1 28px／36.4px「野菜のレシピ・作り方」→ 説明 16px → 人気の横送り（152px 角×4）→ 216px 角・角 8px の3列（SP 175px 2列）、右上 20px の印（動画／レシピカード）、題 15px 700 2行・作り手・星と件数。公式の動画とクリエイターのレシピカードを同じ形で混ぜる。絞り込みは右の柱の 78×32 のピル（カテゴリ5・ジャンル5）で、押すと ?dish=main が URL に付く（aria-pressed 無し）。?page=2〜333・rel="next"・canonical は1ページ目。JSON-LD は BreadcrumbList・ItemList。
+- **広告と同意**：article PC は見えた iframe 8（頭の下 696×86 は min-height 90px を先に取り CLS 0.0011）・下に固定 1440×90。SP は 10（300×250・390×325）と下に固定 320×100／453×116、24秒後に広告と横送りの枠が入り CLS 0.6298。Funding Choices 223KB×2 を読むが日本からは窓が出ない。viewport は maximum-scale=1.0, user-scalable=no。
+- **データ**：Recipe（prepTime PT0M・cookTime PT20M・recipeYield ["2","2人前"]・nutrition・aggregateRating 4.56／3200・video の VideoObject）、og:type food・og:image 800×800。img 77枚中 width 無し 73。
+- **色と字**：色は 27 の変数（var() の回数：#000 61・#fff 56・#b2b2b2 54・#ededed 39・#595959 26・#f3765e 13）。書体は -apple-system…Hiragino…Meiryo だけ。型はクラス1つで大きさ・太さ・字間・行間を当てる10個（24/130% bold・20 bold .15px・17 bold・14 bold・17/150% 400 .5px・14/150% .25px・14 bold 1px・12/130% .4px・12 bold 1px・10/100% 600）、手順の文だけ 16px／25px。#b2b2b2 の「すべて見る」2.12:1。prefers-reduced-motion・prefers-color-scheme の規則 0。
+- **重さ**：measure.js PC top 9.39MB／list 10.27MB／article 19.55MB（1,355件）／long 16.48MB（SP 7.43／7.86／15.92／13.39MB）。article の転送は PC 7,347KB・1,998件・324ホスト（自社 3,259KB＝44%）、SP 8,975KB・1,230件・255ホスト（自社 5,561KB のうち頭の動画の HLS 2,651KB）。上位は自社 bundle 795KB・prebid 651KB・flux 637KB・browsi 449KB、apstag 360KB を2回・yads 328KB を3回。手順の切り出しを押すと SP +2.2MB、PC +18KB。トップの inspect：FAIL 7／WARN 10（本文 11px・13px未満 54%・題の絵文字・SP の横スクロール）。
+
 ## 真似る型
 見本11（King Arthur Baking・白ごはん.com・Great British Chefs・Ottolenghi・dancyu・Nadia・キャンプ飯・ミツカン おうちレシピ・みんなのきょうの料理・AJINOMOTO PARK・オレンジページnet）から。作るときの出発点。
 - 記事の頭に「時間」を大きく置き、その横に要約を開くボタン（King Arthur Baking：HANDS-ON／BAKE／TOTAL TIME の欄、白ごはん.com：「調理時間：40分」19px 700＋「大まかな流れをチェック」）。要約は工程を2組（下ごしらえ／調理と仕上げ）・8行前後に縮める（白ごはん.com）。
@@ -247,6 +260,12 @@ PC 1440×900 / SP 390×844。見たページ：トップ（12,604px）、食材�
 - 手順は点線 1px で区切り、番号は黒い丸、手順の題 18px を文の上に、写真は右 180×120・SP は文の下に全幅。コツは灰の箱の上辺に札を重ねる（オレンジページnet の「Point」）。最後に初出の号を1行（同：「初出 オレンジページ 2017年5/2売号」）。
 - 記事の終わりの横送りを「材料の軸」と「料理の軸」の2本にする（オレンジページnet：「鶏もも肉を使ったレシピ」「オムライスのレシピ」）。そのうえで次の1本を1つ大きく置く（本家には無い）。
 
+- 手順ごとの動画は、手順ごとにファイルを作らず、1本の動画の区間（何秒から何秒）で持つ。手順の横の小さな枠で押すと全体の動画をその秒から流し、JSON-LD の HowToStep に Clip（startOffset・endOffset・?t= の url）を書く（クラシル：step-1 は 4〜9.5秒、押すまで preload="none"）。線は role="slider" にして矢印キーで動かす（本家は動かない）。
+- 人数の −/+ は材料の見出しの直下に置き、量を台所の言葉のまま計算し直す（クラシル：2→3人前で小さじ2→大さじ1、ひとつまみ→ふたつまみ、大さじ1と1/3）。見出しの「（3人前）」も替え、「時間や火加減は量に合わせて」の注を 12px で1行。「個分」のように計算できないレシピはボタンを出さない。
+- SP は手順の途中から材料を呼び戻す丸を右下に固定し（クラシル：60px・bottom calc(5% + 100px)）、右から引き出しを 0.3s で出す。引き出しの中でも人数を替えられるようにし、role="dialog"・フォーカスの移動・Esc を足す。
+- 手順の写真や動画が長くする SP では、手順の見出しの横に「動画を非表示」を置く（クラシル：手順の区画 4,042px → 1,114px）。
+- 文字の型はクラス1つに大きさ・太さ・字間・行間をまとめ、6つの大きさ×太さで10個に止める（クラシル：24/20/17/14/12/10）。見出しの罫は灰 2px の左 30% だけ主の色にし、主の色は罫と台所の道具だけに使う（クラシル：#ededed＋#f3765e）。
+
 ## 反面教師
 - 単位のつまみが div role="button"・tabIndex -1、手順の文の中の量と温度は替わらない、換算が「7 1/16 oz」（Great British Chefs）。
 - 手順18・SP 15,224px で目次もいまの手順の印も無い。手順を div の番号で書き ol 0（Great British Chefs）。
@@ -306,3 +325,4 @@ PC 1440×900 / SP 390×844。見たページ：トップ（12,604px）、食材�
 - 長い記事の PC で広告の差し込みが CLS 0.338、画面の下を 1440×90 の固定広告が覆う（オレンジページnet）。
 - Recipe の recipeYield "その他"・塩分を sodiumContent・組の名前を材料に・dateModified が公開より前（オレンジページnet）。
 - 他社の PR（海外の出会い・保険）を自社のレシピと同じカードの形でレシピの直後に並べる（オレンジページnet の Taboola）。
+- SP で 24秒後に広告と横送りの枠が入り CLS 0.6298、viewport で拡大を止める（maximum-scale=1.0, user-scalable=no）。料理モードのつまみは div・tabIndex −1、材料の引き出しは role="dialog" 無しで Esc で閉じない、手順の線の role="slider" は矢印キーで進まない。画面に日付も書き手も無い。記事 PC 1,998件・324ホストで自社は 44%（クラシル）。

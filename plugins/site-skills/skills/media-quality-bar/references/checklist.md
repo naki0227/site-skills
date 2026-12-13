@@ -338,3 +338,11 @@
 - [ ] 次の記事をつなげるとき、URL と document.title を同じ時に替えたか（The Spinoff：URL だけ替わり title は前のまま）
 - [ ] 節の区切りの絵・図に高さ（か比率）を書いたか（The Spinoff：記事の img 25枚のうち9枚が width/height も比率も無し。絵の区切りの figure もその中）
 - [ ] 全面の広告（vignette・インタースティシャル）を記事の途中で出していないか（The Spinoff：ヘッダーの操作を全面の iframe が奪った）
+- [ ] 手順ごとの動画を、1本の動画の区間（startOffset・endOffset）で持ち、JSON-LD の HowToStep に Clip を書いたか（クラシル：step-1 は 4〜9.5秒・?t=4、手順ごとのファイルは無い）
+- [ ] role="slider" の再生位置が矢印キー・Home・End で動くか（クラシル：→ で値が 4 に戻るだけ）
+- [ ] 人数を替えたら、材料の見出しの人数も替わり、量が台所の単位（大さじ1と1/3・ふたつまみ）で出るか（クラシル：見出し「（3人前）」と量が約1秒で替わる）
+- [ ] 料理モードのつまみが button で role="switch"・aria-checked を持つか（クラシル：div・tabIndex −1）
+- [ ] SP の材料の引き出しに role="dialog"・開いたら中へフォーカス・Esc と幕で閉じてボタンへ戻す、があるか（クラシル：どれも無い）
+- [ ] viewport に maximum-scale=1・user-scalable=no を書いていないか（クラシル：材料を拡大して読めない）
+- [ ] 公開日・更新日と書き手を、JSON-LD だけでなく画面にも出したか（クラシル：画面に無く、JSON-LD の dateModified は計測の前日）
+
