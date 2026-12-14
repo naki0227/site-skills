@@ -151,8 +151,19 @@
 - **見た目の値**：色は oklch の名前つきの値。字 ink-4（≒#29353c、白で 12.59:1）、注 ink-5（≒#646d72、5.26:1）、リンク ≒#146dc7、ボタンは地 #117af3 に #0067de→#146dc7 の 135° グラデーション（白 5.2:1）、✓ green ≒#1db847、mark は yellow の 50%。地は淡い5色（緑・紫・橙・青・赤み）を sessionStorage でセッションごとに引き、左下のボタンで順に替える。dark では全部 ink-1。角 0。書体は自前の Graphik（12の @font-face、描かれた字の 99%）、手書きのメモだけ Monaspace。字の土台 --font-size＝max(1.375rem, 2.1277vw)（64em 未満は max(1.25rem, 2.225vw)）で、h1 162.5%・本文 75%・ボタン 50%・料金のラジオ 43.75%（SP 8.75px）。動きは .15s ease と .3s ease、cubic-bezier は1つ。締めの h2「Have a … day!」を21通りから。
 - **データと重さ**：PC で top 4.30MB（SP 2.93MB）/ features 5.82MB / pricing 1.44MB / customers 1.51MB / help 1.38MB。JS は全ページ 609KB（PostHog の array.js 407KB）。通信のホストは basecamp.com と ph.basecamp.com の2つだけ（Plausible も自社ドメイン、広告の変換は cookie の同意の後）。ビルドなしの ES modules＋Stimulus、CSS 57ファイル。JSON-LD は WebPage・WebSite・ItemList・Organization の4種で、FAQPage・SoftwareApplication は無い。
 
+### Mercury（スタートアップの銀行と財務：口座・カード・支払い・帳簿、海外）https://mercury.com/ — 2026-12-14
+- **最初の画面**：夜の地 #171721 に h1「Radically different banking」120px／Arcadia Display 480／行間 0.9（SP 65.06px）、一文2行 21px。主な行動は「メール欄＋Open account」を角 40px のピル1つに入れ（form GET → app.mercury.com/redirect/autofill、label あり）、副は横の「Contact sales」（地 rgba(175,178,206,.2)、白 10.22:1）。ヘッダーに Log in・Launch demo・Open account（124×32・14px／420・角 32px）。法の注記「not an FDIC-insured bank」12px を画面の下に浮く帯で全ページに。/bill-pay も同じメール欄で始まる。
+- **製品画面**：題のすぐ下の 2,250px の段で、hero-scrub-lg.mp4（6.4秒）を paused のまま currentTime ＝ スクロール量÷212（y=1,300 で 6.14s）。reduce では 6.38s（最後のこま）に固定し、段を 900px に縮める（ページ 13,063 → 11,713px）。続く段は左に Radix のアコーディオン4項目（h3＞button、aria-expanded）、右に画面の右端まではみ出す管理画面の窓（角 12px）で、窓の中身は項目ごとの mp4（8.03／11.33／9.40／8.60秒、1本目だけ preload auto）。45秒見ても自動では進まない。reduce では動画が流れず「Play」のボタンが4つ。
+- **機能の並べ方**：/bill-pay は課題の3章（h2 42px）×項目3〜4（h3＋2文）、絵は縦長 496×620 の Mux の HLS 動画（poster あり）、3章目は「01 / 03」の横送り。他の製品6枚 → 料金ページと同じ料金表の部品 → 引用 → FAQ。
+- **料金表**：3枚を1つの箱に入れ、箱の右上に button role="switch"「Annual Pricing (15% off)」（36×20、オン #5266eb、初めから年払い）。Mercury $0／Plus $35→$29.90／Pro $350→$299（実際の率は両方 14.57%）。おすすめは Plus のボタンの塗り（#5266eb、ほか2枚は rgba(82,102,235,.1)）とプラン名の2語目の色だけで、札・大きさは同じ。値段は桁ごとの span で、古い桁 −1.2em・新しい桁 +1.2em→0（transform .5s cubic-bezier(.8,0,.5,1)、opacity .4s、幅 .6s）、sr-only に「$29.90 per month」。無料のカードの中に比較表の9区分への「Jump to section」。足すもの（Books $35/mo・Payroll $100/mo＋$50/人）を3枚同じに。比較表は13区分を全部閉じて出し、「Expand all」で 85行（PC 7,162 → 14,536px）、thead は sticky top:−1px、i の説明35。税の記載なし。
+- **試すまで**：登録はメール欄かカードのボタン（3枚とも app.mercury.com/signup、プランは URL に載らない。申し込みのページは Playwright に Cloudflare の遮断で未確認）。もう1本はヘッダーの「Launch demo」／機能の「Explore demo」→ demo.mercury.com/dashboard：ログインなしの本物の管理画面（「Welcome, Jane」、Pro の札、ナビ30項目以上）。上の帯に「Customize your experience」「Viewing as Admin ▾（Teammate に切り替え）」「Open account」、右下に「Try out Mercury for yourself」：Startup／Ecommerce／Agency／More のタブ＋5つの手順＋Try Command。60秒で通信が止まらず 898件。
+- **事例と信頼**：事例はブログの話題（/blog/topics/customer-stories）で 28件を 24件ずつ（select の「Page 01 of 02」「01–24 of 28」）。カードは紫の二色の写真＋ロゴ → 札 14px／500／#5266eb → 題 Tiempos Headline 21px（「How Outlive Homes scaled to 73 properties without hiring a finance team」）→ By。大きな1件が一覧にも重複、業種の絞り込みなし。トップは「Loved by 450K+」・ロゴの帯（Pause scrolling の button）・声の動画・夜の地の保護3枚。
+- **ドキュメント**：docs.mercury.com は ReadMe の API 参照で、302→301→302 の3回で /reference/getaccountcards に着く（入口のページなし）。ヘルプ support.mercury.com は curl に 403。
+- **見た目の値**：色は7色相×「base」（灰みの 0〜1000）と「magic」（鮮やかな 200〜800、alpha 1〜5）の変数、部品は意味の名前（surface-primary＝purple-magic-600 #5266eb・hover 700 #4354c8・active 800 #3442a6、text-default #272735・text-subdued #535461、昼の地 #fbfcfd、夜の地 #171721、足 #181623）。白 / #5266eb 4.71:1、#535461 / #fbfcfd 7.28:1、スイッチのオフ 1.21:1。角は 4px（top で 204要素）・12px（窓）・32／40px（ピル）。書体は自前の Arcadia／Arcadia Display（可変 320〜480、font-display:optional）を 360・400・420・480 で、ブログの題だけ Tiempos Headline。字の段は --text-xxs 10px〜7xl 55px の13段、h1 57.01px、h2 42px／1.15／.42px、本文 18px／360、注記 12px（SP 10px、top の字の 53%）。動きは色 .3s cubic-bezier(0,0,.2,1)、スイッチ .15s、入場 670ms（motion-safe）、prefers-reduced-motion の分岐 16。
+- **データと重さ**：PC で top 17.55MB（SP 8.65）/ bill-pay 21.35（MP2T 54.7%）/ pricing 17.98（Next.js の RSC 先読み 57.6%）/ customers 37.15（RSC 62.1%、下まで 96件・76ページ分）/ docs 7.64MB。JSON-LD はトップに FinancialService・MobileApplication（App Store 4.9・22,915件）、料金に Product×3（Plus 35.00・Pro 350.00、説明文はカードと違う中身）。タグは GTM・Facebook・Segment・Transcend・Vector・Bing・Capterra・Taboola・LinkedIn の9つ。
+
 ## 真似る型
-見本12（Backlog・コドモン・Linear・Attio・Plain・Ramp・Clay・Dovetail・Notion・Pitch・Cal.com・Basecamp）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
+見本13（Backlog・コドモン・Linear・Attio・Plain・Ramp・Clay・Dovetail・Notion・Pitch・Cal.com・Basecamp・Mercury）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
 1. **行動の数は、試す入口の有無で決める**：試せる製品は「試す」を主に（Backlog は試す＋資料、Linear は Get started と Contact sales）、試せない製品は資料請求＋問い合わせ（コドモン）。主は塗り、副は白地か枠か半透明。Linear のように最初の画面から行動を消さない（ヘッダーの 73×32 だけでは小さい）。
 2. **実績の数字には時点と数え方**：Backlog「2026年6月末」、コドモン「2026年10月1日時点」＋※の数え方と調査元。Linear は「40,000」を3通りに言い、時点なし（真似ない）。
 3. **料金は規模で決める**：Backlog は「31人以上か」を診断の1問に、コドモンは定員3段、Linear と Attio は per user/month の4列（Attio は 4列とも同じ 271×398 のカード）。人数で決まるなら、入力させる前に段を見せ、大きく出す価格は1つ（コドモン 88px、ほか 30px）。
@@ -213,6 +224,10 @@
 50. **選ぶ欄と中身を分ける：左にラジオ、右に1つだけ**：Basecamp control は左 305px に名前＋上限の1行（値段なし）、右に値段・ボタン・✓／× の行。札は2種（入口「Not sure? Start here」は淡く、ちょうど良い段「The sweet spot」は塗り）。矢印キーで選べる（input は不透明度0で残す）。
 51. **カード不要は仕組みで言う**：Basecamp FAQ「We don’t ask for a credit card…, so we couldn’t charge you even if we wanted to.」。解約は「self-serve, no questions asked」。
 52. **信頼は会社の量と「いま」の数字、第三者のスクリプトは読まない**：Basecamp は量の札18・いまの人数（5秒ごと、画面にあるときだけ）・地図・稼働率のリンク・社長の手紙。通信のホストは2つ（解析は自社ドメイン経由、広告は同意の後）。
+53. **試す道を「登録」と「登録しないデモ」の2本に分け、デモをヘッダーに常に置く**：Mercury は Launch demo → demo.mercury.com（ログインなしの本物の管理画面、見本の人「Jane」と会社、Admin／Teammate の切り替え、業種のタブ＋5つの手順の案内、上の帯から Open account）。Backlog は操作デモを iframe のダイアログで。デモの中から登録へ戻る道を1つ置く。
+54. **最初の画面の主な行動を「メール欄＋ボタン」の1つのピルにし、入れたメールを登録へ持って行く**：Mercury は top と /bill-pay で同じ形（角 40px、GET の autofill）、副は横の淡いピル1つ。
+55. **月年の切り替えで値段を桁ごとに転がす**：Mercury は古い桁 −1.2em・新しい桁 +1.2em→0、.5s cubic-bezier(.8,0,.5,1)、幅 .6s、読み上げは sr-only の「$29.90 per month」。reduce では即替えにする（Mercury は止めない）。
+56. **おすすめはボタンの塗り1つ、比較表は区分を閉じて出し無料のカードに区分の目次**：Mercury は Plus のボタンだけ塗り、13区分 85行を「Expand all」で開き、無料のカードの「Jump to section」9つで区分へ跳ぶ。
 
 ## 反面教師
 - 商談予約ウィジェットを全ページで読み込み、どのページでも一番重いファイルにする。診断の途中で日時の枠を開いて結果と重ねる（Backlog）。
@@ -241,3 +256,4 @@
 - 年払いの札「17% saving」1つで、Plus の本当の得は 13.3%。席数を範囲外にしても Team の値段を 25席のまま見せ、帯の色だけで知らせる。PC は「month」、SP は「/ seat / month」で、スライダーは SP に無い。比較表の行の値がカードと1行ずれる。料金ページに h1 が無い（Pitch）。
 - 年払いの切り替えをカードごとに置いて連動させ、ラベルは月払いでも「YEARLY」・名前なし、「Save 25%」は Organizations で 24.3%、比較表の頭は月払いにしても年払いの値段、比較表の「無い」は空欄、料金ページに FAQ 0、事例47件に絞り込みなし、GTM と Facebook で全部の通信の 32%（Cal.com）。
 - 料金の A/B の版が決まるまで本文を visibility:hidden（最大 5,000ms）、SP の料金のラジオと札が 8.75px、test の版の表を SP で横に流して説明の列が切れる、FAQ の「$329/month total on Pro Unlimited」と行の「$199/mo, billed annually」が食い違う、棚のタイル 64／64 が tabindex −1、声 1,015件に絞り込みなし（SP 109,275px）、ナビの「Sign up free」が /pricing へ行く（Basecamp）。
+- 札「Annual Pricing (15% off)」に対し Plus・Pro とも 14.57%。機能ページと FAQ は「starting at $35/month」、すぐ下のカードは年払いの $29.90。JSON-LD の Plus の説明（Invoicing API 500/mo・Xero 6か月）がカードと違う。スイッチのオフが 1.21:1、「Expand all」に aria-expanded なし、桁のローラーが reduce でも動く、top の字の 53% が 12px の注記（SP 10px）、事例の一覧で RSC の先読み 96件、docs は3回の転送で API の1関数に着く（Mercury）。
