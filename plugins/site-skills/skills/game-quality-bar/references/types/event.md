@@ -5,7 +5,7 @@
 
 ## 下位の型
 同じ「イベント」でも、見本で別れた。作るものがどちらに近いかを先に決める。
-- **チケット制のフェス・ライブ**（Lollapalooza、Primavera Sound、Tomorrowland Thailand、Flow Festival、Le Guess Who?、Øyafestivalen、Montreux Jazz Festival、Way Out West、Sónar Barcelona）：最初の画面は出演者のポスターかチケット、出演者の一覧と時間割が中心、購入ボタンが全ページに。
+- **チケット制のフェス・ライブ**（Lollapalooza、Primavera Sound、Tomorrowland Thailand、Flow Festival、Le Guess Who?、Øyafestivalen、Montreux Jazz Festival、Way Out West、Sónar Barcelona、COUNTDOWN JAPAN 26/27）：最初の画面は出演者のポスターかチケット、出演者の一覧と時間割が中心、購入ボタンが全ページに。
 - **配信が主の授賞式・ショーケース**（見本は The Game Awards、Summer Game Fest）：会場の券は少なく、主な行動は「カレンダーに入れる・どこで見るか」。中心は本番までの日数・候補と受賞者・過去の回。トップは本番の前・最中・後で形を替える。
 - **入場無料か少額の、日本の地方の催し**（陶器市・祭り・マルシェ。見本は笠間の陶炎祭）：買うボタンは無い。中心は会場図・出店者一覧・行き方と駐車場・雨の扱い。出店者は数十〜数百件、会場図は印刷物（PDF）が正本になりやすい。
 
@@ -163,6 +163,22 @@
 - **世界観**：What is Sónar は4段落と YouTube 1本だけ。毎年の画像を /en/about/sonar-image に33件（1994〜2026 と25周年の展示）並べる。
 - **表記と安全**：ES・EN・CA。cookie の帯（CookieFirst）は端末の言語で、英語のページでも ja-JP ではスペイン語。JSON-LD 0件。左下に UserWay 44×44。reduce は CSS に0件。
 - **重さ**（measure.js）：top PC 5.31／SP 5.13MB、world 12.72／13.22、line-up 4.49／4.49、news 61.13／60.98、tickets 4.49／4.49。文字だけのページでも JS 3,716KB（/api/sst/ の3本 1,793KB・会員 SDK 609KB）。転送量では top 2.2MB のうち sonar.es 1,586KB。
+### COUNTDOWN JAPAN 26/27 公式（https://countdownjapan.jp/ ・ 2026-12-14 解剖、会期 2026-12-26・27・29・30・31〔幕張メッセ〕の12日前・全日程売り切れの後、公式リセールの受付の最終日。Astro の静的な出力＋WordPress のニュース。歩いたページ：/・/2627/message/・/2627/artist/・/2627/news/・/2627/timetable/〔券のページは無く、券はトップの #ticket〕）
+- **枠**：PC は「左に固定の絵 653px｜真ん中に流れる白い本文の列 456px（`75rem`、影 `0 0 1rem #00000080`）｜右に固定のナビ 315px」の3列。`html{font-size:.4227vw}` の rem と、ナビ・ボタンの字は `dvh`（ナビ 1.8045dvh＝900px の高さで 16.24px）。SP は本文の列だけの1列（html 1.3333vw、body 15.6px）。真ん中の列の上のヘッダー（#0096ff・PC 61px／SP 52px）は KV を過ぎて `is-scrolled` で .3s 降りる。
+- **最初の画面**：左は宇宙と地球の PNG（1150×1330・1,254KB、SP でも取る）にロゴ、真ん中は縦長の mp4（4,788KB、autoplay muted loop playsinline・poster）にロゴ 353×203（h1・alt 空）と会期「2026年12月26日（土）・27日（日）／29日（火）・30日（水）・31日（木）」31.04px 700（曜日 21.3px）と会場 15.22px。開始時刻は無い。
+- **窓の視差**：本文の列に `.home-parallax{height:70.3448lvh;clip-path:inset(0)}` の窓を3つ開け、中の `position:fixed;height:100lvh` の写真を窓越しに見せる（JS なし）。写真は 750×1022 の PNG 6,470KB・6,512KB と JPEG 2,379KB。
+- **本文の列の幕**：`.layout-content{opacity:0}` で始め、`.js-load-video` 全部が readyState 4 で `body.is-loaded` → .4s で出す。測ると PC 5,169ms・SP 4,072ms、本文の列が白いまま。
+- **動画**：GOODS・FOOD のモザイクの mp4 4本（各 450KB 前後）は `data-src` に持ち、ScrollTrigger の onEnter で load・play、onLeave で pause、止まっている間は静止画。タブを隠すと止める。
+- **回る印**：左の面の右下（本文の列のすぐ左）に黒い円 138×138（SP 104×104、KV を過ぎて出る）。円周に「TICKET RESALE NOW 公式リセール受付中！」の SVG、中に青い券の絵、`/#ticket` へ。`rotate(-360deg) 24s linear infinite`、reduce でも回る。
+- **出演者**：HTML は空で、`/2627/api/get/artist/` の JSON 184件（dates・name・ruby・detailImageUrl・thumbImageUrl・urlString）と除外の公開日の一覧から日ごとに li を足す（34・34・34・34・48）。札は写真 750×500 を 202×135（SP 173×115）と名前 13.94px 700（SP 11.91px）、2列。a は0本、写真に alt 属性なし、右クリック禁止。最新の公開日の組に is-new。
+- **日付のタブ**：出演者と時間割の両方で同じ5つ（sticky top 60.86px／SP 52px、456×75、地 rgba(0,150,255,.1)、日付 Manrope 23.2px）。流した位置で `is-current`（#0096ff・白字）、押すと GSAP ScrollTo .8s power2.inOut で URL は変わらない。直接 `#artist1230` で開くとその日へ。各日の下に相手のページの同じ日へのボタン（「TIMETABLE 12/26」→ `/2627/timetable/#timetable1226`、逆も）。
+- **時間割**：日ごとの PNG 5枚（1000〜1080×1844〜2586、各 1,150〜1,619KB）、alt 属性・loading なし。SP の 375px 表示で名前の字は約 8.6px。ステージ4色（画像から：EARTH #1da0da・GALAXY #b5b5b4・COSMO #c97aa9・MOON #dfb217、罫 #e6e6e5）。「アプリで自分だけのマイタイムテーブルをつくろう！」とアプリへのボタンだけで、Web で回る順は持てない。
+- **券**：トップの章に券種の表を PNG 2枚（1380×858・1000×836、alt 空）。値段は画像の中だけ（1日券 ¥15,000、31日 ¥16,000、2日〜5日セット ¥28,000〜¥53,000）。売り切れの斜めの札は1行（3日セット・31日を含む）だけだが、メッセージは「全日程がソールドアウト」。文字で読めるのは「公式リセール受付中！」24.34px と期間の箱（見出し 23.23px #0096ff・「12月7日(月)16:00～12月14日(月)16:00」18.58px 700）とボタン2つ（317×70）。入口はヘッダー・ナビ・回る印・NEWS の4か所から `/#ticket`。JSON-LD は WebSite・BreadcrumbList・CollectionPage・Organization で Event・Offer 0。
+- **ナビ**：PC は右の列に主9＋副2項目（16.24px 700、CSS mask のアイコン、img の alt は11個とも「message」）、いまのページの印なし。SP は3本線 62×52（名前・aria-expanded なし）→ 全画面の2列、Esc で閉じない。トップのギャラリーの写真14枚に tabindex 1〜14 があり、Tab が先にそこへ行く。`outline:none` 3か所。
+- **ニュース**：23件を1ページ（2026.07.13〜12.11、ページ送り・種類なし）。日付 12.78px #888（3.54:1）・題 16.43px 500。行の行き先に記事と同じサイトのページ（/2627/areamap/・/#ticket）が混ざる。
+- **部品の値**：色は `--theme-color` #0096ff の1つ（白字 3.09:1）と白黒、アプリの紺 #104095、注意の赤 #e71a10、リンク #0a99ff（2.99:1）。書体は Google Fonts の Noto Sans JP（palt・.04em・行間 2）と Manrope。章の見出しは英字 Manrope 900 31.65px を1字ずつ translateY(100%)→0 .45s `(.165,.84,.44,1)`・25ms ずつ・色 #0096ff→黒＋日本語 15.82px＋下線。ボタンはピル、なぞると地が黒 .4s → #0096ff の幕が左から .5s `(.785,.135,.15,.86)`。最多の transition は .2s `(.39,.575,.565,1)` が66か所。reduce 0件。
+- **重さ**（展開後・解析タグ除く）：top PC 29.62MB／SP 29.92MB（PNG 14,530KB・JPEG 7,897KB・mp4 6,547KB）、出演者 12.99／12.99（fesapp.jp の写真 10,452KB）、時間割 8.44／8.40、news 2.44／2.42、メッセージ 2.35／2.32。HTML・CSS・JS は 600KB 弱。`tools/inspect.js` は top で FAIL 3（twq is not defined・SP 本文 12px・13px 未満 44%）／WARN 12。
+
 ### 笠間の陶炎祭（ひまつり）公式（https://www.himatsuri.net/ ・ 2026-10-26 解剖、第45回 2026-04-29〜05-05 の約5か月半後。歩いた5ページ：/・/about/・/syutten/・/blog/・/access/ と、会場図・ハウツー・バス路線図の PDF 3本）
 - **下位の型**：入場料 1日500円（18歳以下無料）の地方の陶器市。会場は笠間芸術の森公園、来場8万人（閉幕あいさつ）。
 - **最初の画面**：黒 #000 のヘッダー 70px（SP 56px 固定）→ 写真4枚のフェード 80vh（PC 720px・SP 591px）。日付・時刻・会場はその下にロゴ画像と横並びで、PC は日付 18px が y=892px（1440×900 の折り目の下）、SP は 34px（時刻・会場 24px）が y=734px。曜日は 6px（SP 12px）の黒い札。入場料は上下 3px double の囲み。
@@ -182,10 +198,10 @@
 - 1本は「番号・駐車場名（収容台数）・開く時刻・状況・ナビ」の表。16か所・計4,870台。状況は ○ 空きあり・△ 空き50％以下・× 満車。注記に「雨天時使用禁止」（白磁ヶ丘公園 100台）、「4月30日、5月1日は駐車できません」「初日は 3:00〜」。「携帯電話によっては過去の情報のまま表示する場合がございます」と書いている。
 
 ## 真似る型
-- 日付・会場は、PC・SP とも最初の画面に**文字で**入れる（Lollapalooza はヘッダーに常時。陶炎祭は PC で折り目の下、Primavera はポスター画像の中とメガメニューの中だけ。The Game Awards は文字だが年と時刻が無い。Tomorrowland Thailand は h1 の真下に 14px・700・字間 3px・大文字の1行で PC y=327・SP y=282、ただし曜日・時刻なし）。年・曜日・開始時刻（地域の時刻）まで書く。
+- 日付・会場は、PC・SP とも最初の画面に**文字で**入れる（COUNTDOWN JAPAN 26/27 は縦長の動画の上に年・月・日・曜日を 31.04px の文字で、ただし開始時刻なし。Lollapalooza はヘッダーに常時。陶炎祭は PC で折り目の下、Primavera はポスター画像の中とメガメニューの中だけ。The Game Awards は文字だが年と時刻が無い。Tomorrowland Thailand は h1 の真下に 14px・700・字間 3px・大文字の1行で PC y=327・SP y=282、ただし曜日・時刻なし）。年・曜日・開始時刻（地域の時刻）まで書く。
 - 本番までの「いま」を、固定ヘッダーの中の帯に全ページで出す（Lollapalooza：ヘッダーに会場・日付の3行、The Game Awards：54px の帯に「38 DAYS UNTIL LIVE SHOW」を CMS の日付から毎回計算）。文・色・リンクは CMS で替え、当日と後の文も決めておく（TGA は 0 のときの文の出し分けが JS に無い）。
-- （チケット制のフェス）出演者は「全員の名前の一覧」を1ページ持ち、1組1URL にする。一覧は文字で組む（Primavera の A-Z：150組・30px／50.7px の流れ・1組ずつ a）。ポスター・時間割を画像だけで出すと名前が読めず押せない（Lollapalooza：ラインナップ・時間割が alt 空の画像、Primavera：トップのポスターの alt が画像の URL）。Tomorrowland Thailand は1つの JSON（124件に日・ステージ・開始・終了・写真・SNS）から日の流れと A-Z を作り、日・見え方・1組を query（`?day=`・`?page=artists`・`&artist=`）に残す。1組1URL は別ページでなく query でもよいが、そのときは重ねを dialog にする（Tomorrowland の重ねは Esc 不可・閉じる 14×14 で名前なし）。 Sónar Barcelona も名前の流れ（29px・300・li の右に 1px の線と padding 24px、20組＋「& many more」）を top と券のページの下に置き、写真の格子は 56×56 の切り替えの先の別の見え方にする（Primavera の 30px の流れと同じ考え。どちらも名前を先に読ませる）。
-- （チケット制のフェス）チケットのページは「券種・値段」の上に、販売前・販売中・終了後の段階を決めて出し分ける。終了後も次回のお知らせ登録を残し（Lollapalooza の /tickets）、販売中は券種1行に「名前｜状態の札｜値段＋手数料｜BUY」（Primavera：64px・On Sale／VIP の札・FROM €350.00 + fees）。売り切れても値段の文字は残し、行に SOLD OUT の札を並べる（Tomorrowland Thailand：4種とも ฿ 12500.00 などを文字で、表の下に「*Prices include VAT and service fees」）。売り切れの後の次の一手（リセールの日時・次回の登録）も行の下に書く（Tomorrowland は歩いたページに無かった）。
+- （チケット制のフェス）出演者は「全員の名前の一覧」を1ページ持ち、1組1URL にする。一覧は文字で組む（Primavera の A-Z：150組・30px／50.7px の流れ・1組ずつ a）。ポスター・時間割を画像だけで出すと名前が読めず押せない（Lollapalooza：ラインナップ・時間割が alt 空の画像、Primavera：トップのポスターの alt が画像の URL、COUNTDOWN JAPAN 26/27：時間割が日ごとの PNG 5枚で alt 属性なし・SP で名前が約 8.6px）。Tomorrowland Thailand は1つの JSON（124件に日・ステージ・開始・終了・写真・SNS）から日の流れと A-Z を作り、日・見え方・1組を query（`?day=`・`?page=artists`・`&artist=`）に残す。1組1URL は別ページでなく query でもよいが、そのときは重ねを dialog にする（Tomorrowland の重ねは Esc 不可・閉じる 14×14 で名前なし）。 Sónar Barcelona も名前の流れ（29px・300・li の右に 1px の線と padding 24px、20組＋「& many more」）を top と券のページの下に置き、写真の格子は 56×56 の切り替えの先の別の見え方にする（Primavera の 30px の流れと同じ考え。どちらも名前を先に読ませる）。
+- （チケット制のフェス）チケットのページは「券種・値段」の上に、販売前・販売中・終了後の段階を決めて出し分ける。終了後も次回のお知らせ登録を残し（Lollapalooza の /tickets）、販売中は券種1行に「名前｜状態の札｜値段＋手数料｜BUY」（Primavera：64px・On Sale／VIP の札・FROM €350.00 + fees）。売り切れても値段の文字は残し、行に SOLD OUT の札を並べる（COUNTDOWN JAPAN 26/27 は券種の表が alt 空の PNG 2枚で、値段も売り切れも画像の中だけ。Tomorrowland Thailand：4種とも ฿ 12500.00 などを文字で、表の下に「*Prices include VAT and service fees」）。売り切れの後の次の一手（リセールの日時・次回の登録）も行の下に書く（Tomorrowland は歩いたページに無かった）。
 - （チケット制のフェス）購入の入口を全ページの同じ場所に置く（Lollapalooza：固定ヘッダー右の TICKETS 117×56、Primavera：ヘッダー右の TICKETS と、メガメニューの祭りの名前の下の黒い丸）。
 
 - 最初の画面の動画・帯には、止める button を1つ置き、押したら画面の動き全部（動画と流れる帯）を止め、名前と aria-pressed を替える（The Game Awards：右下 44×44・押して 103ms、Flow Festival：右下 72×72・動画と帯の両方・SP は右上へ）。どちらも reduce では最初から止めていないので、作るときは reduce なら止めて開く。
@@ -204,6 +220,11 @@
 - （配信が主のショーケース）番組（または年の回）を1件1URL にし、題と h1 をその名前に、中に「いつ・どこで見る」の欄を持つ（TGA の Rewind：/rewind/year-2025、SGF：/events/xbox-games-showcase-2026 の Date & Time と Where to watch）。一覧の札には日付を入れる（SGF は札に日付なし）。
 
 ## 真似る候補（見本1つ）
+- PC を「固定の絵｜流れる本文の列｜固定のナビ」の3列にし、本文の列を SP と同じ幅（456px）で組む。縦長の動画・ポスターを PC でもそのまま使える（COUNTDOWN JAPAN 26/27：653｜456｜315）。
+- 本文の列の章の間に `clip-path:inset(0)` の窓（70.34lvh）を開け、`position:fixed` の写真を窓越しに見せる。JS なしで写真が止まって見える（COUNTDOWN JAPAN 26/27 の3か所）。写真は JPEG／WebP に（本家は PNG 6.5MB×2）。
+- 券への近道を本文の外の固定の印1つにし、円周に「いま開いている窓口」（リセール受付中）を書く（COUNTDOWN JAPAN 26/27：138×138、24s で回る）。止めるボタンと reduce での停止は足す。
+- 出演者と時間割の両方に同じ日付のタブ（sticky・現在地は地の色）を置き、各日の下に相手のページの同じ日へのボタン（`#timetable1226`⇄`#artist1226`）（COUNTDOWN JAPAN 26/27）。タブを押したら URL の # も更新する（本家は変えない）。
+- 開幕前の券の章は、売り切れの後の「いまの入口」（公式リセール）と受付期間の箱（日時と曜日）を先頭にし、購入・出品の説明のボタン2つを並べる（COUNTDOWN JAPAN 26/27 #ticket）。
 - 払い戻せる版（Flex）を、券のカードの選択肢の1つとして同じ場所に置き、期限を説明に書き、告知の帯とニュースでも同じ言葉で案内する（Sónar Barcelona：基本の +13.5〜14.0%、「2027年2月28日まで全額」）。
 - 色は灰の段の変数（primary-100〜900）でサイト全体をそろえ、その年の色はロゴの絵の中だけにする。年が替わっても CSS を替えない（Sónar Barcelona：2027 のミント #54E6B8 は SVG の2か所だけ。毎年の画像は /about/sonar-image に33件）。
 - ニュースは大事な2件だけを大きな札（Sónar：588×768）にし、残りを日付と題だけの小さな札（588×240）にする。作るときは大きな2件に「固定」と書く（Sónar は印なしで日付順が崩れて見えた）。
@@ -240,7 +261,7 @@
 - 券は値段を文字で、カートに入れたらページを移らずその場で数の段に替え、1回の上限（max 6）を券ごとに書く（Flow Festival の店）。
 - 読みやすさの3つ（高コントラスト・低刺激・文字拡大）をヘッダーに置き、<html> のクラスと cookie に残してサーバーが最初の HTML に入れる。文字拡大は全部を rem で書き、`HTML{font-size:1px}` を 1.25px にする1行で済ませる（Le Guess Who?）。作るときは reduce を低刺激の初期値にする。
 - 企画（キュレーター）の色を1つ CMS に持ち、一覧の行・時間割の枠の縁・絞り込みの選択肢で共通に使い、行をなぞるとページの地もその色に（opacity .4・1s）（Le Guess Who?）。
-- 時間割は会場の列に 2px／分で絶対配置し（開始−起点）×2px・長さ×2−1px、30 分ごとの線といまの赤い線、ハートで自分の回る順（Le Guess Who? の /timetable）。日は URL に残す（本家は残さない）。ハートはログインなしで端末に残し、リンクの外に置く。
+- 時間割は会場の列に 2px／分で絶対配置し（開始−起点）×2px・長さ×2−1px、30 分ごとの線といまの赤い線、ハートで自分の回る順（Le Guess Who? の /timetable）。COUNTDOWN JAPAN 26/27 は時間割が PNG で、マイタイムテーブルはアプリだけ（Web には無い）。日は URL に残す（本家は残さない）。ハートはログインなしで端末に残し、リンクの外に置く。
 - 1組のページの最初の画面に「曜日 時刻 会場 ♡」を1行で置く（Le Guess Who?：h1 129.6px の下に 16.2px）。
 - 本体・別の企画・地元の無料の日など、同じ団体の催しを、トップで同じ大きさの入口に並べる（Le Guess Who?：472×776 の3枚）。
 - ニュースは分類ごとの横送りの行にし、行の右上に矢印（Le Guess Who?：8行・40px の丸）。ただし全件を1枚に入れない（1,698 件で 2,533KB）。
@@ -300,3 +321,7 @@
 - 券の売り切れのボタンを黒の塗り、発売中を縁だけにし、売り切れも同じ購入先へ飛ばす（Way Out West の /tickets/ 9行）。
 - 1組のページの下で次の組を足していくが、URL も見出しも最初の組のまま（Way Out West：4組を足しても /artist/robyn/）。
 - 呼びかけの帯の字を SVG の画像にして、同じファイルを2回置く（Way Out West：WOW_Messeges-1.svg 918KB を image-switch と image-switch-hover に）。
+- 本文の列を、背景の動画が最後まで流せる（readyState 4）まで opacity 0 にする（COUNTDOWN JAPAN 26/27：PC 5,169ms・SP 4,072ms 白いまま）。poster が出たら本文を見せる。
+- 出演者の札が a でなく、API に紹介の URL・ふりがながあるのに一覧で使わない。写真184枚に alt 属性なし、右クリック禁止、750px の detail を 202px で（COUNTDOWN JAPAN 26/27）。
+- 正の tabindex（ギャラリーの写真に 1〜14）で、Tab がナビより先にページの下の写真へ飛ぶ（COUNTDOWN JAPAN 26/27）。
+- 売り切れの札が表の1行だけなのに、別のページで「全日程がソールドアウト」（COUNTDOWN JAPAN 26/27：券の表は画像、メッセージは文字）。

@@ -4,10 +4,10 @@
 
 | リポジトリ | コミット | 日付 |
 |---|---|---|
-| `naki0227/lp-anatomy` | `43f532f` | 2026-12-12 |
-| `naki0227/ec-anatomy` | `1848f31` | 2026-12-12 |
-| `naki0227/game-anatomy` | `64952ef` | 2026-12-12 |
-| `naki0227/corporate-anatomy` | `cde2412` | 2026-12-13 |
-| `naki0227/saas-anatomy` | `2a59694` | 2026-12-13 |
-| `naki0227/media-anatomy` | `b29eab0` | 2026-12-13 |
-| `naki0227/booking-anatomy` | `5e85c0e` | 2026-12-13 |
+| `naki0227/lp-anatomy` | `445abc1` | 2026-12-13 |
+| `naki0227/ec-anatomy` | `325d89b` | 2026-12-13 |
+| `naki0227/game-anatomy` | `1ed7076` | 2026-12-13 |
+| `naki0227/corporate-anatomy` | `b66d598` | 2026-12-14 |
+| `naki0227/saas-anatomy` | `08c50b0` | 2026-12-14 |
+| `naki0227/media-anatomy` | `eed83d6` | 2026-12-14 |
+| `naki0227/booking-anatomy` | `1613b6a` | 2026-12-14 |

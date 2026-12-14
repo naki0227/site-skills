@@ -169,8 +169,23 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/en/notebook・4,920p
 - **広告と同意**：広告 0。配信の誘いの小窓 347×110 を左下に固定し、本文の列（x=343〜）に 34px 重なる（SP は本文5行を覆う）。同意の帯は出ない（足に Your Privacy Choices）。
 - **データと重さ**：JSON-LD 0（5ページ）。og:url が相対（/notebook/posts/…・/en/ なし）。time は公開日だけ（ISO・Z）。measure.js で記事 PC 12.52／SP 10.92MB（JS 7,552KB・60%）、long 13.08／11.93、一覧 11.65／9.12、トップ 10.38／11.40、雑誌 16.60／14.63（mp4 1,997KB）。読むだけのページで reCAPTCHA の同じファイル 846KB を3回・Stripe 1,216KB・映画の再生器 castlabs 589KB・回線の測定 blip/1MB.data 1,024KB・登録後の絵 newsletter-success.png 305KB を読む。
 
+### IDEO（https://www.ideo.com/thinking ・2026-12-14 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ（/・7,558px）、Thinking（/thinking・7,708px）、記事（/journal/its-time-to-tame-the-monsters-of-healthcare・読む時間 5分・12,215px／SP 17,331px）、おもちゃ18選（/journal/our-toy-inventors-top-18-toy-picks-for-2026・18,428px）、論考（/journal/the-ai-dividend・読む時間 9分・14,214px）。デザイン会社 IDEO の読みもの。Webflow＋Finsweet＋Swiper 12＋HubSpot。選んだ理由：暗い地に白い紙を敷き、左の列に記事の一文を貼りつけたまま本文を流す作り。Webflow Awards の Customer Website Experience of the Year に IDEO が載る（年は確かめられなかった）。
+- **本文**：Manrope 400 18px／25.2px（1.4）・字間 .18px・#151f27（16.7:1）。列 670px・1行 66〜76字（SP 310px・30〜35字）。段落の間 40px（SP 32px）。節は h3 Manrope 300 40px／40px #536575（6.02:1・SP 32px）・下 32px。リンクは本文の色に下線。紙は .section-rich：#fff を外の #151f27 の上に左右 20px 内側（幅 1400px）・内 50px 20px。
+- **記事の頭**：.line-global の枠 1px #536575・内 20px の箱を左右に割る → 左に h1 FH Oscar 300 120px／125px #d9ff00（SP 60／62.5）、右にリード 28／31.5 300 白（SP 30／33.75 と PC より大きい）と「Read time: 5 minutes」「Published: June 4, 2026」20／24 500 #d9ff00 → 全幅の扉の絵 1400px（lazy・寸法なし・元 3840px）→ Spotify の再生器。書き手・更新日・分類は画面に無い。
+- **目次**：無い（3本とも）。代わりに左の列 656px に記事の一文（引用か問い）を FH Oscar 300 43.2px／43.2px で .block-sticky（CSS は top:6.25rem、計算値は 192px）。SP は static で本文の上に1回。
+- **部品**：figure 670×377（下 40px）、figcaption 14／20 中央。論考の扉に「Art by …, with the help of OpenStudio, ChatGPT, and Gemini」。おもちゃ18選は見出しを使わず「番号. 名前（リンク） by 作り手」→「Who will love it:」→「What’s great about it:」→「—署名」を18品そろえる（署名は社員10人、6品に (IDEO invention)）。表・コード・注・blockquote は 0。
+- **記事の終わり**：暗い地に戻って関連2本（h2 FH Oscar 300 40px #d9ff00）→ ニュースレター（#7b92a5 の地に HubSpot の7欄、規約のリンク #d9ff00 で 2.81:1）。書き手の紹介・共有・前後の記事は無い。
+- **一覧**：h1 60／57 白に「Our thinking」「IDEO Edges」「The emerging wave」の3つの棚へのリンクを #d9ff00 で、間の「or」は白。カード a.line-global.is-hover：枠 1px #536575・内 20px、絵 360px → 左に題 40px 白・右に説明 20／23.2 500 #7b92a5 → 「Read →」と種類（Article・Interactive experience）を両端。ホバーで枠 #7b92a5（.3s）。Latest stories は Swiper の横送り。Finsweet cmsload（load-under）が ?7d907fb1_page=2〜45 を44回読む（7,626KB・6.8秒）。
+- **トップ**：h1「Human-centered」（#d9ff00）の横で白い語10個（最後に先頭の design を重ねてつなぐ）が 108px ずつ約2秒ごとに上へ → Latest 3 → Featured Work（Swiper 6）→ 創業者の言葉と取引先の声 → よくある質問 5（FAQPage）→ ニュースレター。
+- **色**：外の地 --ideo-darkest #151f27、線 --ideo-darker #536575、説明 --ideo-dark #7b92a5（暗い地で 5.17:1）、差し色 --ideo-alchemy #d9ff00（暗い地で 14.52:1、白で 1.15:1 なので白地では使わない）。ほかに --tim-brown・--optimistic-orange・--post-it など名前に遊びのある変数が20。CSS の出現は #fff 45・#76879d 17・#151f27 8・#a6b1bf 7・#7b92a5 5・#d9ff00 5。
+- **文字**：FH Oscar（Regular・Bold・Light・Medium の OTF 4本 236KB・swap）と Manrope（webfont.js 経由で Google Fonts）。主に 300 を使い、太さでなく大きさと色で段を作る。試用版の名前の FHPhemisterDisplayTest の @font-face が残る。
+- **動き**：ロゴは I・D・E・O の SVG 4枚（34×34）を段に置き、送ると I を +32px・E を −32px で一列に（SP 30×30・28px）、ヘッダー 160→130px（SP 136→80px）。リンクのホバーは box-shadow 0 2px 0 -1px #d9ff00（.3s）、ボタンは地 #d9ff00→#fff（.1s）。メニューは全画面に blur(14px) で5列＋検索、いまのページを #d9ff00。transition は all .3s が15。prefers-reduced-motion 0か所、IX2 の動きも reduce で止まらない。
+- **広告と同意**：広告 0。Ethyca Fides の下の帯：PC 232px（26%）、SP 488px（58%）。「Accept only strictly necessary」と「Accept all」は同じ見た目。fides.js 190KB。CLS article PC 0.0063・SP 0.0561。
+- **データと重さ**：Article（@id と mainEntityOfPage に「SLUG」が残る・headline に &#39;・author は Organization・dateModified 2026-11-18）・BreadcrumbList、一覧に CollectionPage・Blog・BlogPosting、トップに FAQPage。og:type website。measure.js でトップ PC 5.18／SP 2.53MB、一覧 13.64／12.33（HTML 7,888KB）、記事 7.51／3.29（Spotify の再生器 約800KB は PC だけ）、18選 6.28〜6.35、論考 14.40／9.20（節の絵 7枚 11,909KB・1枚 1,275〜3,058KB）。記事の転送は下まで 4,828KB・92件、Webflow の CDN が 67%。
+
 ## 真似る型
-見本11（北欧、暮らしの道具店・Quanta Magazine・YAMAP MAGAZINE・ほぼ日・Works in Progress・Linear Now・Google Design・Emergence Magazine・サイボウズ式・Noema Magazine・MUBI Notebook）から。
+見本12（北欧、暮らしの道具店・Quanta Magazine・YAMAP MAGAZINE・ほぼ日・Works in Progress・Linear Now・Google Design・Emergence Magazine・サイボウズ式・Noema Magazine・MUBI Notebook・IDEO）から。
 1. **本文は細い列に、行間 1.75〜2.0**：518px・16/28（北欧）、560px・16/30（Quanta）、728px・18/36・字間 1px（YAMAP）、490〜700px・16/32・字間 .05em（ほぼ日、PC は手で 20〜26字に改行）。段落の間は行の高さ以上（北欧 PC 32px、Quanta 30px、YAMAP 60px、ほぼ日 32px、Emergence 32px＝行の高さ）。英文のセリフ体で大きく組むなら Emergence の 22.8/32（1.40）・684px・1行約65字（SP 17/22・約46字）。補足は列の外に出し、本文の幅を変えない（Quanta：右 64px あけて 300px、YAMAP：書き手は左 100px・共有は右 45px）。
 2. **色は墨と灰に、ブランドの色を1つだけ**：北欧は灰の変数 #444 が 242回で橙 #f39800 はカートだけ、Quanta は #1a1a1a・#fff と橙 #ff8600 を線と点にだけ、YAMAP は #222・#545454・#fafafa で、赤はロゴの印とストアへのリンクだけ。ブランドの色を白地の小さな文字に使わない（Quanta の橙は 2.42:1）。
 3. **運営の関わりを札と本文の外で言う**：北欧は「SPONSORED」の札、Quanta は記事の終わりの編集注記、YAMAP は記事の頭と一覧のカードの右端に「Sponsored」とタグ「PR」。札はすべてのカードに（YAMAP は関連のカードで抜けた）。
@@ -221,6 +236,15 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/en/notebook・4,920p
 43. **写真を押すと、地と同じ白の幕に拡大し、reduce では動かさない**：MUBI Notebook は幕 opacity .3s・写真 transform .3s cubic-bezier(.2,0,.2,1)・z-index 10／11。Linear Now（型14）の窓と同じく、押すものは button にして Esc で戻す（MUBI は img で、キーボードで開けない）。
 44. **一覧のカードは、灰の地に白いカードで写真を左半分に**：MUBI Notebook は #eaeaea に 366×177、写真 183×177・札を写真の左上に白で。3列でもカードの中は横組みなので、題が4行まで入る。
 45. **座談会は話し手の名前を太い大文字で段落の頭に**：MUBI Notebook の「KATIE KADUE:」（7人）。ほぼ日の dt の色（型8）・サイボウズ式の吹き出し（型29）より小さな仕掛けで、人数が多いときに向く。
+
+46. **記事の論を一文にして左の列に貼りつけ、右に本文を流す**：IDEO は左 656px に引用か問いを 43.2px／1.0・300 で sticky（計算値 top 192px）、右 670px に本文 18／25.2。目次の代わりに「何を言う記事か」を出し続ける。SP は static で本文の上に1回。節の多い記事では、一文の下に目次を足して一緒に貼りつける（IDEO は高さ 1万px を超える記事でも目次を置かない。rules.md 1）。
+47. **記事の頭は、線の箱を左右に割り、題とリード＋メタに分ける**：IDEO は枠 1px #536575・内 20px、左に題 120／125・300、右にリード 28／31.5 と「Read time」「Published」を差し色 20px 500。Noema（型33）の「題の半分＋絵の半分」に対して、絵は箱の下に全幅で出す。書き手と更新日もこの右の半分に入れる（IDEO は入れていない）。
+48. **ロゴを部品に分け、送るとそろえてヘッダーを細くする**：IDEO は I・D・E・O の4枚のタイルを段に置き、送ると I を +32px・E を −32px で一列に（ヘッダー 160→130px、SP 136→80px）。transform だけで、ロゴの形がそのまま「読み始めた」合図になる。reduce では最初から一列にする（IDEO は止めない）。
+49. **カードは題と説明を左右の半分に、下の端に「読む →」と種類**：IDEO は絵 → 左に題 40px 白・右に説明 20px #7b92a5 → 「Read →」差し色と種類「Article」「Interactive experience」を両端。ホバーは枠の色だけ（#536575→#7b92a5・.3s）と 1px の下線。
+50. **蛍光の差し色は、暗い地の上の字と大きなボタンの地にだけ**：IDEO の #d9ff00 は #151f27 で 14.52:1、白で 1.15:1。白い紙の中では一度も使わない。読みもので使う色の変数は5つ（darkest・darker・dark・alchemy・bright）。
+51. **一覧の題を、棚の名前を「or」でつないだリンクにする**：IDEO の「Our thinking or IDEO Edges or The emerging wave」60px（棚名が差し色のリンク、「or」は白）。MUBI（型41）の「サイト名＋分類名」より一歩進めて、題そのものを棚の入口にする。
+52. **品を並べる記事は、同じラベル2つと署名で全品をそろえる**：IDEO のおもちゃ18選は「番号. 名前（リンク） by 作り手」→「Who will love it:」→「What’s great about it:」→「—署名」を18品とも。選んだ人の名前が品ごとに付き、会社の読みものの「誰が選んだか」を見せる。
+53. **絵の作り手と使った道具をキャプションに**：IDEO の論考の扉「Art by Mark del Lima, with the help of OpenStudio, ChatGPT, and Gemini」（14／20・中央）。生成の道具を使った絵は、そのことも書く。
 
 ## 反面教師
 - 日付を記事の最後に置く。頭では「いつの話か」が分からない（北欧、暮らしの道具店：編集部のおすすめの下に 12px）。
@@ -293,3 +317,8 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/en/notebook・4,920p
 - 両端そろえを CMS が段落ごとに inline で付け、記事ごとに揃え方が変わる。hyphens 無しで SP 43字の行に穴（MUBI Notebook）。
 - 扉の写真まで loading="lazy"・寸法無し。白い題を明るい絵の扉にじかに重ねる（MUBI Notebook）。
 - 読むだけのページで reCAPTCHA を3回（2,538KB）・Stripe・映画の再生器・1MB の回線測定を読む。一覧を JS だけで描き HTML は空。JSON-LD 0・og:url が相対（MUBI Notebook）。
+- 一覧の全ページの HTML を先に読む（IDEO：Finsweet cmsload の load-under で44回・7,626KB・6.8秒、SP も同じ）。
+- JSON-LD にテンプレートの「SLUG」を残す・書き手を Organization にする・画面に書き手と更新日が無い（IDEO：3本とも）。
+- 本文の節を h3 にして h2 を飛ばし、関連の題を h2 にする（IDEO：article・essay）。
+- 節の絵 1枚 1,275〜3,058KB を srcset なしで 670px に、扉まで lazy（IDEO：essay 14.40MB）。
+- 回る語とロゴの動きを reduce でも止めず、CSS に reduced-motion 0か所（IDEO）。SP の同意の帯が画面の 58%（IDEO）。

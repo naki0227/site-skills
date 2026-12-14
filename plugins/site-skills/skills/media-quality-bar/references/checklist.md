@@ -345,4 +345,9 @@
 - [ ] SP の材料の引き出しに role="dialog"・開いたら中へフォーカス・Esc と幕で閉じてボタンへ戻す、があるか（クラシル：どれも無い）
 - [ ] viewport に maximum-scale=1・user-scalable=no を書いていないか（クラシル：材料を拡大して読めない）
 - [ ] 公開日・更新日と書き手を、JSON-LD だけでなく画面にも出したか（クラシル：画面に無く、JSON-LD の dateModified は計測の前日）
-
+- [ ] JSON-LD の @id・mainEntityOfPage・url に、テンプレートの置き換え前の文字（SLUG・{slug}）が残っていないか。headline に &#39; などの文字参照が残っていないか（IDEO：…/journal/SLUG#article が3本とも）
+- [ ] 本文の節が h2 から始まり、関連の題やニュースレターの見出しより下の段になっていないか（IDEO：節が h3、関連が h2）
+- [ ] 一覧が、画面に出していない2ページ目以降の HTML を先に読んでいないか（IDEO：cmsload で44回・7,626KB）
+- [ ] 左に貼りつける一文（sticky）は、SP で static に戻し、本文の上に1回だけ出しているか（IDEO：PC top 192px・SP static）
+- [ ] 蛍光の差し色を白い地の字に使っていないか・フォームの地の上の規約のリンクが 4.5:1 あるか（IDEO：#d9ff00 は白で 1.15:1、#7b92a5 の地で 2.81:1）
+- [ ] Web フォントが woff2 で、試用版や使わない太さの @font-face が残っていないか（IDEO：OTF 4本 236KB と FHPhemisterDisplayTest）
