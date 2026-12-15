@@ -351,3 +351,11 @@
 - [ ] 左に貼りつける一文（sticky）は、SP で static に戻し、本文の上に1回だけ出しているか（IDEO：PC top 192px・SP static）
 - [ ] 蛍光の差し色を白い地の字に使っていないか・フォームの地の上の規約のリンクが 4.5:1 あるか（IDEO：#d9ff00 は白で 1.15:1、#7b92a5 の地で 2.81:1）
 - [ ] Web フォントが woff2 で、試用版や使わない太さの @font-face が残っていないか（IDEO：OTF 4本 236KB と FHPhemisterDisplayTest）
+- [ ] 本文の段落に `word-break:auto-phrase` を付けたか。目次や札だけでなく本文も（ICS MEDIA：本文に無く、SP で 52か所が単語の途中で折り返す）
+- [ ] 本文のリンクの色を、地の色（#eff2f5 など）の上で 4.5:1 か測ったか（ICS MEDIA：#1976d2 は 4.10:1）
+- [ ] 目次のいまの節の点が、目次から飛んだ先の節と一致するか（飛び先の位置と、いまの節を決める線を同じにする。ICS MEDIA は scroll-padding-top 64px と :target-current）
+- [ ] コードの言語の札とコピーのボタンが、ホバーしなくても見えるか。コピーできなかったときの文があるか（ICS MEDIA：札とコピーはいつも見える）
+- [ ] トップや一覧に動画の iframe をそのまま並べていないか。押してから読む形にしたか（ICS MEDIA：YouTube 5本で 40件・JS 18.6MB）
+- [ ] SP の帯やタブの字が 13px を下回っていないか（ICS MEDIA：分類の帯 10px）
+- [ ] 本文に使えない見出しの段（h1・h6）を書いたら、書き手に分かるか（ICS MEDIA：赤地に「この見出しレベルはサポートされてません」）
+- [ ] 機械向けの版（Markdown の alternate・llms.txt）を出すなら、記事ごとの URL と正規の URL がそろっているか（ICS MEDIA：/entry/261204/index.md）

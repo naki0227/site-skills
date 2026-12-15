@@ -153,7 +153,21 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - **動き**：CSS の prefers-reduced-motion は4か所で、reduce で開くと getAnimations() 0（ふだん12）。ただし最初の画面のタブは JS で reduce でも約6秒ごとに替わり、止めるボタンも無い。数え上げは HTML が「0+」で、見えて 0.8〜1.2秒後に 263.8M+。
 - **重さ（PC/SP、measure.js）**：top 11.26/9.47MB（JS 9,172KB）、about 8.36/7.82、features 8.23/7.44、careers 7.87/7.09、changelog 10.33/10.27（js.stripe.com 1,220KB＋m.stripe.network 88KB）。modal-*.js 2,084KB・index-*.js 895KB・globals.css 458KB を5ページとも。人の写真は cms の ?w=320&h=320&fit=cover&format=webp、つぶやきと駅は見えるまで paused。inspect.js：トップ FAIL 3（pageerror・本文 12px・13px 未満 81%＝縮めた製品の画面の字）・WARN 16。
 
-## 真似る型（LayerX・Mistral AI・Linear・Mercury・Runway・Clay・Resend・Oxide・PostHog・Attio・Ramp・Railway の12で確かめた）
+### Raycast（https://www.raycast.com/ 、2026-12-15 解剖。選んだ理由：Mac・Windows・iOS のランチャーの会社。製品の窓・macOS の画面・キーボードを HTML と CSS で組んだトップと、年表の物差し・39人の顔の札・選考7段の採用ページ。SaaSFrame に「Raycast Landing Page」「Raycast Careers Page」として載る〔2026-12-15 に開いて確かめた〕。Web の賞は確かめられなかった）
+見たページ：トップ・/press（/about は 404。会社の説明は Press Kit の1段落）・/pro（事業）・/careers・/blog。ほかに /why（Manifesto）・/feedback（問い合わせ）。
+- **ナビ（PC）**：fixed の入れ物 1440×92px の中の 1204×76px の板（top 16px・角 16px・枠 1px rgba(255,255,255,.06)・内側の上に 1px 白15%・blur(5px)・地は透明）。Store／Pro／AI／iOS／Windows／Teams／Enterprise／Blog／Pricing の9項目 ｜ Log in ｜ Download（#e6e6e6・字 #2f3031・角 8px・117×36px）。項目 14px/500 #9c9c9d → ホバーで #fff（.2s ease-in-out）。▾・板は無い。scrollY 0〜8,000 で隠さない。SP は 58px の板と三本線（div・role なし・tabIndex −1、Esc で閉じない）、開くと9項目を 45px おき。
+- **フッター**：6群 66本（Product 17・Core Features 13・Top Extensions 10・Company 10・Community 6・By Raycast 10）。会社・採用・Press・問い合わせは Company の群にだけある。
+- **トップの順番**（16,065px）：h1「Your shortcut to everything.」64px/600・行間 64px・−1.28px（SP 36px）＋1文 16px＋Download for Mac 173×36px＋Geist Mono 12px の注2行（「macOS Tahoe and Apple Silicon required」「Install via Homebrew | Download V1」）→ 1204px の macOS の画面（メニューバーの日時まで）の中のクリップボードの窓 → キー 80×81px のキーボードに Fast・Ergonomic・Personal・Reliable（99.8% crash-free rate）→ 拡張の札（4分類・横送り）→ AI 3つ → 使う人24人 → 機能3つ＋12個 → Notes → コミュニティ（YouTube 18本は静止画だけ）→ 開発者4つ → 「Take the short way.」。会社・ニュース・採用・数字の帯はトップの本文に無い。
+- **信頼の材料**：/careers に 39 Folks so far・17 Countries・33 Raypets・100% Remote（40px/600、文字に紫→桃のグラデーション）。How we work の本文でも同じ数。60px の丸い頭文字 39個（9列・100px おき）に名前・役職・前職・一言、CEO・CTO も同じ列（「And today... a team of 39 folks」と数が合う）。年表は年の目盛りに17件の点と針、下に 240×118px の札1枚。出資者は会社5＋個人22。/press は About 1段落・ブランドの色3つ（#FF6363・#151515・#202123）・創業者の写真1枚・報道19本。会社概要の表・所在地・設立は画面にも JSON-LD にも無い。
+- **採用**：ヘッダーにもトップの本文にも無く、フッターの Company の3番目だけ。/careers は h1 80px/600/行間 86px/+1.2px（SP 44px）＋See open positions → 年表17 → 価値6 → チーム39 → How we work 11 → 福利8（育休3か月・有給は25日以上を勧める）→ 募集 0件（「Want to apply anyway? Get in touch」mailto:jobs@、区画 374px）→ 選考7段（48px の番号、段ごとに「何をするか」と「準備のこつ」の2文）→ 出資者。左に fixed の章の目次 54×272px（8本の線、今の章だけ #ff6363）。JobPosting 0。
+- **問い合わせ**：フッター Contact → /feedback：Category（select・label なし）・Email・Version・Description・Attach Files の5欄、required 0、HTML は「Loading...」で JS で出す。取材は /press の mailto（件名つき）。
+- **ニュース（ブログ）**：「Blog」48px は p、h1 は分類の行の「All Posts」15px。上に 1000×346px の大きい札1本（2026-09-10）、分類 All Posts・News・Company・Craft（31px・角 8px・今の分類は地 #1b1c1e、/blog/category/… へ、押して 64ms・0KB、件数・aria-current なし。News 19＋Company 8＋Craft 7＝34 で All の31と合わない）、札 31本を1ページ（317×226px・#111214・角 10px・ホバーで地 .1s ease-out）、日付は Geist Mono 12px の大文字と `<time dateTime>`。2026-12-15 の先頭が「Expires Dec 1st 2026」の終わった割引。
+- **データ**：JSON-LD はトップの Organization・ImageObject・WebSite だけ。lang="en"、言語の切り替えなし。alt 無し 0（5ページ 284枚）。/pro の FAQ の h4 6つは HTML で空。
+- **見た目の値**：地 #07080a（--grey-900）、トークン --grey-50〜900 の10段・--color-fg-200〜400・--red-dark #ff6363。面の差は白の 4〜10%（#ffffff1a 140回・#ffffff0f 84回）。字 #fff（20.04:1）・#9c9c9d（7.30:1）・#6a6b6c（3.75:1）・#434345（2.03:1）。書体は Inter（可変）1つで段を作り、日付と注は Geist Mono。段は 80／64／48／40／32／24／20／16／15／14／12px。速さは color .3s・transform .2s・opacity .3s が多く、ナビ .2s ease-in-out、札 .1s ease-out、押す所 .15s cubic-bezier(.34,1.56,.64,1)。@keyframes 67。
+- **動き**：CSS の reduce 14か所。reduce で開いても 2.5秒の時点で20の動き（WAAPI 16・回転・カーソルの点滅）が走り、下まで送ると7。ふだんは開いて23、下まで31。
+- **重さ（PC/SP、measure.js）**：top 7.43/6.66MB（JS 3,441KB）、press 3.65/2.48、pro 4.02/3.25、careers 3.72/2.67、blog 18.61/17.73（misc-assets.raycast.com の 1720px の PNG 12枚・12,327KB と RSC の先読み 132本・3,399KB）。下まで送ると press・pro・careers でも同じ PNG 12,327KB を読む（画面の img には無い。何が読ませているかは確かめられなかった）。SP は RSC の先読みが減って 0.8〜1.2MB 軽い。inspect.js（トップ）：FAIL 2（SP の絵文字）／WARN 28。
+
+## 真似る型（LayerX・Mistral AI・Linear・Mercury・Runway・Clay・Resend・Oxide・PostHog・Attio・Ramp・Railway・Raycast の13で確かめた）
 - 会社サイトは「志・事業の地図・ニュース・連絡先」に絞り、事業は1ページ（LayerX：アンカー、Mistral：/products/ のタイル5枚・2,344px、Linear：トップの柱4本＋柱ごとのページ、Runway：トップの3製品の3列＋製品ごとのページ）で並べ、プロダクトの本体と採用の応募は外へ渡す（LayerX：別ドメインと外部ATS、Mistral：Ashby、Linear：募集の詳細は自サイト・Apply だけ Ashby、Runway：Ashby と Google フォーム）。
 - ヘッダーの右端に、目立つ形の行動を置く（LayerX：Join Us の丸いボタン、Mistral：黒の Login と Get in touch、Linear：#e5e5e6 の Sign up）。ヘッダーは隠さない（Mistral 48px、Linear 73px・blur(20px)・下線 白8%、Runway 68px・白95%＋blur(12px)、上の告知の帯 48px だけ送ると流れる）。下がり窓は、項目が8つ以下なら1列の小さな窓（LayerX 5項目、Mistral 1行 57px）、段階と1語の項目が混ざるなら1枚の板（Linear：860px に2行4つ＋1語4つ＋「New と最新の更新」の行、opacity と scale(.98→1) .16s、大きさの替わり .22s）。
 - トップは1文で始め、数字の帯を置かない（LayerX：h1 60px、Mistral：96px の1文＋最新の1件、Linear：h1 64px＋1文＋「New Loops →」、Runway：動画の上に h1 56px＋1文 16px＋ボタン1つ）。1文は h1 にし、最初から見える状態で HTML に置く（Mistral は aria-hidden の p、Linear は JS を待って 6.4〜8.2 秒見えない）。
@@ -218,6 +232,14 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - 更新は週刊の号数で積み、h1 に号数（Railway：「Weekly product updates since 2021」・「Changelog #0319」・RSS）。分類と件数を足す。
 - 製品の世界の言葉で会社と採用を語る（Railway：train crew・wagon of the train・Priority Boarding・Central Station）。
 
+- 製品のページが10前後で、各ページが1つの製品なら、▾ を持たず平らな項目を浮く板1枚に並べ、右端に Log in と行動のボタン（Raycast：1204×76px・角 16px・blur(5px)・9項目＋Download）。ただし採用と会社は板の中か右端に1つ置く（Raycast はフッターだけ。rules.md 55・58）。
+- 最初の画面のボタンの真下に、押す前に知りたい条件を等幅 12px の注で1〜2行（Raycast：「macOS Tahoe and Apple Silicon required」「Install via Homebrew | Download V1」。Mercury の断り書きと同じ置き場所）。
+- 価値は製品の道具の形（キー・スイッチ）に4つ載せ、1つを数字にする（Raycast：キー 80×81px に Fast・Ergonomic・Personal・Reliable 99.8%）。押せそうに見える物は押せるようにする（Raycast は押しても変わらない）。
+- 採用の数字は会社らしい4つ（人・国・ペット・リモート）を 40px で並べ、本文でも同じ数を使い、人数と同じ数の顔の札を代表も同じ列で並べる（Raycast：39・17・33・100%、頭文字 39個。Railway の 48人と同じ。rules.md 70）。
+- 沿革は年の目盛りの物差しにし、点を押すと下の札1枚が替わる（Raycast：17件・札 240×118px）。Clay の月ごとの棒、Attio の [01] の段と並ぶ選択肢。
+- 選考は段ごとに「何をするか」と「準備のこつ」の2文（Raycast：7段。課題の間は Slack のチャンネルを使う、スライドは要らない）。募集0件でも区画を消さず、宛先を1つ（Raycast：mailto:jobs@）。h1 の下のボタンは件数で言葉を替える（Raycast は0件でも「See open positions」）。
+- 長い採用ページには、左に fixed の章の目次を置き、今の章だけ色を替える（Raycast：54×272px・8本の線・#ff6363）。線だけにするなら aria-label を付ける。
+
 ## 反面教師
 - 会社概要に規模の数字（社員数・資本金）が無く、導入社数が本文に埋もれる（LayerX）。数字は会社概要かトップに置く。
 - 見出しを1文字ずつ span に分けて動かし、読み上げで切れて見える。PC 用と SP 用の見出しを二重に置く（LayerX）。
@@ -260,3 +282,8 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - 会社情報・採用・報道がヘッダーに無く（About はフッター、Careers・Newsroom は Resources▾ の3列目）、About に会社概要の表も無い（Ramp）。careers の h1 が sr-only で、見える大きな題は見出しでない（Ramp）。
 - reduce の CSS を17か所持ちながら、最初の画面の動画は reduce でも流れる。日程のチャット（Chili Piper 2,206KB）を全ページで押す前から読み、dotLottie の wasm 1,771KB を2回読む（Ramp）。
 - 件数を2か所に別々に持ち、▾の板と一覧で食い違う（Railway：16 と 17）。SP のメニューで1項目目がロゴの行の下に隠れる（Railway：Product）。数え上げの数を HTML で 0 にする（Railway：「0+ deploys per month」、React の error #418）。
+- 会社・採用・Press・問い合わせがフッターの Company の群（66本のうち10本）にだけあり、トップから採用まで 16,000px。/about は 404 で、会社の説明は Press Kit の1段落、会社概要の表・所在地・設立は画面にも JSON-LD にも無い（Raycast）。
+- SP のメニューの三本線が div（role・aria なし・tabIndex −1）で、Tab で届かず Esc で閉じない（Raycast）。
+- ブログの先頭に期限の過ぎた割引（「Expires Dec 1st 2026」を 12-15 に）、採用の本文に「shipped 37 releases in 2021」、募集0件なのに h1 の下は「See open positions」（Raycast）。
+- ブログの分類に件数・aria-current が無く、足すと 34 で All の31と合わない。見た目の「Blog」48px が p で、h1 は 15px の「All Posts」（Raycast）。
+- 下まで送ると、画面に出ない 1720px の PNG 12枚・12,327KB を会社・事業・採用・ブログの全ページで読む。reduce でも開いて20の動きが走る（Raycast）。

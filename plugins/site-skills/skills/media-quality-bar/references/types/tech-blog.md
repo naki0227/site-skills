@@ -185,8 +185,22 @@ PC 1440×900 / SP 390×844。見たページ：トップ、トピック「TypeSc
 - **広告と同意**：どちらも 0。外のタグは GTM・GA4 の 396KB。
 - **データと重さ**：JSON-LD 0（4ページ）。og:image は Cloudinary の URL に題・書き手・顔を書いて焼く。記事の転送 2,690KB（mermaid 848KB を図のある記事だけ unpkg から）、long 2,165KB。リンクカードは 1枚ずつ iframe（Next.js の JS 235KB を毎回展開、measure.js の展開後 11.1MB）で、150px で置いて SP で 122px に縮み、article の SP CLS 0.368。トップに h1 無し・記事の題が h2・区画が h3。reduced-motion 0。
 
+### ICS MEDIA（https://ics.media/ ・2026-12-15 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ、分類「フロントエンジニア」の一覧（/entry/category/frontend/）、記事（CSS border-shape 入門・デモの iframe 6・コード 13・PC 18,350px）、コードの長い記事（Jotai・コード 15・図 PNG 4・PC 18,666px）。株式会社ICS の自社メディア。Nuxt を S3＋CloudFront で配る（HTML も max-age=600）。
+- **本文**：幅 720px（SP 358px）、16px／32px（`.article:lang(ja){line-height:200%}`）・#404040 を地 #eff2f5 の上で 9.23:1、段落の上下 16px。1行 約45字。節 h3 は 32px／40px・400・字間 .025em・上 3em（96px）・下に `::after` の 1px 罫（SP 24px／30px・上 72px）、小節 h4 24px／32px。題は h2（記事の頭）で、本文の節は h3 から。本文に h1・h6 を書くと赤地に「(この見出しレベルはサポートされてません)」と出す CSS がある。太字は下 .46em の #fff996（ダーク #7a0099）。本文の p は `word-break:normal`（目次・札・関連は auto-phrase）。
+- **記事の頭**：アイキャッチ 1280:512 を中央 1080×432、左右は同じ画像を幅 2160 で `filter:brightness(1.25) blur(64px)` にして延ばす（SP は 1280:720）→ 題 32px／48px 700・中央・palt・字間 .005em（SP `font-size:5vw`）→ 日付と著者 12.8px #606060「12月4日 公開 / 株式会社 ICS 岩間 日菜」（今年は年を省き、去年より前は「2025年4月10日 更新」）→ タグ 12px・枠 1px・角 6px → 共有 44×44 の4つ。PC は左に 64px の丸を3つ sticky。リードの部品は無く、目次の最初が「冒頭」。
+- **目次**：PC は右 328px・sticky top 64px・白・角 8px・12px／18px 700 #606060。1px の線路に 6px の点、いまの節に主の色 #3223b3 の点を `scroll-target-group:auto`＋`a:target-current{anchor-name:--current-headline}`＋`top:anchor(50%)`（transition top .25s）で CSS だけで置く。SP は帯のボタンからダイアログ（幅 min(100vw−16px,460px)・14px・点 10px）、translate 0 −48px → 0 を 1s の `linear()` のばね。開くまで 718ms・0KB（flow）。
+- **コード**：白地（ダーク #282c34）・角 5px・14.4px／21.6px（SP 12.8px・左右 −1rem で端まで）・内 36px 20px 20px。言語の札は `code::before{content:"HTML"}` 10px・#404040 地・角 999px・top 10px left 12px。右上にいつもコピー 32×32・角 6px、押すと緑 #2e7d32 のチェック。highlight.js、ライト #a626a4／#2f612f、ダークは One Dark。
+- **部品**：図の代わりに ics-creative.github.io の動くサンプルを iframe 720×630・720×405（lazy）で埋め、下に「サンプルを別ウインドウで開く」「コードを確認する」。画像 720×405 は PC で zoom-in → ダイアログで拡大（View Transition popup-image .3s）、SP は 100vw。内部リンクに触れると `interestfor`＋`popover="hint"` で 362×362 の記事の札（絵・題 16px／32px・説明 3行）。別窓のリンクに矢印の SVG。
+- **記事の終わり**：Google の「優先するソース」の誘い → ＼SNSでシェアしよう／（64px の丸 3つ・tooltip は @starting-style）→ 著者（丸 64px・名前 20px／35px・「この担当の記事一覧」）→ 採用の札 → 関連記事 9本を 3列（339×135）。
+- **一覧**：3列 339px・間 48／32（SP 2列 171px・間 16）。サムネイル 1280:512 の __480（320×128）・角 6px・ホバーで内側 2px の主の色の枠と `eyecatch_preview.mp4`（preload none）。題 18px／27px（SP 14px／21px）、添え書き 12px #606060（日付・著者・♥）。新着／人気の二つ割り（58×37）と「もっと見る（あと97記事）」。人気へ切り替え +240KB（PC）。
+- **ダークモード**：OS に合わせる（lightningcss の light-dark）。地 #202020・本文 #d0d0d0・リンク #90caf9・主 #7e70fe。theme-color 2つ。手で切り替えるボタンは無い。
+- **広告と同意**：広告 0、同意バナー 0。GTM・GA4 が記事の転送の 17%（496KB）。
+- **データと重さ**：BlogPosting（author は Organization「株式会社ICS」、image は相対 URL、日付だけ）、og:type website、og:video にプレビュー動画。`<link rel="alternate" type="text/markdown" href="/entry/261204/index.md">`（16,582 バイト）と llms.txt、robots.txt に `Content-Signal: ai-train=no`。記事の転送 下まで 2,904KB・153件（SP 2,965KB）、long 2,350KB、一覧 1,901KB、トップ 4,199KB（展開後 26.32MB・YouTube の iframe 5本で JS 18.6MB）。本文に Web フォントを読まない（端末の書体の並び＋BIZ UDPGothic）。AMP の v0.js 278KB を AMP でないページで読む。
+- **inspect（記事）**：FAIL 0／WARN 12。本文のリンク #1976d2 が地の上で 4.10:1、本文の途中折り返し SP 52か所、SP の分類の帯 10px。
+
 ## 真似る型
-見本12（メルカリエンジニアリング・LINEヤフー Tech Blog・DeNA Engineering・Smashing Magazine・SmartHR Tech Blog・The Fly Blog・CyberAgent Developers Blog・Josh W. Comeau・Visional Engineering Blog・Increment・pixiv inside・Zenn）から。作るときの出発点。
+見本13（メルカリエンジニアリング・LINEヤフー Tech Blog・DeNA Engineering・Smashing Magazine・SmartHR Tech Blog・The Fly Blog・CyberAgent Developers Blog・Josh W. Comeau・Visional Engineering Blog・Increment・pixiv inside・Zenn・ICS MEDIA）から。作るときの出発点。
 - 本文の箱は 780〜790px、16〜18px、行間 1.75〜2.0、段落の間は 20〜35px。1行は約43〜49字（メルカリエンジニアリング 780px・18px／36px、LINEヤフー Tech Blog 790px・16px／28px・字間 -0.4px）。DeNA Engineering の 870px・17px は約51字で長い。
 - 本文の色は題より1段薄い灰にし、比は 6:1 以上を保つ（LINEヤフー Tech Blog：本文 #616161 6.19:1・題 #1f1f1f 16.48:1）。
 - 節の切れ目は罫でなく上の余白で見せる（メルカリエンジニアリング：h2 の上 120px＋60px、DeNA Engineering：h2 の上 100px＋左 4px の線、LINEヤフー Tech Blog：h2 の上 40px）。h3 は h2 より一段小さく（DeNA Engineering は h2 と同じ 33px で崩れる）。SP でも h1 を一番大きく。
@@ -262,6 +276,13 @@ PC 1440×900 / SP 390×844。見たページ：トップ、トピック「TypeSc
 - 記事の終わりに、公開のコメントと別に「書いた人に直接聞く」（非公開の質問・Web会議）を置く（Zenn の Publication の記事）。
 - 図の道具（mermaid・数式）は、その要素がある記事だけで読む（Zenn：mermaid は図のある article だけ、long は 0KB）。DeNA Engineering・Visional Engineering Blog の MathJax を全記事で読む形の逆。
 
+- 目次の「いまの節」は、JS を書かずに CSS の `scroll-target-group` と `:target-current`、`anchor()` で点を動かせる。対応しないブラウザでは点が出ないだけにする（ICS MEDIA：`@supports selector(:target-current)`・点 6px・top .25s）。対応の広さが要るなら IntersectionObserver で同じ見た目を作る。
+- アイキャッチを本文の列より広い 1080px に置き、さらに左右を同じ画像のぼかし（blur 64px・brightness 1.25）で画面の端まで延ばすと、どの記事の絵でも頭の帯が切れない（ICS MEDIA）。
+- コードの言語は `code::before{content:…}` の札で左上に、コピーは右上にいつも 32px で出す。押したら緑のチェックに替える（ICS MEDIA）。
+- 内部リンクには、触れたら行き先の記事の札（絵・題・説明3行）を出す（ICS MEDIA：interestfor と popover="hint"、362px）。
+- 動くサンプルは iframe で埋め、下に「別ウインドウで開く」「コードを確認する」の2行を置く（ICS MEDIA：github.io のサンプル 6 枚、lazy）。
+- 記事ごとに Markdown 版を `rel="alternate" type="text/markdown"` で知らせ、llms.txt に入口を書く（ICS MEDIA）。
+- 日付は今年なら年を省き、「公開」と「更新」を書き分ける（ICS MEDIA の一覧と記事の頭）。
 ## 反面教師
 - コードの言語を書かずに自動判定させ、全言語分の色づけ JS を全記事で読む（メルカリエンジニアリング：1.2MB、判定も外れる）。言語は書き手が指定し、使う言語だけ読む。
 - 長い技術記事に目次が無い（メルカリエンジニアリング：本文の h2 8・h3 8、高さ15,659px でも無し）。
@@ -335,3 +356,8 @@ PC 1440×900 / SP 390×844。見たページ：トップ、トピック「TypeSc
 - 主のボタン 白／#3ea8ff 2.55:1（Log in・バッジを贈る）、日付・いいね #8f9faa 2.72:1（11.5px）、本文のリンク #0f83fd 3.69:1（Zenn）。
 - コピーと折り返しのボタンを opacity 0 にしてホバーでだけ出す（Zenn：:focus の規則なし。横断ルール34 の3サイト目）。
 - トップに h1 が無く、記事の題が h2・区画の名前が h3（Zenn）。JSON-LD 0（4ページ）、alt は書き手まかせ（long 41枚中 23枚が空）、reduced-motion 0（keyframes 13）。
+- 本文の p に `word-break:auto-phrase` が無く、単語の途中で折り返す（ICS MEDIA：SP 52か所。目次と札には付けている）。
+- 本文のリンクの青を地の色の上で測っていない（ICS MEDIA：#1976d2 が #eff2f5 の上で 4.10:1、白の上なら 4.60:1）。
+- トップに YouTube の iframe を5本そのまま置く（ICS MEDIA：40件・JS 展開後 18.6MB）。サムネイルと再生ボタンにし、押したら iframe を入れる。
+- SP の分類の帯を 10px にする（ICS MEDIA：.625rem）。帯は横に送れるので 13px にできる。
+- 画面に書き手の名前があるのに JSON-LD の author を会社にする（ICS MEDIA：Organization「株式会社ICS」、og:type も website）。

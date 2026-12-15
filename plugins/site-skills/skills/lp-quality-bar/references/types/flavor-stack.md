@@ -1,0 +1,17 @@
+# 飲料の D2C・味の帯を積んで缶を挿し、ラベルの形をヘッダーの札にする（味が何種類もある一品ブランドのトップ）
+Ghia（drinkghia.com、ロサンゼルスのノンアルコールの食前酒、2026-12-15 に解剖）の実測。味が5つある缶を、味ごとの色の帯を積み重ねて見せ、瓶のラベルの逆三角をヘッダーのロゴの札にした。UI はワインの赤1色で、色は味と章の地にだけ出る。
+
+- 色：地 `#FEF6EE`、字と UI `#651C32`（字の色の 229／PC の要素。地で 11.12:1）、押すもの `#CF355B`（地の字 4.55:1）、旗 `#F0E87B`（赤い字 9.36:1）、お知らせの帯 `#B6CFD0`、足 `#3E4938` に `#ABD2EB`（5.94:1）。味の帯：Blood Orange `#3A7BC8`／`#FEF6EE`（4.05）、Lime & Salt `#6A8248`／`#F0E87B`（3.37）、Ghia Ginger `#E2503B`／`#FEF6EE`（3.61）、Sumac & Chili `#F0E87B`／`#651C32`、Ghia Soda `#651C32`／`#B6CFD0`（7.26）。料理本の章は地が青 `#3A7BC8` 全面。
+- 線と箱：角丸 2px（110 要素：ボタン・タブ・札）と 9999px（矢印の丸）の2つに決め、帯だけ 10px。影は矢印の丸 `0 4px 12px rgba(0,0,0,.2)` とヘッダーの札の drop-shadow だけ。最初の3画面で四辺に枠線があるのは8つ（タブ4・点3・Tab の1つ目）。
+- 文字：見出し FHA Condensed French NC（自社の TTF・400・行 1.0・大文字）、本文と UI は Vevey 22 Positive（400）。題 81px（SP 39.8）・帯 min(84px,5.8vw)・分類 min(9.5vw,80px)・章 48px（SP 33）・流れる帯 28px・商品名 22px・ボタン 14px。本文は 13px（SP 12px）と小さすぎる（真似しない）。代わりは Instrument Serif（英字）・Zen Antique（和文）・Zen Maru Gothic（本文）。
+- 構成（PC 7,022px・SP 6,469px）：お知らせ 40 → 表紙 691（Swiper fade .7s・6s、ボタン1つ）→ 入っていない物の流れ 56 → 商品の札4つ 599 → 料理本 741（青の地）→ **味の帯** 812 → 声の流れ 894 → 動画の上の楕円・六角の札 783 → 商品の札4つ 584 → 分類の大きな字 634 → 足 1,188（画面幅の筆記体のロゴ）。売り場と読みものを交互に、章の地の色を替える。
+- **味の帯（Flavor Stack）**：帯は absolute で上から、開いた帯の次から strip ずつずらす（`y += i===active ? band : strip`）。band 220px／strip 116px（SP 184／80）、外枠の高さは band＋4×strip、角丸 10px で overflow:hidden。z-index は下の帯ほど大きい。名前 min(84px,5.8vw) の上端 12px、缶の写真 140px の上端 48px で、缶が名前の下半分を隠す。開いた帯だけ、下に味の絵 52px を auto-fit minmax(80px,1fr) で並べる。3000ms ごとに次へ（data-autoplay="3"）、transform .52s (.22,1,.36,1)。乗る（hover:hover のときだけ）・フォーカスで開いて止め、IntersectionObserver threshold .25・`document.hidden`・`html.sr-motion-paused` で回さない。reduced-motion では setInterval を作らない。
+- **ラベルの札のヘッダー**：表紙に重ねたヘッダーの中央に逆三角の札、左右の罫は札の両側 150px（1280px 以上。SP 49px）を空ける。scrollY > 48 で `.is-scrolled`：札は `translateY(-10px) rotateX(-92deg) scale(.72)`・opacity 0、筆記体のロゴは `rotateX(88deg) translateY(10px) scale(.8)` → 0。どちらも 420ms、起きる (.22,1,.36,1)・畳む (.55,0,.6,1)、opacity 220ms、地 220ms・字 220ms（40ms 遅れ）・高さ 350ms。
+- 流れる帯：`smart-marquee` の data-speed 30（px/秒）、時間＝帯の幅÷速さ（計算値 87.7s・210s）、ResizeObserver で幅が変わったら今の進みを保って直す。28px の大文字を ◆ で区切る。声の帯は PAUSE ボタン（aria-pressed）と、乗ると止まる。動画は上下 200px に入ったときだけ再生。
+- 表紙の丸い札：800ms cubic-bezier(.34,1.45,.5,1)・450ms 遅れ、rotate(-8deg) scale(.78) → rotate(8deg)。
+- **Pause all motion**（siteremora.js 37KB）：5秒を超える animation・Swiper の autoplay・video・marquee を探して止めるボタンを、Tab の1つ目（top:-200px → フォーカスで 16px）と足の規約の列に置く。初期値は OS の reduced-motion（reduce なら最初から止まって「Play all motion」）、localStorage は OS と違う選択だけ残す。
+- 重さ：PC 12.01MB・327 件（SP 12.62MB）。JS 7.84MB＝65%（決済の部品 1.7MB・Rebuy 853KB・Klaviyo 約 2.2MB・Cart-bot など Shopify のアプリ）。画像は AVIF・WebP・JPEG XL を出し分け、帯の絵は lazy。SP は帯の缶の WebP（273〜301KB）が上位。
+- **反面教師**：本文 13px（SP 12px）・旗 9px（inspect FAIL 4）→ 本文 16px・旗 13px 以上。初回は割引の窓と Cookie の窓で表紙が隠れる → 窓は1つ、読んでから。帯は `<a>` なのに 1024px 未満とタッチでは preventDefault で行かない（5本とも同じ行き先）→ 帯は button、行き先はボタン1つ。決済の部品をトップで読む → カートを開いたときに。帯の小さな字は味の色の組で 3.37:1 になる → 小さな字を帯に足すなら 4.5:1 の組に。
+- 訳し方：味・香り・産地・色違いなど「種類」が5前後ある一品の商品（シロップ・茶・ジャム・ソース・石けん・絵の具）で、種類の色をその物の本物の色から取って帯にし、物（瓶・缶・袋）を名前の前に挿す。商品のラベルや箱に決まった形があれば、それをヘッダーの札にして下りると畳む。作例（汐見果樹園、架空の瀬戸田の柑橘の割りもの）では、5つの柑橘の皮の色を帯に、選果場の木箱の端の板を屋号の札にし、帯を押すと割り方（量と杯数）が替わる。
+- 部品：`LPA.flavorStack(list,{band,strip,every,threshold})`（帯の位置・自動送り・止める条件）、ヘッダーの札は `LPA.foldTab(header,{at})`、止めるボタンは既存の `LPA.motionToggle`。
+- **AIっぽさとの線引き**：帯の色は種類の本物の色（皮・液・缶）のときだけ。UI の色にしない。帯の数は種類の数（3〜6）で、飾りのために増やさない。細長いセリフの大文字は英字の題材の手本の書体で、和文に当てるときは題材の世界の字（箱のステンシル・ラベルの字）を探す。

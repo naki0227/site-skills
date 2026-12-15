@@ -141,22 +141,35 @@
 - **重さ**：top PC 28.21MB（SP 23.88MB）・world 7.04MB・news 26.71MB・buy 2.28MB・shops 3.11MB。区画は opacity:1% のまま置いて見えたら slideBottom .3s、reduce は 0件（プレイスポットの 66〜81s の無限の横流れも動く）。
 - **inspect（top）**：FAIL 5（13px 未満 20%・枠線 34／33・グラデーションの字 4）・WARN 23。
 
-## 真似る型（Z-A・P3R・Expedition 33・Baldur's Gate 3・Sea of Stars・Cyberpunk 2077・FINAL FANTASY VII REBIRTH・ドラゴンクエストVII Reimagined・モンスターハンターワイルズ・スプラトゥーン3・オクトパストラベラー0・龍が如く 極３の12で確かめた）
+### 『VALORANT』公式（https://playvalorant.com/en-us/ ・2026-12-15 解剖、2020 年から運営の基本無料・海外〔Riot Games〕。PC・Xbox Series X|S・PS5。歩いた5ページ：/・/maps/・/agents/jett/・/news/・/platform-selection/）
+- **枠**：Next.js＋styled-components。全ページの上に Riot 共通の Riot バー（80px・地 #111・Inter 600 13px 字間 1.04px、上に残る）と、下に固定の告知の帯（PC 1440×205＝画面の 23%、SP 390×148）。世界観・物語のページは無く、GAME INFO の下は AGENTS・MAPS・ARSENAL・PREMIER。
+- **最初の画面**：背景の動画 1440×720（autoplay muted loop playsinline・preload=metadata・poster なし・4,519KB）の上に、ロゴ → h1 の一行の説明（Tungsten 28px、SP 24px）→ PLAY FOR FREE 188×64（SP 342×58、a role="button"、1px の生成りの外枠を 4px 外に）の1つだけ。発売日・機種は出さない。音は無い。
+- **色と字**：CSS の色の上位3つ #ece8e1 239回・#0f1923 222回・#ff4655 165回（4位 #bcb9b4 は 19回）で全ページを作る。top の章は 生成り→紺→生成り→赤→生成り と地を替えて区切る。題は Tungsten（章の題 94.84px・h1 78.84px／67px・h2 48px、line-height 1）、本文は DIN Next 18px／28px（SP 14px／22px）。赤のボタンの生成りの字は 2.75:1。
+- **動画**：top の2本目（WE ARE VALORANT 640×360）は読み込み時に 2,963KB を取り、止まったまま。トレーラーはサイト内に埋め込まず、ニュースのカードから youtube.com へ外に出す。reduce は CSS に0件、止めるボタンも無い。
+- **キャラクター**：30人を /en-us/agents/ に 3:4 のカード 312×475・4列（SP 2列）、名前は下の生成りの帯。カードは a に role="button"。1人1URL（/en-us/agents/jett、title・h1 も人名）。1人のページは立ち絵・紹介3行・ROLE の札・SPECIAL ABILITIES の4つだけで、前後の人物・声優・人物の色は無い。能力の4つは img（96×96・tabIndex −1・alt ""）で、読み込み時は1本目の mp4 612KB、押すと 3,816・2,574・2,021KB を1本ずつ取る。URL は変わらない。
+- **世界（/maps/）**：14 マップを縦に（PC 18,125px）。1つは名前 48px（見出しの要素でない）→ 1〜2文 → 俯瞰図 → 5枚の横送り（button aria-label="next-button"、押して +55KB）。写真 170枚のうち 169枚が lazy。
+- **ニュース**：3列のカード 427 幅×12件（SP 11件）。写真 427×240（lazy）→ 種類 14px 700 #ff4655 ＋ time datetime → 題 22px／32px → 要約 16px／24px。SHOW MORE で +8件・+152KB（SP +114KB）、URL は変わらない。12件のうち 10件は valorantesports.com・youtube.com などへ外に出るが、印は無い（ナビの ESPORTS・MERCH には ↗）。
+- **買う**：/platform-selection/ は h1 CHOOSE YOUR PLATFORM と1行、ボタン3つ（PC・XBOX・PLAYSTATION、203×64・SP 342×60、#ff4655 の地）。PC は自社の /en-us/download/（Riot Client の .exe）、Xbox・PS は各店の作品のページへ直接。下に Riot アカウントの作成へのリンク 170×21。値段（課金を含む）は無い。
+- **表記**：ESRB の絵 65×97（alt「ESRB」）と内容の5語（Blood・Language・Violence・Users Interact・In-Game Purchases）がフッターだけ。hreflang 19。構造化データは Organization・WebSite・WebPage・BreadcrumbList（VideoGame なし）。
+- **重さ**：measure.js：top PC 22.2／SP 22.13MB、/maps/ 15.54MB、人物 16.42MB、/news/ 15.03MB、/platform-selection/ 14.58MB。どのページも Riot バーの告知の帯の PNG 4枚 10,030KB（5120×2000 6,403KB・5120×448 1,289KB・2064×444・1920×224）を幅にかかわらず取る。SP では 5120×2000 を 390×148 に出す。書体は4種（Tungsten・DIN・Inter・Helvetica）＋帯の Gill Sans・Spiegel。
+- **inspect（top）**：FAIL 2（書体 4 種、PC・SP）・WARN 11（2.75:1・SP の本文 14px・暗い最初の画面など）。
+
+## 真似る型（Z-A・P3R・Expedition 33・Baldur's Gate 3・Sea of Stars・Cyberpunk 2077・FINAL FANTASY VII REBIRTH・ドラゴンクエストVII Reimagined・モンスターハンターワイルズ・スプラトゥーン3・オクトパストラベラー0・龍が如く 極３・VALORANT の13で確かめた）
 - **機種×版の値段・発売日・年齢区分を、1か所に文字で並べる。**Z-A は商品詳細の仕様表（14項目の定義リスト）、P3R は全ページ末尾の SPEC（7項目、価格は全版を1つの欄に）。どちらも値段と CERO が文字で読めるのはそこだけだった。作るときは、その表を購入の区画にも置き、年齢区分を値段の横に出す。
 - **パッケージの買う先は、ストアのボタン1つでなく店の一覧にする。**Z-A はダウンロードカード16チェーン＋ダウンロード番号6ショップの店名リスト、P3R は26店のカード（店舗オリジナル特典つき）を PS5／PS4 で切り替え。店ごとの特典があるなら、店のカードに特典名と版のボタンを入れる。ボタンの名前には店・版・機種を書く（P3R は117個とも名前が無い）。
 - **版は「パッケージ／ダウンロード」の2つのタブか区画で分ける。**Z-A は商品5枚を1つの詳細ページの `#anc01〜04` に分け、価格をパッケージ・DL・Switch 2 Edition の別に書く、P3R は 640×60 のタブ2つ。限定版の同梱物は版×品の ○×表にする（P3R：4版×6品）。
 - **トップの最初の数画面に「購入」への入口を置く。**Z-A は左の縦帯に「購入はこちら！」「予約はこちら！」、P3R は2画面目（y=1,139）に「BUY NOW!」。特設ページは「購入はこちら」を固定する（P3R：/expansion/ 300×97、/switch2/ 257×51）。 スプラトゥーン3 もトップと相関図の右下に固定の板 209×51（SP 156×72、地 rgba(6,8,10,.75) で KV の上でも読める、赤い点 9.48px）。字を mask の絵にすると名前が空になるので、字は HTML に。
 - **最初の画面の真下に機種のリンクを並べ、ヘッダーの右端に買う入口を1つだけ別扱いで置く。**Expedition 33 は AVAILABLE NOW の帯の直下 y=828 に機種4つ（234×91）、ヘッダーは他 15px に対して Out Now だけ 20px の札（132×56）で、▾ の button（aria-expanded）から店4つ（100×41、新しいタブ）。Baldur's Gate 3 も AVAILABLE NOW の下 y 745〜751 に機種5つ、ヘッダー右に Buy now 144×58。Cyberpunk 2077 も題の下 y=584 に機種のロゴ8つ（高さ 32px・2段）、ナビ右端に BUY NOW 140×38 だけ地を塗る。Z-A の縦帯・P3R の2画面目の BUY NOW! と同じく、入口は最初の数画面に。
 - **版×品の比較は、PC は表、SP は版ごとに開く。**P3R は 4版×6品の ○×（ul と背景の絵）、Expedition 33 は 4版×6品（PC は画像1枚、SP は 362×46 の button 4つで1つだけ開く）。どちらも表が文字の table でないので、作るときは table と `button[aria-expanded]` を同じデータから作る。
-- **トレーラーは押してから埋め込む。**龍が如く 極３ は MEDIA 14本を押してから youtube-nocookie の iframe（押して 49ms、閉じると remove）。Z-A はサムネの `<button>` を押して `iframe_api`、Expedition 33 は菱形の再生を押して `iframe_api` → `autoplay=1&mute=1`。どちらも押す前の YouTube の通信は 0（P3R は読み込み時に iframe で 1.5MB）。Baldur's Gate 3 も再生の輪を押して embed の iframe（押す前 0件、押して 1,155KB）。 Sea of Stars も `a.magnific-video` を押して 100ms で embed（押す前 0件、押して 1,406KB）。Cyberpunk 2077 は埋め込まず YouTube の watch へ新しいタブで（押す前 0件）。 FINAL FANTASY VII REBIRTH（2026-11-21）も押す前 0件、押して 150ms で embed（Magnific Popup）。
+- **トレーラーは押してから埋め込む。**龍が如く 極３ は MEDIA 14本を押してから youtube-nocookie の iframe（押して 49ms、閉じると remove）。Z-A はサムネの `<button>` を押して `iframe_api`、Expedition 33 は菱形の再生を押して `iframe_api` → `autoplay=1&mute=1`。どちらも押す前の YouTube の通信は 0（P3R は読み込み時に iframe で 1.5MB）。Baldur's Gate 3 も再生の輪を押して embed の iframe（押す前 0件、押して 1,155KB）。 Sea of Stars も `a.magnific-video` を押して 100ms で embed（押す前 0件、押して 1,406KB）。Cyberpunk 2077 は埋め込まず YouTube の watch へ新しいタブで（押す前 0件）。 FINAL FANTASY VII REBIRTH（2026-11-21）も押す前 0件、押して 150ms で embed（Magnific Popup）。 VALORANT（2026-12-15）は動画でも同じ形：人物の能力の4つのうち、読み込み時は1本目の mp4 612KB だけで、2〜4本目は押して 3,816・2,574・2,021KB。
 - **人物は一覧の列と1人の詳細を同じ画面に置く。**Baldur's Gate 3 は右の縦の列 7人と能力の札（押して 35ms）、Sea of Stars は上にドット絵のタブ 6つ（150×146）と下に名前 52px の詳細（押して 73ms）。Cyberpunk 2077 は横一列の立ち絵 6人（240×540）の名前の札を押すと、その場で 350ms で名前 44px・文 22px が開く。3つとも URL がそのまま・札が button でないので、作るときは名前のある button と `?chara=`（pushState）を足す。
 - **買うは「版 → 機種 → 形 → 店」の段で選ばせ、版に無い機種・形は出さない。**Baldur's Gate 3 は版3つで同梱物と店が替わり Physical では Steam・GOG が消える、Cyberpunk 2077 は版3つ→機種（Ultimate 5・本編 6）→ Digital／Retail → 店（押して 58ms）。どちらも値段0件・選んだ値が URL に残らない・版の部品に Tab が届かないので、作るときは版と機種を button（aria-pressed）にし、値段を出し、`?edition=&platform=` に残す。 FINAL FANTASY VII REBIRTH（2026-11-21）は逆の「機種 → 版 → 店」で、機種4つごとに出ている版だけを残す（Switch 2 3・Xbox 2・PS5 6・PC 3）。機種が4つ以上で版の揃い方が機種ごとに違うときは機種を先に、版が主役（Ultimate・拡張）のときは版を先に。FF7 は値段を会社共通の API の23件から文字で入れており、値段0件の2つより一歩進んでいる。
 
-- **人物は1人1URL にし、顔の札を陣営→小見出しで分けて詳細の下に常に置く。**Z-A は3グループ（5・2・14人）で1人1ページ、FINAL FANTASY VII REBIRTH は「仲間たち 9」「神羅カンパニー（統べる者1・タークス4・ソルジャー2）」の見出しの下に 31.5px の顔の札16個を、どの人物のページにも出す（swup で 650ms）。札は名前のある a にし、今の人に aria-current を付ける（FF7 は class だけ）。
+- **人物は1人1URL にし、顔の札を陣営→小見出しで分けて詳細の下に常に置く。**Z-A は3グループ（5・2・14人）で1人1ページ、FINAL FANTASY VII REBIRTH は「仲間たち 9」「神羅カンパニー（統べる者1・タークス4・ソルジャー2）」の見出しの下に 31.5px の顔の札16個を、どの人物のページにも出す（swup で 650ms）。札は名前のある a にし、今の人に aria-current を付ける（FF7 は class だけ）。 VALORANT（2026-12-15）は30人を /en-us/agents/jett の形で、title・h1 も人名。一覧は 3:4 のカード 312×475 を4列。
 
-- **機種を先に選ばせ、その機種で出ている版だけを出し、機種ごとに選んだ版を覚える。**FINAL FANTASY VII REBIRTH は機種4 → 版（3・2・6・3、出ない版は width 0）、ドラゴンクエストVII Reimagined は機種8 → 版（5・5・5・2・2、体験版・DLC・特典早見表は版を隠す）で、機種を行き来しても版が残る（押して 59〜92ms・0KB）。作るときは role="tab" と矢印キー、選んだ機種と版を `?product=&edition=` に書く（DQVII R は読むだけ）。 モンスターハンターワイルズも機種4（191×92、選んだ地は機種の色）→ 版のカード（PS5・Xbox・Steam は2、Switch 2 はDL 2＋パッケージ4）で、値段を文字で出し店名のボタンを版ごとに（Steam は2店）。ただし Switch 2 は値段の行が消える（rule 38）。
+- **機種を先に選ばせ、その機種で出ている版だけを出し、機種ごとに選んだ版を覚える。**FINAL FANTASY VII REBIRTH は機種4 → 版（3・2・6・3、出ない版は width 0）、ドラゴンクエストVII Reimagined は機種8 → 版（5・5・5・2・2、体験版・DLC・特典早見表は版を隠す）で、機種を行き来しても版が残る（押して 59〜92ms・0KB）。作るときは role="tab" と矢印キー、選んだ機種と版を `?product=&edition=` に書く（DQVII R は読むだけ）。 モンスターハンターワイルズも機種4（191×92、選んだ地は機種の色）→ 版のカード（PS5・Xbox・Steam は2、Switch 2 はDL 2＋パッケージ4）で、値段を文字で出し店名のボタンを版ごとに（Steam は2店）。ただし Switch 2 は値段の行が消える（rule 38）。 基本無料なら、機種を選ぶ1問だけのページにし、各ボタンから店（PC は自社の配布）へ直接（VALORANT：/platform-selection/ の3つ 203×64）。
 - **ニュースの種類（や機種）の札は、0件になるものを押せなくする。**FINAL FANTASY VII REBIRTH は機種の札（opacity .5）、ドラゴンクエストVII Reimagined は種類のタブ（JSON にある種類だけ --disabled を外す）。DQVII R はタブの色（緑・赤・橙・青）と札の種類の色をそろえる。作るときは件数を札に書き、disabled の字も 4.5:1 を保つ。
-- **全ページの部品を、作品の世界の1つの形にそろえる。**Cyberpunk 2077 は角を落とした cp-btn 232×48 と切り欠きのナビ、ドラゴンクエストVII Reimagined はゲームの窓の金の額縁（ナビ 1440×76・見出し 461×165・お知らせの札 405×366）と緑のフェルトの地。ただし DQVII R のように字まで画像にしない（値段・物語が読めない）。 モンスターハンターワイルズはロゴの「輪」を右の縦ナビの印・メニューの丸 83×83・メニューのいまのページの印に繰り返し、なぞったときの反応を全部品で同じ黄緑の drop-shadow 2重（rgba(240,255,0,.3/.4)、filter .3s ease）にそろえる。 スプラトゥーン3 は作品の中のインク・テープ・ステッカーを、MENU の紫の丸 97×96・閉じる「トジル」のしぶき・傾けたテープの見出し・ピンで留めた写真の人物の札・研究所の紙のレポートにし、なぞる反応を全部 transform 250ms cubic-bezier(.34,1.3,.64,1)（index.css に138回）にそろえる。
+- **全ページの部品を、作品の世界の1つの形にそろえる。**Cyberpunk 2077 は角を落とした cp-btn 232×48 と切り欠きのナビ、ドラゴンクエストVII Reimagined はゲームの窓の金の額縁（ナビ 1440×76・見出し 461×165・お知らせの札 405×366）と緑のフェルトの地。ただし DQVII R のように字まで画像にしない（値段・物語が読めない）。 モンスターハンターワイルズはロゴの「輪」を右の縦ナビの印・メニューの丸 83×83・メニューのいまのページの印に繰り返し、なぞったときの反応を全部品で同じ黄緑の drop-shadow 2重（rgba(240,255,0,.3/.4)、filter .3s ease）にそろえる。 スプラトゥーン3 は作品の中のインク・テープ・ステッカーを、MENU の紫の丸 97×96・閉じる「トジル」のしぶき・傾けたテープの見出し・ピンで留めた写真の人物の札・研究所の紙のレポートにし、なぞる反応を全部 transform 250ms cubic-bezier(.34,1.3,.64,1)（index.css に138回）にそろえる。 VALORANT（2026-12-15）は色3つ（#ece8e1 239回・#0f1923 222回・#ff4655 165回）と Tungsten の題で5ページをそろえ、章の地を 生成り・紺・赤 で替えて区切る。
 - **最初の画面に体験版の箱を、機種のボタンごと置く。**ドラゴンクエストVII Reimagined：336×390 に機種6つ（240×27、機種の色）と「詳しく」→ 商品情報の体験版のタブ。FINAL FANTASY VII REBIRTH：最初の画面の右下に体験版の箱 413×139（Switch 2・Xbox の2ボタン）。
 
 - **先の話・くわしい話の前に幕を挟み、「読まなくても遊べる」と先に言い、覚えるかを本人に選ばせる。**FINAL FANTASY VII REBIRTH は人物相関図の前に「ネタバレを含みます」、スプラトゥーン3 はイカ研究所極秘レポートの前に全面の幕（rgba(0,0,0,.93)・のぞいてみる! 267×81・「今後は表示しない」で localStorage）。作るときは幕を章の中だけに置き（画面全体を止めない）、dialog なら Esc とフォーカスを戻し、幕を開けるまで裏の画像を取らない（スプラトゥーン3 は幕の裏で 45,007KB）。
@@ -205,7 +218,13 @@
 - メニューの項目に、その中身を更新した日の札を付ける（スプラトゥーン3：レポートに「11.17 UP」）。
 - 区画の動画を、今の幅の方（PC／SP）だけ `data-src` から手前 600px で取り、見えている間だけ再生し、幅の境をまたいだら読み直す（スプラトゥーン3：PC で SP の mp4 0本、最初の画面の転送に動画 0）。
 
+- 世界観の物語のページの代わりに、遊ぶ場所の一覧を世界にする：名前＋1〜2文＋俯瞰図＋写真5枚の横送り（VALORANT /maps/：14 マップ、写真 169／170枚が lazy）。名前は h2 に。
+- 最初の画面の行動を1つにし、h1 を一行の説明（28px）にして、ロゴの下・ボタンの上に置く（VALORANT：PLAY FOR FREE 188×64 の1つ）。
+
 ## 反面教師
+- 共通ヘッダーの告知の帯の画像を、PC 用・SP 用とも幅にかかわらず全ページで取る（VALORANT：PNG 4枚 10,030KB、SP 用 5120×2000 を 390×148 に）。帯は画面の下に固定で PC の 23% を覆う。
+- 能力（人物の中の切り替え）を img（tabIndex −1・alt ""）にして、キーボード・読み上げで替えられない。人物のカードの a に role="button"（VALORANT）。
+- 赤の地に生成りの字のボタンが 2.75:1（VALORANT：PLAY FOR FREE・機種のボタン3つ）。地を #c4202d まで暗くすると白で 5.4:1。
 - 戦闘の YouTube 2本を読み込み時に YT.Player にし、同じ base.js 1,949KB を2回取る（龍が如く 極３、押してから埋める MEDIA と同じページで）。
 - 区画を opacity:1% で置いて見えるまで描かない。全体のスクリーンショットや印刷が地の色だけになる（龍が如く 極３）。
 - 値段の画像と alt が食い違う（ドラゴンクエストVII Reimagined：画像 8,778円・alt 8,878円が8か所）。物語の8行を alt="" の画像にする（同 /story/、本文 0字）。
