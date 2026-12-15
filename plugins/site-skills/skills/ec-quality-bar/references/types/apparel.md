@@ -158,8 +158,25 @@
 - **送料と返品**：詳細の HTML に「送料」は0回。ご利用ガイドに、送料 600円（北海道・沖縄 1,000円）・税込11,000円から無料・1回20点まで・約1週間・日時指定は5〜14日後。返品は不良だけで届いて5日まで、お客様の都合の返品・交換は受けない。代引の手数料 330〜1,100円。国内だけ。
 - **重さ**：PC top 21.31MB／list 23.30MB／item 8.12MB／cart 1.10MB／guide 0.73MB、SP top 9.02MB／list 4.16MB／item 8.03MB。ほぼ全部が 900×1200 の JPEG（1枚 450〜1,355KB）。JS は 0.4MB 前後。prefers-reduced-motion の対応なし。ヘッダーはスクロールで 46px に縮んで header_slide_in 300ms cubic-bezier(0.23,1,0.32,1)。tools/inspect.js（ヘッドレスの既定の UA）はトップで CloudFront に 403。
 
+### Paloma Wool（https://palomawool.com/ ・2026-12-15 計測・服（ニット・布の服・鞄・靴）・スペイン（バルセロナ）・Shopify の Dawn を手直し（テーマ t/73）。国を選ばない最初の表示はスペインの EUR、窓で United States を選ぶと USD）
+- **位置づけ**：字もボタンも枠も #000031（白に 20.11:1）の1色、書体は Minion Pro の1つ（自前の woff2、毎ページ 1.20〜1.32MB）で太さ 400 だけ。段は 12・13・14・16px で、h1 の品名も本文と同じ 16px。影・角丸・グラデーションは 0。
+- **品名**：「no 3073 / Milon」の「通し番号 / 名前」の1行。品番（Ref. XJ6102）は説明の中で別。色は品名に入れず、色ごとに別の商品（同じ名前のカードが並ぶ：no 2786 / Igna が3枚）。
+- **一覧**（/collections/knits）：PC 4列 288×489（写真 288×379・列の間 46px）・SP 2列 160×320（間 23px）。カードは写真・品名 16px・値段 16px・「3 colors」12px（#000031 の 50%、3.85:1）。色の点なし。最初 21 枚、ajaxinate の無限スクロールで 68 枚（HTML を 917KB ずつ3回）。件数は h2「68 products」の見えない字だけ。指を乗せると 1枚目（胸から上・cover）の上に 2枚目（頭から足まで・contain）を opacity .4s cubic-bezier(.25,.46,.45,.94)。
+- **いまの売り場**：売り場の小見出しの列（12px の大文字、‹ BACK・ALL・TOPS…）で、いまの KNITS だけ transform: translateY(-12px)。色・太さ・下線は変えない。
+- **絞り込み**：右上の「FILTERS ›」12px で、カードの上に 1px #000031 の枠の箱。COLOUR 13｜SIZE 6｜TYPE 7 を縦の罫で区切り、14px の言葉だけ（チェックの箱・色見本・件数なし。件数は「Grey (14 Products)」の見えない字）。押した瞬間に URL が変わって一覧を取り直す（+555KB）。選んだ語に下線、上に「RESET」「Grey ×」、0件になる語は 50% の灰で残す。**色を選ぶと見えない在庫の条件 filter.v.availability=1 が付き、品切れの品が消える**。並べ替えなし（robots.txt が sort_by を禁止）。SP は右から 366px の全画面の板で COLOUR だけ開き、押した瞬間に反映、下の APPLY は閉じるだけ。
+- **品切れの並べ方**：絞り込まない一覧で、Sold 2・Waitlist 1 を 66〜68 枚目、Last Pieces 16 品を 28 枚目から後ろに。札は色の数の場所に同じ 12px の言葉で。
+- **詳細のファーストビュー**：PC は写真 638×840（画面 900 − 60）を横に7枚、3枚目が右で切れる。**画面の下に position: fixed の 1440×58 の白い帯**（枠・影なし、z-index 2）に、品名 16px（24,859）・値段・色の点 20px×3・サイズの文字 XXS〜XL 16px・SIZE AND FIT 14px・ADD TO CART 107×28（#000031 に白 14px）。最初の画面に全部入り、スクロールしても帯は動かない。SP は写真 365×480（2枚目が 25px 見える）と進み具合の線、帯は固定せず写真の下の段に同じ中身（品名 y=506・ボタン y=506・サイズ y=574・色 y=623）。
+- **サイズと在庫**：枠の無い文字で間 14px。選んだ物は下線、品切れは line-through と rgba(0,0,49,.5) で残して押せる。最初は在庫のある最初のサイズ（M）を選んでおく。品切れを押すと URL に ?variant=、ボタンが同じ場所・同じ色のまま「WAITLIST」に替わり、押すと右から「NOTIFY ME WHEN AVAILABLE」の板（品名・サイズ・メール1つ・SEND・未チェックのメルマガ。入荷の時期は書かない）。
+- **色**：20px の丸（title に Darkgreen・Navy・Darkgrey）。押すと別の商品のページへ移る（flow.js で 8.5秒・+5.8〜6.2MB）。紺は全サイズ品切れでも点に印は無く、開くと6つ全部が打ち消し線で最初から WAITLIST。点の名前 Darkgrey・説明の「Color grey.」・URL の grey がそろわない。
+- **サイズ表と店の在庫**：SIZE AND FIT で右から 471px の板。「Selia (1,77m) is wearing size XS.」と平置きの6行（Total length 56.0〜62.5 など）、測り方3行、GENERAL CONVERSION GUIDE ›。CHECK AVAILABILITY IN STORE は右から 357px の板で6つのサイズと「店の在庫は目安・取り置きと店からの発送は無し」。板は transform .4s cubic-bezier(.29,.63,.44,1)。
+- **カートに入れる**：ADD TO CART は type=submit で、flow.js の止めで押していない。product-form.js は /cart/add に fetch して &lt;cart-drawer&gt; の renderContents を呼ぶ。その箱は**ヘッダーの下に落ちる 400×84（SP 360px）の白い箱で 1px #000031 の枠**（右から出る引き出しではない）。下に Subtotal・「Taxes included. Shipping calculated at checkout.」・Checkout。ヘッダーの (0) は /cart のページへ移る。空の /cart の CONTINUE SHOPPING は #9092b3 に白（3.02:1）。送料無料までの残りは無い。
+- **買う前の不安**：詳細の帯にも説明にもかごにも送料・返品が無く、フッターの「Shipping and Returns」から（スペイン本土 Correos Express 1〜3営業日 5€・返品 5€・バルセロナの店で返品は無料、カナリアなど 12€／10€）。返品は届いて15日（11月27日からの注文は1月10日まで）、交換は無く返品して注文し直し。
+- **データ**：詳細は ProductGroup・Brand・Product・Offer。パンくず・BreadcrumbList なし。h2 の DESCRIPTION・FABRIC・CARE が h1 より先。写真の alt はファイル名（SWEATER_MILON_GREY_PALOMAWOOL_AW26_1）。
+- **重さ**：PC top 10.35MB / list 12.86MB / item 10.61MB / cart（空）11.34MB / guide 9.61MB（SP 9.98 / 11.70 / 10.11 / 11.39 / 9.74MB）。JS が毎ページ 6.0〜6.4MB、手続きの JS 1,698KB と Klaviyo のギフトカードの PNG 718KB・Forter 527KB を毎ページ。写真は avif。
+- **見た目**：トップは写真だけ（PC 720×900 の2枚、BAGS・SHOES・MAN の全幅の写真に 13px の白の大文字 .65px）。左に縦書きのロゴ。動きは Dawn の .1s・.2s・.5s・.6s、下から出る slideIn（2rem・.6s cubic-bezier(0,0,.3,1)・rootMargin −50px）、prefers-reduced-motion は CSS に6か所。本家のトップの inspect は FAIL 0 / WARN 3（本文の 100% が中央揃え）。
+
 ## 真似る型
-見本は Allbirds・Tracksmith・土屋鞄製造所・ASKET・VEJA・SOU・SOU・スキマ・minä perhonen・AURALEE・45R・Mame Kurogouchi・KAPITAL の12。2つ以上で同じだったことを型にする（値はどれのものかを添える）。
+見本は Allbirds・Tracksmith・土屋鞄製造所・ASKET・VEJA・SOU・SOU・スキマ・minä perhonen・AURALEE・45R・Mame Kurogouchi・KAPITAL・Paloma Wool の13。2つ以上で同じだったことを型にする（値はどれのものかを添える）。
 1. **品切れのサイズ・色は消さずに斜線で残し、押せるようにする。押したら購入のボタンを入荷通知に替える**（Allbirds：14個の四角に斜線＋薄く、押すと「NOTIFY ME」。Tracksmith：50×32 の枠に 1px の斜線、押すとメールか電話の欄。土屋鞄：34px の丸に斜線、押すと「在庫なし」と白の「売り切れ」＋藍の「入荷お知らせ登録」413×48）。ASKET：丈の格子で打ち消し線（灰）＋黒の「Notify Me」、押すと「Available: Spring 2027」）。VEJA：#888 の枠で残して押せ、押すと黒の「NOTIFY ME」（斜線なし・3.54:1＝斜線は足す）。入荷の時期を書いたのは ASKET だけ（季節で）。作るときは時期を書き、メールマガジンの登録を最初からチェックしない（ASKET は未チェック、土屋鞄は入っている）。 45R：サイズの行に「Thank you Sold out ×」と書いて残し、選ぶとボタンが「次回入荷のお知らせを受け取る」（#436381）に替わる。
 2. **サイズを選ぶまで、購入のボタンに何を選ぶかを書いて押せなくする**（Allbirds・Tracksmith とも「SELECT A SIZE」）。選ぶと URL にバリエーションを残す（Allbirds ?size=…&variant=…、Tracksmith ?sku=…、土屋鞄 ?variant=）。VEJA は押せるまま、押すとサイズの下に「*Please select a size」11px #d80000（13px 以上にする）。押せない状態の文字は読めるように（Tracksmith は opacity .2 で 1.28:1、ASKET は「Add to cart」のまま #b2b2b2 に白で 2.12:1 で、何を選ぶかも言わない＝反面教師）。 Mame Kurogouchi：ボタンは押せるまま「ADD TO CART」で、押すと「※SIZEを選択してください。」11px #cc0000 を出して止める（VEJA と同じ形。字を 13px 以上にし、欄へ戻す）。
 3. **色は丸い見本、選んだ色の名前を上の行で言い直す**（Allbirds 36px の丸を2色に斜めに塗り分け、Tracksmith 36px（SP 40px）に「COLOR: NAVY/IVORY」、土屋鞄 34px に「Color: 【数量限定色】シェードウォームグレー」）。色ごとに写真が替わる。見本には枠を付ける（土屋鞄のアクアグリーン #88bfbf は白に 2.05 で溶ける）。
@@ -196,6 +213,13 @@
 
 33. **一覧のカードに色の数だけ小さな丸を並べ、指を乗せたら色ごとの写真をカードの外へ伸ばす**（KAPITAL：7×7 の丸を名前の上に、指を乗せると右へ 294px、80×80 の写真と色の名前、300ms cubic-bezier(0.23,1,0.32,1)。タッチの画面には出さない）。AURALEE は着た姿｜物の切り替え、VEJA はサイズの列で、指を乗せたときに出す物を1つに決めている点は同じ。小窓の写真は指を乗せてから読む（KAPITAL は先に全部読んで一覧 PC 23.30MB）。
 34. **色とサイズを select で選ばせるなら、色を選んだ時点でサイズの行に在庫を書き、品切れの組で購入のボタンをその組の入荷通知に替える**（KAPITAL：在庫の表はソースにあり、品切れの組でボタンが「入荷お知らせ登録」に。ただし両方選ぶまで分からないのが弱点。45R：行に「残りわずか △」、SOU・SOU：「※残り在庫数：8」）。
+
+35. **品名を「通し番号 / 名前」の1行にし、一覧・詳細の h1・かごで同じ形で呼ぶ**（Paloma Wool：「no 3073 / Milon」16px、品番 Ref. XJ6102 は説明の中で別。色は品名に入れず点と写真で。色を別の商品にするなら、カードの小さな行に色の名前を足す）
+36. **PC の詳細を「写真の横並び＋画面の下に固定した1行の帯」にし、品名・値段・色・サイズ・ボタンを全部その帯に置く**（Paloma Wool：写真 638×840＝画面の高さ − 60px、帯は position: fixed の 1440×58、ボタン 107×28。最初の画面に全部入り、スクロールしても選び直せる。SP は帯を固定せず写真の下の段に同じ順で）
+37. **サイズを枠の無い文字で並べ、選んだ物に下線、品切れは打ち消し線と半分の濃さで残して押せる。押したらボタンを同じ場所・同じ色で入荷通知の言葉に替える**（Paloma Wool：16px・間 14px・rgba(0,0,49,.5)、ADD TO CART → WAITLIST。型1の斜線の四角と同じ考えを、枠を使わずに。半分の濃さは白に 3.85:1 なので、打ち消し線を必ず添える）
+38. **絞り込みを 1px の枠の箱に言葉だけで並べ、押した瞬間に反映し、0件になる語は灰で残し、箱の上に「RESET」と選んだ語の ×**（Paloma Wool：COLOUR 13｜SIZE 6｜TYPE 7 を縦の罫で区切る。件数を出さず在庫の条件を隠して足すのは反面教師）
+39. **いまの売り場を、色や太さを変えず、列の中でその語だけ 12px 上げて示す**（Paloma Wool：transform: translateY(-12px)、12px の大文字の列）
+40. **一覧のカードは「寄り→引き」の2枚にし、指を乗せたら引きの写真を重ねる**（Paloma Wool：胸から上 cover → 頭から足まで contain、opacity .4s cubic-bezier(.25,.46,.45,.94)。Tracksmith の「平置き→着用」、AURALEE の「着た姿｜物」と並ぶ3つ目の組み方）
 
 ## 反面教師
 - 有料の返品保証（$4.98）を込みにした金額を、いちばん目立つ購入ボタンに出し、保証なしを文字リンクにする（Allbirds）。
@@ -254,3 +278,7 @@
 - ソースに色×サイズの在庫の数が全部あり「残りあと○個」の仕組みもあるのに、基準の値が空で出ない。数量は在庫2でも1〜10（KAPITAL）。
 - 色の select を替えても大きな写真が替わらず、URL も替わらない（KAPITAL）。45R は逆に小窓で写真だけが替わり欄が替わらない。写真と選択の欄は両方向でつなぐ。
 - 一覧で 160×213 に見せる写真を 900×1200 の JPEG で読み、指を乗せたときだけの色の写真まで先に読む（KAPITAL：一覧 PC 23.30MB、SP 4.16MB）。詳細に送料0回でガイドだけ（2手）。JSON-LD 0・h1 は空・select にラベルなし（KAPITAL）。
+- 色ごとに別の商品にして、同じ「no 2786 / Igna」のカードを3枚並べ、カードの字で色を言わない（Paloma Wool）。
+- 色で絞ると、画面に出していない在庫の条件（filter.v.availability=1）が URL に付き、品切れの品が黙って消える。件数は見えない字だけ（Paloma Wool）。
+- 全サイズ品切れの色（Milon の紺）の点が在庫のある色と同じ見た目で、押してページを読み直す（8.5秒・6MB）まで分からない（Paloma Wool）。
+- 詳細の帯・説明・かごの箱に送料と返品が無く「Shipping calculated at checkout」だけ。空のかごのボタンが #9092b3 に白で 3.02:1（Paloma Wool）。
