@@ -180,8 +180,25 @@
 - **見た目**：公式は地 #f2f1e9・字 #081829・紺 #0c3460・砂 #ddcfc1、Adobe Fonts の zen-old-mincho（見出し 32px・行間 1.8）・zen-kaku-gothic-new（本文 16px）・beaufort-pro（英字 18px・300）。SP は html の字を画面の幅÷3.2 % に（390px で 15.42px）。円が広がる画面の切り替え（SVG の円、1,480ms・cubic-bezier(.14,.3,.84,1)・塗りは 220ms 遅れ）、文字は blur 6px→0・1em 上がる 1.5s ease-out。prefers-reduced-motion は公式 CSS 0か所。予約の画面は白・#2b2b2b・#cab4a2・#eb0a1e、本文は端末の書体 14px。
 - **重さ（PC / SP）**：公式トップ 10.88 / 9.42MB（Typekit を features=ALL・chunks=0 で 5,302KB＋2,292KB）、お部屋 12.44 / 12.32MB（同じ書体＋写真 3,955KB）、FAQ 3.26 / 3.03MB（同じ書体を分割で 2,332KB）、予約の一覧 8.76 / 9.83MB（SP は PC 用と SP 用の帯の写真を 1,275KB ずつ両方）、プランの窓 7.44 / 9.17MB（_app.js 1,063KB・CSS 852KB）。jQuery を 3.4.1 と 3.7.1 の2本。
 
+### The Hoxton（https://thehoxton.com/ ・2026-12-15・都市のブティックホテル〔運営 Ennismore、21都市〕の公式サイト〔WordPress〕＋自社の予約の画面 booking.thehoxton.com〔React・TanStack Router・Radix・Tailwind、API は BookingApiService/GetAvailability〕。Shoreditch は210室・部屋の型5・料金5）
+条件：London, Shoreditch・2027-02-17〜19 の2泊・大人2名・1室（比べに大人1名、満室の例に Paris 2027-01-20〜22）。PC 1440 と SP 390。料金の「Select This Rate」の手前まで（押していない）。押さえ・支払いの通信は止めて測った。事例集・受賞歴は確かめられなかった。
+
+- **予約の画面の URL**：`/en-gb/availability?checkin=2027-02-17&checkout=2027-02-19&hotelReferenceId=hoxton.shoreditch-london&rooms[0].adults=2&rooms[0].children=0`（開くと modifySearch=false が付く）。`rooms=1&adults=2` は「expected array」で止まる。
+- **要約の帯**：一覧の上に 1440×52 の帯「London, Shoreditch｜Feb 17 - Feb 19, 2027｜2 Nights｜2 Guests｜1 Room｜Edit」（14px・字間 0.28px）。帯全体が1つのボタン（aria-label「Modify Search」）で、押すと右に 376px の引き出し「BOOKING DETAILS」（Location・Check in / Check out・Rooms 1〜6・Room 1: Guests (max 3) の Adults／Children の ± 54×54・Promo code は閉じて・Search 328×48・Cancel）。SP は全面、帯は日付と月・人・扉の印に数。Search から一覧まで 1,859ms。
+- **暦**：予約の画面は1か月（326×292 の吹き出し、升 42×42、端の日 #3d3937 の丸・間 #f0e5d8）、値段も空きも無い（フラグ calendar-availability＝false）。公式の引き出しは 2026年12月〜2027年11月の12か月を縦に流す（升 45.7×41）。
+- **部屋のカード**（PC 2列・写真 626×470、SP 1列）：題 24px（SP 20px）の GT America Extended、広さ・ベッド・定員・Dog Friendly の4項目、値段は開き直すたびに2つの形のどちらか（フラグ feature-pricing-card-v2。v2 のときだけ API に intendedMarket:"US"）。v1：ボタン 626×100「2 nights from £388.00 ›」。v2：「Average nightly rate from」12px → 箱に PRICE・£194.00 20px 500・Room total £388.00 12px → 黒い「View All Rates ›」626×56。どちらも「Inc. Taxes & Fees」12px #8d8c8c（3.20:1）。並びは値段の安い順。
+- **from の中身**：5部屋とも Pay now & Save（Pay now・Non-refundable）の値段。会員の Keep It Flexible（£362.40 など）は5部屋とも from より安いがカードに出ない。大人1名でも値段は同じ（室料）。
+- **料金の引き出し**（PC 右 520×900、SP はカードの中に開いて「Close Rates」）：5料金を丸い選択つきの札で、頭 #ffe7d9、名前の下に緑のチェックの札（Pay now／Non-refundable／Pay at hotel／Free cancellation／Breakfast included／Membership rate）、説明の文、「Payment & Cancellation Policy」の下線 422×25、値段（v1「Stay total: £388.00」／v2 平均と合計）、選んだ札にだけ Select This Rate 422×48。会員の札は「20% OFF」・「Members save: £90.60」・取り消し線 £453.00 → £362.40。
+- **規定の窓**：中央 658×545「Full Rate Policy／Shoebox／Pay now & Save／本文」。本文は API の cancellationPolicies.description そのまま。ふつうの Keep It Flexible だけリンクが無い（データに cancellationPolicies が無い。5料金で4リンク）。
+- **文とデータの食い違い**：会員の料金は文「before 2pm … the cost of the first night」・データの締め 2027-02-16T23:59・罰金 £183.20（平均の1泊 £181.20）。B&B は文「otherwise 100% charged」・データ 1NT・14:00・罰金 £275.00（合計 £545）。前払いは deposit「A Deposit of 388.00 GBP by 2026-12-15 is required.」。
+- **公式の約束**：ホテルと部屋のページに「cancel for free up until 2pm the day before arrival」「Flexy Time」（FAQ：直予約で 72時間前までに頼めば時刻を選べる。通常は 2pm／12pm）。予約の画面の一覧と引き出しに Flexy Time は0語。FAQ の取り消しは「vary by booking type」だけ。FAQ「the maximum number of people in a room is two」と Roomy「Max. 3 Guests」が食い違う。
+- **満室**：Paris・2027-01-20〜22 は「Sorry! There is no availability for your dates.」と「Modify Search」だけ（近い日・ほかの Hoxton なし）。
+- **データ**：公式の JSON-LD は Yoast の WebPage・BreadcrumbList・WebSite・Organization（Hotel なし）、予約の画面は無し・noindex。GetAvailability 1本（約58KB）に5部屋×5料金（平均の1泊・税抜・税・合計・締めと罰金・前払い・札の言葉）。受ける組み合わせは大人1〜6・子ども0〜4 の17通り・6室まで。
+- **見た目**：地 #fef9f3・字 #3d3937（10.91:1）・ヘッダー #fef2e3・砂 #dbc9b2・FIND A ROOM #ff9272 に #7f2006（4.55:1）。GT America（Thin〜Extended）と Tiempos Fine、@font-face 11本・swap。公式の題 Extended Regular 80px／104px（SP 40px）。引き出しは .15s cubic-bezier(.33,1,.68,1)、公式は opacity .6s（117回）。
+- **重さ（PC / SP）**：トップ 15.93 / 15.25MB（HLS の動画 9,017KB）、ホテル 12.15 / 9.75MB（mp4 2,464KB）、部屋 7.64 / 6.11MB、FAQ 5.69 / 5.01MB、予約の一覧 4.71 / 4.75MB（JS 4,113KB：本体 1,769KB・同意 590KB・A/B 774KB）。index.css 1,102KB を全ページで。
+
 ## 真似る型
-（見本：じゃらんnet・星野リゾート・Relux・白井屋ホテル・あさば・強羅花壇・由縁 新宿・kieto 秩父・HOTEL講 大津百町・城崎温泉 深山・Bed and Craft。2つ以上の見本で同じだったことを先に、1つの型は出典を添えて書く。）
+（見本：じゃらんnet・星野リゾート・Relux・白井屋ホテル・あさば・強羅花壇・由縁 新宿・kieto 秩父・HOTEL講 大津百町・城崎温泉 深山・Bed and Craft・SHIJIMA ATAMI・The Hoxton。2つ以上の見本で同じだったことを先に、1つの型は出典を添えて書く。）
 1. **PC の日付は2か月を並べる**（あさば〔予約番〕は空室の暦を6か月・PC 3列で並べ、日を押すとその日の一覧を開く。範囲は泊数の select／白井屋ホテル〔tripla〕は1か月 318×416 で、出の日を押した 163ms 後に探し直す。1か月でも、出を押した時点で探し直すなら手数は少ない／じゃらんnet：`numberOfMonths: 2`／星野リゾート：870×481／Relux：2か月の面・13か月まで）。チェックインを押したら選べない日（前の日・上限の泊数より先）を灰にし（Relux：29〜30泊）、泊数を出す（じゃらんnet「宿泊日数：N泊」。Relux は出さない）。**SP は全画面で月を縦に並べ、下に固定のボタン**（星野リゾート 390×60「決定」／Relux 390×844 の面に「検索」）。
 2. **残りは少ないときだけ数で出し、多いときは印か何も出さない**（白井屋ホテル：暦の日の右上に宿全体の残り1〜9だけ 13×13 の札、凡例「残り10部屋未満」を暦の下に／じゃらんnet：○10室以上・▲4〜9・1〜3は数字／星野リゾート：1〜5室は「残りN室」／Relux：部屋の写真の角に「3室以上」か「満室」）。0は「満室」で、部屋も升も消さない（星野リゾート・Relux：満室の部屋5つを理由の文つきで残す）。
 3. **料金カレンダーの升に、その人数の1泊の値段を入れる**（星野リゾート：61×61 に1泊1名の最安値／Relux：67.6×88.8 に2名1泊「¥65,522〜」、選べない日は「-」）。人数・泊数を替えたら升の値段も替える。凡例と「何の値段か」は升の上に1行（じゃらんnet は「?」の中、星野リゾートは下、Relux は無い）。
@@ -245,6 +262,13 @@
 52. **プランの窓に、そのプラン×部屋の暦（◯△×と1泊の合計）を置き、日を押すと窓の合計と取り消しの日付が替わる**（SHIJIMA ATAMI：升 60×53。取り消し5行は窓の最後 y=1,981 なので、作るときは合計のすぐ下に日付と円で＝型40）。
 53. **SP の窓は、下に人数・泊数・部屋数と合計の帯を固定**（SHIJIMA ATAMI：「大人2名1泊1部屋 ¥168,400(税込)」94px）。吹き出しは値段の行に重ねない。
 
+54. **検索の条件を1本の帯に要約し、帯全体を1つのボタンにして、押すと横の引き出しで直させる**（The Hoxton：1440×52 に場所・日付・泊数・人数・部屋数と Edit、376px の引き出し・Search 328×48）。泊数は数で帯に入れる。
+55. **一覧のカードの値段は、平均の1泊を大きく・合計を同じ箱の下に置き、その値段がどの料金（取り消し不可か）かを箱の中で言う**（The Hoxton v2：PRICE £194.00／Room total £388.00。弱点：from は返金不可の Pay now & Save で、それを言わない）。無料で取り消せる最安を下に1行添える。
+56. **料金は部屋1つ分を引き出し（PC）かカードの中（SP）に並べ、料金名のすぐ下に「払い方」と「取り消し」の札を2つ、決定ボタンは選んだ料金の中だけ**（The Hoxton：520px・札の頭 #ffe7d9・Select This Rate 422×48、SP は「Close Rates」）。
+57. **規定の窓は全部の料金に付け、頭に部屋名と料金名、締めと罰金はデータから日時と金額で**（The Hoxton：Full Rate Policy／Shoebox／Pay now & Save 658×545。弱点：Keep It Flexible だけリンクなし、文「2pm・100%」とデータ「23:59・1泊 £275」が違う）。
+58. **室料の宿は人数で値段を動かさず、定員を超える部屋だけ外すか薄くして理由を1行**（The Hoxton：大人1名・2名とも £388.00、人数の上限はその宿の部屋の型の最大で「Guests (max 3)」）。
+59. **公式が約束する直予約の特典（無料の取り消し・時刻を選べる入室）を、予約の画面の料金の札にも同じ言葉で書く**（The Hoxton の弱点：Flexy Time が予約の画面に0語）。
+
 ## 反面教師
 - キャンセル規定・支払方法を、予約ボタンより下・プラン詳細まで出さない（じゃらんnet）。値段の横に短く出す。
 - 空室カレンダーの日付を押すたびにページ全体を読み直す（じゃらんnet、約0.9MB）。
@@ -292,3 +316,7 @@
 - 暦の升の値段を 10px・字間 -0.7px に詰めても6桁で折れる（SHIJIMA ATAMI：「¥220,20／0~」）。
 - 取り消しの表を窓の最後に置く（SHIJIMA ATAMI：予約へすすむ y=513・キャンセルポリシー y=1,981、SP 686 と 2,647）。表は相対の日数だけ。
 - SP で、PC 用と SP 用の帯の写真を両方読む（SHIJIMA ATAMI の予約の画面：1,275KB ×2）。公式のトップとお部屋は Adobe Fonts を features=ALL で丸ごと 7,594KB、FAQ だけ分割 2,332KB。
+- 一覧の from を返金不可の料金で出し、そう言わない。公式は「2pm まで無料」を約束（The Hoxton：5部屋とも Pay now & Save、会員の無料取り消しの方が安い）。
+- 1つの料金だけ規定のリンクを持たず、ほかの料金の文とデータの締めも食い違う（The Hoxton：Keep It Flexible はリンクなし、会員は文 2pm・データ 23:59、B&B は文 100%・データ1泊）。
+- A/B のたびにカードの値段の単位が「合計」と「平均の1泊」で替わる（The Hoxton：同じ URL で £388.00 と £194.00）。
+- 暦に値段も空きも無く、満室は「Sorry!」と Modify Search だけ（The Hoxton：Paris 1/20〜22）。

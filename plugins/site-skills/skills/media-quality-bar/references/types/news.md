@@ -203,6 +203,20 @@ PC 1440×900 / SP 390×844。見たページ：トップ、分類の一覧（/so
 - **動き**：keyframes 18・prefers-reduced-motion 11か所・(hover:hover) 19。DONATE のハートは heartbeat（scale 1→1.4 を2回）、リンクの矢印は @property の変数を 1→.6→1.15→1（.3s ease-out .1s）、フッターも view timeline で translateY と opacity。既定の transition は .15s cubic-bezier(.4,0,.2,1)、ばねは cubic-bezier(.34,1.56,.64,1)。
 - **データと重さ**：JSON-LD は NewsMediaOrganization・WebSite（SearchAction）・NewsArticle（datePublished・dateModified・articleSection・author）・BreadcrumbList。og:image はトップと一覧が icon-512.png。measure.js PC top 7.23MB / list 6.33MB / article 10.17MB / long 3.85MB（SP 6.57 / 5.13 / 9.56 / 3.82MB）。記事 PC の転送は下まで 4,713KB・230件・35ホスト、自社2ホストで 1,728KB（37%）、youtube-nocookie 1,178KB。上位は YouTube の player（1,949KB＋938KB＋549KB＋468KB）、自前の index.js 784KB、kargo の広告 503KB。書体は woff2 3本で 87KB。画像は webp・srcset・lazy（23/25）だが、元 720px を 827px に引き伸ばす。
 
+### The Trace（https://www.thetrace.org/ ・2026-12-16 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ、分類の一覧（/category/domestic-violence/）、ふつうの記事（/2026/12/supreme-court-assault-weapons-ban-arguments/）、データ記事（/2026/12/ar15s-rifles-mass-shootings-data/）、長い特集（/2026/12/domestic-violence-gun-ownership-katie-delmar-death/）。選んだ理由：暗い帯の頭から写真だけ白へはみ出す組み、見出しの代わりのドロップキャップ、記事ごとに位置を決めるニュースレターの枠、Up Next のカード。About に「Upstatement が 2015・2020 年に設計」と書かれている。受賞のページは 403 で確かめられなかった。WordPress＋Yoast。
+- **本文**：PC 680px（x=380、左 340px はロゴの列）・Tiempos 400 19.6px / 31.36px（1.6）・段落の間 18px・字下げ無し。大きさは calc(16px + .25vw)（1600px 以上 20px）で SP 17px / 27.2px。リンクは字の色のまま下線だけ #678def・offset 2px、ホバーで字も青。本文の小見出しは h3（Aktiv Grotesk 800 23.73 / 27.29・字間 −.356px・上 40px、SP 22px・上 24px）で h2 を飛ばす。見出しの段は h1 calc(21.33px + 1.667vw)・h2 calc(20px + 1.25vw)・h3 calc(18.67px + .833vw) を 400〜1599px の間だけ。
+- **記事の頭**：地 #1b1d23 の帯に 分類（Aktiv 800 19.47px・左に 20px の #678def の丸）→ 題（Aktiv 800 44 / 48.4・字間 −.66px、特集 54 / 59.4、SP 28 / 30.8）→ リード（Tiempos 19.47 / 29.2・幅 600px）→「By 名前」（Tiempos 700 16px・名前に下線）・灰の点・日付（白 60%・6.29:1）→ 写真 800×533（特集 1020×574）の上半分を帯に、下半分を白に重ねる → 説明は Spezia Mono 500 12 / 16.8・#1b1d23 61%（4.60:1）。日付は「Dec 2, 2026」だけで time 要素も時刻も更新日も無い（dateModified 12-07 は JSON-LD だけ）。共有は本文の右 x=1360 に 40px の丸4つ（SP は隠す）。
+- **目次**：無い。ヘッダーも固定しない（position:absolute）。長い特集（本文 約 11,000px）は見出し 0 で、節の最初の段落を has-drop-cap にする：::first-letter が float・3.2em・line-height .73em・800・#678def・margin .11em .05em 0 0、::first-line が 700。特集で5回（y=3094〜9992）。本文の最初の段落は必ずドロップキャップ。
+- **部品**：引用符で始まる段落は JS（1.0KB）が hang-punc-medium を付け text-indent −.35em（‘ −.175em・« −.45em、見出しは header- の別の組）。図は記事ごとに別の Netlify のサイトから div[data-trace-graphic] に差し込む：地図は alignwide 1101px（上に 2px の罫・凡例4つに件数のバッジ 11・1・1・38・「View as table」・出典と画像の保存、Svelte 218KB、Apple News 向けに data-apple-news-image の PNG 219KB）。点の図は 1.4KB の読み込み役が rootMargin 800px で本体 81KB を読み、sticky top:100px の図の上を白 95%・角 10px・影 5px 5px 10px のカードが 450px 間隔で流れる。失敗したら「Retry loading the graphic」のボタン。関連記事は本文の右 340px に3本（札は等幅 12px、題は Tiempos 19.6px）。ニュースレターの枠（#1b1d23・680×339・題 Aktiv 800 38px・入力 600×52）は 1200px 以上で右の列、未満（か article--inline-sidebar）で本文の N 段落目の後へ JS が移す。N は記事ごとの data-mobile-position（article 8・feature 5・無ければ 3）。
+- **記事の終わり**：Republish の青い丸ボタン（中央）→ 著者（名前 19.47px＋青いメールのアイコン、略歴は Spezia Mono 12 / 19.2 で 100 語ほど）→ 寄付の面（#f5f4f1・680px・余白 40px・題 Reckless Neue 32 / 36.8・「Make a monthly gift」209×44 #678def 角 100px と文字のリンク「Make a one-time gift →」）→ article は連載の束（左に連載名 45.33px・右に大 36px＋小3本・上下 90px）、long と feature は Up Next（#1b1d23 の帯 1440×630・余白 40px に白いカード 1360px：「● Up Next ───」・題 38 / 43.7・説明 15.73 / 23.6・等幅の著者・右に写真 533×470）→ フッター（列の頭「● Sites ───」等幅 12px）。次の記事を丸ごと足す仕組みは無い。
+- **一覧**：暗い頭 265px（H1 Aktiv 800 73.07 / 80.37・字間 −1.1px、SP 28px）→ 1列 15本（幅 1020px・上に 1px の罫＋40px・間 40px：分類の点＋15.73px 700・題 30.67 / 35.27 幅 750px・説明 15.73 / 23.6 幅 600px・著者 61%・右に 243×162 の写真、SP は写真が上 360×240）→ ページ送り（Previous・1 を #678def の丸 35px・2・3・…・6・Next、/page/N/ の href と link rel=next）。トップは束の名前 45.33px の左に黄 #f9d133 の半円、大カード 題 36 / 41.4＋写真 322×215・小カード 19.47 / 22.39・説明 80%・著者は等幅 12px。題の下線はふだん #1b1d23 30%。
+- **広告と同意**：広告 0。全ページの一番上に寄付の帯（PC 98px・SP 140px＝画面の 17%、#f6d1a2・題 Reckless 26.93px、× で cookie banner_hidden を 30 日）。トップは OptinMonster の寄付の窓（556×407・全面の幕、a.omappapi.com 241KB＋Open Sans 100KB）、SP では中身が描かれず白い帯と × だけが出た。同意バナーは日本から出ない。
+- **色**：変数 210。--c-bg #f5f4f1・--c-base #1b1d23・--c-spot #678def・--c-spot-secondary #f9d133・--c-body #fff と、--c-base-tint-5/10/20/30/40/50/60/80 を #1b1d23 の透明度で、暗い面は --c-reverse-* の組に替える。app.css の出現：#fff 49・#1b1d23 44・#f6d1a2 16・#678def 12・#f9d133 10・#1b1d231a 10。コントラスト：本文 16.85:1、青いボタンの字 #1b1d23 on #678def 5.32:1、トップの分類の札 #678def の文字 on 白 3.17:1（inspect で WARN）。ダークモード無し（記事ごとの theme--dark はある）。
+- **文字**：Aktiv Grotesk（Adobe Fonts・400/400i/700/800）・Tiempos Text（自前 woff2 4本 約 50KB ずつ）・Reckless Neue（Light を 400、SemiBold を 700 に割り当て、トップの特集の題 600 72 / 72・字間 −1.08px と寄付の題だけ）・Spezia Mono 500（説明・略歴・札）。inspect の描かれた字：Aktiv 89%・Spezia 8%・Reckless 3%。font-display:swap 13 か所。
+- **動き**：transition .2s cubic-bezier(.645,.045,.355,1) が 115 か所。メニューは fixed・幅 550px・translate(100%) → 0 と visibility .2s、後ろに #678def の幕 opacity .5、Esc で閉じ Tab を中で回す。右の列のニュースレターは本文の下端が画面に入ると sidebar-in .5s（translateY 20px、2つ目は .05s 遅れ、scroll のたびに getBoundingClientRect）。keyframes 9。特集の写真に 10 段の階段状のグラデ。prefers-reduced-motion 0・(hover:hover) 0。
+- **データと重さ**：JSON-LD は Yoast のグラフ：Article（author Person ×2 の @id・datePublished・dateModified・wordCount 1453・articleSection・keywords）・WebPage・BreadcrumbList・WebSite・Organization。NewsArticle ではない。一覧は CollectionPage なのに og:type article、トップは h1 無し。measure.js PC top 3.66MB / list 1.20 / article 1.80 / long 3.47 / feature 1.42（SP 1.16 / 1.19 / 1.61 / 3.32 / 1.19）。long の 2,204KB は元 8667×5768 の写真を 800px に（srcset 無し・sizes だけ）、トップ PC にも同じ写真。解析込みの転送：article 1,503KB・75件・21ホスト（自社 404・GTM 329・地図 294・OptinMonster 241・Open Sans 100・Typekit 74）、トップ 4,606KB。自前の app.js は 6.5KB で、部品の JS（ぶら下げ 1.0KB・右の列 3.3KB・寄付の帯 0.5KB・リンクのコピー 1.2KB）は要素があるときだけ webpack の分割で読む。CLS（下まで）PC article 0.0009・long 0.2835、SP long 1.4327（点の図の読み込み役が min-height:100vh を置き、本体が届くと外す）・feature 0.0799。
+
 ## 真似る型
 ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利の報道）と Tansa（日本の非営利の探査報道）、東洋経済オンライン（日本の出版社の経済ニュース・広告あり）、nippon.com（日本の財団の8言語のニュース）、Bellingcat（オランダの公開情報の調査報道）、The Pudding（米国のデータと絵の報道）から。
 1. **本文は 600〜754px・18〜22px・行間 1.6〜1.7・段落の間を取り、SP で縮めすぎない**。字下げ無し。SP は The Markup が 18px、Grist が 22px のまま、ProPublica は 16px。段落の間は 18〜32px（Grist は上 18px＝行間の半分）。
@@ -260,6 +274,12 @@ ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利�
 48. **節の区切りを、その記事のために描いた横長の絵にする**（The Spinoff：PC 827×101・SP 366×45。Santa の記事は焼き菓子の星、裁判の記事は五線紙と手書きの言葉）。高さを先に取る（本家は指定なし）。
 49. **記事と記事の間に、区切りと分かる色の帯を置いてから次の1本を丸ごと続ける**（The Spinoff：#1dbf66・136px・Domaine 48px の Keep going、印がスクロールに結んで転がり、reduced-motion で消す）。URL と題は同じ時に替える（本家は title が遅れた）。
 50. **広告の枠に縦書きの札と柄を付け、本文と取り違えない**（The Spinoff：AD BREAK 11px を左右の 16px の列に・淡い緑の柄）。札の字は 4.5:1 にする（本家は 2.41:1）。空のときも閉じない。
+
+51. **長い特集は見出しを立てず、節の最初の段落を色のドロップキャップ＋太い1行目にする**（The Trace：::first-letter 3.2em・行の高さ .73em・800・#678def、::first-line 700、特集で5回）。目次を付けるなら、その節を目次の点にする（The Trace には目次が無い）。
+52. **記事の頭は暗い帯にし、写真だけ帯から白い紙へはみ出させる**（The Trace：#1b1d23 の帯・写真 800×533 の上半分が帯の上。分類は 20px の色の丸＋800 の字）。
+53. **本文の途中に挟む購読の枠は、位置を記事ごとに編集者が決める**（The Trace：1200px 以上は右の列、未満は data-mobile-position の N 段落目の後。article 8・feature 5・無ければ 3）。決まった段落数で機械的に挟まない。
+54. **図は記事ごとの小さなアプリとして別に作り、本文には差し込み口と静止画を置く**（The Trace：div[data-trace-graphic] に別の Netlify のサイトの JS、Apple News 向けに PNG。凡例に件数のバッジ・「View as table」・出典と画像の保存）。読み込みは 800px 手前から、失敗したら再読み込みのボタン。
+55. **灰を別の色として増やさず、文字の色の透明度の段で持ち、暗い面は reverse の組に替える**（The Trace：#1b1d23 の 5・10・20・30・40・50・60・80%、変数 210）。
 
 ## 反面教師
 - 編集用 JS（block-editor・editor・components で 2.8MB）を訪問者に配り、1ページ 10〜13MB になる（ProPublica）。
@@ -337,3 +357,8 @@ ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利�
 - 次の記事を足したとき URL だけ替え、document.title を前の記事のまま残す（The Spinoff）。
 - 広告の札を主の緑で 11px に書き 2.41:1（The Spinoff：#1dbf66 on #fff）。
 - 記事の YouTube 2本の player が転送の 1/4（1,178KB）・展開 3,904KB（The Spinoff）。
+- 元 8667×5768・2,204KB の写真を 800px で出し、srcset を出さない（The Trace の long の頭の写真。トップ PC にも同じ写真）。
+- 図の読み込み役が仮の高さ（min-height:100vh）を置き、本体が届くと外して本文を動かす（The Trace の long：CLS SP 1.4327・PC 0.2835）。
+- 主の青を札の文字に使い白い地で 3.17:1（The Trace のトップの分類の札 15.73px 700）。一覧では札の文字を #1b1d23 にして点だけ青にしている。
+- 画面の日付に time 要素も時刻も更新日も無い（The Trace：「Dec 2, 2026」だけ、dateModified 12-07 は JSON-LD だけ）。
+- 寄付の帯が SP の最初の画面の 17%（140px）を取り、トップでは寄付の窓が中身の無い白い帯で出る（The Trace）。
