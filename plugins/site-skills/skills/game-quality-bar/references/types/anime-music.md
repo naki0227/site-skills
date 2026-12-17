@@ -178,6 +178,23 @@
 - 表記：© はフッターに1行。日本語だけ。img に oncontextmenu など4つと aniplex.imgdownload.min.js で保存を止める。
 - 配色・文字・動き：CSS は #fff 60・#000 31・rgba(255,255,255,.2) 14・金 #a68136／#e0cf8a／#d3bf8a。Zen Old Mincho の1書体（YakuHanMP を前に）。SP は html 3.125vw で body 12.19px（inspect：SP の本文の 13px 未満 40% で FAIL）。GSAP ScrollTrigger の `start:'top 70%'`・once、transform 1.2s cubic-bezier(0.22,1,0.36,1)（60回）、`--ease-out: cubic-bezier(0.5,1,0.89,1)`（152回）。reduce 0件。
 
+### Wallace & Gromit 公式（https://www.wallaceandgromit.com/ ・2026-12-17 解剖。Aardman Animations（英国・ブリストル）。コマ撮りの粘土アニメ8作のシリーズの総合公式。最新作『Vengeance Most Fowl』は BBC iPlayer（英国）と Netflix（世界）で配信中。歩いた5ページ：/・/history/・/films/vengeance-most-fowl/・/latest-news/・公式ストア https://wallaceandgromitstore.com/product/well-done-lad-gromit-hoodie/Oat 。人物のページは無い。事例集・受賞歴は確かめられなかった）
+- **枠**：Nuxt（Vue）＋GSAP（3.11 以上を求める文字列）。CSS 35本・JS 88本。Aardman の共通の部品（`#theme-aardman` 215か所）に、作品の上書き `#theme-wandg`（107か所）を重ねる。上書きは色5つ（`--c-yellow-light:#f7ab1f`・`--c-gromit-light:#f8f3e7`・`--c-gromit-dark:#e8d8ae`・`--c-orange:#f05a22`・`--c-black:#000`）と書体3つ（`--f-accent:"Sandwich"`・`--f-secondary:"Odds"`・`--f-primary:"Montserrat"`）と行間 `--lh-l:.9`。部品は `--theme-bg`・`--theme-button-bg` などの役の変数（40種以上）だけを見る。
+- **最初の画面（top）**：Vimeo の背景モード（`background=1&loop=1&controls=0&dnt=1`、題「WG_VMF_Trailer-Reel-loop」）を 1600×900 で全面に。題・公開日・ボタンなし、h1 は空（幅3px）、ロゴの a（272×51）に名前なし。poster なしで `.home-hero--loading` の間は真っ白：PC 5,655ms・SP 5,658ms、reduce でも 5,222〜5,478ms（自前の計測）。
+- **動画**：top は mp4 11,644KB＋player JS 945KB を毎回、止めるボタンなし・reduce でも流れる。映画のページは予告の YouTube（youtube-nocookie）を読み込み時に作り、押す前に約 3.9MB（base.js 1,965KB ほか）。予告の枠の上ではカーソルが「PLAY VIDEO」の波形の丸（最大 100px、scale .65→1.5、字は .15s 遅れ）。
+- **人物**：一覧・1人のページ・声の欄なし（ナビ6項目・sitemap にも無い）。声の出演は映画のページの本文1段落（7人をかっこで代表作つき、Montserrat 20px/25px）。新しい人物はニュースの記事1本（Introducing Norbot）。人物を棚にするのはストアのナビ「CHARACTERS & MOVIES」。
+- **世界観（/history/）**：1989・1990s・2000s・2010-2015・2015-2020・2020+ の題（橙 #f05a22）で区切り、各段に 880×496 の横送り（3・14・14・4・8 枚＝43枚、「December 1993 - The Wrong Trousers」の形の小見出し）。43枚とも alt なし、SP で横にはみ出す（scrollWidth 425／390）。
+- **映画を選ぶ輪（top・映画のページの MORE FILMS）**：ポスターを `rotate(clamp(-10deg, var(--index)*10deg + 10deg*var(--offset), 10deg))` で傾けて並べ、横送りの上のカーソルは「Drag me」。点は 6×6、いまの1つは 30×6（.325s cubic-bezier(.18,.89,.32,1.25)）、button の名前は数字だけ。
+- **区画の境目**：全ページの `.slice` に `wonk-top`／`wonk-bottom`。高さ `clamp(1.5625rem,5vw,3.125rem)` の三角を clip-path で付け、見えたら `.is-ready-*` で .4s cubic-bezier(.86,.38,.4,1.35) 遅れ .1s。no-preference のときだけ動かす（10か所）。
+- **ナビ**：.the-start は最初 absolute（65px）、下へ送ると fixed で地 #f8f3e7。字は Odds 18px・白／黒 60% → なぞると 100%。SP は「Menu」の字のボタン 47×27 で aria-label が「Site search」、Esc で閉じない。スキップリンクあり。
+- **見る・買う**：配信は本文の1文（リンク0本）。店のドメインが3つ（ナビの SHOP は慈善団体の gromitunleashedshop.org.uk、ストア枠は wallaceandgromitstore.com と wallaceandgromitvmf.shop）。ストアの商品ページは Colour 2（68×40・aria-pressed）・Size 5（60×32）・£50・Add to Bag（411×48・#d1511f・白 4.28:1）・通貨6（¥ JPY を含む）・Size guide の dialog（Esc で閉じる）。色を替えても URL は /Oat/ のまま。JSON-LD は Product・Offer・Brand・Organization。
+- **ニュース**：ページ全体を黄 #f7ab1f。Category の札4つ（Odds 16px・高さ 52px・角 30px、中は visually-hidden の radio）、New Film で 15→5件（2,565ms、URL 変わらず）。カード 420×510 に日付なし（time 0件、URL の年だけ）。＋（70×70）で 18件まで。
+- **表記**：年齢区分0件。Cookiebot の帯に「A note for kids」と Privacy Notice for Children。フッターに © Aardman と「Made in Bristol with love」。英語だけ・hreflang 0・本体の JSON-LD 0。
+- **配色**：変数の出現は --c-white 51・--c-black 38・--c-coral 12・--c-orange 12・--c-red 11・--c-gromit-light 9・--c-yellow-light 9。白い題／黄 1.94:1（映画・歴史・ニュースの h1 140px）、#000／黄 10.80:1、#f05a22／#f8f3e7 3.06:1。
+- **文字**：Sandwich（自前 woff2）h1・h2 140px／126px（SP 35.5〜51.1px）・h3 80px・商品の題 50px、字間 −.02em。Odds（自前）ナビ 18px。Montserrat（Google Fonts、400 だけ読み 600 は合成）本文 20px/25px・−0.4px。自前のフォントは合わせて 54KB。ストアは wgsignwriter・wallacelines の TTF 2本 1,314KB。
+- **動き**：cubic-bezier(.18,.89,.32,N) の N を 1・1.25・1.5・1.8・2.5・3 で使い分ける（押せる物の跳ね方の段）。写真のなぞり rotate(2.5deg) scale(.99,1.02)、題の語 translateY(105%)→−5%（.75s (.17,.84,.44,1)）。reduce で全部の transition・animation を .01ms にする1か所あり、ただし Vimeo は流れる。
+- **重さ**（measure.js、解析タグ除く）：top PC 18.78／SP 19.10MB（mp4 11,644KB）、history 10.83／10.10MB（手描きの PNG 1,130KB）、映画 12.68／12.65MB（JS 6,025KB）、news 5.49MB、ストア 3.31／3.13MB。地の柄 blueprint.png 521KB と pattern.jpg 289KB を毎ページ2回ずつ取る。inspect.js（top）FAIL 2／WARN 13（書体4・Cookie の帯の説明 359字・最初の画面が動画だけ）。
+
 ## 真似る候補（見本1つ。2つ目で確かめたら「真似る型」へ上げる）
 - 入口で音の有無を選ばせ、音なしを文字のボタンにする（Wicked：72px の丸＋192×48）。音のファイルは「音あり」を押してから取る。
 - 世界観は場所の単位で URL を切り、どの場所にも同じ入口（ようこそ＋地名＋操作の説明3つ＋始める）を置く（Wicked：5部屋）。
@@ -272,6 +289,10 @@
 - （鬼滅の刃で12個目）各話を1話1URL にし、あらすじとその話のスタッフを文字で（/story/detail/?ep=ep01&series=hashira）。ダンダダン・チ。（detail.php?id=1）に続く3つ目。
 - （鬼滅の刃で12個目、攻殻機動隊・ダンジョン飯と3つで確かめた）初回だけのオープニングを Cookie で覚える（鬼滅の刃は7日）。3つとも reduce では止めない。真似るときは reduce で出さず、SKIP と Esc を付け、2〜3s に縮める。
 
+- （Wallace & Gromit で13個目、反対の例）人物のページを持たないシリーズの公式がまた1つ（チ。・ダンジョン飯と同じく人物の URL なし。W&G は一覧も無く、声の出演は本文の1段落）。主役が少ない作品でも、悪役・新しい人物を紹介する場所がニュースだけになる。
+- （Wallace & Gromit で13個目）作品ごとの色を、共通の部品の上に変数で上書きする（#theme-wandg の5色、部品は役の変数 --theme-* だけを見る）。1つのドメインで作品が増えても部品を作り直さない形。
+- （Wallace & Gromit で13個目、反対の例）予告を読み込み時に埋め込むのがまた1つ（映画のページの YouTube、押す前 約 3.9MB）。トップの背景の動画は止められず、reduce でも流れる。
+
 ## 反面教師
 - 和文の本文を画面比で縮め、SP で 16px を割る（SAKAMOTO DAYS：750px 基準で 12.48px）。
 - 見出しの番号とメニューの番号を別の場所から出してずれる（SAKAMOTO DAYS：CHARACTER 04／05、ON AIR 07／06）。
@@ -315,3 +336,5 @@
 - 店のボタン37個の字が全部「購入する」で、店の名前はボタンの外（鬼滅の刃 映像商品）。
 - ニュースの行に中身の無い a を重ね、リンクの名前が無い（鬼滅の刃：`<a href="./?id=71880"></a>`）。
 - SP で html を 3.125vw にし、本文が 12.19px（鬼滅の刃：inspect で 13px 未満 40%）。
+- ページの頭の白い題を黄 #f7ab1f に置き 1.94:1（Wallace & Gromit：映画・歴史・ニュースの h1 140px）。大きな題でも 3:1 を割る。題を黒（10.80:1）にする。
+- ニュースの絞り込みも商品の色の選択も URL に残らない（Wallace & Gromit：/latest-news/ のまま、ストアは /Oat/ のまま）。

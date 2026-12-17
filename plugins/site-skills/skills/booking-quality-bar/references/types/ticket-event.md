@@ -192,8 +192,20 @@
 - **データ**：Organization・PostalAddress だけ。公演ページの JSON-LD は1つあるが読めない（Event・Offer なし）。bunny.net Shield（curl には確認の画面、続けて開くと止まる）。
 - **見た目と重さ**：地 #fff・字 #141419・線 #d0d0d1・灰 #727275（4.80:1）、券だけ紫、Offers の帯 #fc0、贈り物の札 #a30054。自前の書体 BPHSans21（見出し 400、h1 65px／SP 35px）と BPHSansText21（本文 18px・ボタン 16px 700）。動きは .6s cubic-bezier(.2,0,.15,1)（42回）、写真 .8s、prefers-reduced-motion の決まりなし。重さ PC 2.65〜8.71MB（暦 8.71MB・公演 5.36MB の最大は空きの JSON 3,221KB、トップ 6.02MB の最大は PNG 1,575KB）、SP 2.43〜7.73MB。
 
+### Everyman Cinema（https://www.everymancinema.com/ ・2026-12-17・英国の映画館チェーン48館〔Webedia の Gatsby＋Theme UI〕。券の段 purchase.everymancinema.com は robots.txt「Disallow: /」で見ていない＝席・値段は無し）
+条件：トップ・作品の一覧 /film-listing/・作品ページ（Avengers: Doomsday・The Muppet Christmas Carol）・館の番組 /venues-list/x0x5p-everyman-kings-cross/・FAQ /general-faqs/。ロンドン 01時台に開いた。
+
+- **館を先に**：48館・11地方。作品の一覧も作品ページも館を選ぶまで回が0（「Please select your venue first in order to see showtimes.」）。館の欄は頭の左上（ピン＋「Select your venue ▾」＋黒い吹き出し「Choose your preferred cinema」）と「Showing at」（Baskerville 斜体 24px）の下 552×48。一覧の箱は #212020・見える高さ 300px（中身 2,845px）、検索 282×48（#373636・枠 2px #ee9ca6）は名前の一部で絞って地方の見出しを消す（「ham」→8館）、「Show closest to my location」、選んだ後は先頭に「Deselect Venue」。
+- **日のタブ**：「Today／16」「Tomorrow／17」「Next／7 days」の2段 125×60（SP 90×56）・枠 2px #212020・角 8px、選んだ地 #ee9ca6。暦のボタン 130×56（title「Another date」・絵だけ）は上に開く 320×371・地 #eaedef・升 40×40。**上映のある日だけ押せる**：12月は16〜24・26〜28・30（25日休館）、1月は1・2・6・12・19・26、2月への › は disabled。押せない日は opacity .15（1.41:1）。曜日名はブラウザの言語。URL は `?date=2026-12-17`、7日は `?date=2026-12-16&date=2026-12-23`。暦で日を選ぶとどのタブも外れ、ボタンは絵のまま。
+- **回のチップ**：a 138.66×48・grid 5列・間 8（SP 181×48・2列）、地 #212020・枠 2px #ee9ca6・角 8・時刻 16px 700 #f7f7f7、ホバーで地 #ee9ca6。残りわずかは中に「ALMOST FULL」8px・字間 3.6px・大文字、aria-label「19:00 Almost full」。売り切れは `span role="button" aria-disabled="true"`＋opacity .45＋下に桃色の「SOLD OUT」の帯。種類で段：Standard showtimes／黒い札 Captioned（SVG 134×22）＋ⓘ 20×20／Baby Club（#4aafac に白 2.62:1）。チップに値段・残りの数・スクリーンは無い。Avengers は7日36回のうち ALMOST FULL 9回。
+- **空のとき**：「There are no showtimes on the selected time period」20px＋「Next showtimes on Thursday 17 December」356×48。番組の上に「New showtimes are released on Tuesdays」の帯（538×50・Baskerville 斜体）。日付が替わった後もタブは「Today 16」で空、17日の見出しは「Today」。
+- **作品ページ**：h1 48px/60px（SP 32px）＋年齢の丸、上映時間を斜体 16px、「PSE Warning」を本文に。館を選ぶと「Filter by: Showing All」。上映の無い館は空の文だけ（次の回のボタンも近い館も無し）。
+- **予約前の不安**：FAQ 51問の中だけ。「All ticket bookings are non-refundable.」、変更は24時間前までにフォーム、£2.50 Remote Booking Fee を1回ごと（窓口と会員は無し、最初の値段に入れない）、cashless、学生・60歳以上の割引、上映前の広告と予告は最大30分。番組と作品のページに値段は0。
+- **データ**：館に MovieTheater（amenityFeature 15：35mm・3D・Captioned・Subtitled・Preview・Live Q&A・Throwback・Beyond・Encore・Family Club・Live Broadcast・Baby Club・Toddler Club・Members・Silver Screen）。作品は描いた後に Movie。回の ScreeningEvent は無く、回は curl の HTML に0。
+- **見た目と重さ**：炭 #212020（CSS 1,254回）・桃 #ee9ca6（480回）・白・暦の #eaedef・足元 #3c3c3b、Theme UI の readable／visible／contrast の変数。書体は自前の BaskervilleStd 斜体（ナビ 24px・一覧の h1 48px・上映時間）と Roboto 400／700（本文 16px/26.4px）。動きは 300ms（51回）、ナビの下線 scaleX 300ms ease-in-out、FAQ は grid-template-rows 200ms、reduce は FAQ の1つだけ。重さ PC 7.69〜11.92MB・SP 7.40〜9.89MB（全ページ共通の page-data 1,050KB、館は Google Maps を2回）。
+
 ## 真似る型
-見本は DICE（販売サービス）・Shakespeare's Globe（劇場の自社サイト）・Philharmonie de Paris（コンサートホールの自社サイト＋SecuTix）・Barbican（芸術センターの自社サイト＋Spektrix）・Concertgebouw（コンサートホールの自社サイト＋Tix）・Oper Leipzig（歌劇場の自社サイト＋Eventim）・Wigmore Hall（室内楽ホールの自社サイト＋自前の席の画面＋Tessitura）の7つ。型31〜34 は劇団四季、型35〜38 はブルーノート東京（ライブとディナーのクラブ・自前の予約の段）、型39〜43 はプラネタリアTOKYO（プラネタリウムの自前の券の購入サイト）、型44〜49 は歌舞伎座（歌舞伎美人＋チケットWeb松竹＋一幕見席の Etix）。型50〜55 は Berliner Philharmoniker（オーケストラの自社サイトの暦と公演ページ・空きはボタンの言葉）。
+見本は DICE（販売サービス）・Shakespeare's Globe（劇場の自社サイト）・Philharmonie de Paris（コンサートホールの自社サイト＋SecuTix）・Barbican（芸術センターの自社サイト＋Spektrix）・Concertgebouw（コンサートホールの自社サイト＋Tix）・Oper Leipzig（歌劇場の自社サイト＋Eventim）・Wigmore Hall（室内楽ホールの自社サイト＋自前の席の画面＋Tessitura）の7つ。型31〜34 は劇団四季、型35〜38 はブルーノート東京（ライブとディナーのクラブ・自前の予約の段）、型39〜43 はプラネタリアTOKYO（プラネタリウムの自前の券の購入サイト）、型44〜49 は歌舞伎座（歌舞伎美人＋チケットWeb松竹＋一幕見席の Etix）。型50〜55 は Berliner Philharmoniker（オーケストラの自社サイトの暦と公演ページ・空きはボタンの言葉）。型56〜61 は Everyman Cinema（映画館チェーン・館を先に選ぶ・日のタブと回のチップ）。
 
 1. **値段は手数料込みで出し、含んだことを1文で添える**。DICE は「From £36.05」の下に「The price you'll pay. No surprises later.」、Globe は「£89–£29*」の * で「£3 per order・£1 per ticket を含む、立ち見は除く」を DETAILS と公演日の表の上の面（656×152）の2か所で言う。作るときは、合計の下に内訳の1行を置く。
 2. **公演日がいくつもある演目は、1行1回の表**（Globe：行 656×110、日付・時刻のボタン 120×43・値段の幅 13px 700、同じ日の2回は2行）。DICE は1公演1ページなので表が無い。作るときは、行に「日付・時刻のボタン・席種ごとの値段（と残り）」を並べ、配慮の回の印も行に入れる。
@@ -260,6 +272,12 @@
 53. **日付そのものを買うボタンにする**（Berliner Philharmoniker：トップの全面の写真の下に「17. Dec」「18. Dec」「19. Dec」を券のボタンと同じ紫で）。公演ページの右上の「Dates and tickets」と上の日付の札は下の日付の行へ跳ぶ。
 54. **日付の行に値段の幅・開演前の解説の時刻・上演時間を日ごとに**（Berliner Philharmoniker：「66 to 233 €」「Introduction 19:15」「31 December ca. 2 hours and 10 minutes (no intermission)」）。手数料と取り消しの決まりも値段の下に1行で（本家は券の案内だけ）。
 55. **暦のタブで、自分で売る催しと、ホールを借りた外の主催を分ける**（Berliner Philharmoniker：Berliner Philharmoniker／Guest events。外の主催は Eventim・Ticketmaster など別の店）。外の主催の行のボタンは「主催者の窓口へ」と行き先を言う。
+56. **日の入口は「今日・明日・この先7日」のタブと暦のボタン。タブは語と日付の2段**（Everyman：125×60・SP 90×56・選んだ地 #ee9ca6、暦 130×56）。暦で選んだ日（範囲）はボタンに字で残す（本家は絵のまま、タブも全部外れる）。
+57. **暦は上映のある日だけ押せるようにし、月送りは番組の出ている月で止める。選んだ日は URL に、範囲は2つの値で**（Everyman：12月 13日・1月 6日だけ、2月の › は disabled、`?date=…&date=…`）。押せない日は opacity でなく字の色と線で分ける（本家 1.41:1）。
+58. **回は時刻のチップを grid に並べ、状態をチップの中に字で、読み上げの名前にも入れる。売り切れは押せない要素に**（Everyman：138.66×48・5列・SP 2列、「19:00 Almost full」、span role="button" aria-disabled）。字は 13px 以上に（本家 8px）し、「残り◯席」の数と境目を出す。
+59. **同じ作品の同じ日の回を、種類（普通・字幕・赤ちゃん連れ）で段に分け、段の頭に札とⓘ**（Everyman：Standard showtimes／Captioned／Baby Club＋Captioned）。
+60. **空の答えに次の回の日へのボタン、番組の上に次の番組を出す曜日**（Everyman：「Next showtimes on Thursday 17 December」・「New showtimes are released on Tuesdays」）。作るときは最初の時刻と次に出す日付まで書く。
+61. **館の多いチェーンは館を先に選ばせ、選んだ館を頭の左上に残す。一覧の箱に検索・現在地・地方の見出し**（Everyman：48館・11地方・名前の一部で絞ると見出しを消す・Deselect Venue）。選んだ館に上映が無いときは近い館の回へつなぐ（本家は空の文だけ）。
 
 ## 反面教師
 - 残りが「LIMITED TICKETS」の一言だけで、SP は 8.32px。席種ごとの残りは席の画面まで出ない（Globe）。
@@ -326,3 +344,6 @@
 - 月の暦の日に催しの有無も空きの印も無い（Berliner Philharmoniker：どの日も同じ 約44px の丸）。
 - 取り消し不可・1枚 €3 の手数料・売り切れの後の Standby が、暦にも公演ページにも無く券の案内だけ（Berliner Philharmoniker）。
 - 語の検索が Enter まで何もせず候補も出ない。SP で「Need a gift?」の札が値段の行に重なる。prefers-reduced-motion の決まりが無い（Berliner Philharmoniker）。
+- 日付が替わった深夜もタブは「Today 16」のまま選ばれて回が0、Tomorrow 17 を押すと17日の見出しが「Today」。タブと見出しで「今日」が1日ずれる（Everyman Cinema）。語に日付を添え、同じ時計で決める。
+- 状態の字「ALMOST FULL」8px・境目も数も無し、売り切れは opacity .45（2.69:1）、暦の押せない日は opacity .15（1.41:1）、桃の枠 #ee9ca6 は白の地で 2.11:1（Everyman Cinema）。
+- 値段が番組に0、£2.50 の手数料と払い戻しなしは FAQ の51問の中だけ。作品ページは館を選ぶまで回が0で、上映の無い館では次の手が無い（Everyman Cinema）。
