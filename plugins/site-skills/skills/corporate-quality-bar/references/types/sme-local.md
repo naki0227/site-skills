@@ -184,7 +184,21 @@
 - **データ**：JSON-LD はトップの WebSite・SiteNavigationElement だけ。全ページの最初の h1 は画面の外の「Select country and language」。inspect（トップ）FAIL 1（React error #421）／WARN 13。
 - **重さ（PC/SP）**：top 8.01/7.83MB（YouTube 4,667KB、計測では「Video unavailable」）、about 3.67/3.61、collection 24.43/26.12（png 16.2MB・helloretail の JSON 2,572KB を2回）、careers 5.63/5.63（HR-ON 2,153KB）、news 3.72/3.67。全ページで同じ JS 3.2MB。画像は Cloudinary で幅 750・jxl。
 
-## 真似る型（竹中庭園緑化・由紀精密・Vitsœ・能作・玉川堂・HOSOO・Heath Ceramics・Pentagram・Snøhetta・FREITAG・Fairphone・Carl Hansen & Søn の12サイトから）
+### Heatherwick Studio（https://heatherwick.com/ 、2026-12-17 解剖。選んだ理由：ナビを「PROJECTS」「STUDIO」の2語にまとめ、押すと 98% 不透明の生成りの面が全画面に重なって 41px の明朝で項目が並び、下層では同じ項目を 14px の大文字の2段目のナビにする。Plantin 300 の1書体と #48594a の1色で全ページを通す。事例集は siiimple.com の掲載を検索で見つけただけ。Web の賞は確かめられなかった）
+ロンドン（と上海）の設計スタジオ。WordPress のブロックテーマ＋GSAP/ScrollTrigger・Lenis 1.3.23・Swiper（site.min.js 380KB に同梱）。採用は Teamtailor（jobs.heatherwick.com）。
+- **ヘッダー**：fixed 70px・地なし（動画の上は字 #f4f3ef）。左 25px に PROJECTS（80px）・STUDIO（56px）、右に SEARCH。Relative 14px/300・字間 10%・大文字。
+- **重ね（全画面のメニュー）**：fixed・地 rgba(244,243,239,.98)・ぼかしなし・opacity .3s cubic-bezier(.3,.86,.36,.95)。中央に CLOSE。項目は Plantin 41.2px/300・行 57.7px の中央ぞろえ、opacity と transform .5s。PROJECTS 5項目（Buildings・Public Space・Transport・Objects・Concepts）、STUDIO 9項目（About・News・Ideas・Sustainability・Video・Shop・People・Jobs・Contact）。開いている間は body を fixed にし、ScrollTrigger を disable(false) で止める。SP は MENU 1語で14項目を 32px の1列。
+- **下層の2段目**：いまの群の項目をヘッダーの同じ行に 14px の大文字で並べ、いまの群といまのページだけ 700（ほか 300）。パンくずは無い。フッターは 127px で Privacy Policy・Modern Slavery Statement の2本と ©（サイトマップなし）。
+- **トップの順番（4,893px）**：動画 100svh（1080p の MP4 9本から読み込むたびに1本、中央に名前の字、Scroll down）→ h1「Designing joyful, engaging, human places all over the world」70.4px/300・3行 → 宣言3つ（41.2px、文の中の言葉が下線のリンク＋14px の Find out more…、写真は左右と大きさを変えて gsap-fade-up 30px・500ms・start "top 75%" と gsap-parallax 15）→ 地 #ECEBE8 の News の送り5枚 → フッター。数字・採用・問い合わせはトップの本文に無い。
+- **About**：h2 About → 「WE ARE A TEAM OF OVER 250 PROBLEM SOLVERS…」19.2px/700・字間 10%（Teamtailor の本文も over 250）→ 姿勢3つ（PRACTICAL INVENTORS・MAKERS・POSITIVE AND PRAGMATIC）→ 代表 Thomas Heatherwick（41.2px の名前と写真・2段落）→ News 3枚 → 「more than 100 international awards」と作品ごとの受賞の束。沿革・創業年・会社概要の表は無い。拠点は About で London・Shanghai、採用で London・Shanghai・California。
+- **事業（/projects/buildings/）**：38件を左右の列をずらして積む（9,707px）、名前 h2 18px/700・場所 h3。件数・絞り込みなし（5分類は重ねと2段目のナビ）。
+- **採用（jobs.heatherwick.com）**：動画の上に h1 Join us（8秒で 30,415KB）→ Working Style・Studio Culture・Learning & Development・Studio Benefits → Our Jobs 4件 → FAQ 4問。/jobs に Departments（14並び、11が (0)、「Project Managament」の綴り）と Countries（United Kingdom 4・China 1）、1行は「部門 · 都市 · Hybrid」。
+- **ニュース（/studio/news/）**：1ページ 100件・30,239px、写真 425px を左右交互＋日付 13px 大文字＋題 28.8px＋抜粋 18px＋Read more。カテゴリー・絞り込み0、送りは Next Page だけ。
+- **見た目の値**：地 #f4f3ef・一段沈んだ地 #ECEBE8・字 #48594a（6.75:1）・濃い地 #292b2c・罫 #D6D4D1・medium #878F88（3.00:1）。書体は Plantin（300・300i・600）と Relative の2つ（自前 woff2 186KB）。大きさは clamp で 70.4・41.2・28.8・19.2・18・14・12。曲線は cubic-bezier(.3,.86,.36,.95) 12回、.3s（開閉）・.5s（出る）・.15s（ボタンの色）・text-decoration-color .3s（下線）。reduce は CSS の全体の1行だけ、site.js は0回。
+- **データ**：JSON-LD 5ページとも0。h1 はトップだけ（下層4ページは題が h2）。hreflang 0。inspect（トップ）FAIL 4（最初の画面の文が同意の窓の 12px だけ）／WARN 10。
+- **重さ（PC/SP、測定ツール）**：top 3.05/2.33MB、about 11.33/8.96（JPEG 1枚 5,163KB）、business 5.86/5.36、recruit 2.22/2.22、news 4.76/2.96。最初の画面の動画を足すと 10秒で PC 25,088KB・SP（iPhone 13）44,253KB（SP 用の動画が空で 1080p を読む）、reduce でも再生を続けて 38,157KB。
+
+## 真似る型（竹中庭園緑化・由紀精密・Vitsœ・能作・玉川堂・HOSOO・Heath Ceramics・Pentagram・Snøhetta・FREITAG・Fairphone・Carl Hansen & Søn・Heatherwick Studio の13サイトから）
 - 会社概要は表で全部書く。右上に「（YYYY年MM月現在）」、従業員は部門別の内訳と合計（竹中庭園緑化 34行）。取引先は業界ごとに3〜5社＋「その他、約N社」、認証は範囲と登録番号まで（由紀精密）。3サイトとも数字の帯が無い（Vitsœ は表も無く、年数は本文だけ）。作るときは数字4つを表の上に、どれにも日付を添える。
 - 沿革は全部の年を1ページに並べる（竹中庭園緑化 49行、由紀精密 20行、Vitsœ 48年）。長いなら Vitsœ のように年の帯を貼りつけ（65px・今の年に下線）、押した年を URL（#1976）に残す。最後の行は今年か「今日」。
 - 何をしている会社かは、事業の名前より「客の言葉」か「事例」か「割り算」で見せる。竹中庭園緑化は悩みの吹き出し6つ、由紀精密は事例36件を材質と加工の札で、Vitsœ は値段を年と週に割る（£520→£52／年→£1／週）。
@@ -237,6 +251,11 @@
 - 沿革は「年: 題」の章と写真1枚を左右交互に（Carl Hansen & Søn：13章）。玉川堂の代の1枚・Vitsœ の年の帯・Heath の生まれた年と並ぶ4つ目の形。作るときは年の目次と、今年の章を。
 - 1書体・1太さ・色相0：300 の1面、字 #1a202c、枠と地は #000 と白、面 #f5f5f5、段は大きさだけ（48・36・30・24・16・14・12）（Carl Hansen & Søn。Vitsœ の1書体4段と同じ向き）。使う太さは全部読み込む（本家は 300 だけ読み 500 を合成）。
 - 全ページの最後に「約束3つ＋電話とメール」の同じ段、約束の範囲は注で（Carl Hansen & Søn：Up to a five-year warranty* → 屋内5年・屋外2年）。竹中庭園緑化の問い合わせの帯と同じ向き。
+
+- ナビの項目が多い（14）なら、ヘッダーには群の名前2語だけを出し、押すと全画面の重ねに項目を大きく並べる（Heatherwick Studio：PROJECTS 5・STUDIO 9、重ね rgba(244,243,239,.98)・.3s、項目 41.2px・.5s）。能作の全画面の3列の板・Carl Hansen & Søn のメガメニューと並ぶ3つ目の形。重ねには CLOSE と Esc、開いている間はスクロールを止める。
+- 下層では同じ群の項目をヘッダーの行に小さく並べ、群といまのページを太字にしてパンくずの代わりにする（Heatherwick Studio：14px 大文字、いま 700・ほか 300）。
+- 人数は大文字か題の1文に入れ、採用のページでも同じ数を使う（Heatherwick Studio：About「OVER 250」・Teamtailor「over 250」）。受賞は作品ごとに束ね、総数を1文で添える（「more than 100」）。
+- トップの宣言の文の中の言葉を下線のリンクにして、行き先を文で示す（Heatherwick Studio：3つ、下に 14px の Find out more…）。
 
 ## 反面教師
 - 会社のこと（会社概要・採用・報道）をフッターと MISSION の奥だけに置き、PC のナビを商品と使命の2つにする（FREITAG）。採用は件数つきでヘッダーに、会社は板の群に（rules.md 55・58）。
@@ -297,3 +316,7 @@
 - 全商品 1,002 枚を1ページに積み（263,953px・24MB）、カードの名前を全部 h1 に（Carl Hansen & Søn）。
 - トップに YouTube 1338×753 を autoplay で埋め、見られないまま 4.7MB を読む（Carl Hansen & Søn）。
 - ニュースに日付0、2021年の催しの案内が残る、札 12px #9ca3af（2.54:1）（Carl Hansen & Søn。rules.md 18・68）。
+- 最初の画面の動画が 1080p で SP 用が空、reduce でも再生を続け止める釦も無い。10秒で PC 25MB・SP 44MB（Heatherwick Studio。rules.md 10・9）。
+- 下層4ページに h1 が無く、JSON-LD が0、ニュースは1ページ 100件で絞り込み0、送りは Next Page だけ（Heatherwick Studio。rules.md 71）。
+- 採用システムの部門の絞り込みに 14部門を並べ 11が (0)、部門名に綴りの誤り（Heatherwick Studio：Teamtailor）。採用が STUDIO の重ねの8番目だけで、フッターにも無い。
+- About の写真1枚が縮小なしの 5,163KB の JPEG、フッターの字 12px・2.88:1（Heatherwick Studio）。

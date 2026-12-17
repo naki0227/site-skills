@@ -180,8 +180,23 @@
 - **見た目と動き**：字・線は #67645e（白で 5.9、#f1f0ed で 5.17）、面 #f1f0ed、地 #fff、選んでいない段の字 #acaaa5（2.04）。書体は Swiss（Swiss 721 系）と系統名の NN Rektorat Heavy の2つ。大きさは vw の式で連続して変わる。ボタンのホバーは上下左右の三角の当たり判定で、入ってきた辺から clip-path .25s ease で塗る。reduced-motion は2か所だけ。
 - **重さ**：PC top 30.06MB / list 45.38MB / item 52.57MB / cart 15.38MB / guide 15.98MB（SP 23.64 / 36.54 / 48.62 / 15.65 / 16.16MB）。詳細の HTML 25.9MB・一覧の HTML 20.9MB は先読みのため。JS は毎ページ約 9〜10MB（checkout-web 1,695KB・Rebuy 1,213KB・Kustomer 819KB・Osano 684KB・Seel 666KB）。
 
+### Fishwife（https://eatfishwife.com/ ・2026-12-17 計測・缶詰の魚（ツナ・燻製の鮭・いわし・ムール貝・鯖・鱒）とキャビア・US・Shopify の自前テーマ（t/287、Tailwind の tw- 付き）＋ Okendo・Klaviyo・Friendbuy ほか）
+- **位置づけ**：味ごとに別の商品にした「3缶組」（$32〜$39）と、7缶の詰め合わせ The Starter Pack（贈答缶つき $88／なし $78）が中心。ecomm.design に載る。黒 #010101・cream #FFFCF3・sun #FDCD62 と、ラベルの絵から取った sky #73C3F5・deepblue #397CC0・rouge #F04A49・kelp #3BA76B を Tailwind の色名にしている。
+- **一覧**（/collections/tinned-fish）：19品を1ページ。PC 4列（カード 300×487・列間 24px・行間 48px）・SP 2列（165×276）。カードは 1px #010101 の枠・角は上 12px／下 24px、写真 298×298（地 rgba(1,1,1,.03)、指で2枚目へ opacity .3s）→ 星と数字 → 名前（Recoleta 24px／32px 600、SP 14px）→ ボタン（300×40、角丸 70px）。**値段も何缶かもカードに無い**（「(3-Pack)」は画像の alt だけ）。件数・並べ替え・送りは無い。札は「BESTSELLER!」（cream / #397CC0、4.25:1）と「OUT OF STOCK」（cream / 黒）、14px 600 字間 1.4px。
+- **品切れ**：品切れ7枚は在庫ありの12枚の後ろへ回す。ボタンを「See Options ▾」（aria-expanded の開閉）にし、押すとボタンの上に cream の板が max-height .25s ease で伸びて「Tell me when it's back! →」（メールの窓）と「Visit Product Page →」の2行。在庫ありのカードのボタン「Shop Now」は詳細へのリンクで、カートには入れない。画面で品切れなのに公開の /products/〇〇.js では available:true の品が3つ（理由は確かめられなかった）。
+- **絞り込み**：題の下に魚の種類の札6つ（Salmon・Tuna・Trout・Mussels・Mackerel・Sardines、隠した checkbox＋label、Albert Sans 20px・高さ 39px・角丸 4px、選ぶと sun の地 .3s）。押した瞬間に取り直し、同じ群は「または」（Salmon 5品 255KB → ＋Tuna 10品 699KB）、URL に ?filter.p.m.custom.collection_filter_type=… が残る。件数と「全部外す」は無い。上の段の売り場の札7つは別の一覧へのリンクで、いまの売り場を sun で塗る。
+- **詳細の最初の画面**：PC は左に写真の列（sticky、下 80px。主写真 554×554）、右の購入の列 x=749・幅 551（sticky、上 80px）に星 4.9（389件）→ 名前 40px／44px → 説明2段 → 選択の欄 → 数 133×64＋ボタン 405×64（y=603）→ 届く日の枠。**PC は名前の下に値段が無く**（選択の欄とボタンの中だけ）、SP は名前の下に「$88」。SP のボタンは y=1,184 で、元のボタンが上へ抜けると下に 240×36 の固定のボタンが出る（単品のツナで計測）。
+- **贈答缶の選択**：開閉の details（549×52、角丸 12）に丸の選択2行「With Gift Tin - $88」「The Starter Pack - $78」。$78 の組は品切れだが行に印は無く、選ぶと URL が ?variant= に替わり、ボタンが白い地の「Sold Out - Tell me when it's back」になる（1.6秒・82KB）。単品の味でも「3-Pack with Gift Box」（$1 高い）と「3-Pack」の2組で、計測の日は箱の組だけ品切れ。
+- **味の札と定期便**（Albacore Tuna in Olive Oil）：名前の下に「$32 • 3 Pack」（26px 600）→「Choose Your 3-Pack」の札の列（1枚 約114×167、缶の写真＋名前。いまの品だけ sun の地と黒い枠、左右の矢印で送る）。札を押すと別の商品のページへ丸ごと移る（2.5秒・6.6MB、SP も同じ）。買い方は枠2つ「One-Time Purchase $32」「Subscribe <s>$32</s> $28.80」（10%引き）。Subscribe を選ぶと枠の中に間隔の select（30／60／90日）、名前の下が「$28.80 • 3 Pack」、ボタンが「Add to Cart - <s>$32</s> $28.80」に替わる。
+- **カート**：/cart は /?open_cart（トップ）へ飛んで引き出しを開く。カートのページは無い。引き出しは PC 右から 448px・SP 全幅、地 cream。上から「Your Cart」→ 残り額「$36 from free shipping!」（14px）→ 両端に「$0」「$75」を書いたゲージ（中 #73c3f5 を width %、.3s cubic-bezier(.4,0,.2,1)、外 1px の黒・角丸 16px。$39 で 52%、$75 以上で「Heck yeah! Shipping's on us!」100%）→ 行（写真・名前・「$39.00 • 3 Pack」・一回の買い方なら「Subscribe & Save 10%」のリンク・数 32×28・REMOVE）→「May We Recommend」1品ずつ → 配送の保険の切り替え（初めは切、$32 で $0.98）→ 合計 → Checkout → 4回払い。入れて 3.5秒待って 13.9MB、＋で 358KB。
+- **買う前の不安**：送料無料 $75 は流れる帯の3つの文の1つ（回るので出ていない時がある）と引き出し。届く日はボタンの下の Shop Promise「Arrives as soon as Mon, Dec 21 to 67025 / Expected before Christmas」（0手）。発送は「3営業日以内」、返品は受けない（いわしの初回だけ気に入らなければ返金、キャビアは 12/22〜1/1 返金・再送なし）が FAQ の開閉の中だけ。詳細の質問3つに送料・返品は無い。
+- **トップの比べる表**：同業でなく贈り物の定番（ワインとチーズ・ろうそくと靴下・ギフトカード）と 4列×6行で比べ、自分の列だけ緑の地と縁。
+- **データ**：詳細に Product・Brand・Offer・AggregateRating（4.9／389）。Offer は $88・InStock の1つだけで、url が「https://eatfishwife.comhttps:/products/the-starter-pack」と2重につながっている。BreadcrumbList もパンくずも無い。一覧に ItemList 無し。
+- **見た目と動き**：書体は自前の Recoleta（OTF 3本 689KB、見出し・本文・ボタン）と Albert Sans（woff2 246KB、札・ナビ・帯）。ボタンは指で translate(5px,-5px) と box-shadow -5px 5px 0 #010101（.2s linear）、押すと戻る。品切れの開閉 .25s ease、札の色 .3s。流れる帯は no-preference の中だけ動く。
+- **重さ**：PC top 15.70MB / list 16.08MB / item 42.49MB（動画5本 23.4MB はスクロールで読む。スクロールなし 17.0MB）/ cart 13.89MB / guide 12.91MB（SP 13.52 / 14.21 / 17.60 / 12.82 / 12.61MB）。外のホスト 36〜43、checkout-web 1,708KB・割引の窓 747KB・Square 506KB・Friendbuy 501KB・Klaviyo 486KB を毎ページ。
+
 ## 真似る型
-見本12（Our Place・BASE FOOD・Graza・Fellow・BALMUDA・teenage engineering・Craighill・バーミキュラ・Material・Mill・Ghia・rhode）から。
+見本13（Our Place・BASE FOOD・Graza・Fellow・BALMUDA・teenage engineering・Craighill・バーミキュラ・Material・Mill・Ghia・rhode・Fishwife）から。
 1. **買い方の選択肢は、幅いっぱいのラジオカードか行にし、選んだ1つに条件や次の選択を出す。**Our Place は単品／セット3枚（464px、未選択 113〜129px、選んだ1枚 195〜203px に色）、BASE FOOD は継続／一回の2枚（432px、305px／76px）、Graza は1回／定期便の2行（約56px・点線の区切り、行の右に値段）で、定期便を選ぶと頻度の選択が出る。未選択の枠は 3:1 以上にする（Our Place #D2D5D8 1.47・BASE FOOD #c8c8c8 1.67 は足りない。Graza は #3C422E の 1px で足りる）。
 2. **選ぶ段を「形 → 数 → 買い方」と同じ形のカードで重ね、最初の画面（PC 900px）に全部入れる。**Graza：形 215×95 の2枚・数 4枚・買い方 2行・ボタン y=838。数のカードは「1・2・3・6組」、上の札に得を書く。札は実際に安くなる率か円にする（Graza は2つの率を足した数で 1〜1.5 ポイント大きい）。
 3. **金額は、比べる元を打ち消し線か「Value」で横に置き、選ぶたびに通信なしで言い直す。ボタンの文字にも合計を入れる。**Our Place「$239.95（$284 Value）」、BASE FOOD「¥3,060（打ち消し）¥2,448、2回目以降 ¥2,748」、Graza「Subscribe – $87.96 $77.40」（0.05秒）。比べる元は、実際に別々に買う合計にする（Graza の $43.98 は単品2本の合計 $42.98 より $1 高い＝反面教師）。
@@ -234,6 +249,11 @@
 44. **ボタンの文を「動詞＋系統＋値段」の1行にし、品切れも同じ形で動詞だけ替える。**rhode：「BUY LIP TINT - $20.00」（値段だけ太字）→「SOLD OUT - $20.00」、SP の一覧のカード「BUY - $20.00」。
 45. **選んだ丸は外に 125% の細い輪、品切れの丸は 135° の三重の斜線（線1px・地2px・線1px）。品切れの丸も押せるようにし、そのページでボタンを品切れの言葉に替える。**rhode の CSS。色の窓の行にも「sold out」の札を付ける。
 46. **一覧のカードの左上に品の系統名を大きな字（PC 約 48px）で置き、同じ形の容れ物が並んでも系統で見分けさせる。列の切り替えは PC 3⇄2・SP 2⇄1 にし、SP 2列では説明を外して値段入りのボタンを置く。**rhode の一覧（175×289 と 358×458）。
+
+47. **品切れの品は一覧から消さず最後へ回し、カードのボタンを開閉に替えて「入荷を知らせる」「詳細を見る」の2つを出す。**Fishwife：19品中7品を在庫ありの後ろへ、「See Options ▾」で cream の板が max-height .25s で伸びる。ただしカードには値段を残す（Fishwife は値段0）。
+48. **味（色）違いを別の商品にした品は、名前と値段のすぐ下に「選ぶ札の列」を置き、いまの品の札を地の色で塗る。**Fishwife：「Choose Your 3-Pack」・札 約114×167・sun の地と黒い枠。押してもページを移らず入れ替えるとなお良い（Fishwife は 2.5秒・6.6MB の移動）。
+49. **定期便を選んだら、名前の下の値段とボタンの値段の両方を、元の値段の打ち消し線つきで言い直し、間隔の select は選んだ枠の中にだけ出す。**Fishwife：$32 → $28.80・30／60／90日。選ぶ前の枠には約束3行。
+50. **カートの引き出しの一番上に、残り額の一文と、両端に金額を書いたゲージを置き、届いたら文を替える。**Fishwife：「$43 from free shipping!」42% → 「Heck yeah! Shipping's on us!」100%。地との比が低い色のゲージは 1px の外枠で形を取る（sky / cream 1.89）。一回の買い方で入れた行にだけ定期便へ上げるリンクを置く。
 
 ## 反面教師
 - 購入ボタンを品の色で塗るのに字を白に固定し、9色中6色で 4.5:1 に届かない。品切れの灰の字も 2.56（rhode）。色ごとに白と濃い字の比を比べて選ぶ。
@@ -301,3 +321,8 @@
 - 同じ $999 の月々が、組み立てとトップは $83（0% APR）、比べる画面は $95（Mill）。
 - 4年の保証を入れても、カートの帯は「2 year warranty」、保証の行の名前は本体と同じ「Mill Plus」、URL は warranty=2-year（Mill）。
 - 「90-day returns」の条件のページが無く、sitemap の90日返金の条件は会員向けの古い文。カートの数量は「1」の字だけで変えられない（Mill）。
+- 一覧の19枚のカードに値段が無く、何缶組かも画像の alt にしか無い（Fishwife）。
+- 贈答缶の有無の丸の行で、品切れの $78 の組に印が無く、選ぶとボタンが白い Sold Out に替わって初めて分かる。PC の詳細は名前の下にも値段が無い（Fishwife）。
+- 味の札を押すたびにページを丸ごと読み直す（2.5秒・6.6MB）。/cart はトップ（10.1MB）を読み直して引き出しを開く（Fishwife）。
+- Offer の url が「https://eatfishwife.comhttps:/products/…」と2重で、Offer は1つの組だけ。画面で品切れの品が公開の .js では available:true（Fishwife）。
+- 返品を受けないことが FAQ の開閉の中だけで、詳細の質問にも購入の列にも無い（Fishwife）。

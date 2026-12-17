@@ -359,3 +359,8 @@
 - [ ] ニュースの2軸の絞り込みに、札ごとの件数と結果の件数を出した（JAFCO：カテゴリー3×タグ6を URL に残すが件数なし）
 - [ ] 開発用の調整パネル（Tweakpane・dat.GUI など）を本番の JS に入れていない（JAFCO：TransitionSync.js 726KB に Tweakpane。rules.md 52）
 - [ ] 最初の画面の WebGL・canvas を reduce のとき1枚の絵で止める。止まらないと inspect.js などの全体のスクリーンショットも終わらない（JAFCO：30秒で時間切れ）
+- [ ] 最初の画面の動画に SP 用（か poster の写真）を用意し、SP で 1080p を読んでいないかを通信の一覧で確かめた（Heatherwick Studio：mobile の欄が空で SP 10秒 44,253KB。rules.md 10）
+- [ ] reduce のとき、CSS だけでなく JS の動き（GSAP・Lenis・Swiper）と自動再生の動画も止まる。動画には止める釦を置く（Heatherwick Studio：CSS の1行だけで、動画は再生を続けた。rules.md 9）
+- [ ] ナビを群の2語と全画面の重ねにしたなら、重ねに CLOSE と Esc、開いている間はスクロールを止め、下層ではいまの群といまのページを示す（Heatherwick Studio：14px の大文字の2段目、いま 700）
+- [ ] 採用システムの絞り込みで、0件の部門を並べたままにしない（Heatherwick Studio：Teamtailor の 14部門のうち 11が (0)）
+- [ ] ニュースの一覧に種類の札と件数、1ページ 12〜20件（Heatherwick Studio：100件・カテゴリー0。rules.md 71）
