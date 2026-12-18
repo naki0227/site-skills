@@ -5,7 +5,7 @@
 
 ## 下位の型
 同じ「イベント」でも、見本で別れた。作るものがどちらに近いかを先に決める。
-- **チケット制のフェス・ライブ**（Lollapalooza、Primavera Sound、Tomorrowland Thailand、Flow Festival、Le Guess Who?、Øyafestivalen、Montreux Jazz Festival、Way Out West、Sónar Barcelona、COUNTDOWN JAPAN 26/27）：最初の画面は出演者のポスターかチケット、出演者の一覧と時間割が中心、購入ボタンが全ページに。
+- **チケット制のフェス・ライブ**（Lollapalooza、Primavera Sound、Tomorrowland Thailand、Flow Festival、Le Guess Who?、Øyafestivalen、Montreux Jazz Festival、Way Out West、Sónar Barcelona、COUNTDOWN JAPAN 26/27、ARABAKI ROCK FEST.27）：最初の画面は出演者のポスターかチケット、出演者の一覧と時間割が中心、購入ボタンが全ページに。
 - **配信が主の授賞式・ショーケース**（見本は The Game Awards、Summer Game Fest）：会場の券は少なく、主な行動は「カレンダーに入れる・どこで見るか」。中心は本番までの日数・候補と受賞者・過去の回。トップは本番の前・最中・後で形を替える。
 - **入場無料か少額の、日本の地方の催し**（陶器市・祭り・マルシェ。見本は笠間の陶炎祭）：買うボタンは無い。中心は会場図・出店者一覧・行き方と駐車場・雨の扱い。出店者は数十〜数百件、会場図は印刷物（PDF）が正本になりやすい。
 
@@ -179,6 +179,18 @@
 - **部品の値**：色は `--theme-color` #0096ff の1つ（白字 3.09:1）と白黒、アプリの紺 #104095、注意の赤 #e71a10、リンク #0a99ff（2.99:1）。書体は Google Fonts の Noto Sans JP（palt・.04em・行間 2）と Manrope。章の見出しは英字 Manrope 900 31.65px を1字ずつ translateY(100%)→0 .45s `(.165,.84,.44,1)`・25ms ずつ・色 #0096ff→黒＋日本語 15.82px＋下線。ボタンはピル、なぞると地が黒 .4s → #0096ff の幕が左から .5s `(.785,.135,.15,.86)`。最多の transition は .2s `(.39,.575,.565,1)` が66か所。reduce 0件。
 - **重さ**（展開後・解析タグ除く）：top PC 29.62MB／SP 29.92MB（PNG 14,530KB・JPEG 7,897KB・mp4 6,547KB）、出演者 12.99／12.99（fesapp.jp の写真 10,452KB）、時間割 8.44／8.40、news 2.44／2.42、メッセージ 2.35／2.32。HTML・CSS・JS は 600KB 弱。`tools/inspect.js` は top で FAIL 3（twq is not defined・SP 本文 12px・13px 未満 44%）／WARN 12。
 
+### ARABAKI ROCK FEST.27 公式（https://www.arabaki.com/ ・ 2026-12-18 解剖、会期 2027-04-24〔土〕・25〔日〕〔国営みちのく杜の湖畔公園 北地区 エコキャンプみちのく〕の約4か月前・第1弾の出演者を 2026-12-11 に発表・オフィシャルサイト先行〔12月8日 12:00〜12月24日 23:59・WEB 先着〕を受付中。jQuery＋静的 HTML。歩いたページ：/・/about/・/lineup/・/info/・/ticket/ と、/access_info/・/notice/ticket/）
+- **枠**：PC は幅 1000px の1列を中央（x=220）。頭はロゴの画像（幅 64%）・会期の画像（30%、alt は「ARABAKI ROCK FEST.27」で会期が読めない）・SNS 3×2 を1行 → Fjalla One 18px・字間 2px の英字ナビ10項目（`display:table-cell`）。地 #f0f0f0 に白い六角形の網（bg_txtr.webp 2000×426 を幅 100% で繰り返し）と、左上に筆の「荒吐」（bg_text27.webp 1000×1900・46KB を幅 45%）。下層の h1 は高さ 53px の色の帯の画像（黄土 #f4b75c・カーキ #97a877）に白 24px 700。SP は 374px（左右 8px）。
+- **最初の画面**：slick の写真6枚（1000×450・47〜128KB の webp、SP は 750×750 を別に6枚）を `fade:true`・`speed:1000`・`ease-in-out`・`autoplaySpeed:4000`、矢印・点・止めるボタンなし。**6枚とも白黒の網点の写真に、1つの物だけ色を残す**（桜の桃・空の青緑・ステージの橙・花笠の黄）。どの写真にも右下に同じ六角形6つの印、題の字も写真の中。1枚目は第1弾の出演者の名前の画像で /lineup/ へ（alt なし）。h1 なし、説明の文なし、音なし。写真の下に帯の画像2枚（第1弾発表・陸奥残響）と、桃 #f2989a の箱「荒吐からの大切なご案内」（白 25px、2ボタン、ホバー #fce9f2）。
+- **追従のチケットボタン**：全ページの右下に `position:fixed`・右 50px／下 50px・150×150px の丸（#62c1c2・白 16px 太字3行・影 `0 4px rgba(0,0,0,.5)` のぼかし無し）。ホバーで `scale(1.05)`＋影 `0 6px 14px rgba(0,0,0,.4)` .2s ease。SP は 120px・右／下 8px。自分の /ticket/ を `target="_blank"` で開き、`</a>` が閉じていない。白／#62c1c2 は 2.12:1。
+- **ナビ**：いまのページ #62c1c2（地 #f0f0f0 で 1.86:1）、ホバー #f2989a `.2s ease-in`。110px より下へ流すと `.fixed`、139px（下層 110px）で地 #000・白字。jQuery の scroll の度に判定。**まだ無いページ（AREA・SHOP・GOODS）は href の無い `<a class="untouchable">`、SP のメニュー（mmenu、押して 113ms）では半透明**で並べる。子メニューは `li:hover ul{display:block}` でキーボードでは開かない。
+- **出演者**：36枠（「※五十音順」「and more」「出演日・タイムテーブルは後日発表」）を PC 3列（1枠 266×283、写真 251×169、枠の右に 1px #97a777 の縦線、3列目は線なし）・SP 2列（187×246）。名前 h3 14px 700（4行のセッションは 12px）、全員に NEW!! の画像（高さ 10px）。地元の川崎中学校吹奏楽部・西馬音内盆踊り・川内太鼓・みちのくプロレス・秋田民謡・津軽三味線がバンドと同じ枠に並ぶ。引き金は `<div class="modal_trigger">`（tabindex なし、Tab 80回で届かない、`id="content"` が69回）。押して PC 297ms・SP 281ms で不透明（jQuery animate 200ms）、背景 #1e1e1e .8、白い箱 600×630（SP 351×506）、写真 568×383、紹介文 15px／行間 30px、リンクのアイコン3つ（名前なし）。閉じるボタンなし・Esc 不可・焦点は BODY・URL は変わらない（`/lineup/#modal0012` でも開かなかった）。
+- **ニュース**：8件（トップと /info/ が同じ）。PC 4列・SP 2列の正方形の札の画像（灰の写真＋色の六角形＋白抜きの太字）で、題は画像の中だけ、8枚とも alt=""、HTML の字は日付（Fjalla One #97a777）だけ。8件のうち5件は記事でなく既存のページへ（/lineup/・/ticket/#ticket-0X）。
+- **券**：赤枠の目次5つ → 販売の段5つの `<dl>`。**いま受付中の「オフィシャルサイト先行」だけ開き（地 #62c1c2）、終わった先行3つ（GTR会員限定超最速アンコール先行・岩盤先行・GTR会員限定超最速先行）は淡い色で閉じて上から順に残す**。開閉は dt の click で `slideToggle()`（400ms）、button でない。段の中は受付期間・受付方法・チケット種類の3行 → 凡例（紙・電子・両方の印）→ 券の行。59行、1行＝印＋券種＋値段（24%、例 ¥27,000(税込)）＋枚数の制限（10枚まで／1申込まで）＋ローチケの丸い画像。値段は文字。2日通し入場券 ¥27,000・各日 ¥15,000・駐車券＋入場券 1〜4人 ¥39,000〜¥120,000・キャンプサイト付き〜¥136,000。売り切れは行に画像の札（高さ 38px）を重ねて4行、リンクは残る。ローチケのリンク 21本は img だけで alt なし。「両方」の印 23個のうち 19個の alt が「紙チケット」か「電子チケット」。注意事項に15歳以下入場無料（本人確認の書類の一覧）・リセール・キャンプ・コテージ（入札、目安 ¥192,000 の内訳）・駐車券（当日券なし、全長 5m 超は2枚）。
+- **世界観（荒吐とは）**：カーキの帯 → h2「ARABAKI＝荒吐」→ 15行の由来の文（15px・太さ 300・行間 30px、1文ごとに改行。荒吐族・アテルイ・没後1200年）→ 開催日（開場 9:30・開演 10:30・※雨天決行・キャンプサイト 9:00）・会場・企画・制作。会場図（AREA）・時間割はまだ無い。マイタイムテーブルの語はどのページにも無い。
+- **部品の値**：core.css 262KB の色の上位は #fff 196・#97a777 108（クラス名は `.blue`）・#000 58・#84b726 37・#f2989a 35・#62c1c2 16。書体は Adobe Fonts の tot-shizukago-stdn（6太さ）・dnp-shuei-gothic-kin-std（3太さ）と Google Fonts の Fjalla One（ほかに Lobster・Sawarabi Mincho・Material Icons を読む）。body の `font-size:fz(11)` は Sass の関数が書き出されず捨てられ、本文は既定の 16px（SP 15.2px）・行間 1.6。MORE のボタンはホバーで `translateY(2px)`＋影 `0 1px 1px`＋地 #7bada4 .3s。`prefers-reduced-motion` 0件、keyframes 3つ（トップでは未使用）。
+- **重さ**（PC／SP）：top 20.69／20.81MB（youtube.com 8.99MB・use.typekit.net 4.72MB・spotifycdn 4.63MB・自前 2.55MB）、/about/ 16.44／16.52MB（フォント 15.62MB）、/lineup/ 26.14／26.23MB（フォント 23.73MB、写真36枚の webp 1.6MB）、/info/ 5.49／5.61MB、/ticket/ 20.52／20.48MB（フォント 19.48MB）。YouTube・Spotify の iframe を PC 用と SP 用に2つずつ置き、両方読む。`tools/inspect.js` は top で FAIL 0／WARN 5（白／#62c1c2 2.12:1・ボタン2つ並び・写真と文字だけ・SP 本文 15px）。
+
 ### 笠間の陶炎祭（ひまつり）公式（https://www.himatsuri.net/ ・ 2026-10-26 解剖、第45回 2026-04-29〜05-05 の約5か月半後。歩いた5ページ：/・/about/・/syutten/・/blog/・/access/ と、会場図・ハウツー・バス路線図の PDF 3本）
 - **下位の型**：入場料 1日500円（18歳以下無料）の地方の陶器市。会場は笠間芸術の森公園、来場8万人（閉幕あいさつ）。
 - **最初の画面**：黒 #000 のヘッダー 70px（SP 56px 固定）→ 写真4枚のフェード 80vh（PC 720px・SP 591px）。日付・時刻・会場はその下にロゴ画像と横並びで、PC は日付 18px が y=892px（1440×900 の折り目の下）、SP は 34px（時刻・会場 24px）が y=734px。曜日は 6px（SP 12px）の黒い札。入場料は上下 3px double の囲み。
@@ -201,8 +213,8 @@
 - 日付・会場は、PC・SP とも最初の画面に**文字で**入れる（COUNTDOWN JAPAN 26/27 は縦長の動画の上に年・月・日・曜日を 31.04px の文字で、ただし開始時刻なし。Lollapalooza はヘッダーに常時。陶炎祭は PC で折り目の下、Primavera はポスター画像の中とメガメニューの中だけ。The Game Awards は文字だが年と時刻が無い。Tomorrowland Thailand は h1 の真下に 14px・700・字間 3px・大文字の1行で PC y=327・SP y=282、ただし曜日・時刻なし）。年・曜日・開始時刻（地域の時刻）まで書く。
 - 本番までの「いま」を、固定ヘッダーの中の帯に全ページで出す（Lollapalooza：ヘッダーに会場・日付の3行、The Game Awards：54px の帯に「38 DAYS UNTIL LIVE SHOW」を CMS の日付から毎回計算）。文・色・リンクは CMS で替え、当日と後の文も決めておく（TGA は 0 のときの文の出し分けが JS に無い）。
 - （チケット制のフェス）出演者は「全員の名前の一覧」を1ページ持ち、1組1URL にする。一覧は文字で組む（Primavera の A-Z：150組・30px／50.7px の流れ・1組ずつ a）。ポスター・時間割を画像だけで出すと名前が読めず押せない（Lollapalooza：ラインナップ・時間割が alt 空の画像、Primavera：トップのポスターの alt が画像の URL、COUNTDOWN JAPAN 26/27：時間割が日ごとの PNG 5枚で alt 属性なし・SP で名前が約 8.6px）。Tomorrowland Thailand は1つの JSON（124件に日・ステージ・開始・終了・写真・SNS）から日の流れと A-Z を作り、日・見え方・1組を query（`?day=`・`?page=artists`・`&artist=`）に残す。1組1URL は別ページでなく query でもよいが、そのときは重ねを dialog にする（Tomorrowland の重ねは Esc 不可・閉じる 14×14 で名前なし）。 Sónar Barcelona も名前の流れ（29px・300・li の右に 1px の線と padding 24px、20組＋「& many more」）を top と券のページの下に置き、写真の格子は 56×56 の切り替えの先の別の見え方にする（Primavera の 30px の流れと同じ考え。どちらも名前を先に読ませる）。
-- （チケット制のフェス）チケットのページは「券種・値段」の上に、販売前・販売中・終了後の段階を決めて出し分ける。終了後も次回のお知らせ登録を残し（Lollapalooza の /tickets）、販売中は券種1行に「名前｜状態の札｜値段＋手数料｜BUY」（Primavera：64px・On Sale／VIP の札・FROM €350.00 + fees）。売り切れても値段の文字は残し、行に SOLD OUT の札を並べる（COUNTDOWN JAPAN 26/27 は券種の表が alt 空の PNG 2枚で、値段も売り切れも画像の中だけ。Tomorrowland Thailand：4種とも ฿ 12500.00 などを文字で、表の下に「*Prices include VAT and service fees」）。売り切れの後の次の一手（リセールの日時・次回の登録）も行の下に書く（Tomorrowland は歩いたページに無かった）。
-- （チケット制のフェス）購入の入口を全ページの同じ場所に置く（Lollapalooza：固定ヘッダー右の TICKETS 117×56、Primavera：ヘッダー右の TICKETS と、メガメニューの祭りの名前の下の黒い丸）。
+- （チケット制のフェス）チケットのページは「券種・値段」の上に、販売前・販売中・終了後の段階を決めて出し分ける。終了後も次回のお知らせ登録を残し（Lollapalooza の /tickets）、販売中は券種1行に「名前｜状態の札｜値段＋手数料｜BUY」（Primavera：64px・On Sale／VIP の札・FROM €350.00 + fees）。売り切れても値段の文字は残し、行に SOLD OUT の札を並べる（COUNTDOWN JAPAN 26/27 は券種の表が alt 空の PNG 2枚で、値段も売り切れも画像の中だけ。Tomorrowland Thailand：4種とも ฿ 12500.00 などを文字で、表の下に「*Prices include VAT and service fees」）。売り切れの後の次の一手（リセールの日時・次回の登録）も行の下に書く（Tomorrowland は歩いたページに無かった）。 （追記 2026-12-18 ARABAKI ROCK FEST.27：販売の段5つのうち、いま受付中の「オフィシャルサイト先行」だけ開いて地 #62c1c2、終わった先行3つは淡い色で閉じて残す。段の中は受付期間・方法・種類の3行の後に券の行59行。作るときは段の見出しを button＋`aria-expanded` に〔本家は dt の click〕）
+- （チケット制のフェス）購入の入口を全ページの同じ場所に置く（Lollapalooza：固定ヘッダー右の TICKETS 117×56、Primavera：ヘッダー右の TICKETS と、メガメニューの祭りの名前の下の黒い丸）。 （追記 2026-12-18 ARABAKI ROCK FEST.27：全ページの右下に固定の丸 150×150〔SP 120〕「チケットのご購入はこちらから‼︎」、硬い影 0 4px・ホバー 1.05倍。白／#62c1c2 2.12:1 なので、作るときは地を濃く〔#1f6f70 で 5.89:1〕し、同じタブで開く）
 
 - 最初の画面の動画・帯には、止める button を1つ置き、押したら画面の動き全部（動画と流れる帯）を止め、名前と aria-pressed を替える（The Game Awards：右下 44×44・押して 103ms、Flow Festival：右下 72×72・動画と帯の両方・SP は右上へ）。どちらも reduce では最初から止めていないので、作るときは reduce なら止めて開く。
 - （チケット制のフェス）最初の画面は「動く絵かポスター＋ロゴ＋会期」で、キャッチコピーの文を置かない（Flow Festival：抽象の mp4 1,319KB に 70vw のロゴと会期の帯だけ、Lollapalooza：ヘッダーに会場・日付の3行、Tomorrowland：写真1枚に h1 と日付の1行）。
@@ -280,6 +292,9 @@
 - 題・券のボタン・呼びかけの帯を、同じ書体の斜体と逆斜体の2つだけで作り、帯の字は 0.5 秒ごとに2つを入れ替える（Way Out West：AnoBlack-WideItalic と WideBackItalic、keyframes 0%／50% の 1s infinite、なぞると止まる）。reduce でも止める（本家は止めない）。
 - 世界観のページを「初めての人へ」の4つ（あらまし・行き方・泊まる所・会場）にし、トップから6枚の入口（会場・夜の部・映画・食べ物・持続）で入る（Way Out West の This is WOW）。
 - 協賛の帯を PC は下に固定して下りで隠し上りで出し（1308×99・700ms ease-in-out）、SP は流れの中に置く（Way Out West）。
+- 最初の画面の写真を全部白黒の網点にし、1枚ごとに題材の土地の物を1つだけ色で残す。写真の題材が違っても色の扱いで1つの世界にそろい、題の字も写真の中に置ける（ARABAKI ROCK FEST.27：6枚・1000×450、桜の桃・空の青緑・ステージの橙・花笠の黄。どの写真にも右下に同じ六角形6つの印）。切り替えには止めるボタンを足す（本家は止められない）。
+- まだ公開していないページ（会場図・店・物販）もナビに並べ、押せない形で見せる。これから出る物の場所が先に分かる（ARABAKI ROCK FEST.27：AREA・SHOP・GOODS を href の無い a、SP は半透明）。作るときは `aria-disabled="true"` と「3月公開」のような時期の字を添える。
+- 地元の催し（中学校の吹奏楽部・盆踊り・太鼓・民謡・プロレス）を、出演者の一覧にバンドと同じ枠で混ぜる（ARABAKI ROCK FEST.27：36枠のうち7枠）。
 
 ## 反面教師
 - 公開中の FAQ の答えが仮の文のまま（Summer Game Fest：18問のうち17問が同じ 801字の Lorem ipsum）。公開前に lorem・ipsum を検索で弾く。
