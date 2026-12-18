@@ -335,3 +335,9 @@
 - [ ] 黄・橙の地の上の題は黒か濃い色で 3:1 以上（Wallace & Gromit：白／#f7ab1f 1.94:1）
 - [ ] 人物のページを持たないなら、作品のページに「だれが出るか」（名前・役・声）を部品で置いた（Wallace & Gromit：本文1段落だけ）
 - [ ] 商品の色・サイズ、ニュースの種類を URL に書いた（Wallace & Gromit：/Oat/ のまま・/latest-news/ のまま）
+- [ ] 販売の段（先行・一般など）は、いま申し込める段だけ開き、終わった段・まだの段は閉じて残した。段の見出しは button と `aria-expanded`（ARABAKI ROCK FEST.27：5段のうち受付中の1段だけ開くが、見出しは dt の click）
+- [ ] 売り切れの券の行は札を重ねて残し、買うボタンを押せなくした。買うボタンの名前に券種と店名を入れた（ARABAKI ROCK FEST.27：売り切れ4行にもローチケのリンク、21本とも alt なしの画像）
+- [ ] ニュースの題を画像の中だけにせず、HTML の字で書いた（ARABAKI ROCK FEST.27：8枚とも alt=""、字は日付だけ）
+- [ ] PC 用と SP 用の埋め込み（YouTube・Spotify・動画）を両方 HTML に置いていない（ARABAKI ROCK FEST.27：iframe 4つで 13.62MB）
+- [ ] 和文の Web フォントの太さは2つまで（ARABAKI ROCK FEST.27：Adobe Fonts の9太さで、ラインナップ 26.14MB のうち 23.73MB）
+- [ ] 全ページの追従のチケットボタンは、白い字なら地とのコントラスト 4.5:1 以上で、同じタブで開く（ARABAKI ROCK FEST.27：白／#62c1c2 2.12:1・`target="_blank"`）

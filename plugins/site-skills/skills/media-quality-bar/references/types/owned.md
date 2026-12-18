@@ -184,8 +184,23 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/・7,558px）、Thin
 - **広告と同意**：広告 0。Ethyca Fides の下の帯：PC 232px（26%）、SP 488px（58%）。「Accept only strictly necessary」と「Accept all」は同じ見た目。fides.js 190KB。CLS article PC 0.0063・SP 0.0561。
 - **データと重さ**：Article（@id と mainEntityOfPage に「SLUG」が残る・headline に &#39;・author は Organization・dateModified 2026-11-18）・BreadcrumbList、一覧に CollectionPage・Blog・BlogPosting、トップに FAQPage。og:type website。measure.js でトップ PC 5.18／SP 2.53MB、一覧 13.64／12.33（HTML 7,888KB）、記事 7.51／3.29（Spotify の再生器 約800KB は PC だけ）、18選 6.28〜6.35、論考 14.40／9.20（節の絵 7枚 11,909KB・1枚 1,275〜3,058KB）。記事の転送は下まで 4,828KB・92件、Webflow の CDN が 67%。
 
+### AIGA Eye on Design（https://eyeondesign.aiga.org/ ・2026-12-18 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ（/・5,849px）、Typography の一覧（/category/design/typography/・3,191px）、記事（/do-gender-neutral-pronouns-need-their-own-glyphs/・12,462px／SP 16,399px・段落12・図11）、長い記事（/women-of-psychedelic-design/・31,728px・段落58・図10・引用7）。米国のデザイン団体 AIGA の読みもの。
+- **本文**：Suisse Neue Light（セリフ）22px／33px（1.5）、SP 18／27。段の幅 650px（.post-column max-width 724px − 左右 37px）、1行 50〜58字。段落の間 35px。リンクは文字 #000 のまま下線だけ #ff8c8c。本文に小見出し 0（2本とも）。前書き（再掲の断り）は同じ大きさの斜体の段落。
+- **記事の頭**：中央に4段。分類 Chapeau Black 12px・字間 1px・大文字・#ff8c8c → 題 Chapeau Medium 45／56.25・字間 1px・幅 660px（SP 30／37.5）→ リード Maison Neue Medium 22／27.5・#524b48・幅 440px → 「Words by／Published on」の2列（12／18 #ff8c8c・間 38px）。更新日は出さない。その下の最初の図だけ 1292px（左右 74px）。題の要素は h3.post-title で、h1 は帯の中の 16px（ページに2つ）。
+- **目次**：無い。下へ動かして帯の高さ（95px）を越えると body.post-is-scrolled で帯が #ff8c8c に替わり、白い目 44px・題 16／24（3行まで）・「SHARE: TWITTER FACEBOOK PINTEREST EMAIL」を載せる（元の帯の部品は top:-95px へ .3s）。上へ 300px 戻すか帯より上で外す。帯の下端に 2px の #000 の進み棒、width を「位置 ÷ 関連記事の上端」の % でスクロールのたびに書く。
+- **部品**：図・図の列・引用だけ段を出る（margin −800px・width 100vw、左右 74px）。図の説明は Maison Neue Bold 12／18 #ff8c8c を図の左下に absolute、先頭に2桁の番号（01〜11）を 37px の幅で。図の列は slick で高さ 350px（SP 210px）、端で切れて見せ、← → のキーで送る。引用は Maison Neue Demi 40／50 #ff8c8c・左揃え・幅 1292px・上下 74px（長い記事に7つ）。alt 無し 記事 46／56・長い記事 49／58。
+- **記事の終わり**：最後の段落の文末に目のマーク → 「SHARE:」＋4つ（12px 大文字）と分類 → 1px #ff8c8c の罫 → 「Related Articles」24px #ff8c8c 中央 → 3列のカード12本 → フッター（#ece2e2 → 黒の帯 © 2024）→ 後ろに fixed（z-index −1）で置いた #ff8c8c の幕にニュースレターと大きな目。著者紹介・次の記事は無い。右端 74px に縦書き（rotate 90°）の「RELATED ARTICLES」、押すと画面の右 984px に #ece2e2 の幕と2列のカード、タブは「CLOSE」に。ホバーで文字が1字ずつ 50ms ずれて −15px 跳ねる。
+- **一覧**：分類名 24px #ff8c8c 中央 → 3列のカード（381px・列の間 74px・写真 381×259）12本。カード：分類 12px → 題 Chapeau Bold 18／22.5 字間 1px → 抜粋 14／21 #524b48。ホバーで3つとも #ff8c8c に .3s（写真は動かない）。読み込みの目印が下から 2,000px 以内で admin-ajax.php に POST して次の12本、URL を #2 に、カードを押すと #2:post_ID を replaceState で残し、戻ると2ページ目まで読み直してそのカードへ。このセッションの Chromium からは POST が 403 で12本から増えず、画面には何も出ない（エラー処理はコメントアウト）。/page/2/ と rel=next は無い。右端のタブは「SOMETHING DIFFERENT」（別の1本へ）。
+- **トップ**：大1（1292×804、ホバーで hsla(0,100%,77%,.7) の幕と文字）→ 中2（609×414）→ 小3×2段 → 「Editors’ Picks」→ 横に流れる14本（382×260）→ 小3×2段 → 「Design History」→ 横に流れる14本 → 小3。SP は大1を別の組（320×218）に替え、下に 50px の3つのボタン（SEARCH・MENU・SOCIAL、地 #ece2e2・罫 1px #ff8c8c・押すと黒地）、上の帯は最初から #ff8c8c の 70px。
+- **色**：main.css の16進の色 383個・72種。#fff 96・#ff8c8c 66・#000 40・#333 10・#337ab7 8 ほか Bootstrap 3 の名残、#ece2e2 6（帯の地）、#524b48 3（リード）。#ff8c8c は白地 2.24:1（分類・署名・図の説明・引用 40px・一覧の題 24px が全部これ）、#000／#ff8c8c 9.38:1、#524b48／白 8.54:1。
+- **文字**：自前の Chapeau（Medium・Bold・Black）・Maison Neue（Medium・Demi・Bold）・Suisse Neue（Light・Regular・Medium）の16個の @font-face。どれも woff を woff2 より先に書いていて woff を落とす（記事 8本 331KB・長い記事 10本 418KB）。大きさは 12・14・16・18・22・24・40・45 の8段。
+- **動き**：keyframes 0。all .3s ease-in-out が27か所、.15s が17か所。帯は top、進み棒は width を動かす。マウスが 120秒動かないと 100×100 の目をランダムな位置に出し、30秒ごとに足す。読み込み中は #ece2e2 の全面に 50px の GIF（.6s・.3s 遅れで消える）。三本線と縦タブは outline:none。prefers-reduced-motion 0件。
+- **広告と同意**：広告 0・同意のバナー 0。GTM 2件 897KB（展開後）と GA。CLS PC 0〜0.019・SP 0.007〜0.047。
+- **データと重さ**：JSON-LD 0（4ページ）。og:url・og:image が相対パス、トップの og:description が「TKTK」、記事の modified_time（2022-11-21）が published_time（2022-12-01）より前。measure.js でトップ PC 7.03／SP 5.97MB、一覧 2.44／2.44、記事 3.57／3.57（最初の図の GIF 1,351KB を SP にも）、長い記事 9.35／9.35（最初の画面から2秒で 10,477KB・45件）。ホストは自前・GTM・GA・cdnjs の4つ。jQuery 3.7.1・slick・lazysizes・Waypoints・Modernizr 2.8.3、main.css 224KB の多くが Bootstrap 3。
+
 ## 真似る型
-見本12（北欧、暮らしの道具店・Quanta Magazine・YAMAP MAGAZINE・ほぼ日・Works in Progress・Linear Now・Google Design・Emergence Magazine・サイボウズ式・Noema Magazine・MUBI Notebook・IDEO）から。
+見本13（北欧、暮らしの道具店・Quanta Magazine・YAMAP MAGAZINE・ほぼ日・Works in Progress・Linear Now・Google Design・Emergence Magazine・サイボウズ式・Noema Magazine・MUBI Notebook・IDEO・AIGA Eye on Design）から。
 1. **本文は細い列に、行間 1.75〜2.0**：518px・16/28（北欧）、560px・16/30（Quanta）、728px・18/36・字間 1px（YAMAP）、490〜700px・16/32・字間 .05em（ほぼ日、PC は手で 20〜26字に改行）。段落の間は行の高さ以上（北欧 PC 32px、Quanta 30px、YAMAP 60px、ほぼ日 32px、Emergence 32px＝行の高さ）。英文のセリフ体で大きく組むなら Emergence の 22.8/32（1.40）・684px・1行約65字（SP 17/22・約46字）。補足は列の外に出し、本文の幅を変えない（Quanta：右 64px あけて 300px、YAMAP：書き手は左 100px・共有は右 45px）。
 2. **色は墨と灰に、ブランドの色を1つだけ**：北欧は灰の変数 #444 が 242回で橙 #f39800 はカートだけ、Quanta は #1a1a1a・#fff と橙 #ff8600 を線と点にだけ、YAMAP は #222・#545454・#fafafa で、赤はロゴの印とストアへのリンクだけ。ブランドの色を白地の小さな文字に使わない（Quanta の橙は 2.42:1）。
 3. **運営の関わりを札と本文の外で言う**：北欧は「SPONSORED」の札、Quanta は記事の終わりの編集注記、YAMAP は記事の頭と一覧のカードの右端に「Sponsored」とタグ「PR」。札はすべてのカードに（YAMAP は関連のカードで抜けた）。
@@ -245,6 +260,13 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/・7,558px）、Thin
 51. **一覧の題を、棚の名前を「or」でつないだリンクにする**：IDEO の「Our thinking or IDEO Edges or The emerging wave」60px（棚名が差し色のリンク、「or」は白）。MUBI（型41）の「サイト名＋分類名」より一歩進めて、題そのものを棚の入口にする。
 52. **品を並べる記事は、同じラベル2つと署名で全品をそろえる**：IDEO のおもちゃ18選は「番号. 名前（リンク） by 作り手」→「Who will love it:」→「What’s great about it:」→「—署名」を18品とも。選んだ人の名前が品ごとに付き、会社の読みものの「誰が選んだか」を見せる。
 53. **絵の作り手と使った道具をキャプションに**：IDEO の論考の扉「Art by Mark del Lima, with the help of OpenStudio, ChatGPT, and Gemini」（14／20・中央）。生成の道具を使った絵は、そのことも書く。
+54. **記事の頭は中央に4段（分類 → 題 → リード → 署名の2列）を積み、最初の図だけ全幅に**：分類 12px・題 45／56.25（SP 30）・リード 22／27.5 の灰 #524b48・署名 12px を2列（AIGA Eye on Design）。題の上に分類だけ置くのは #26（Noema の5段）と同じ考えで、メタを題の下の中央に置くのは #34 と同じ。分類と署名の色は白地 4.5:1 以上で（Eye on Design の #ff8c8c は 2.24:1）。
+55. **余白を1つの単位と、その半分で決める**：Eye on Design は 74px（図の左右・引用の上下・カードの列の間）と 37px／35px（段の内側・段落の間）。#22（区画の間を1つの値に）を、区画の中の余白まで広げたもの。
+56. **図の説明に2桁の通し番号を付け、番号の幅を決めておく**：01〜11 を 37px の幅で、説明 12／18 を図の左下へ（Eye on Design）。図の列（高さ 350px・← → で送る）でも番号は続ける。
+57. **下へ読むと帯を差し色に替え、題・共有・進み棒を載せる。上へ 300px 戻すと元の帯**：帯 95px（SP 70px）、題 16／24 を3行まで、進み棒 2px の黒は関連記事の上端で 100%（Eye on Design）。#25（Emergence の帯と進み棒）・#32（ヘッダーと共有の帯を対で）と同じ組。進み棒は transform で（Eye on Design は width）。
+58. **関連の入口を2つ：記事の下の一覧と、読みながら押せる端のタブ**：右端 74px の縦書きのタブを押すと、画面の右 68% に幕（地 #ece2e2・2列）、タブは「CLOSE」に。ホバーで1字ずつ 50ms ずつ跳ねる（Eye on Design）。タブにフォーカスの輪を残す。
+59. **カードのホバーは写真を動かさず、文字（分類・題・抜粋）を全部差し色に .3s**：Eye on Design の一覧・関連・トップで同じ。#19（写真の色で染める）より軽い。
+60. **一覧から記事へ行くとき、戻り先（ページ:カード）を URL に残す**：Eye on Design は #2:post_ID を replaceState で残し、戻ると2ページ目まで読み直してそのカードへスクロールする。続きは #4 のとおり URL のあるページでも読めるようにする（Eye on Design は /page/2/ が無く、読み込みが 403 でも無言）。
 
 ## 反面教師
 - 日付を記事の最後に置く。頭では「いつの話か」が分からない（北欧、暮らしの道具店：編集部のおすすめの下に 12px）。
@@ -322,3 +344,7 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/・7,558px）、Thin
 - 本文の節を h3 にして h2 を飛ばし、関連の題を h2 にする（IDEO：article・essay）。
 - 節の絵 1枚 1,275〜3,058KB を srcset なしで 670px に、扉まで lazy（IDEO：essay 14.40MB）。
 - 回る語とロゴの動きを reduce でも止めず、CSS に reduced-motion 0か所（IDEO）。SP の同意の帯が画面の 58%（IDEO）。
+- 差し色 #ff8c8c を分類・署名・図の説明（12px）と引用 40px に使い、白地で 2.24:1（AIGA Eye on Design）。
+- 31,728px の長い記事に小見出し 0・目次 0、題は h3 で h1 は帯の中（AIGA Eye on Design）。
+- 次の12本の読み込みが 403 でも画面に何も出ず、/page/2/ も無い（AIGA Eye on Design の一覧）。
+- woff を woff2 より先に書いて woff を落とす、SP にも元の GIF 1,351KB、長い記事は最初の画面から2秒で 10,477KB（AIGA Eye on Design）。
