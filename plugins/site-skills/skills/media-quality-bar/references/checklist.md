@@ -378,3 +378,7 @@
 - [ ] 図の説明に通し番号を付けるなら、番号の幅を決めて説明の頭をそろえたか（AIGA Eye on Design：01〜11 を 37px）
 - [ ] 端に貼りつけたタブ・三本線に、キーボードのフォーカスの輪が出るか（AIGA Eye on Design：outline:none）
 - [ ] 記事の題が h1 で、ページに h1 が1つか（AIGA Eye on Design：題は h3、h1 は帯の中に2つ）
+- [ ] 画面に固定の帯があるとき、目次で飛んだ見出しが帯の下に隠れないか（scroll-margin-top を帯＋16px 以上。GMO Developers：帯 29px・飛んだ h2 の上端 −4px）
+- [ ] 図の拡大の窓が、Esc・閉じるボタン・地のどれでも閉じ、閉じたら押した図へフォーカスが戻るか（GMO Developers：Esc で閉じない、img に Tab で届かない）
+- [ ] SP の本文が PC の大きさから 16px 未満に下がっていないか（GMO Developers：18px → 13px）
+- [ ] CSS の書き損じ（効かないプロパティ名・壊れた media の条件）を lint で探したか（GMO Developers：transition:opaity・min-width: 767px 1 が 12か所）

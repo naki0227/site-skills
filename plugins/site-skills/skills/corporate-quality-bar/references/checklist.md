@@ -370,3 +370,8 @@
 - [ ] Google Fonts の URL に、CSS で使っていない書体を入れていない（集英社：Noto Serif JP を読み、使う所0、CSS 225KB）
 - [ ] 下がりは押して開き、Esc で閉じて押した項目へフォーカスを戻し、reduce のときは動きなしで開く（集英社：250ms ease-out、1080px 以下で止める）
 - [ ] 年度の見た目を作り替えたら、トップの重さを前の年度と比べた（集英社：2027年度 3.42MB → 2028年度 10.45MB、Adobe Fonts の opentype 2,907KB と HTML 1,477KB）
+- [ ] SVG の <animate>（SMIL）を使うなら、reduce のときに JS で pauseAnimations() を呼ぶか、CSS の animation に替えた（Vercel：採用の線 24本が reduce でも動く）
+- [ ] 求人の JobPosting の jobLocationType・jobLocation が本文の働き方（出社の日数・都市）と合っている（Vercel：本文「週3日の出社」に TELECOMMUTE）
+- [ ] ブログ・ニュースの札に出る分類が、絞り込みのピルに全部ある（Vercel：15本のうち7本の General がピルに無い）
+- [ ] 採用の場所の絞り込みで、都市の上に必ずその国の行がある。国の行が無いと、前の国の子に見える（Vercel：—London が Japan の下）
+- [ ] 一覧のリンクが多いページ（採用・ブログ）で、先読みの通信量を下まで送って測った（Vercel：採用 82行で RSC 30,096KB）

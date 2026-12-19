@@ -199,8 +199,22 @@ PC 1440×900 / SP 390×844。見たページ：トップ、分類「フロント
 - **データと重さ**：BlogPosting（author は Organization「株式会社ICS」、image は相対 URL、日付だけ）、og:type website、og:video にプレビュー動画。`<link rel="alternate" type="text/markdown" href="/entry/261204/index.md">`（16,582 バイト）と llms.txt、robots.txt に `Content-Signal: ai-train=no`。記事の転送 下まで 2,904KB・153件（SP 2,965KB）、long 2,350KB、一覧 1,901KB、トップ 4,199KB（展開後 26.32MB・YouTube の iframe 5本で JS 18.6MB）。本文に Web フォントを読まない（端末の書体の並び＋BIZ UDPGothic）。AMP の v0.js 278KB を AMP でないページで読む。
 - **inspect（記事）**：FAIL 0／WARN 12。本文のリンク #1976d2 が地の上で 4.10:1、本文の途中折り返し SP 52か所、SP の分類の帯 10px。
 
+### GMO Developers（https://developers.gmo.jp/ ・2026-12-19 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ、分類「フロントエンド」の一覧（/category/technology/front_end/・26本を10本ずつ）、記事（AI対応のビジュアルエディターを作る・図 10・動画 2・PC 12,729px）、長い記事（WebSocket と SSE・コード 3・Speaker Deck 1・18,585px）。GMOインターネットグループの技術・デザインの発信サイト。WordPress の自作テーマ（Theme Name: developers）、目次は Easy Table of Contents、コードは Highlighting Code Block。
+- **本文**：列 707px（右の列 280px・間 53px）、18px／36px・weight 300・#333（12.63:1）、段落 上 30px・下 18px。1行 約39字。SP は 13px／26px（PC の 72%）。h2 24px／36px 700・上 80px 下 60px、下に 2px #ebebeb と主の色 #005bab の 60px（SP 18px）。h3 22px／33px・左に 2px×30px の #005bab（SP 16px）。リンク #0087d5・下線なし（3.87:1）。Web フォント 0（ヒラギノ・メイリオの並び）。
+- **記事の頭**：上 80px → 分類 20px 700 #666 と右寄せの公開日・更新日 14px → 題 h1 34px／57.8px（SP 20px）→ 札 7（12px・枠 1px #ccc、分類はフォルダ・タグは札の印）→ アイキャッチ 1040×585。Advent Calendar 2026 の記事は同じ模様の枠と題のアイキャッチ。著者は頭に無い。本文の列の先頭に共有 30px の丸 4つ。
+- **リード**：括弧の枠。`border:4px solid #ebebeb; padding:40px 46px` に、`::before`・`::after` で白の 4px の帯を左右 46px 残して上下に重ね、四隅だけを残す。16px／24px（SP の p 12px）。同じ作りをトップのスライドの札（#333 の 4px）にも使う。
+- **目次**：リードの後・本文の列の中。題 24px、下に 2px #ebebeb と 60px の主の色。項目 16px／19px（SP 12px）・頭に #005bab の 15px の丸と白い矢印。固定しない・いまの節なし・題を押しても畳まれない。押すと 0ms で飛び、h2 の上端が −4px で PC の固定の帯 29px の下に字が隠れる。
+- **部品**：図の説明 14px／21px・頭に CSS の三角。図はホバーで opacity .7、押すと rgba(0,0,0,.7) の窓（.25s ease-out・max 80%）、地を押すと閉じ、Esc では閉じない。コードは 14px／21px・地 #f8f6f6・角 3px・行番号 #999・左 48.25px、言語の札は出さず、コピー 31.5px は opacity 0 でホバーのときだけ。
+- **記事の終わり**：（グループ内の記事のブログカード）→ ブログの著者欄（枠 1px #ebebeb・内 40px・名前 18px・紹介 16px／32px）→ 採用情報 → 関連記事 6本（212px の3列×2・題 16px／24px）。次の記事・連載の前後は無い。
+- **一覧**：題「フロントエンド の記事一覧」34px #005bab、右に「縦並び／格子」の切り替え 25×22（PC だけ、80ms・0KB）。縦並びは写真 312×175＋題 22px／33px 300＋説明 3行＋札＋日付 12px #999。ページ送りは本物の URL（/page/2/）、いまの 14px #005bab・ほかは 13px #ccc（1.61:1）。トップは 580px のスライド（中央 936×528・背景は同じ画像の blur 20px・5秒）→ NEW 6本 → グループ各社のブログの新着 → EVENT → CATEGORY（件数つき）。
+- **動き**：札の写真 scale(1.2) を `transition:1s all`（14か所）、ボタン all .2s。:hover 61 に (hover:hover) 0、keyframes 0、reduced-motion 0。`transition:opaity`（2）と `@media(min-width: 767px 1)`（12）の書き損じ。
+- **広告と同意**：他社の広告 0・同意バナー 0。採用の札とグループのセキュリティの案内。PC はグループ共通の帯 29px を固定。CLS PC 0.020・SP 0.004〜0.012。
+- **データと重さ**：JSON-LD 0（4ページ）、og:type website、一覧の title に分類名なし、メガメニューに空の h2 が7つ（h1 より前）。記事 7.39MB（解析を除く・93件、全部込み 10.4MB）の 86% が JPEG・PNG（webp 0・srcset 3／23）、long 6.14MB、一覧 3.87MB、トップ 5.96MB。HTML 323KB。トップで JS のエラー（exports is not defined）。
+- **inspect（トップ）**：FAIL 1（pageerror）／WARN 10。#999 の日付 2.85:1、単語の途中の折り返し PC 14か所。
+
 ## 真似る型
-見本13（メルカリエンジニアリング・LINEヤフー Tech Blog・DeNA Engineering・Smashing Magazine・SmartHR Tech Blog・The Fly Blog・CyberAgent Developers Blog・Josh W. Comeau・Visional Engineering Blog・Increment・pixiv inside・Zenn・ICS MEDIA）から。作るときの出発点。
+見本14（メルカリエンジニアリング・LINEヤフー Tech Blog・DeNA Engineering・Smashing Magazine・SmartHR Tech Blog・The Fly Blog・CyberAgent Developers Blog・Josh W. Comeau・Visional Engineering Blog・Increment・pixiv inside・Zenn・ICS MEDIA・GMO Developers）から。作るときの出発点。
 - 本文の箱は 780〜790px、16〜18px、行間 1.75〜2.0、段落の間は 20〜35px。1行は約43〜49字（メルカリエンジニアリング 780px・18px／36px、LINEヤフー Tech Blog 790px・16px／28px・字間 -0.4px）。DeNA Engineering の 870px・17px は約51字で長い。
 - 本文の色は題より1段薄い灰にし、比は 6:1 以上を保つ（LINEヤフー Tech Blog：本文 #616161 6.19:1・題 #1f1f1f 16.48:1）。
 - 節の切れ目は罫でなく上の余白で見せる（メルカリエンジニアリング：h2 の上 120px＋60px、DeNA Engineering：h2 の上 100px＋左 4px の線、LINEヤフー Tech Blog：h2 の上 40px）。h3 は h2 より一段小さく（DeNA Engineering は h2 と同じ 33px で崩れる）。SP でも h1 を一番大きく。
@@ -283,6 +297,10 @@ PC 1440×900 / SP 390×844。見たページ：トップ、分類「フロント
 - 動くサンプルは iframe で埋め、下に「別ウインドウで開く」「コードを確認する」の2行を置く（ICS MEDIA：github.io のサンプル 6 枚、lazy）。
 - 記事ごとに Markdown 版を `rel="alternate" type="text/markdown"` で知らせ、llms.txt に入口を書く（ICS MEDIA）。
 - 日付は今年なら年を省き、「公開」と「更新」を書き分ける（ICS MEDIA の一覧と記事の頭）。
+- リードを括弧の枠で囲む：4px の淡い罫の箱に、地の色の 4px の帯を左右 46px 残して上下に重ね、四隅だけ残す。同じ作りをトップのスライドの札にも使うとサイトの印になる（GMO Developers：#ebebeb と #333）。
+- h2 も区画の見出しも、全幅の淡い 2px の罫に主の色の 60px を重ねる形にそろえ、h3 は左の 2px の縦線だけにする（GMO Developers：#ebebeb＋#005bab）。
+- 一覧に「縦並び（説明つき）／格子（説明なし3列）」の切り替えを置く（GMO Developers：25×22 のボタン2つ・0KB）。
+- 企画の記事（Advent Calendar など）は、枠の模様と題の決まった型でアイキャッチを作り、一覧で企画の記事と分かるようにする（GMO Developers）。
 ## 反面教師
 - コードの言語を書かずに自動判定させ、全言語分の色づけ JS を全記事で読む（メルカリエンジニアリング：1.2MB、判定も外れる）。言語は書き手が指定し、使う言語だけ読む。
 - 長い技術記事に目次が無い（メルカリエンジニアリング：本文の h2 8・h3 8、高さ15,659px でも無し）。
@@ -361,3 +379,6 @@ PC 1440×900 / SP 390×844。見たページ：トップ、分類「フロント
 - トップに YouTube の iframe を5本そのまま置く（ICS MEDIA：40件・JS 展開後 18.6MB）。サムネイルと再生ボタンにし、押したら iframe を入れる。
 - SP の分類の帯を 10px にする（ICS MEDIA：.625rem）。帯は横に送れるので 13px にできる。
 - 画面に書き手の名前があるのに JSON-LD の author を会社にする（ICS MEDIA：Organization「株式会社ICS」、og:type も website）。
+- SP の本文を 13px／26px に下げる（GMO Developers：PC 18px の 72%、リード・目次 12px）。
+- 目次で飛んだ見出しが固定の帯 29px の下に隠れる（GMO Developers：上端 −4px・0ms、scroll-margin 無し）。図の拡大の窓が Esc で閉じない。
+- ページ送りの数字を #ccc（1.61:1）、日付を #999（2.85:1）の 10〜12px にする（GMO Developers）。

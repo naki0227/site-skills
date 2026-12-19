@@ -154,12 +154,27 @@
 - **重さ**：measure.js：top PC 22.2／SP 22.13MB、/maps/ 15.54MB、人物 16.42MB、/news/ 15.03MB、/platform-selection/ 14.58MB。どのページも Riot バーの告知の帯の PNG 4枚 10,030KB（5120×2000 6,403KB・5120×448 1,289KB・2064×444・1920×224）を幅にかかわらず取る。SP では 5120×2000 を 390×148 に出す。書体は4種（Tungsten・DIN・Inter・Helvetica）＋帯の Gill Sans・Spiegel。
 - **inspect（top）**：FAIL 2（書体 4 種、PC・SP）・WARN 11（2.75:1・SP の本文 14px・暗い最初の画面など）。
 
-## 真似る型（Z-A・P3R・Expedition 33・Baldur's Gate 3・Sea of Stars・Cyberpunk 2077・FINAL FANTASY VII REBIRTH・ドラゴンクエストVII Reimagined・モンスターハンターワイルズ・スプラトゥーン3・オクトパストラベラー0・龍が如く 極３・VALORANT の13で確かめた）
+### 『Marathon』公式（https://www.marathonthegame.com/ ・2026-12-19 解剖、2026 年発売・海外〔Bungie、米国〕。PS5・Xbox Series X|S・Steam。歩いた5つ：/・/ja-jp・bungie.net/7/en/News/Marathon・同 News/Article/marathon_free_starter_edition_announcement・BUY NOW の dialog〔flow.js は「BUY NOW」で止まるので、中身は HTML の CMS のデータと JS で確かめた〕。人物と世界は top の章で、独立したページは無い）
+- **枠**：Next.js（Turbopack）＋Tailwind 4＋Contentstack。sitemap は / と13言語だけ。/buy・/runners・/world・/news は存在しないのにステータス 200（title「Error」）。h1 はヘッダーのロゴ 60×60 の中の「Marathon | Homepage」。JSON-LD 0。
+- **最初の画面**：PC は 動画（左 1152×839）・縦の列（右 288px＝画面の 20%、縦に組んだロゴの SVG 画像 244KB と細かい記号）・黄緑 #c0fe04 の帯（左下 616×180：AVAILABLE NOW 24px → 1文 15px 等幅 uppercase → 機種のロゴ3つ 416×52〔押せない〕＋ BUY NOW 200×52 黒地）。ヘッダーの BUY NOW 288×60 が列と同じ x 1152・幅 288 で、列が流れ去っても黄緑の札だけ残る。発売日は書かず AVAILABLE NOW。音なし。SP は列が無く、動画 390×783 の下端にロゴ、帯は y 863（画面の外）。
+- **動画**：`autoplay muted loop playsinline preload="metadata"`＋poster。15秒の mp4 を 206 で PC 20,533,575 B・SP 20,996,431 B（measure.js の合計 3.41MB に入らない）。右上 60×60 の Pause（aria-controls）、押して 142ms。reduce でも流れる。「Play full video」の button は押しても dialog が開かない（通信 0）。トレーラーは埋め込まず WATCH ON YOUTUBE の a 4本。
+- **人物**：一覧・1人のページ・声優は無い。DEATH DEALERS の章の1段落と、SYMBIOSIS の札5つ（button aria-pressed・aria-controls、288×360、選ばれた札の帯 #f30041 に黒 4.89:1）のうち1つ「NEW RUNNER SHELL: BISHOP」。札を押すと上の 1380×440 の札が替わる（PC 92ms・+67KB）。自動では送らない。
+- **世界**：TAU CETI IV・THE UESC MARATHON を、写真の角の 480 幅の白／黒の箱（題 39px）で。日本語版だけ「タウ・セティの世界」「地表データ」の章（数字は aria-hidden の SVG、「探索する」は tauceti.world/explorer）があり、英語版から辿れない。
+- **ナビ**：60px 固定。ナビ5つは全部べつのサイトで、字の後ろに等幅の `[↗]`（PP Fraktion Mono 500 15px）。言語は button（aria-expanded）で13。SP は Open 60×60 で全面のメニュー、1行 51px。
+- **買う**：BUY NOW は CMS の cta の type「Platform dependent」で button になり、ネイティブの `<dialog>` を `showModal()`。地 #c0fe04 に h3「SELECT YOUR PLATFORM」と店3つ（高さ 52px の枠、新しいタブ）、背景を押すと閉じる。版・値段・発売日 0。無料の版の知らせは bungie.net の記事にだけ。
+- **ニュース**：top に bungie.net の3枚（348×457、出典「BUNGIE.NET」・日付「12.16.2026」・題 h3 24px）。外へ出るのに印なし（ナビは [↗]）。一覧は会社のサイトで 25件×4ページ、題がどれも h1（26）、PC 11.62MB（JPEG 6,808KB・JS 4,244KB）。
+- **色と字**：`:root` の変数 --background #000・--foreground #fff・--foreground-muted #717171（黒地 4.30:1）・--surface #1c1c1c・--primary #c0fe04・--error #f24723。`.theme-default` で --primary を白に替える。書体は自前4つ（Marathon Shapiro Wide 65・Shapiro 55・PP Fraktion Mono・KH Interference）。題 123px（SP 48px）・39px・24px、本文 15px／120%。日本語版は ShoraiSans 3本 4,911KB。
+- **動き**：開幕の 1.8 秒（`(min-width:1024px) and (prefers-reduced-motion:no-preference)` のときだけ）：0.5s から黄緑の四角 20×20 がヘッダーを .8s で走り、ナビが clip-path で .8s で開き、0.9s に帯が下から .6s、1.3s にヘッダーの BUY NOW が .5s で2回点滅。transition は色の .15s cubic-bezier(.4,0,.2,1) が21。
+- **表記**：ESRB の札（T・Violence・Animated Blood・Language・In-Game Purchases / Users Interact）はフッターだけ。hreflang 14。
+- **重さ**：measure.js：top PC 3.41／SP 3.22MB（＋最初の mp4 約 20MB）、/ja-jp 8.15／16.75MB、bungie.net の一覧 11.62／11.00MB、記事 5.03／5.17MB。top の上位は OneTrust 535KB・JS 390KB・HTML 355KB・縦のロゴの SVG 244KB。写真は Contentstack の `width=1920&quality=80&auto=webp` で top の webp 539KB。
+- **inspect（top）**：FAIL 4（見出しの上の小さなラベル6・書体4、PC・SP）・WARN 8。
+
+## 真似る型（Z-A・P3R・Expedition 33・Baldur's Gate 3・Sea of Stars・Cyberpunk 2077・FINAL FANTASY VII REBIRTH・ドラゴンクエストVII Reimagined・モンスターハンターワイルズ・スプラトゥーン3・オクトパストラベラー0・龍が如く 極３・VALORANT・Marathon の14で確かめた）
 - **機種×版の値段・発売日・年齢区分を、1か所に文字で並べる。**Z-A は商品詳細の仕様表（14項目の定義リスト）、P3R は全ページ末尾の SPEC（7項目、価格は全版を1つの欄に）。どちらも値段と CERO が文字で読めるのはそこだけだった。作るときは、その表を購入の区画にも置き、年齢区分を値段の横に出す。
 - **パッケージの買う先は、ストアのボタン1つでなく店の一覧にする。**Z-A はダウンロードカード16チェーン＋ダウンロード番号6ショップの店名リスト、P3R は26店のカード（店舗オリジナル特典つき）を PS5／PS4 で切り替え。店ごとの特典があるなら、店のカードに特典名と版のボタンを入れる。ボタンの名前には店・版・機種を書く（P3R は117個とも名前が無い）。
 - **版は「パッケージ／ダウンロード」の2つのタブか区画で分ける。**Z-A は商品5枚を1つの詳細ページの `#anc01〜04` に分け、価格をパッケージ・DL・Switch 2 Edition の別に書く、P3R は 640×60 のタブ2つ。限定版の同梱物は版×品の ○×表にする（P3R：4版×6品）。
 - **トップの最初の数画面に「購入」への入口を置く。**Z-A は左の縦帯に「購入はこちら！」「予約はこちら！」、P3R は2画面目（y=1,139）に「BUY NOW!」。特設ページは「購入はこちら」を固定する（P3R：/expansion/ 300×97、/switch2/ 257×51）。 スプラトゥーン3 もトップと相関図の右下に固定の板 209×51（SP 156×72、地 rgba(6,8,10,.75) で KV の上でも読める、赤い点 9.48px）。字を mask の絵にすると名前が空になるので、字は HTML に。
-- **最初の画面の真下に機種のリンクを並べ、ヘッダーの右端に買う入口を1つだけ別扱いで置く。**Expedition 33 は AVAILABLE NOW の帯の直下 y=828 に機種4つ（234×91）、ヘッダーは他 15px に対して Out Now だけ 20px の札（132×56）で、▾ の button（aria-expanded）から店4つ（100×41、新しいタブ）。Baldur's Gate 3 も AVAILABLE NOW の下 y 745〜751 に機種5つ、ヘッダー右に Buy now 144×58。Cyberpunk 2077 も題の下 y=584 に機種のロゴ8つ（高さ 32px・2段）、ナビ右端に BUY NOW 140×38 だけ地を塗る。Z-A の縦帯・P3R の2画面目の BUY NOW! と同じく、入口は最初の数画面に。
+- **最初の画面の真下に機種のリンクを並べ、ヘッダーの右端に買う入口を1つだけ別扱いで置く。**Expedition 33 は AVAILABLE NOW の帯の直下 y=828 に機種4つ（234×91）、ヘッダーは他 15px に対して Out Now だけ 20px の札（132×56）で、▾ の button（aria-expanded）から店4つ（100×41、新しいタブ）。Baldur's Gate 3 も AVAILABLE NOW の下 y 745〜751 に機種5つ、ヘッダー右に Buy now 144×58。Cyberpunk 2077 も題の下 y=584 に機種のロゴ8つ（高さ 32px・2段）、ナビ右端に BUY NOW 140×38 だけ地を塗る。 Marathon（2026-12-19）もヘッダーの右端の BUY NOW 288×60 だけ地を #c0fe04 で塗り、最初の画面の左下の帯に機種のロゴ3つ（416×52、押せない）。Z-A の縦帯・P3R の2画面目の BUY NOW! と同じく、入口は最初の数画面に。
 - **版×品の比較は、PC は表、SP は版ごとに開く。**P3R は 4版×6品の ○×（ul と背景の絵）、Expedition 33 は 4版×6品（PC は画像1枚、SP は 362×46 の button 4つで1つだけ開く）。どちらも表が文字の table でないので、作るときは table と `button[aria-expanded]` を同じデータから作る。
 - **トレーラーは押してから埋め込む。**龍が如く 極３ は MEDIA 14本を押してから youtube-nocookie の iframe（押して 49ms、閉じると remove）。Z-A はサムネの `<button>` を押して `iframe_api`、Expedition 33 は菱形の再生を押して `iframe_api` → `autoplay=1&mute=1`。どちらも押す前の YouTube の通信は 0（P3R は読み込み時に iframe で 1.5MB）。Baldur's Gate 3 も再生の輪を押して embed の iframe（押す前 0件、押して 1,155KB）。 Sea of Stars も `a.magnific-video` を押して 100ms で embed（押す前 0件、押して 1,406KB）。Cyberpunk 2077 は埋め込まず YouTube の watch へ新しいタブで（押す前 0件）。 FINAL FANTASY VII REBIRTH（2026-11-21）も押す前 0件、押して 150ms で embed（Magnific Popup）。 VALORANT（2026-12-15）は動画でも同じ形：人物の能力の4つのうち、読み込み時は1本目の mp4 612KB だけで、2〜4本目は押して 3,816・2,574・2,021KB。
 - **人物は一覧の列と1人の詳細を同じ画面に置く。**Baldur's Gate 3 は右の縦の列 7人と能力の札（押して 35ms）、Sea of Stars は上にドット絵のタブ 6つ（150×146）と下に名前 52px の詳細（押して 73ms）。Cyberpunk 2077 は横一列の立ち絵 6人（240×540）の名前の札を押すと、その場で 350ms で名前 44px・文 22px が開く。3つとも URL がそのまま・札が button でないので、作るときは名前のある button と `?chara=`（pushState）を足す。
@@ -178,7 +193,13 @@
 - **版を選ぶと、値段・同梱物（特典）・店のボタンの行き先を1枚ずつ一緒に入れ替える。**Baldur's Gate 3 は版3つで同梱物 1行・6行・9行と店が替わり、オクトパストラベラー0 は機種6×版2の10枚の札で値段・特典・店が替わる（切り替えの通信 0件、0.8s）。作るときは札を button と aria-pressed に、見えない札は hidden、選んだ組み合わせを URL に（オクトパストラベラー0 は URL が変わらず、見えない札に Tab が42個届く）。
 - **値段は会社共通の値段の表（API）から入れるなら、仕様の表にも全部の値段を文字で置く。**FINAL FANTASY VII REBIRTH は /pricelist/api/public/product/36 の23件、オクトパストラベラー0 は /product/33 を skuId ごとに26回（中身 22種）で、どちらも #spec の表に値段を文字で書く。作るときは API を1回で全部取り、HTML にも値段を書いて API は確かめにだけ使う。
 
+- **最初の画面の行動を1つ（遊ぶ／買う）にし、その上に説明を1〜2文だけ置く。**VALORANT は h1 の一行の説明（28px）の下に PLAY FOR FREE 188×64 の1つ、Marathon は黄緑の帯に AVAILABLE NOW 24px と2文 15px の下に BUY NOW 200×52 の1つ（ヘッダーの BUY NOW も同じ重ねを開く）。どちらも発売日・値段は最初の画面に無いので、作るときは行動のボタンの字か横に値段の始まり（「4,378円から」）を足す。
+
 ## 真似る候補（見本1つ。2つ目で確かめたら「真似る型」へ上げる）
+- 最初の画面の右に縦の列（288px＝画面の 20%）を1本置き、縦に組んだ題と世界の細かい記号だけを入れ、その幅をヘッダーの「買う」の札と同じにする（Marathon：x 1152・幅 288 でそろい、列が流れ去っても札が残る）。
+- 特集の札を button と aria-pressed・aria-controls にし、上の大きな札を替える。自動では送らない（Marathon：288×360 の札5つ、選ばれた帯 #f30041 に黒 4.89:1、押して 92ms）。作るときは ?card= を足す。
+- 開幕の動きを PC の幅と `prefers-reduced-motion: no-preference` のときだけにし、全部 1.8 秒で止める（Marathon：四角 .8s・ナビの clip-path .8s・帯 .6s・点滅 .5s）。
+- 外へ出るリンクは字の後ろに等幅の `[↗]` を付ける（Marathon：ナビ・メニュー・フッター。ニュースのカードに付けていないのは rules 54）。
 - 1つのサイトで2本の作品を売るなら、作品ごとに地の色を1つずつ決め、最初の画面を左右 50:50 に割り、ナビの札も2つにする（龍が如く 極３：左 #c20909・右 #000、札 276×30、STORE の地も左右 #000／#920000）。
 - トップのニュースを「何のページが増えたか」の記録にし、増えたページへのリンクを文に埋め、28日以内は NEW（龍が如く 極３：16行に a 30本以上）。
 - 人物を1つの dialog の中で全員一周し、下にサムネを全員ぶん（龍が如く 極３：15枚の loop）。作るときは #cast-名前 を足す。
@@ -219,9 +240,11 @@
 - 区画の動画を、今の幅の方（PC／SP）だけ `data-src` から手前 600px で取り、見えている間だけ再生し、幅の境をまたいだら読み直す（スプラトゥーン3：PC で SP の mp4 0本、最初の画面の転送に動画 0）。
 
 - 世界観の物語のページの代わりに、遊ぶ場所の一覧を世界にする：名前＋1〜2文＋俯瞰図＋写真5枚の横送り（VALORANT /maps/：14 マップ、写真 169／170枚が lazy）。名前は h2 に。
-- 最初の画面の行動を1つにし、h1 を一行の説明（28px）にして、ロゴの下・ボタンの上に置く（VALORANT：PLAY FOR FREE 188×64 の1つ）。
 
 ## 反面教師
+- 最初の画面の 15 秒の mp4 が PC・SP とも約 20MB で、reduce でも流れる。止めるボタン（60×60）はある（Marathon）。reduce では poster だけにし、SP は短い・小さい版にする。
+- 存在しない URL（/buy・/xyzabc）がステータス 200 で title「Error」（Marathon）。404 を返す。
+- 言語で章を出し分ける：世界の資料の章（地表データ）が日本語版にだけあり、英語版から辿れない（Marathon）。
 - 共通ヘッダーの告知の帯の画像を、PC 用・SP 用とも幅にかかわらず全ページで取る（VALORANT：PNG 4枚 10,030KB、SP 用 5120×2000 を 390×148 に）。帯は画面の下に固定で PC の 23% を覆う。
 - 能力（人物の中の切り替え）を img（tabIndex −1・alt ""）にして、キーボード・読み上げで替えられない。人物のカードの a に role="button"（VALORANT）。
 - 赤の地に生成りの字のボタンが 2.75:1（VALORANT：PLAY FOR FREE・機種のボタン3つ）。地を #c4202d まで暗くすると白で 5.4:1。

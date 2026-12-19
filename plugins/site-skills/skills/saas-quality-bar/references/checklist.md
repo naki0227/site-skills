@@ -357,3 +357,8 @@
 - [ ] sticky の目次で今でない項目の灰が 4.5:1 以上（Lattice の #92959c は 3.00:1）
 - [ ] 同じ人の肩書が、帯の証言と事例の詳細で同じ（Lattice の Alan Cairns は @ GoCardless と @ OakNorth）
 - [ ] 自動で送る帯・流れるアイコン・光の animation を、reduce で止めた（Lattice は CSS に reduce が0か所）
+- [ ] 値段が項の和なら、式を1行で置いた後に、その項で月額を出す試算がある（Takumi byGMO・SORACOM は式だけで試算なし）
+- [ ] 同じ単価の単位が、トップと料金ページで同じ（Takumi byGMO の Guard は「500円/トークン」と「500円/月・ユーザー」）
+- [ ] Web で申し込めるプランのカードに、申し込みの入口がある（Takumi byGMO の基本プランのカードのボタンは「資料ダウンロード」だけ）
+- [ ] グラデーションの地の上の白字が、明るい端でも 4.5:1（Takumi byGMO の主ボタンは右端の #2396fa で 3.08:1）
+- [ ] 見出しの字をグラデーションにしていない（Takumi byGMO の h2 9つ、inspect の gradient-text FAIL）
