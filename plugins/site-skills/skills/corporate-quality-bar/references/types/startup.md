@@ -167,7 +167,21 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - **動き**：CSS の reduce 14か所。reduce で開いても 2.5秒の時点で20の動き（WAAPI 16・回転・カーソルの点滅）が走り、下まで送ると7。ふだんは開いて23、下まで31。
 - **重さ（PC/SP、measure.js）**：top 7.43/6.66MB（JS 3,441KB）、press 3.65/2.48、pro 4.02/3.25、careers 3.72/2.67、blog 18.61/17.73（misc-assets.raycast.com の 1720px の PNG 12枚・12,327KB と RSC の先読み 132本・3,399KB）。下まで送ると press・pro・careers でも同じ PNG 12,327KB を読む（画面の img には無い。何が読ませているかは確かめられなかった）。SP は RSC の先読みが減って 0.8〜1.2MB 軽い。inspect.js（トップ）：FAIL 2（SP の絵文字）／WARN 28。
 
-## 真似る型（LayerX・Mistral AI・Linear・Mercury・Runway・Clay・Resend・Oxide・PostHog・Attio・Ramp・Railway・Raycast の13で確かめた）
+### Vercel（https://vercel.com/ 、2026-12-19 解剖。選んだ理由：開発者向けのクラウド〔Next.js をつくる会社〕。色を灰色の段のトークン〔--ds-gray-100〜1000〕と黒白に絞り、自社の書体 Geist を 450 の太さで詰めて、製品・会社・採用・ブログを同じ部品〔64px のヘッダー・128px の丸いピル・1px の縦線の格子〕で組む。トップの各区画に顧客のサイトの画面を HTML で置く。事例集・Web の賞は確かめられなかった）
+見たページ：トップ・/about・/enterprise（/products はログインへ送られるので事業はこれ）・/careers（＋求人の詳細1件）・/blog。
+- **ナビ（PC）**：sticky・64px・地は透明（送ると下に 1px）。三角のロゴ → Products ▾ → Resources ▾ → Enterprise → Pricing（14px #4d4d4d・高さ 32px）｜ Get a Demo・Log In（白・角 6px）・Sign Up（#171717）。▾ は全幅の板（top 64px）を **0 秒**で開き、下の画面に #fafafa 50% の幕を掛ける。列は x 24・290・556 の 250px×3、群名 14px #4d4d4d、項目 20px／行 32px #171717。Products 19項目（高さ 277px）・Resources 15項目（213px）。About は Resources の Learn の2番目、**Careers はどの板にも無い**。ホバーで aria-expanded=true、Tab→Enter で最初の項目へ、↓ で次、Esc でボタンへ戻る。SP は三本線 → 全面の板に4項目 20px と全幅 40px のボタン3つ。
+- **フッター**：12群・83本（製品の段 6群＋会社の段 6群。Company 10本の2番目が Careers）。群名が h2 なので、トップの h2 18個のうち12個がフッター。最下段に system／light／dark の radio（3.1:1）。
+- **トップの順番**（5,930px）：告知のピル（New 12px #0068d6＋調査の題＋Read the report）→ h1「Agentic Infrastructure」64px／行 64px／-3.84px／400＋Deploy now・Talk to sales（40px・丸 128px）＋中央に黒い三角と光の canvas 1080×720 ＋右に3行 → 顧客のロゴ6 → 使い道3区画（h2 56px／-3.36px、顧客のサイトの画面を HTML で、顧客名と数までを #171717・残りを #4d4d4d にした 24px の1文、Features 4つ。画面は 左→右→左）→ Recently shipped の札3枚 → ボタンの帯 → フッター。会社・ニュースの一覧・採用はトップの本文に無い。
+- **信頼の材料**：/about は h1＋1文＋「View open positions」→ 考え方3つ → 投資会社16社のロゴ（3列、縦の 1px #ebebeb だけ、行 約240px）→ 個人投資家17人（丸い白黒の写真 88px・名前 14px/500・肩書き）→ 採用の帯。**創業日 2015-11-04・創業者・住所（Covina, CA）は JSON-LD にだけ**で、画面に年・人数・拠点が1つも無い。/enterprise に数3つ（10M+・92B+・5B+ を 48px＋題＋1文）と認証6つを1文で。
+- **用事への導線**：営業はヘッダー右の2つと最初の画面のボタン（1手）。/enterprise の最後に問い合わせ7欄（Full Name・Work Email・Company Size 5段・Website・Country〔米国で州〕・How Can We Help?・同意）。採用はフッターか About 経由（1〜3手）。
+- **採用**：/careers に 82件。左に Location 9（国4＋「—」を付けた都市5）× Department 11 の開閉、札は 32px・丸 128px・選ぶと黒、**選んだ条件は ?location=London・?function=Engineering の URL に残る**（London 11・San Francisco 59・Engineering 16・Sales 23。部門の合計 82）。札に件数は無い。UK の行が無く、—London が Japan の下に並ぶ。行は職名 20px/26px＋場所 16px＋Read more だけ。求人の詳細 /careers/<職名>-<Greenhouse の番号> は本文の下に**同じページの応募フォーム**（17項目・必須 11）と JobPosting（datePosted・FULL_TIME）。給与の額は無い。Berlin の求人は本文「週3日の出社」なのに JobPosting は TELECOMMUTE。h1 は PC 48px → SP 24px、一覧の h2 は SP 16px。
+- **ブログ**：分類のピル9（36px・丸 128px・aria-current="page" と #f2f2f2）→ /blog/category/<分類>、Changelog と Press は別のページ。Featured 3（白い札・題 32px）＋一覧 12（日付 14px #171717「16 December」・分類 14px #4d4d4d・題 24px/32px/-0.96px・書いた人の顔 18px）。Show more posts で 15 → 27。**最初の15本のうち7本の分類「General」がピルに無い**。検索は欄の下に候補（題・年つきの日付・抜き出し）、Atom あり。
+- **配色**：var(--ds-…) の回数 gray-1000 349・background-100 166・gray-900 134・gray-100 119・background-200 111。地 #fafafa・札 #fff・字 #171717（17.18:1）・説明 #4d4d4d（8.10:1）・注 #8f8f8f（3.10:1）。青は「New」#0068d6（5.09:1）とフォーカスの輪 #0072f5 の 2px だけ。
+- **文字**：GeistSans（可変）と Geist Mono、woff2 219KB。見出しは 450、字間は大きさの -6%（64/-3.84・56/-3.36・48/-2.88）、32・24px は -4%、20px は -2%、16px 以下は 0。本文 16/24px、ナビ・日付 14/20px。
+- **動き**：既定 .15s cubic-bezier(.4,0,.2,1)、CSS 6本に @keyframes 96・prefers-reduced-motion 38。ナビの開閉は 0s。トップの canvas は reduce で出さない（止まる）。**採用の地球儀の線は SVG の &lt;animate&gt; 24（dur 5.5s・indefinite）で、reduce でも動く**。
+- **重さ**：top 9.09MB（SP 8.81）・about 6.89・enterprise 5.69・careers **35.38MB（SP 40.51）**・blog 9.64。採用は下まで送ると求人の詳細の RSC を1件 270〜276KB、鍵の違う2回ずつ先読みして text/x-component だけで 30,096KB。ほぼ全部が vercel.com（外は sentry だけ）。読み込み時の LCP 0.64〜1.14 秒。
+
+## 真似る型（LayerX・Mistral AI・Linear・Mercury・Runway・Clay・Resend・Oxide・PostHog・Attio・Ramp・Railway・Raycast・Vercel の14で確かめた）
 - 会社サイトは「志・事業の地図・ニュース・連絡先」に絞り、事業は1ページ（LayerX：アンカー、Mistral：/products/ のタイル5枚・2,344px、Linear：トップの柱4本＋柱ごとのページ、Runway：トップの3製品の3列＋製品ごとのページ）で並べ、プロダクトの本体と採用の応募は外へ渡す（LayerX：別ドメインと外部ATS、Mistral：Ashby、Linear：募集の詳細は自サイト・Apply だけ Ashby、Runway：Ashby と Google フォーム）。
 - ヘッダーの右端に、目立つ形の行動を置く（LayerX：Join Us の丸いボタン、Mistral：黒の Login と Get in touch、Linear：#e5e5e6 の Sign up）。ヘッダーは隠さない（Mistral 48px、Linear 73px・blur(20px)・下線 白8%、Runway 68px・白95%＋blur(12px)、上の告知の帯 48px だけ送ると流れる）。下がり窓は、項目が8つ以下なら1列の小さな窓（LayerX 5項目、Mistral 1行 57px）、段階と1語の項目が混ざるなら1枚の板（Linear：860px に2行4つ＋1語4つ＋「New と最新の更新」の行、opacity と scale(.98→1) .16s、大きさの替わり .22s）。
 - トップは1文で始め、数字の帯を置かない（LayerX：h1 60px、Mistral：96px の1文＋最新の1件、Linear：h1 64px＋1文＋「New Loops →」、Runway：動画の上に h1 56px＋1文 16px＋ボタン1つ）。1文は h1 にし、最初から見える状態で HTML に置く（Mistral は aria-hidden の p、Linear は JS を待って 6.4〜8.2 秒見えない）。
@@ -240,6 +254,12 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - 選考は段ごとに「何をするか」と「準備のこつ」の2文（Raycast：7段。課題の間は Slack のチャンネルを使う、スライドは要らない）。募集0件でも区画を消さず、宛先を1つ（Raycast：mailto:jobs@）。h1 の下のボタンは件数で言葉を替える（Raycast は0件でも「See open positions」）。
 - 長い採用ページには、左に fixed の章の目次を置き、今の章だけ色を替える（Raycast：54×272px・8本の線・#ff6363）。線だけにするなら aria-label を付ける。
 
+- 色を灰色の段のトークンと黒白に絞り、ほかの色は「新しい」の札とフォーカスの輪の2か所だけにする（Vercel：gray-1000 349・background-100 166・gray-900 134 回、青は New #0068d6 と輪 #0072f5）。見出しの字間は大きさに比例させる（Vercel：64px -6%・32px -4%・20px -2%・16px 0）。
+- 全幅の板は 250px 前後の列を3つ、群名 14px の灰色＋項目 20px にし、0 秒で開いて下に 50% の幕を掛ける。Enter で最初の項目、Esc でボタンへ（Vercel：Products 19項目・277px、Resources 15項目・213px）。
+- 使い道の区画は「顧客を主語にした数の1文」と「顧客の画面」を組にして、左右を区画ごとに入れ替える。1文は主語と数までを濃い字、残りを灰色に（Vercel：Notion・Zapier・Mintlify の3区画、24px #171717／#4d4d4d）。
+- 採用の2軸（場所・部門）はリンクの札にして URL に残し、求人の詳細の下に同じページの応募フォームと JobPosting を置く（Vercel：?location=・?function=、82件、応募 17項目）。札に件数を足し、都市は国の行の下に必ず親を置く（Vercel は件数なし・London の親が無い）。
+
+
 ## 反面教師
 - 会社概要に規模の数字（社員数・資本金）が無く、導入社数が本文に埋もれる（LayerX）。数字は会社概要かトップに置く。
 - 見出しを1文字ずつ span に分けて動かし、読み上げで切れて見える。PC 用と SP 用の見出しを二重に置く（LayerX）。
@@ -287,3 +307,7 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - ブログの先頭に期限の過ぎた割引（「Expires Dec 1st 2026」を 12-15 に）、採用の本文に「shipped 37 releases in 2021」、募集0件なのに h1 の下は「See open positions」（Raycast）。
 - ブログの分類に件数・aria-current が無く、足すと 34 で All の31と合わない。見た目の「Blog」48px が p で、h1 は 15px の「All Posts」（Raycast）。
 - 下まで送ると、画面に出ない 1720px の PNG 12枚・12,327KB を会社・事業・採用・ブログの全ページで読む。reduce でも開いて20の動きが走る（Raycast）。
+- 会社の事実（創業日・創業者・住所）を JSON-LD にだけ置き、About にも年・人数・拠点を1つも出さない（Vercel：foundingDate 2015-11-04・Covina, CA は Organization だけ。rules.md 29）。
+- 求人の JobPosting の働き方が本文と食い違う（Vercel：本文「Berlin では週3日の出社」に jobLocationType TELECOMMUTE）。給与の額も無い（rules.md 37 の反対の例）。
+- ブログの札の分類が絞り込みのピルに無い（Vercel：最初の15本のうち7本が General、ピル9つに General なし）。日付に年が無い（「16 December」）。
+- 長い一覧のリンクを全部先読みする（Vercel：採用 82行を送ると RSC 30,096KB、ページ 35.38MB）。SVG の <animate> は CSS の reduce が効かない（Vercel：採用の線 24本が reduce でも動く）。

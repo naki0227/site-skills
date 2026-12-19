@@ -175,8 +175,18 @@
 - **重さ**：PC top 10.35MB / list 12.86MB / item 10.61MB / cart（空）11.34MB / guide 9.61MB（SP 9.98 / 11.70 / 10.11 / 11.39 / 9.74MB）。JS が毎ページ 6.0〜6.4MB、手続きの JS 1,698KB と Klaviyo のギフトカードの PNG 718KB・Forter 527KB を毎ページ。写真は avif。
 - **見た目**：トップは写真だけ（PC 720×900 の2枚、BAGS・SHOES・MAN の全幅の写真に 13px の白の大文字 .65px）。左に縦書きのロゴ。動きは Dawn の .1s・.2s・.5s・.6s、下から出る slideIn（2rem・.6s cubic-bezier(0,0,.3,1)・rootMargin −50px）、prefers-reduced-motion は CSS に6か所。本家のトップの inspect は FAIL 0 / WARN 3（本文の 100% が中央揃え）。
 
+### BODE（https://bode.com/ ・2026-12-19 計測・服（古い布をもとにしたシャツ・一点もの）・米国（ニューヨーク）・Shopify の自前のテーマ t/51、米国の USD の表示）
+- **位置づけ**：字は Neue Haas Unica の 12px（.75rem の宣言 105 / 120）・行 1.667（20px）、太さ 400 と 700 だけ。キャンペーンのボタンだけ ITC Blair Pro（幅の広い大文字・字間 .025em）に、色でなく紙の写真（BUTTON-BACKGROUND.jpg）を地に敷く。色は #000・#fff・gray（#808080、57回）でほぼ全部、赤 #d2232a は品切れの丸とエラーだけ。CSS に :hover 0・keyframes 0・reduced-motion 0。
+- **一覧**（/collections/mens-shirts）：PC 3列、カード 460 幅に左右 45px → 写真 370×462（4:5）・写真の間 90px・行の間 50px。品名と値段を 12px の1行の左右に（間 30px）。SP 2列 183×229・間 8px、品名の下に値段。件数の表示なし、48品ずつ「1 2 3 … 9 Next」。**1ページ目 48枚のうち 2〜37枚目の 36枚が同じ板壁の黒いフックにハンガーで掛けた写真**（いまの季節の品）、38枚目から後ろは白い壁・旗の布・モデルの写真。指を乗せても替わらない。49枚とも lazy なしで先に読む（1,502KB）。
+- **絞り込み**：右上「Filter」12px gray で、右から max-width 400px・1px #000 の枠の板（SP は全幅）。Color 35・Size 12・Availability 2・Sort 3（Newly Listed・Price High to Low・Price Low to High のラジオ）を、高さ 40px・1px #d4d4d4・間 9px の箱に言葉だけで（件数・色見本なし）。選んでも一覧は動かず通信 0KB、legend が「Color: Blue/Cream」、下の固定の黒いボタンが「Apply (2)」。開くのは一瞬、閉じるのは opacity .3s。
+- **詳細のファーストビュー**：PC は 445｜547｜445 の3列。左（sticky top 88px）に h1 の品名 12px 700・布の出どころの話（「1930年代のシャツ地の見本帳の縞を再現」）・素材と産地と手入れの3行・View all shirts・「Javo is 6'1" and wearing a size M.」・Sizing information・Customer Service。中に写真 547×684 を縦に6枚（間 20px）と、右に sticky の 8px の丸の印。右（sticky、中身を上下の真ん中に）に値段・「Color: Blue/Cream」・サイズの箱・Add to bag 300×40（y=545）。SP は写真 343×429 の横送り（次が 9px 見える）→ 品名と値段の1行（y=550）→ サイズ（y=663）→ ボタン（y=734、固定なし）。
+- **色とサイズ**：シャツ 250品すべて色が1つ（色は別の商品、詳細に他の色へのリンク0）。サイズは 7（XXS〜XXL）が 188品、5（XS/S〜XXL）が 61品。箱は 40px・1px #d4d4d4・左右 12px・間 8px、選ぶと枠 #000。品切れは gray＋line-through で押せ、押すと legend「Size: L」とボタン「Out of stock」（disabled・#eaeaea に #000）。入荷通知の form は data-waitlist="false" で隠す。URL は変わらない。一点もの（mens-one-of-a-kind 52品）も同じ7つの箱の行で、1つだけ生きている（Montgomery Pinks Jacket は M だけ・$1,550）。
+- **カートに入れる**：680ms で右から max-width 400px の「Shopping Bag」の板（1px #000 の左の線、開くのは transition:none）。行は写真 113×142・品名・Remove（gray）・「Size: M ▾」（7サイズの select）・「Quantity: 1 ▾」（1〜4）。下は Subtotal と「Proceed to checkout」330×50。送料・送料無料の残り・届く目安なし。/cart はトップの上に同じ板を開くだけ。
+- **買う前の不安**：詳細の Customer Service（開閉）から Returns・FAQ へ2手。返品は届いて14日・交換か店のクレジットのみ（返金なし）、ホリデーの品は返品不可。FAQ に出荷まで5〜8営業日・支払い7種・DDP の43か国は関税込み。送料の金額はどこにも無い。サイズ表は胸囲（体の寸法）の 10px の表だけ。
+- **データ・重さ**：5ページとも JSON-LD 0、パンくずなし、ニュースレターの h1 が全ページに。alt は人・服・部屋まで書いた1文で、無い物 0。PC で top 9.15・list 9.98・item 8.80・cart 9.48・guide 7.57MB（SP 9.26・10.33・8.08・9.50・7.72MB）、どのページも JS 6.7MB（手続きの JS 1,734KB・不正検知 527KB・Klaviyo 314KB）。全ページの下にニュースレターの板が PC 208〜244px・SP 247〜259px。本家のトップの inspect は FAIL 4 / WARN 8（本文 12px・13px 未満 100%）。
+
 ## 真似る型
-見本は Allbirds・Tracksmith・土屋鞄製造所・ASKET・VEJA・SOU・SOU・スキマ・minä perhonen・AURALEE・45R・Mame Kurogouchi・KAPITAL・Paloma Wool の13。2つ以上で同じだったことを型にする（値はどれのものかを添える）。
+見本は Allbirds・Tracksmith・土屋鞄製造所・ASKET・VEJA・SOU・SOU・スキマ・minä perhonen・AURALEE・45R・Mame Kurogouchi・KAPITAL・Paloma Wool・BODE の14。2つ以上で同じだったことを型にする（値はどれのものかを添える）。
 1. **品切れのサイズ・色は消さずに斜線で残し、押せるようにする。押したら購入のボタンを入荷通知に替える**（Allbirds：14個の四角に斜線＋薄く、押すと「NOTIFY ME」。Tracksmith：50×32 の枠に 1px の斜線、押すとメールか電話の欄。土屋鞄：34px の丸に斜線、押すと「在庫なし」と白の「売り切れ」＋藍の「入荷お知らせ登録」413×48）。ASKET：丈の格子で打ち消し線（灰）＋黒の「Notify Me」、押すと「Available: Spring 2027」）。VEJA：#888 の枠で残して押せ、押すと黒の「NOTIFY ME」（斜線なし・3.54:1＝斜線は足す）。入荷の時期を書いたのは ASKET だけ（季節で）。作るときは時期を書き、メールマガジンの登録を最初からチェックしない（ASKET は未チェック、土屋鞄は入っている）。 45R：サイズの行に「Thank you Sold out ×」と書いて残し、選ぶとボタンが「次回入荷のお知らせを受け取る」（#436381）に替わる。
 2. **サイズを選ぶまで、購入のボタンに何を選ぶかを書いて押せなくする**（Allbirds・Tracksmith とも「SELECT A SIZE」）。選ぶと URL にバリエーションを残す（Allbirds ?size=…&variant=…、Tracksmith ?sku=…、土屋鞄 ?variant=）。VEJA は押せるまま、押すとサイズの下に「*Please select a size」11px #d80000（13px 以上にする）。押せない状態の文字は読めるように（Tracksmith は opacity .2 で 1.28:1、ASKET は「Add to cart」のまま #b2b2b2 に白で 2.12:1 で、何を選ぶかも言わない＝反面教師）。 Mame Kurogouchi：ボタンは押せるまま「ADD TO CART」で、押すと「※SIZEを選択してください。」11px #cc0000 を出して止める（VEJA と同じ形。字を 13px 以上にし、欄へ戻す）。
 3. **色は丸い見本、選んだ色の名前を上の行で言い直す**（Allbirds 36px の丸を2色に斜めに塗り分け、Tracksmith 36px（SP 40px）に「COLOR: NAVY/IVORY」、土屋鞄 34px に「Color: 【数量限定色】シェードウォームグレー」）。色ごとに写真が替わる。見本には枠を付ける（土屋鞄のアクアグリーン #88bfbf は白に 2.05 で溶ける）。
@@ -220,6 +230,10 @@
 38. **絞り込みを 1px の枠の箱に言葉だけで並べ、押した瞬間に反映し、0件になる語は灰で残し、箱の上に「RESET」と選んだ語の ×**（Paloma Wool：COLOUR 13｜SIZE 6｜TYPE 7 を縦の罫で区切る。件数を出さず在庫の条件を隠して足すのは反面教師）
 39. **いまの売り場を、色や太さを変えず、列の中でその語だけ 12px 上げて示す**（Paloma Wool：transform: translateY(-12px)、12px の大文字の列）
 40. **一覧のカードは「寄り→引き」の2枚にし、指を乗せたら引きの写真を重ねる**（Paloma Wool：胸から上 cover → 頭から足まで contain、opacity .4s cubic-bezier(.25,.46,.45,.94)。Tracksmith の「平置き→着用」、AURALEE の「着た姿｜物」と並ぶ3つ目の組み方）
+41. **季節の品を全部、同じ壁・同じ掛け方・同じ 4:5 で撮り、一覧を「同じ壁に掛かった列」にする**（BODE：Men's Shirts の1ページ目 48枚のうち 36枚が同じ板壁の黒いフックのハンガー。撮り方の違う前の季節の品が後ろに混ざると列の調子が崩れる）。Paloma Wool の「寄り→引き」（型40）と同じく、写真の撮り方を1つの決まりにして一覧の見た目をそろえる。
+42. **PC の詳細を「出どころの話｜写真｜選ぶ」の3列にし、左右を sticky に**（BODE：445｜547｜445、top 88px。写真 547×684 を6枚流しても、品名・値段・サイズ・ボタンが画面から出ない）。Mame Kurogouchi の2列（型29）・Paloma Wool の下の帯（型36）と同じく、最初の画面にボタンまで入れる。
+43. **押せる物を全部1つの箱の形にする**（BODE：サイズ・絞り込みの色/サイズ/在庫/並べ替えが同じ 40px・1px #d4d4d4・選んだら #000。AURALEE の括弧の言葉（型26）と同じ考え）。かごと絞り込みの板も同じ形（rules 73）。
+44. **一点ものと定番を同じサイズの行で売り、一点ものは生きた箱を1つにする**（BODE：mens-one-of-a-kind 52品も7つの箱、Montgomery Pinks Jacket は M だけ）。作るなら「一点もの」と来歴（どこの布・何年ごろ）を名前の下に書き、売り切れが進んだ定番と見分けさせる（BODE は書かない＝弱点）。
 
 ## 反面教師
 - 有料の返品保証（$4.98）を込みにした金額を、いちばん目立つ購入ボタンに出し、保証なしを文字リンクにする（Allbirds）。
@@ -282,3 +296,7 @@
 - 色で絞ると、画面に出していない在庫の条件（filter.v.availability=1）が URL に付き、品切れの品が黙って消える。件数は見えない字だけ（Paloma Wool）。
 - 全サイズ品切れの色（Milon の紺）の点が在庫のある色と同じ見た目で、押してページを読み直す（8.5秒・6MB）まで分からない（Paloma Wool）。
 - 詳細の帯・説明・かごの箱に送料と返品が無く「Shipping calculated at checkout」だけ。空のかごのボタンが #9092b3 に白で 3.02:1（Paloma Wool）。
+- 字が全部 12px（品名の h1 も）、サイズ表 10px、著作権 7px。gray #808080 の Filter・Remove・品切れの字が 3.95:1。:hover が0で押せる所が指で分からない（BODE）。
+- 品切れのサイズを押すと押せない「Out of stock」で止まり、入荷通知の form は data-waitlist="false" で隠したまま。FAQ は「メールで品名・サイズ・色を送って」（BODE）。
+- 送料の金額が詳細・かご・Returns・FAQ に0回、かごは Subtotal だけ。JSON-LD は5ページとも 0、選んだサイズで URL が変わらない（BODE）。
+- 全ページの下にニュースレターの板（PC 208〜244px・SP 247〜259px）と2つ目の h1。手続きの JS 1,734KB を返品のページでも読み、一覧の写真 49枚を lazy にしない（BODE）。

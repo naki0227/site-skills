@@ -341,3 +341,8 @@
 - [ ] PC 用と SP 用の埋め込み（YouTube・Spotify・動画）を両方 HTML に置いていない（ARABAKI ROCK FEST.27：iframe 4つで 13.62MB）
 - [ ] 和文の Web フォントの太さは2つまで（ARABAKI ROCK FEST.27：Adobe Fonts の9太さで、ラインナップ 26.14MB のうち 23.73MB）
 - [ ] 全ページの追従のチケットボタンは、白い字なら地とのコントラスト 4.5:1 以上で、同じタブで開く（ARABAKI ROCK FEST.27：白／#62c1c2 2.12:1・`target="_blank"`）
+- [ ] 最初の画面の「買う」の重ね（dialog）に、店の前に版と値段（税込）と年齢区分を出した（Marathon：SELECT YOUR PLATFORM は店3つだけで値段・版0件）
+- [ ] 存在しない URL はステータス 404 を返す（Marathon：/buy・/runners・/xyzabc も title「Error」で 200）
+- [ ] 言語ごとに章を出し分けていない。世界の資料の章を1つの言語にだけ置いていない（Marathon：「地表データ」は /ja-jp だけ）
+- [ ] reduce のとき、最初の画面の動画は poster だけにして mp4 を取らず、流れる帯の文字も止めた（Marathon：開幕の動きは切るが、20MB の mp4 と 16s の marquee は reduce でも動く）
+- [ ] 最初の画面の機種のロゴが押せないなら、押せそうに見せない（枠・ホバーを付けない）。押せるなら店へつなぐ（Marathon：帯の PS5・STEAM・XBOX は絵だけ）
