@@ -217,8 +217,22 @@ PC 1440×900 / SP 390×844。見たページ：トップ、分類の一覧（/ca
 - **動き**：transition .2s cubic-bezier(.645,.045,.355,1) が 115 か所。メニューは fixed・幅 550px・translate(100%) → 0 と visibility .2s、後ろに #678def の幕 opacity .5、Esc で閉じ Tab を中で回す。右の列のニュースレターは本文の下端が画面に入ると sidebar-in .5s（translateY 20px、2つ目は .05s 遅れ、scroll のたびに getBoundingClientRect）。keyframes 9。特集の写真に 10 段の階段状のグラデ。prefers-reduced-motion 0・(hover:hover) 0。
 - **データと重さ**：JSON-LD は Yoast のグラフ：Article（author Person ×2 の @id・datePublished・dateModified・wordCount 1453・articleSection・keywords）・WebPage・BreadcrumbList・WebSite・Organization。NewsArticle ではない。一覧は CollectionPage なのに og:type article、トップは h1 無し。measure.js PC top 3.66MB / list 1.20 / article 1.80 / long 3.47 / feature 1.42（SP 1.16 / 1.19 / 1.61 / 3.32 / 1.19）。long の 2,204KB は元 8667×5768 の写真を 800px に（srcset 無し・sizes だけ）、トップ PC にも同じ写真。解析込みの転送：article 1,503KB・75件・21ホスト（自社 404・GTM 329・地図 294・OptinMonster 241・Open Sans 100・Typekit 74）、トップ 4,606KB。自前の app.js は 6.5KB で、部品の JS（ぶら下げ 1.0KB・右の列 3.3KB・寄付の帯 0.5KB・リンクのコピー 1.2KB）は要素があるときだけ webpack の分割で読む。CLS（下まで）PC article 0.0009・long 0.2835、SP long 1.4327（点の図の読み込み役が min-height:100vh を置き、本体が届くと外す）・feature 0.0799。
 
+### Mother Jones（https://www.motherjones.com/ ・2026-12-20 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ、分類の一覧（/environment/）、ふつうの記事（/politics/2026/12/national-parks-guns-restrictions-rules-loosened-trump-administration/・12段落）、写真の記事（/politics/2026/12/ice-missouri-dhs-deportations-st-louis-photo-photoessay-constantine-bertha/・写真25枚・音声6本）、図の多い調査記事（/politics/2026/12/trump-sent-military-lawyers-to-immigration-courts-theyve-ordered-more-than-10000-deportations/）。選んだ理由：12px の黒い棒の繰り返し・分類と日付の黒い旗・書き手の橙の字間・1×1 の PNG の下線・data URI の2段のフォント。事例集・受賞歴は確かめられなかった。WordPress（VIP）＋Freestar の広告。robots.txt は Claude-User に Allow: /。
+- **本文**：Calluna 400 19px／28.5px（1.5）・幅 650px（x=287）・段落の下 16px。SP も 19px のまま 358px。写真の記事と調査記事は 634px。リンクは字を #000 のまま、orange-border.png（1×1・82バイト）を background-position 0 90%・repeat-x で敷き、text-shadow で白い縁を8方向 1px（字の下がりをよける）。ホバーで線を消し字を #ff6900。h2 は本文に無く、調査記事の小見出しは h3.subheader（Mallory 700 22.5px／28.125px）が2つ、写真の記事（42,211px）は見出し 0・hr 7本。
+- **記事の頭**：旗 .mj-top-flag（枠 2px #000・252×32：分類は黒地に白・日付は白地に黒、Mallory 700 12px／15.6px・字間 2.4px・大文字）→ 題 Mallory 700 31.5px／39.375px（SP 28／31.5）→ デック Calluna 斜体 19px／23.75px（h2）→ 書き手 Mallory 700 12px 字間 2.4px #ff6900（h3）＋「Bio」→ 写真 650×366・左の列に共有の丸 48px ×5。長い記事は body.title-portrait で旗・題・デック・書き手・日付（#6c757d）を中央にし、写真を 1268px。日付は「DECEMBER 18, 2026」だけ（time 0・時刻なし・更新日なし）。
+- **目次**：無い（5ページとも）。固定の帯 #navbar 60px は pageYOffset が main#main の上端を過ぎたら .lower（top −60 → −5px・.5s cubic-bezier(.5,-.5,.5,1.5)・jQuery の scroll）。記事では帯に共有の丸5つ。
+- **部品**：抜き出しは上 12px の黒・Mallory 700 斜体 22.5px／28.125px・字間 −1px・幅 273px で本文の左へ回り込む（SP は全幅）。写真の記事は alignwide 1268×844・説明 Mallory 13px／16.25px＋撮影者は灰の太字、wp-block-audio 6本（取材した人の声 mp3＋1文の説明）。調査記事に Flourish の流れ図（PC で右の数字「17,140 deci」が切れる）と 860px の blockquote。本文の途中に Connatix の動画広告を #f2f3ef の帯で。
+- **記事の終わり**：More about のタグ（12px #6c757d）→ ニュースレター → 金額3段の寄付 → RELATED 4本（区画の頭：上 12px の黒・Mallory 700 12px 字間 2.4px、題 18px／22.5px 400・書き手 #ff6900）→ 広告 300×250（#f2f3ef の帯）→ WE RECOMMEND 4本（Sponsored が1本混ざる）→ 広告 → MOST RECENT 4本 → 雑誌の誘い → Coral のコメント。次の1本を大きく見せる場所は無い。
+- **一覧**：H1「ENVIRONMENT」28px 字間 5.6px（SP 20px・上に 12px の黒）→ 1本目を 1px #b6babe の枠で 699×474 → 19行（写真 205×115・題 Mallory 400 18px／22.5px・書き手の1行・下に 1px #b6babe。日付・デック無し）→ 「Next」の文字のリンクだけ（番号・rel=next 無し）。トップは h1 が4つ（Sponsored Post も h1）、カードの題 15.75px、区画の頭 20。
+- **広告と同意**：寄付の黄色い帯（#fec00f・PC 1268×193・SP 390×442＝画面の 52%、Donate Now #db3700）を全ページのナビの下、下に固定の寄付の帯（題字＋「Please chip in to support this work.」19px＋Donate＋Not Today）、記事の終わりに金額の段。SP は開いた直後に全面の広告 #overlay-ad-bg（390×844・rgba(0,0,0,.7)・Close X）。本文の広告はテーマの JS が「90字を超える段落」を数え、頭の 632px を過ぎてから4段落ごとに incontent-ad-container を足す（992px 以上 970×250・未満 300×250）。SP の枠は article 2・long 4・feature 7（383px ずつ）で、feature の高さが PC 18,611px → SP 28,753px。同意は Sourcepoint（585KB）を読むが日本からは帯が出ない。CLS PC 0.033・SP 0.004。
+- **色**：CSS の出現 #fff 227・#b6babe 88・#000 82・#ff6900 76・#6c757d 26・#f2f3ef 20・#db3700 11。書き手の #ff6900 は白で 2.89:1・#f2f3ef で 2.59:1、日付 #6c757d 4.69:1、白／#db3700 4.61:1、#db3700 のボタンの地と黄の帯 2.80:1。ダークモード無し。
+- **文字**：Mallory（light・bold と斜体、woff2 27〜31KB）と Calluna（regular・black・italic・bold-italic、31〜35KB）を自前で、src は woff2 → woff の順。HTML の頭のスクリプトが fonts-stage-1（CSS に base64 で埋めた MallorySubset）→ FontFaceObserver で2書体が読めたら fonts-stage-2、sessionStorage の criticalFoftDataUriFontsLoaded で2ページ目から最初から stage-2（CSS の .fonts-stage-2 の規則 38）。inspect の描かれた字：Mallory 82%・Calluna 17%。
+- **動き**：テーマの CSS に keyframes 0・transition 3（top .5s の跳ね・transform .2s ease・height 333ms linear）。ナビのホバーは下 3px #ff6900。帯・下の寄付の帯・右の列の広告はどれも scroll のたびに計算（IntersectionObserver 0）。prefers-reduced-motion 0。
+- **データと重さ**：JSON-LD は5ページとも 0。meta は article:published／article:modified（published_time ではなく、modified 2026-12-17T21:11 が公開 12-18T07:30 より前）と Parse.ly。measure.js PC top 29.21MB / list 25.76 / article 35.75 / long 25.13 / feature 41.33（SP 22.36 / 20.67 / 35.11 / 32.40 / 36.75）。全部込みの article PC 34,641KB・1,587件・315ホスト（SP 38,935KB・269ホスト）。reCAPTCHA の api.js を HTML に4回書き recaptcha__ja.js 862KB を9回、編集用の wp-includes/js/dist を29本（block-editor 2,404KB・components 1,763KB）。feature の頭の絵は PNG 2,878KB。
+
 ## 真似る型
-ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利の報道）と Tansa（日本の非営利の探査報道）、東洋経済オンライン（日本の出版社の経済ニュース・広告あり）、nippon.com（日本の財団の8言語のニュース）、Bellingcat（オランダの公開情報の調査報道）、The Pudding（米国のデータと絵の報道）から。
+ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利の報道）と Tansa（日本の非営利の探査報道）、東洋経済オンライン（日本の出版社の経済ニュース・広告あり）、nippon.com（日本の財団の8言語のニュース）、Bellingcat（オランダの公開情報の調査報道）、The Pudding（米国のデータと絵の報道）、Mother Jones（米国の非営利の雑誌・広告と寄付あり）から。
 1. **本文は 600〜754px・18〜22px・行間 1.6〜1.7・段落の間を取り、SP で縮めすぎない**。字下げ無し。SP は The Markup が 18px、Grist が 22px のまま、ProPublica は 16px。段落の間は 18〜32px（Grist は上 18px＝行間の半分）。
 2. **色は役割の少ない組で持つ**：本文・題の濃い色、リード・日時の灰1段、罫の灰1段、アクセント1色。ProPublica は灰6段＋青＋赤、The Markup は紺・灰・桃の3つ、Grist は文字と罫を #3c3830 の1色にして面（ライム・ラベンダー・桃）だけを替える。アクセントを文字の地に使うなら 4.5:1 まで濃くする（3サイトとも Donate が 3.3〜3.6:1）。
 3. **記事の頭は 分類 → 題 → リード → 書き手 → 日時（タイムゾーンか時刻まで）**。Tansa は「2026年10月23日 17時26分」と日本語で時分まで。日時は「October 5, 2026, 5:00 am」（ProPublica）「8:00 a.m. UTC」（The Markup）のように時刻まで書く。Grist は日付・分類・共有を本文の左 300px の `dl` にまとめる。更新日は3サイトとも画面に無いので、足す。
@@ -280,6 +294,13 @@ ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利�
 53. **本文の途中に挟む購読の枠は、位置を記事ごとに編集者が決める**（The Trace：1200px 以上は右の列、未満は data-mobile-position の N 段落目の後。article 8・feature 5・無ければ 3）。決まった段落数で機械的に挟まない。
 54. **図は記事ごとの小さなアプリとして別に作り、本文には差し込み口と静止画を置く**（The Trace：div[data-trace-graphic] に別の Netlify のサイトの JS、Apple News 向けに PNG。凡例に件数のバッジ・「View as table」・出典と画像の保存）。読み込みは 800px 手前から、失敗したら再読み込みのボタン。
 55. **灰を別の色として増やさず、文字の色の透明度の段で持ち、暗い面は reverse の組に替える**（The Trace：#1b1d23 の 5・10・20・30・40・50・60・80%、変数 210）。
+
+56. **分類と日付を1つの黒い旗にし、題の上に置く**（Mother Jones：2px の黒い枠の中で分類を黒地に白・日付を白地に黒、12px・字間 2.4px）。日付には時刻と更新日を足す（本家は日だけ）。
+57. **書き手の名前を、記事の頭とすべてのカードで同じ形（太字・字間 .2em・差し色）にする**（Mother Jones：12px #ff6900、トップ 46・一覧 19・関連 4）。字の色は 4.5:1 まで濃くする（本家は 2.89:1）。
+58. **区画の頭・ナビ・抜き出しの上に、同じ太さの黒い棒を繰り返して紙面の骨にする**（Mother Jones：12px の #000 をトップで 20回。抜き出しは棒の下に 22.5px 700・字間 −1px、PC は 273px で本文の左へ回り込む）。
+59. **写真の記事は題を中央に寄せ、写真を本文の2倍の幅にし、取材した人の声を音声の枠と1文の説明で挟む**（Mother Jones：本文 634px・写真 1268px・説明 13px＋撮影者は灰の太字・音声6本）。見出しか目次は足す（本家は 42,211px に 0）。
+60. **寄付を3か所で違う長さで頼む**：頭の帯は長い文、読み進めたら下の固定の帯に1行＋寄付＋「今回は閉じる」、記事の終わりに金額の段（Mother Jones）。頭の帯は SP の最初の画面の半分を取らない高さに（本家は 442px＝52%）。
+61. **題の書体の部分集合を data URI で CSS に入れて先に描き、全体の書体は読めてから切り替え、2ページ目からは最初から**（Mother Jones：fonts-stage-1 → stage-2、FontFaceObserver と sessionStorage）。
 
 ## 反面教師
 - 編集用 JS（block-editor・editor・components で 2.8MB）を訪問者に配り、1ページ 10〜13MB になる（ProPublica）。
@@ -362,3 +383,10 @@ ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利�
 - 主の青を札の文字に使い白い地で 3.17:1（The Trace のトップの分類の札 15.73px 700）。一覧では札の文字を #1b1d23 にして点だけ青にしている。
 - 画面の日付に time 要素も時刻も更新日も無い（The Trace：「Dec 2, 2026」だけ、dateModified 12-07 は JSON-LD だけ）。
 - 寄付の帯が SP の最初の画面の 17%（140px）を取り、トップでは寄付の窓が中身の無い白い帯で出る（The Trace）。
+- SP で開いた直後に全面の広告が画面を覆う（Mother Jones：#overlay-ad-bg 390×844・黒 70%）。
+- reCAPTCHA を欄の数だけ読む（Mother Jones：862KB×9・api.js を HTML に4回）。
+- 構造化データが無く、meta の日付の名前が規格と違い、更新が公開より前（Mother Jones：5ページとも JSON-LD 0・article:published／article:modified）。
+- トップと一覧のカードに日付が無く、一覧のページ送りが「Next」だけ（Mother Jones）。
+- トップに h1 が4つ（Mother Jones：Sponsored Post の題も h1）。
+- SP の本文に広告の枠を4段落ごとに挟み、調査記事が PC の 1.55 倍の長さになる（Mother Jones：feature で 383px×7）。
+- 固定の帯を top と跳ねるイージングで動かし、scroll を毎回拾い、reduced-motion が無い（Mother Jones：cubic-bezier(.5,-.5,.5,1.5)）。

@@ -166,8 +166,20 @@
 - **見た目**：地 #fcf9f7、字 #030302（19.68:1）とその .75（9.80）・.65（6.66）・.5（3.86）・.35（取り消し線 2.40）・.25（含まれない 1.81）。面は空・藤 #b8caf5・バター #fde99b・桃 #f6cb98・若葉 #9bd8a9 を章ごとに1つ。角は 24px（rounded-3xl 239回）とまる（rounded-full 103回）。
 - **重さ**：PC top 4.46MB／write 2.75MB／pricing 2.89MB／for 5.22MB／help 6.48MB（SP 4.04／2.68／2.88／5.23／6.47）。全ページに locales.css 265KB と ja.css 239KB。/for は線のアイコンの SVG が1枚 132〜158KB で SVG 計 2,638KB。解析は Plausible・Cloudflare・PostHog。
 
+### mymind（mymind, Inc.）https://mymind.com/ — 2026-12-20
+- **最初の画面**：h1「Remember everything. Organize nothing.」Louize（205TF）140px・行 119px・字間 -8.4px・#000（SP 50px・3行）。説明の文（Inter 20px・#4a5465）の中に、入れられる物の札5つ（notes・bookmarks・inspiration・articles・images、18px・角 36px・線と 6% の地、#e98f53・#e48abf・#99d2fb・#ea726b・#ffcf27＝白に 1.48〜2.95:1）。入口は PC がストア3つ（iPhone app 172・Browser Extension 253・Android app 181 ×50、地 #f0f2f5・字 #748297）、SP は「Get the app」156×47 の #ff5924 の1つ。相談・資料なし。ナビ What・Why・How に色の点（#ff5924・#ffe926・#ff7dd3）、Log in に緑の点。
+- **製品の見せ方**：Mac の窓の動画（carbon-media の mp4・webm 6本、autoplay・muted、5本 loop）。右の欄に「Magic is happening…」の光。DOM の模型なし。トップ 10.53MB のうち動画 7.9MB（3秒長く置くと carbon-media だけで 13.4MB）。
+- **機能の並べ方**：/how は名前で並べず、48px の段落2つのあと職業の章6つ（Designers・Writers・Marketers・Developers・Researchers・Everyone、1228×743・角 18px）。地を章ごとに #232a35・#fdf0f5・#f1f5fd・#232a35・#e9f6ed・#f4f5f7、札「FOR 〜」14px の色も章ごと、「WHY 〜 LOVE IT」の4行。機能の名前の一覧は料金ページのカード21枚（440×579・角 22px、「Mastermind」の札 8、Watch Demo 13 はライトボックスの video）。/how の Lottie の JSON 1本が 4,258KB。
+- **料金表**：h1「What kind of mind are you?」134px。段の名前は人の型：Student of Life $7.99/mo・$79/year、Mastermind $12.99/mo・$129/year、Newton $299/year（まだ使えない・ボタンなし）。年払いで開き、年額の下に月払いの12か月分 $95.88・$155.88 を線で消す。切り替えは 240×40 の地 #e2e7ef に白い板 120×40 が translate .4s cubic-bezier(.25,.1,0,1)、「SAVE ~20%」10px（実際は 17.6%・17.2%）。真ん中だけ題 68px（両脇 50）・カード 1,011px（842・739）・頭を 54px 上へ。比較表は無く、下に「or maybe you want to start simple?」の1行と The Bookmarker $4.99/mo、「Why should I pay for mymind?」（広告なし・データを売らない・会員だけで支える）。税・通貨の注記なし（USD）。構造化データ SoftwareApplication の offers 5（Newton なし）。
+- **SP の料金**：切り替えを消し、札3枚（Student $7.99 MONTHLY・Mastermind $12.99 MONTHLY・Mastermind $129 YEARLY、102×215・角 10px）。選ぶと 246px・3px の #ff5924 の輪になり、下の含まれるものが替わる（pricing.js は class を替えるだけ）。Student の年額は選べない。ページの高さ PC 8,341 → SP 2,672px。
+- **試すまで**：SIGN UP は3枚とも access.mymind.com/（測った環境からは CloudFront の 403 で見られず）。FAQ の1問目で、登録は Google か Apple だけ。試用の日数・無料の段・カードの要否は料金ページにも FAQ にも無い（トップの HTML に「SIGN UP FOR FREE」1か所）。
+- **事例の代わり**：/reviews に名前・会社なしの吹き出し21個（角 28.8/28.8/28.8/0）。h1 99px の下に主題の札4つ（Find it again・Everything in one place・A calmer head・Your own taste、17.1px・48px 高・角 36px、ページの中のリンク）、主題ごとに h2 80px・要約の段落・吹き出し。ロゴ・数字・星は0。吹き出しは見えたら1回だけ opacity 1.2s（reduce なら出したまま）。
+- **ヘルプ**：Help Scout。「Help your mind.」と検索（440×55＋#ff5924 の Search）、区分9枚（340×224・角 24px）に記事数 6〜15本（計98）。
+- **見た目**：色は #000（335回）・#fff（149）・#ff5924（103）・#748297（39）。主ボタンの白字は #ff5924 に 3.13:1。題は Louize の 400 だけで、本文は Nunito・Inter、一部 Avenir（fonts.net）。2026-10-06 に Typekit と Google Fonts を外して自前の woff2 に（fonts.css の注記）。描かれた書体はトップで5種。
+- **重さ**：PC top 10.53／how 6.48／pricing 3.28／reviews 0.92／help 0.59MB（SP 10.34／6.48／3.25／0.92／0.59）。解析は Fathom 7KB だけ、チャットなし、先読みは Louize の woff2 の preload 1つ。料金のカードの地のグラデーションが画像 746KB。reduce は reviews.css の1か所と reviews.js だけ（main.js の GSAP・トップの scrub 12・動画は止めない）。
+
 ## 真似る型
-（Todoist・TimeTree・マネーフォワード ME・Moneytree・くふう Zaim・ワンバンク・みてね・Raycast・CLIP STUDIO PAINT・スタディサプリENGLISH・Gyazo・YAMAP・Craft の13件から）
+（Todoist・TimeTree・マネーフォワード ME・Moneytree・くふう Zaim・ワンバンク・みてね・Raycast・CLIP STUDIO PAINT・スタディサプリENGLISH・Gyazo・YAMAP・Craft・mymind の14件から）
 - 最初の画面の行動は1つ（「無料で開始する」／ストアの入口／「Webで無料登録」）にし、相談・資料の副は置かない（3件とも）。その1つは PC の 900px に入れる（TimeTree のバッジは y=1,121px で外）。SP は主をアプリに替え、下に帯で常に出す（マネーフォワード ME の 75px の帯）。
 - 製品画面は言語ごとに作り直し、その言語の暮らしの値で埋める（Todoist /sequences/ja/、TimeTree hero_ja.png、マネーフォワード ME の「食費 ¥64,080」「ドラッグストア 田町店」）。キリのいい数（¥300,000・¥9,800,000）は避ける。
 - 最初の画面で「誰の悩みが、どの画面で解けるか」を3組回す（マネーフォワード ME：利用歴7年・1年・13年の声と、家計・資産・共有の画面、28.233秒）。組の順を機能の並びとそろえる。文字は HTML にし、止めるボタンと reduce で止める（本家は画像で止まらない）。
@@ -231,6 +243,12 @@
 - 声は章と章の間に1つずつ、人の位置を左右交互に（Craft：トップに4つ・/write に3つ、引用 32px・行 1.5・「」をぶら下げる）。
 - 和文の題に欧文と別の書体を当てるなら、`:lang(ja)` で書体の変数を替え、和文の斜体を止める（Craft：Untitled Serif → Kaisei Opti、`font-style:normal!important`）。
 
+- 題は「〜する。〜しない。」の対の約束にし、何を入れられるかは説明の文の中の色の札で言う（mymind：140px の2行と札5つ）。札は地の色だけ替え、字は 4.5:1 以上の濃い色に（mymind の札の字は 1.48〜2.95:1）。
+- 段の名前を「使う人の型」にし、真ん中の1枚だけ題・カードを大きく高くする（mymind：Mastermind の題 68px／両脇 50px、頭を 54px 上へ）。年額の下に月払いの12か月分を線で消して残す（$79 と $95.88）。
+- SP の料金は切り替えを消し、「段×払い方」の札から1つ選ばせて、その札の中身だけを下に出す（mymind：102×215 の札3枚、選ぶと 246px と 3px の輪）。札は段×払い方を全部そろえる（mymind は Student の年額が無い）。
+- 比較表の代わりに「なぜ払うのか」（広告なし・データを売らない・会員だけで支える）を料金ページに置き、安い下の段は表の外に1行の誘いで残す（mymind：The Bookmarker $4.99/mo）。
+- 声は主題で4つに束ね、主題の札をページの中のリンクにし、主題ごとに要約の段落と吹き出しを置く。名前・会社・星を出さないなら、要約の段落が「何人もがそう言う」を受け持つ（mymind /reviews：吹き出し21）。
+
 ## 反面教師
 - 主ボタンの白文字 4.09:1、小見出しの色 #6b9fa0 2.91:1・#78a271 2.87:1・#ee6449 3.15:1、料金の「月額」「$60 年払い」12px・3.05:1（Todoist）。
 - 料金の切り替えの checkbox に名前が無い。SP のシートで通貨の select が AUD のまま、カードは US $（Todoist）。
@@ -267,3 +285,4 @@
 - 最初の画面の題・No.1・端末を1枚の画像に焼き、h1 はロゴ。写真の入れ替わり 48s が reduce でも動き、止めるボタンが無い。主ボタンのホバーで白字が 4.80 → 3.62:1。保険の帯の白い注 14px が淡い端 #40dfff と 1.59:1。料金ページに構造化データ0、カードの要否と税の表記が無い（Stripe は注意点の5つ目で初めて）（YAMAP）。
 - 取り消し線の $8.0・$5 が JSON の「Winter26」25%引きの前の値なのに、画面に名前・率・期限が0。月額に切り替えても「CRAFTと一緒に $6.0」が変わらない。年額の合計・税がカードに無く、構造化データの Offer が古い（Plus $8・Teams $10・Business $25）（Craft）。
 - 取り消し線の値段 .35 の墨 2.40:1・「含まれない」.25 1.81:1・✓ #4caf50 2.78:1。SP の h1 が「メモもタスク／も」と1字の行。最初の画面の製品の窓が英語のまま。ヘルプが YouTube 4,598KB を最初から読む（Craft）。
+- 札の字 1.48〜2.95:1、主ボタンの白字 3.13:1、「SAVE ~20%」が実際は 17.6%・17.2%、買えない Newton $299/year を3枚目に値段つきで置く、試用・無料・カードの要否が料金ページに無い、トップの動画 7.9MB と /how の Lottie 4.26MB、GSAP と動画を reduce で止めない、料金の画像 36枚中 35枚に alt なし（mymind）。

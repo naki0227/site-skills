@@ -382,3 +382,10 @@
 - [ ] 図の拡大の窓が、Esc・閉じるボタン・地のどれでも閉じ、閉じたら押した図へフォーカスが戻るか（GMO Developers：Esc で閉じない、img に Tab で届かない）
 - [ ] SP の本文が PC の大きさから 16px 未満に下がっていないか（GMO Developers：18px → 13px）
 - [ ] CSS の書き損じ（効かないプロパティ名・壊れた media の条件）を lint で探したか（GMO Developers：transition:opaity・min-width: 767px 1 が 12か所）
+- [ ] フォームの守りの部品（reCAPTCHA）を、欄に触れたときに1回だけ読んでいるか（Mother Jones：862KB を9回）
+- [ ] 記事を開いた直後に、全面の広告や窓が本文を覆わないか（Mother Jones：SP で 390×844 の全面広告）
+- [ ] トップと一覧のカードに、公開日（ニュースなら時刻まで）があるか（Mother Jones：カードに日付 0）
+- [ ] 一覧のページ送りに番号と rel="next" があるか（Mother Jones：「Next」の文字だけ）
+- [ ] meta の日付の名前が規格どおり（article:published_time）で、更新日が公開日より後か（Mother Jones：article:published・modified が公開より前）
+- [ ] SP の本文に挟む広告や誘いの枠の数を数え、SP のページが PC の何倍の長さになるかを確かめたか（Mother Jones：feature で 7枠・1.55倍）
+
