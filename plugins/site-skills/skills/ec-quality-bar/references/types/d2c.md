@@ -195,8 +195,23 @@
 - **見た目と動き**：書体は自前の Recoleta（OTF 3本 689KB、見出し・本文・ボタン）と Albert Sans（woff2 246KB、札・ナビ・帯）。ボタンは指で translate(5px,-5px) と box-shadow -5px 5px 0 #010101（.2s linear）、押すと戻る。品切れの開閉 .25s ease、札の色 .3s。流れる帯は no-preference の中だけ動く。
 - **重さ**：PC top 15.70MB / list 16.08MB / item 42.49MB（動画5本 23.4MB はスクロールで読む。スクロールなし 17.0MB）/ cart 13.89MB / guide 12.91MB（SP 13.52 / 14.21 / 17.60 / 12.82 / 12.61MB）。外のホスト 36〜43、checkout-web 1,708KB・割引の窓 747KB・Square 506KB・Friendbuy 501KB・Klaviyo 486KB を毎ページ。
 
+### Fly By Jing（https://flybyjing.com/ ・2026-12-21 計測・四川の辣油（chili crisp）とたれ・即席麺・贈り物の組・US・Shopify の自前テーマ（t/84、Tailwind＋Alpine.js）＋ Rebuy・Okendo・Klaviyo・Gorgias・Alia・Inveterate（会員）ほか）
+- **位置づけ**：味ごとに瓶のラベルの色（Original 赤・Mild 青・Sweet + Spicy 紫・Xtra Crunchy 緑）を決め、その色を詳細の段の地（赤 #AB2328・紫 #662E91・緑 #046135・橙 #FC521C・黄 #FFFF00）にも使う。定期便でなく「会員」の2割引を値段の見せ方の芯にしている。事例集・受賞は確かめられなかった。
+- **一覧**（/collections/shop）：33品を4つの段（SAUCES & PANTRY・NOODLES・GIFT SETS・MERCH）に分けて1ページ（PC 10,030px）。PC 4列（カード 271×550、間 27.5px、地 #7B181B・角 44px）・SP 2列（179×470、角 35.2px）。カードは写真 259px 角 → 名前（JeanLuc 29.4px 大文字）→ 一言 → 「$30.00+」→ SHOP NOW → **下に黒い帯（271×68、SimHei 16px）「MEMBERS GET 20% OFF ／ <s>$30.00+</s> $24.00+」**。セール中の組は帯が「MEMBERS GET 5% OFF $72.00 → $68.40」に替わる。帯は JS が後から足す（class に membership-injected）。絞り込み・並べ替え・件数は無く、段へのアンカーの帯だけ（SP は 390×43 で sticky）。
+- **贈り物の札**（トップの ALL GIFTS、年末だけ）：PRICE 4つ（All・$25 & under・$25–$50・$50–$100）× FOR 5つ（Everyone・Stocking Stuffers・Heat Lovers・Non Spicy・The Hard to Shop For）。札は高さ 48px・角 999px・Muoto 20px、選ぶと地 #FFE6A8・字 #8D2126（7.21:1）、aria-pressed。押してから 55ms で 17→6品、通信なし（カードの data-price と data-tags を見るだけ）、URL は替わらない。**0件になる組の札を disabled・aria-disabled・opacity .35 にする**。0件の文「Nothing in that combo」＋「CLEAR FILTERS」。SP は同じ項目を select 2つにする。カードのボタンは、選ぶ物の無い品が「ADD TO CART」、大きさを選ぶ品が「CHOOSE」、品切れが「SOLD OUT」（並びの最後）。
+- **詳細の最初の画面**（Original Sichuan Chili Crisp）：PC は左に写真 651×651（黄の丸の矢印 50px、108px の小窓6）、右の列 x=788 に名前（78.4px、行間 0.8）→ 星（2461）→ 説明 → 大きさ 2×2（212×67）→ 買い方2行（543×58）→ 数 → ADD TO CART（367×76、黄 #FFFF00）が **y=919（画面 900px の外）**。値段は名前の下に無く、買い方の行の中だけ。SP は名前 y=566・値段 y=1,149・ボタン y=1,331（368×60）で、固定の帯は無い。下にタブ（Ingredients・Nutrition Facts・Shipping）、印6つ、5つの瓶を辛さの順に並べた画像（HEAT O METER、1200×168）。
+- **大きさと会員**：2-Pack $30.00／3-Pack $42.75／4-Pack $54.00／16 oz. $32.00。押すと URL に ?variant=、買い方の2行「ONE-TIME PURCHASE」「JOIN MEMBERSHIP & SAVE MORE」の値段が同時に替わる（会員はどの大きさもちょうど8割：$24.00・$34.20・$43.20・$25.60）。**1本あたりの値段はどこにも無い**（本数で割ると $15.00・$14.25・$13.50）。会員の決まり（年会費・間隔）は購入の列に書かれていない。選んだ大きさは地 #fff・字 #000 に反転、ほかは地 #AB2328・枠 1px #fff。
+- **品切れ**：Tribute Peppers は詳細でボタンが「SOLD OUT」disabled、入荷通知のアプリ（backinstock.useamp.com）は読むが欄は出ない。一覧では同じ品に印が無く「SHOP NOW」のまま。Creamy Sesame Noodles は一覧の写真に「SOLD OUT」の星形の札。
+- **カートに入れる**（トップの贈り物のカードで計測。詳細のボタンは type=submit で flow.js が止まった）：押して 63ms（SP 99ms）でボタンが disabled・opacity .6 → 0.91秒（SP 0.83秒）で「ADDED ✓」→ 1.26秒（SP 1.22秒）で右から緑の引き出し（PC 600px・SP 357px）。焦点は PC で body のまま、SP は「Close (esc)」へ。外枠は fixed inset-0 で role／aria-modal なし、隠れた見出しが「Your cart - undefined items」。
+- **引き出しの中**：一番上の黒い箱（角 22px）に「You're $19 away from free shipping」「Spend $100 and get $25 in store credit」、白いゲージに黄の埋まり、$75 にトラック・$100 に箱の丸い印。**$75 の印がゲージの約4割の位置で、$56 で width 29.87%（$0〜$75 を4割、$75〜$100 を6割で数える。線形でない）**、width .4s ease。品の行（− 1 ＋・Remove）→ 贈り物のメッセージの欄 → Subtotal → 「Shipping & taxes calculated at checkout」→ CHECK OUT（橙 #FC521C に白 3.30:1。SP はチャットの丸 168×54 が右半分に重なる）。
+- **買う前の不安**：送料無料 $75 は流れる帯（0手）と詳細の Shipping タブ（1手、$75 未満は $8 一律、アメリカ本土だけ）。**/policies/shipping-policy は「over $65」で食い違う**。返品は届いて7日以内にメール、取り替えか返金（FAQ・返金のきまり）。年末の締め切りはトップの大きな写真の直下「HOLIDAY 2-DAY SHIPPING CUTOFF 12/22」。
+- **入口の窓**：詳細を開いて数秒で紫の全面の窓（Alia）「UNLOCK 20% OFF ／ How spicy do you like it?」と5段のボタン（Fire・Hot・Medium・Mild・Sweet）＋「No, thanks」。JS 751KB・絵 581KB＋479KB。
+- **データ**：ProductGroup の hasVariant に4つの Product（gtin・sku・Offer・InStock）、Okendo が同じ @id の ProductGroup に AggregateRating 4.9／2461。会員の値段はデータに無い。Organization の sameAs が null 17個、BreadcrumbList 無し。
+- **見た目と動き**：見出し・ボタンは自前の JeanLuc（詰まった太い大文字、h1 行間 0.8）、本文は Publico 22px／1.45（SP 17.6px）、値段の数字と会員の帯に SimHei（woff2 2,883KB、数字の後ろに空きが出て「$30. 00」）。年末のトップは Muoto と筆記体（Pinyon Script）を足す。流れる帯（translate3d(-50%) linear）・回る星形（rotate 5s linear）・のこぎりの縁（15s cubic-bezier(.36,.45,.63,.53)）は prefers-reduced-motion: no-preference の中。ボタン .15s、opacity .2s cubic-bezier(.215,.61,.355,1)。
+- **重さ**：PC top 14.69MB / list 17.82MB / item 18.55MB / cart 10.99MB / guide 13.17MB（SP 13.10 / 16.78 / 17.90 / 11.31 / 12.33MB）。JS がどのページも 10.3〜11.7MB（画像の約4倍）。大きい順に SimHei 2,883KB・checkout-web 1,734KB・Rebuy 858KB・Alia 751KB。tools/inspect.js でトップは FAIL 4（絵文字・書体5種）・WARN 21。
+
 ## 真似る型
-見本13（Our Place・BASE FOOD・Graza・Fellow・BALMUDA・teenage engineering・Craighill・バーミキュラ・Material・Mill・Ghia・rhode・Fishwife）から。
+見本14（Our Place・BASE FOOD・Graza・Fellow・BALMUDA・teenage engineering・Craighill・バーミキュラ・Material・Mill・Ghia・rhode・Fishwife・Fly By Jing）から。
 1. **買い方の選択肢は、幅いっぱいのラジオカードか行にし、選んだ1つに条件や次の選択を出す。**Our Place は単品／セット3枚（464px、未選択 113〜129px、選んだ1枚 195〜203px に色）、BASE FOOD は継続／一回の2枚（432px、305px／76px）、Graza は1回／定期便の2行（約56px・点線の区切り、行の右に値段）で、定期便を選ぶと頻度の選択が出る。未選択の枠は 3:1 以上にする（Our Place #D2D5D8 1.47・BASE FOOD #c8c8c8 1.67 は足りない。Graza は #3C422E の 1px で足りる）。
 2. **選ぶ段を「形 → 数 → 買い方」と同じ形のカードで重ね、最初の画面（PC 900px）に全部入れる。**Graza：形 215×95 の2枚・数 4枚・買い方 2行・ボタン y=838。数のカードは「1・2・3・6組」、上の札に得を書く。札は実際に安くなる率か円にする（Graza は2つの率を足した数で 1〜1.5 ポイント大きい）。
 3. **金額は、比べる元を打ち消し線か「Value」で横に置き、選ぶたびに通信なしで言い直す。ボタンの文字にも合計を入れる。**Our Place「$239.95（$284 Value）」、BASE FOOD「¥3,060（打ち消し）¥2,448、2回目以降 ¥2,748」、Graza「Subscribe – $87.96 $77.40」（0.05秒）。比べる元は、実際に別々に買う合計にする（Graza の $43.98 は単品2本の合計 $42.98 より $1 高い＝反面教師）。
@@ -254,6 +269,11 @@
 48. **味（色）違いを別の商品にした品は、名前と値段のすぐ下に「選ぶ札の列」を置き、いまの品の札を地の色で塗る。**Fishwife：「Choose Your 3-Pack」・札 約114×167・sun の地と黒い枠。押してもページを移らず入れ替えるとなお良い（Fishwife は 2.5秒・6.6MB の移動）。
 49. **定期便を選んだら、名前の下の値段とボタンの値段の両方を、元の値段の打ち消し線つきで言い直し、間隔の select は選んだ枠の中にだけ出す。**Fishwife：$32 → $28.80・30／60／90日。選ぶ前の枠には約束3行。
 50. **カートの引き出しの一番上に、残り額の一文と、両端に金額を書いたゲージを置き、届いたら文を替える。**Fishwife：「$43 from free shipping!」42% → 「Heck yeah! Shipping's on us!」100%。地との比が低い色のゲージは 1px の外枠で形を取る（sky / cream 1.89）。一回の買い方で入れた行にだけ定期便へ上げるリンクを置く。
+
+51. **会員（定期便）の値段を、一覧の全部のカードの下に帯で出し、詳細では買い方の行の中で大きさごとに言い直す。**Fly By Jing：カード 271×550 の下に 271×68 の黒い帯「MEMBERS GET 20% OFF ／ <s>$30.00+</s> $24.00+」、セール中の組は率と文を替える（5%）。詳細は 543×58 の2行（1回 $30.00／会員 $24.00）、3-Pack で $42.75／$34.20。ただし名前の下にも値段を置き、組なら1本あたりも書く（Fly By Jing はどちらも無い）。
+52. **贈り物の売り場は「値段×相手」の札を2列に置き、押した瞬間に並べ替え、0件になる組の札を薄くして押せなくする。SP は同じ項目を select に。**Fly By Jing：48px の札、55ms で 17→6品、opacity .35＋disabled＋aria-disabled、0件の文と CLEAR FILTERS。URL には残す（Fly By Jing は残らず、一覧にも無い）。
+53. **カードから入れるボタンは、押した瞬間に薄くし、入ったら文で言い、そのあと引き出しを出す。選ぶ物がある品はボタンの文を「CHOOSE」に替えて詳細へ。**Fly By Jing：63ms で opacity .6、0.91秒「ADDED ✓」、1.26秒で引き出し。
+54. **カートの一番上で、送料無料とその次のおまけの2つの目標を1本のゲージに印で並べ、残りの額を1文で言う。目盛りは線形に。**Fly By Jing：「You're $19 away from free shipping」＋「Spend $100 and get $25 in store credit」、$75 と $100 に丸い印。ただし $75 の印が4割の位置で線形でない（直すなら $75 を 75% に）。
 
 ## 反面教師
 - 購入ボタンを品の色で塗るのに字を白に固定し、9色中6色で 4.5:1 に届かない。品切れの灰の字も 2.56（rhode）。色ごとに白と濃い字の比を比べて選ぶ。
@@ -326,3 +346,11 @@
 - 味の札を押すたびにページを丸ごと読み直す（2.5秒・6.6MB）。/cart はトップ（10.1MB）を読み直して引き出しを開く（Fishwife）。
 - Offer の url が「https://eatfishwife.comhttps:/products/…」と2重で、Offer は1つの組だけ。画面で品切れの品が公開の .js では available:true（Fishwife）。
 - 返品を受けないことが FAQ の開閉の中だけで、詳細の質問にも購入の列にも無い（Fishwife）。
+- SP の詳細の最初の画面に値段もボタンも無く（値段 y=1,149・ボタン y=1,331）、固定の帯も無い。PC もボタンが y=919 で画面の外（Fly By Jing）。
+- 2・3・4本組に1本あたりの値段が無い（$15.00・$14.25・$13.50 は割らないと分からない）（Fly By Jing）。
+- 送料無料の額が、帯・タブ・引き出しは $75、送料のきまりのページは $65 と食い違う（Fly By Jing）。
+- 2つの目標のゲージで $75 の印が4割の位置にあり、$56 で 29.87%。目盛りが線形でない（Fly By Jing）。
+- 値段の数字のためだけに中文の書体 SimHei 2,883KB を一覧と詳細で読み、数字の後ろに空きが出る（Fly By Jing）。
+- 引き出しに role／aria-modal が無く PC で焦点が移らない。隠れた見出しが「undefined items」。CHECK OUT は白 on #FC521C 3.30:1 で、SP はチャットの丸が重なる（Fly By Jing）。
+- 詳細を開いて数秒で全面の割引の窓が購入の列を覆う（Alia、JS と絵で約1.8MB）（Fly By Jing）。
+- 詳細で SOLD OUT の品が一覧では印なしの「SHOP NOW」。入荷通知のアプリは読むが欄を出さない（Fly By Jing）。

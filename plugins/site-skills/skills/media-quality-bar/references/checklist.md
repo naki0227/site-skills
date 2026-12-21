@@ -388,4 +388,9 @@
 - [ ] 一覧のページ送りに番号と rel="next" があるか（Mother Jones：「Next」の文字だけ）
 - [ ] meta の日付の名前が規格どおり（article:published_time）で、更新日が公開日より後か（Mother Jones：article:published・modified が公開より前）
 - [ ] SP の本文に挟む広告や誘いの枠の数を数え、SP のページが PC の何倍の長さになるかを確かめたか（Mother Jones：feature で 7枠・1.55倍）
-
+- [ ] 表示の小さな画像（顔・アイコン・レビューの写真）が原寸を読んでいないか（DELISH KITCHEN：60px の顔に 3435px・5,557KB）
+- [ ] SP で手順の動画や本文の一部を「アプリで見る」に回していないか（DELISH KITCHEN：手順の動画4つがアプリだけ）
+- [ ] 動画のレシピの Recipe に VideoObject（手順の区間は Clip）を入れたか（DELISH KITCHEN：video が null）
+- [ ] viewport で拡大を止めていないか（DELISH KITCHEN・クラシル：user-scalable=no）
+- [ ] 「もっと見る」などの短いボタンの字が、箱の幅で2行に折れていないか（DELISH KITCHEN：90px で「もっと見／る」）
+- [ ] 何品もまとめた記事に、品の名前へ飛ぶ目次があるか（DELISH KITCHEN：4品・SP 12,688px に目次 0）

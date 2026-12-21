@@ -198,7 +198,22 @@
 - **データ**：JSON-LD 5ページとも0。h1 はトップだけ（下層4ページは題が h2）。hreflang 0。inspect（トップ）FAIL 4（最初の画面の文が同意の窓の 12px だけ）／WARN 10。
 - **重さ（PC/SP、測定ツール）**：top 3.05/2.33MB、about 11.33/8.96（JPEG 1枚 5,163KB）、business 5.86/5.36、recruit 2.22/2.22、news 4.76/2.96。最初の画面の動画を足すと 10秒で PC 25,088KB・SP（iPhone 13）44,253KB（SP 用の動画が空で 1080p を読む）、reduce でも再生を続けて 38,157KB。
 
-## 真似る型（竹中庭園緑化・由紀精密・Vitsœ・能作・玉川堂・HOSOO・Heath Ceramics・Pentagram・Snøhetta・FREITAG・Fairphone・Carl Hansen & Søn・Heatherwick Studio の13サイトから）
+### Tony's Chocolonely（https://tonyschocolonely.com/ 、2026-12-21 解剖。選んだ理由：包み紙の書体 Chocolate letter を全ページの題に使い、1行ずつ箱の幅に合わせて大きさを計算する部品（fluid-heading）、clip-path で紙を手で切ったようにゆがめる札とボタン、下の区画の色を拾ってコントラスト 4.5 で字を白黒に替えるヘッダー、「Dear Tony's Chocolonely,」で始まる手紙の形の問い合わせ。事例集の掲載・受賞歴は確かめられなかった。社員数・売上をサイトで確かめられず、自前の工場1つと国ごとのサイトを持つ製造・販売の会社としてここに入れた）
+アムステルダムのチョコレート会社。Shopify のテーマ（Tailwind の ap.main.css 161KB・カスタム要素 90 個の ap.main.js 165KB）。Global は英語、国ごとのサイトは別のドメイン。採用は Recruitee（jobs.tonyschocolonely.com）。
+- **ヘッダー**：帯 30px（「Select your country first by clicking on the flag icon」）＋ sticky 60px、ロゴなしで home / choco shop / our promise / news / contact（American Typewriter 700・15px）と右端の地球。3項目が白い板を開く（mouseover と focus、aria-expanded。板の高さ 172／380／328px、our promise の板は 34px 前後の字で6行＋serious statements の下に7行）。開くと帯の地が赤に。SP は「=」→ 全画面の色の地に白い紙の箱、下の階層がある項目は「choco shop..」のように「..」で終わり、Esc で1段戻る・フォーカスを閉じ込める。パンくずなし。
+- **ヘッダーの色**：区画ごとに地の色を宣言し（header-settings）、スクロールでは elementsFromPoint(1,10) の地の色を拾って、字は黒との比が 4.5 以上なら黒・未満なら白（main.js の G(色,"#000")>=4.5）。
+- **トップの順番（PC 3,587px）**：Visit our sites（h1、国の札6枚、677px）→ crazy about chocolate（商品の送り4枚）→ serious about people（拳の板チョコの絵と1段落）→ what's new?（4件）→ let's be serious friends（メール欄）＋フッター。2つの題は h3「crazy about chocolate, serious about people」を割ったもの。何の会社かが初めて出るのは PC 1,534px（43%）・SP 3,346px（52%）。どのページも最初に「Welcome to Tony's!」の窓とクッキーの帯が重なる。
+- **題**：fluid-heading が語を N 行（data-lines="SP,PC"）に割り、1行ずつ 8px で測って「箱の幅 ÷ 行の幅」倍にする。行間 .85em。上限は短い行（3字未満）か5字以下の題だけ PC 200px・SP 110px。測った大きさ PC 111.93〜223.03px・SP 42.18〜110.37px。
+- **沿革（/pages/tonys-timeline）**：2001〜2024 の11の年と「& BEYOND」を青い矢印でつないだ札の絵。全部が PNG 1枚（PC 用 幅 5,324px・251KB、SP 用 1,290px）で alt=""。数字（the first 5,000 bars・€100 million revenue mark・Mission Allies to 8）も絵の中だけ。会社概要の表は無く、住所は問い合わせのページの下に2つ。
+- **事業（/pages/our-promise）**：絵＋4行の題＋let's get into it → the problem・what?! forced labor?・Tony's route・Sourcing Principles・all hands on deck! の5区画（どれも 468px、絵｜文の左右交互、黄の tell me more で開く）。本文に「1.56 million children*」と注「*NORC report, 2020」。PC でも横はみ出し 2,180px／1,440。
+- **問い合わせ**：青い地に紙の箱とクリップの線画、「Dear Tony's Chocolonely,」「I'm writing to you because:」の下に理由5つ（I have a question・a complaint・an idea for a new flavour・a compliment・I want to report an ethical concern or misconduct）。選ぶと欄が出る：質問・苦情 4（message*・attach a picture・name*・email address*）、新しい味・倫理の通報 3。ボタンは「send letter」。
+- **採用（Recruitee）**：白 96px のヘッダーに5項目、赤い帯 285px の題（見出しの要素でなく h1 0）→ 2段落 → 動画 → role="tab" の国のタブ6つ・検索・部署・都市・「9 jobs」・Share。タブと検索は ?jobs-c88dea0d[tab]=NL&[search]=manager で URL に残り 0KB。国ごとの h3（赤 24px）の下に2列の札（職名・On-site／Hybrid・所在地・View job）。0件は「0 jobs」の字だけ、部署の選択肢4つに件数なし（「No department」が選べる）。求人の詳細の JSON-LD は JobPosting で baseSalary 19.58 EUR／HOUR。How we hire は1段落（書類→電話→面接→職による課題）。採用はヘッダーの上の段に無く、contact の板の3行目とフッターの about us の3本目。
+- **ニュース（/blogs/news）**：4列の正方形の絵（題の字は絵の中）・黄の「news」の札・日付「01 October 2026」・題 18px/24px（SP 14px/18px）。全 46件を 16件ずつ、32件までスクロールで自動、その先は「Showing 32 of 46」と板チョコの絵のボタン（区画をページ数ぶん赤で塗る、読み込み中は 200ms ずつ1区画）。札は全部「news」で絞り込み0、URL は替わらない。2025-04-15 の次は 2026-02-03。
+- **見た目の値**：色の変数 18（--color_tonys-red #EB0000・blue #006BE1・yellow #FFED00・white・black・gray #F1F1EC の土台6＋almond-green・caramel-orange・pretzel-purple など味の名前の12）。白／赤 4.63・黒／黄 17.37・白／青 5.01・黒／青 4.19。書体は Chocolate letter 400 と American Typewriter 600/700（自前 woff2 153KB）。段は heading-1 26/32（PC 60/60）〜 body-3 11/14 の6つ、本文 PC 18px/24px・SP 16px/18px。箱は clip-path の polygon（--clip-deform .125rem／.25rem、12通り、トップで 22要素）。動きは包み紙を開く animation-wrap .6s（SVG マスク3枚）・stagger .1s steps(1,end)・transition 4つだけ。reduce 0。
+- **データ**：JSON-LD はトップの Organization（slogan つき）・WebSite・SearchAction だけ。h1 はトップ「Visit our sites」、沿革 0、our promise 2（1つは空）。SP は5ページ中4ページで横はみ出し 417px／390。inspect（トップ）FAIL 2（overflow）／WARN 16。
+- **重さ（PC/SP、測定ツール）**：top 5.95/5.78MB（JS 5,132KB＝86%、うち Shopify の決済画面 checkout-web の JS 5本 2,304KB、Sentry の録画 261KB）、about 5.46/5.79、business 6.05/5.89、recruit 3.23/3.23（JS 1,819KB・PNG 1枚 824KB）、news 5.67/5.62。転送量（圧縮後）はトップ PC で自ドメイン 2,207KB・GTM 138KB・Sentry 89KB・Klaviyo 77KB。
+
+## 真似る型（竹中庭園緑化・由紀精密・Vitsœ・能作・玉川堂・HOSOO・Heath Ceramics・Pentagram・Snøhetta・FREITAG・Fairphone・Carl Hansen & Søn・Heatherwick Studio・Tony's Chocolonely の14サイトから）
 - 会社概要は表で全部書く。右上に「（YYYY年MM月現在）」、従業員は部門別の内訳と合計（竹中庭園緑化 34行）。取引先は業界ごとに3〜5社＋「その他、約N社」、認証は範囲と登録番号まで（由紀精密）。3サイトとも数字の帯が無い（Vitsœ は表も無く、年数は本文だけ）。作るときは数字4つを表の上に、どれにも日付を添える。
 - 沿革は全部の年を1ページに並べる（竹中庭園緑化 49行、由紀精密 20行、Vitsœ 48年）。長いなら Vitsœ のように年の帯を貼りつけ（65px・今の年に下線）、押した年を URL（#1976）に残す。最後の行は今年か「今日」。
 - 何をしている会社かは、事業の名前より「客の言葉」か「事例」か「割り算」で見せる。竹中庭園緑化は悩みの吹き出し6つ、由紀精密は事例36件を材質と加工の札で、Vitsœ は値段を年と週に割る（£520→£52／年→£1／週）。
@@ -256,6 +271,14 @@
 - 下層では同じ群の項目をヘッダーの行に小さく並べ、群といまのページを太字にしてパンくずの代わりにする（Heatherwick Studio：14px 大文字、いま 700・ほか 300）。
 - 人数は大文字か題の1文に入れ、採用のページでも同じ数を使う（Heatherwick Studio：About「OVER 250」・Teamtailor「over 250」）。受賞は作品ごとに束ね、総数を1文で添える（「more than 100」）。
 - トップの宣言の文の中の言葉を下線のリンクにして、行き先を文で示す（Heatherwick Studio：3つ、下に 14px の Find out more…）。
+
+- 題を1行ずつ箱の幅いっぱいに伸ばす：語を N 行（SP と PC で別）に割り、1行ずつ小さな大きさで測って「箱の幅 ÷ 行の幅」倍。行間 .85em、短い行だけ上限（Tony's Chocolonely：PC 200px・SP 110px、測った 111.93〜223.03px）。商品の書体を持つ会社なら、その書体で全ページの題を作る。
+- 箱の角を紙を手で切ったように 2〜4px ずらす：回転・影・角丸でなく clip-path の polygon で、4つの角の1つか2つを .125rem（大きい箱は .25rem）。形を12通り用意して札・ボタン・窓に配る（Tony's Chocolonely）。
+- ヘッダーは下の区画の地の色を着て、字は黒との比 4.5 で白黒を決める（Tony's Chocolonely：区画ごとの宣言＋スクロールで (1,10) の色）。色の強い区画を続ける会社サイトで、帯とヘッダーの境が消えない。
+- 会社の一言を2つの区画の題に割る（Tony's Chocolonely：商品の区画「crazy about chocolate」＋使命の区画「serious about people」＝ h3 の1文）。フッターのメール欄の題も同じ言葉の言い換えに。
+- 問い合わせは手紙の形：宛名 →「〜のことで書いています」→ 用件5つ（質問・苦情・新しい案・褒め言葉・倫理の通報）→ その用件に要る欄だけ（3〜4）→「send letter」（Tony's Chocolonely）。通報の窓口も同じ紙の5つ目に置く（Fairphone の批判の窓口と同じ向き）。
+- 色の変数を商品の名前で持つ：土台6色＋味の12色（--color_almond-green など）。商品の地は味の色、ほかの部品は土台だけ（Tony's Chocolonely）。
+- 「Showing 32 of 46」の数と、商品の形の進み（板チョコの区画をページ数ぶん塗る）を続きのボタンにする（Tony's Chocolonely）。自動の読み足しはせず、ボタンだけにする。
 
 ## 反面教師
 - 会社のこと（会社概要・採用・報道）をフッターと MISSION の奥だけに置き、PC のナビを商品と使命の2つにする（FREITAG）。採用は件数つきでヘッダーに、会社は板の群に（rules.md 55・58）。
@@ -320,3 +343,8 @@
 - 下層4ページに h1 が無く、JSON-LD が0、ニュースは1ページ 100件で絞り込み0、送りは Next Page だけ（Heatherwick Studio。rules.md 71）。
 - 採用システムの部門の絞り込みに 14部門を並べ 11が (0)、部門名に綴りの誤り（Heatherwick Studio：Teamtailor）。採用が STUDIO の重ねの8番目だけで、フッターにも無い。
 - About の写真1枚が縮小なしの 5,163KB の JPEG、フッターの字 12px・2.88:1（Heatherwick Studio）。
+- 最初の画面と h1 を国を選ぶ札6枚（Visit our sites）にし、窓とクッキーの帯も重ねる。何の会社かは PC 43%・SP 52% の位置（Tony's Chocolonely。rules.md 47）。
+- 沿革を PNG 1枚（幅 5,324px）にして alt=""、数字も絵の中だけ。2024年で止まり、2025・2026 はニュースにしか無い（Tony's Chocolonely。rules.md 21・74）。
+- 採用がヘッダーの上の段に無く contact の板の3行目、採用サイトの h1 0、0件は「0 jobs」の字だけ（Tony's Chocolonely。rules.md 58）。
+- ニュースは全部「news」の札で絞り込み0、スクロールで勝手に読み足して URL も替わらない（Tony's Chocolonely。rules.md 71）。
+- 会社の話のページにも決済画面の JS 2,304KB と Sentry の録画 261KB を読む。SP は横はみ出し 417px／390 がほぼ全ページ、本文 16px に行間 18px（Tony's Chocolonely）。

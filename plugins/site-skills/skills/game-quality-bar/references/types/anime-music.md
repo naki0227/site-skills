@@ -195,6 +195,20 @@
 - **動き**：cubic-bezier(.18,.89,.32,N) の N を 1・1.25・1.5・1.8・2.5・3 で使い分ける（押せる物の跳ね方の段）。写真のなぞり rotate(2.5deg) scale(.99,1.02)、題の語 translateY(105%)→−5%（.75s (.17,.84,.44,1)）。reduce で全部の transition・animation を .01ms にする1か所あり、ただし Vimeo は流れる。
 - **重さ**（measure.js、解析タグ除く）：top PC 18.78／SP 19.10MB（mp4 11,644KB）、history 10.83／10.10MB（手描きの PNG 1,130KB）、映画 12.68／12.65MB（JS 6,025KB）、news 5.49MB、ストア 3.31／3.13MB。地の柄 blueprint.png 521KB と pattern.jpg 289KB を毎ページ2回ずつ取る。inspect.js（top）FAIL 2／WARN 13（書体4・Cookie の帯の説明 359字・最初の画面が動画だけ）。
 
+### Gorillaz 公式（https://gorillaz.com/ ・2026-12-21 解剖。仮想バンド（英国、Jamie Hewlett と Damon Albarn）。9作目『The Mountain』発売後、2027年1月にインドのツアー。歩いた5ページ：/・https://kongstudios.gorillaz.com/（Unity WebGL の世界）・/kongstudiosfaqs/・/tour/・ストアの1品 https://store.gorillaz.com/products/the-mountain-gatefold-vinyl 。人物のページ・ニュースの一覧は無い。受賞：2006年 Webby Awards の Special Achievement・Artist of the Year〔当時の Kong Studios を模した gorillaz.com〕、2025年の作り直しの受賞は確かめられなかった）
+- **枠**：WordPress の自前テーマ（jQuery 3.7.1、style.css＋home.css 58KB、home.js・carousel.js 11KB）、世界は Unity WebGL（Addressables の bundle）、ストアは Shopify、ツアーは Bandsintown の埋め込み、登録は Openstage（gorillaz.os.fan）の iframe。:root の色は --primary #fff・--primary-alt #F7F4EF・--secondary #000・--tertiary #20a1b0・--accent #b71d1c・--pink #ba0070・--orange #d55b15、余白は --xl 140・--l 70・--m 40・--s 25・--xs 15（1024px 以下で 70・35・20・15・5）。
+- **最初の画面（top）**：4人の絵（KV）を #hero に 100vh／100svh、字はロゴの画像（alt「Gorillaz」144×48）とナビ4語だけ。動画・音・発売日なし。発売の告知は2つ目の区画の「GORILLAZ • THE MOUNTAIN • OUT NOW」（Linotype Heavy 24px／36px）、その上にヒンディー語の「पर्वत」（山）の字の絵 200×130（alt「Mountain」）。ナビは Linotype Bold max(14px,1.5vw)・#d55b15、地の雲 #b69364 とは 1.38:1 だが黒い影2段（.045em .136em／.05625em .17em）と縁 .5px で読ませる。KV は img 3枚（large・desktop・mobile）を display:none で出し分け、PC でも SP でも3枚 759KB を取る。
+- **区画**：hero 900 → #mountain 890（ベージュ #D7C8A1＋beige-texture.jpg 422KB、左右に rgba(0,0,0,.4) の陰 10vw＋40px）→ .tour 693（写真の背景 background-attachment:fixed）→ #listen 900 → #kong 1216（黒、h1「KONG STUDIOS IS BACK」50px／SP 35px と ENTER・FAQ の釦 #db5e16・黒字 5.62:1）→ #sign-up 550 → footer 121。h1 はページに1つで4つ目の区画。
+- **品の横送り（#mountain-carousel）**：14点、札 40vw・間 4vw（1024px 以下 55vw／2vw、600px 以下 65vw／1vw）、真ん中だけ thumbnail 70%→100%、translate .5s ease-out・opacity 1s、品の名前（30px／SP 18px）は transition-delay .5s で出る。三角は span の clip-path で 25px（450px 以下 15px）。.auto-swipe が無いので自動では動かない。押して 46〜55ms。14本の a の中は alt="" の img だけで名前なし、三角の button 4つと SNS 5つも名前なし、見えない札にも Tab が入る。値段は0件（11本がストア、3本が ffm.to）。
+- **世界観（Kong Studios）**：HTML 7,164B に canvas だけ。読み込み中は LoadingLoop.mp4（2,962KB、影絵の雨の場面）と棒（632px・#777／#031a1e、数字なし）。門の画面まで 47.12MB（PC・SP 同じ、bundle 29,225KB・音 10,551KB〔墓場の BGM 8,733KB を押す前の SP 18.1s に取る〕・Unity 本体 4,556KB）。門の文と ZOMBIE GAME・ENTER LOBBY・KONG FAQ は canvas の絵で h1 0。ENTER LOBBY を押してから 72秒で ＋102.5MB（受付の Rosemary の吹き出し）。ロビーと墓場は誰でも、4人の部屋は無料アカウント（13歳以上）の先。reduce でも取る量は同じ。SP は縦に PC の画面を縮め本文約 9px、FAQ が「横向き・パソコンで」と書く。
+- **人物**：紹介ページなし。4人は KV と T シャツの柄、Kong の部屋（1階 Noodle・Russel、地上 2D の部屋とギャラリー、地下 Murdoc の Winnebago と Kong Racers）、ストアの説明の1行だけ。
+- **ツアー**：Bandsintown（main.min.js 2,308KB）で 2027年1月23・27・31日の3件、data-events-to-hide に34件の ID。隣のポスターは「Latin America Tour 2026」（終わった日程）。a.bit-event の中に a が3つ（入れ子）。bit.js が sold out を Join Waitlist に書き換え、1,500ms の setInterval を止めない。/tour は見出し0。
+- **買う**：ストアの品ごとのページ。Gatefold Vinyl £28.99（h1 40px archivo-condensed、値段 18px／SP 16px）、CD (Deluxe) £18.99、LP & CD Bundle £32.99、Book Edition (LP) £49.99、Boxset £79.99、Hoodie £70（XS〜2XL）、Poster £15。Kong Card は $4／年（FAQ）で通貨が違う。同意の帯は本体と Kong が CookieYes、ストアが OneTrust（1,943KB）。
+- **ナビ**：position:fixed・高さ 128px（SP は縦に積んで 133px、上から rgba(0,0,0,.3) のグラデ）。STORE（lnk.to）と KONG STUDIOS は target=_blank で印なし。SIGN UP は home.js が setTimeout 7.5ms×300手（約 2.25s）で scrollTo、止めは mousewheel だけ、1手の量は目的の位置÷300。
+- **動き**：transition all .5s ×12・opacity .3s ×5（ホバーで .7）、視差は scroll のたびに −top×0.2（#hero・#kong の背景・#mountain の背景の位置）。keyframes 0・prefers-reduced-motion 0件。
+- **文字**：Balboa（Adobe Fonts、300、アルバム名 30px／SP 22px・TICKETS 22px）と Linotype Univers Condensed の自前 5本（420Cn・521CnMdIt・720CnHeavy.ttf 145KB・820CnBlack・920CnXBlack）。inspect：書体5種で FAIL、端末の標準の字 54%（フッター・同意の帯）、本文 14px。
+- **重さ**（measure.js）：top PC 17.13／SP 14.38MB（JS 8,974KB：Bandsintown 2,308・mapbox-gl 1,318・Stripe 1,247、ホスト別で reCAPTCHA の gstatic 2,660KB と os.fan 2,534KB は登録の iframe）、faq 5.80／5.58MB（地図も決済も無いのに mapbox 1,318・Stripe 1,248KB）、tour 8.24／7.76MB、ストア 14.53／13.44MB（299本、back-in-stock 1,805KB・checkout-web 1,734KB）。inspect.js（top）FAIL 2／WARN 12。
+
 ## 真似る候補（見本1つ。2つ目で確かめたら「真似る型」へ上げる）
 - 入口で音の有無を選ばせ、音なしを文字のボタンにする（Wicked：72px の丸＋192×48）。音のファイルは「音あり」を押してから取る。
 - 世界観は場所の単位で URL を切り、どの場所にも同じ入口（ようこそ＋地名＋操作の説明3つ＋始める）を置く（Wicked：5部屋）。
@@ -244,6 +258,9 @@
 - シリーズの区切り（編・期）ごとに地の色を1つ決め、地をその色で巡回させる（鬼滅の刃：5色・10s・.6s ease-in-out・開くたびにランダム）。真似るときは全色で白い字 4.5:1・止めるボタン・reduce で巡回なし。ぼっち・ざ・ろっく！の「区画ごとの地の色」と近いが、時間で替えるのは見本1つ。
 - 開幕を作品の絵の歴史（27枚のポスター）を重ねるものにし、最後を筆の形の mask で消す（鬼滅の刃：約 0.44s おき・13.2s・SKIP 140×30）。見本1つ。
 - ニュースの日付を大きく（28px）、年を縦の小さな字で横に（鬼滅の刃）。見本1つ。
+- 作品の題を、作った土地の字で絵にして2つ目の区画の主役にし、英字の題は 24px の1行に下げる（Gorillaz：「पर्वत」200×130）。見本1つ。
+- 世界観を歩ける場所（WebGL）にし、ログイン不要の階とアカウントの階を分け、FAQ に階ごとの部屋の一覧を文字で置く（Gorillaz：Kong のロビーと墓場は誰でも、4人の部屋は13歳以上のアカウント）。世界の重い分は場面ごとに押してから（門まで 47.12MB、ロビーは押してから ＋102.5MB）。見本1つ。
+- 品の横送りは真ん中の1枚だけ大きく、名前は札が止まってから .5s 遅れて出す。自動では送らない（Gorillaz：札 40vw・間 4vw・.5s ease-out）。見本1つ。
 
 ## 真似る型（Wicked と SAKAMOTO DAYS の2つで確かめた）
 - 「いま何ができるか」をロゴの近くに日付で出し、時期で替える（Wicked：「ON SALE NOW. DIGITAL, 4K UHD & BLU-RAY.」12px、SAKAMOTO DAYS：「2027.01.ON AIR」1402×273）。どちらも弱点があった（Wicked は 12px、SAKAMOTO DAYS は画像で最初の画面の外）ので、文字で組み、最初の画面に入る大きさで、日・曜日・時刻まで書く。
@@ -338,3 +355,6 @@
 - SP で html を 3.125vw にし、本文が 12.19px（鬼滅の刃：inspect で 13px 未満 40%）。
 - ページの頭の白い題を黄 #f7ab1f に置き 1.94:1（Wallace & Gromit：映画・歴史・ニュースの h1 140px）。大きな題でも 3:1 を割る。題を黒（10.80:1）にする。
 - ニュースの絞り込みも商品の色の選択も URL に残らない（Wallace & Gromit：/latest-news/ のまま、ストアは /Oat/ のまま）。
+- 世界観の門の文とボタンを canvas の絵にし、h1 0・読み上げ0（Gorillaz Kong Studios）。文とボタンは HTML で canvas の上に重ねる。
+- ツアーの日程（2027年インド）の隣に、終わった日程のポスター（Latin America Tour 2026）を残す（Gorillaz /tour）。
+- 品の横送りの a の中が alt="" の img だけで名前なし、見えない札にも Tab が入る（Gorillaz：14本）。

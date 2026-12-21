@@ -192,8 +192,22 @@
 - 動き：公式のボタンは background-color .3s cubic-bezier(.4,0,.2,1)、keyframes 14。券の店の段は background .3s、窓は vfm-slide-up、keyframes 27（Toastify 22）。prefers-reduced-motion はどちらも0。
 - 重さ（PC / SP）：公式トップ 31.82 / 26.97MB（動画 10,665KB、下まで送ると 48.9MB）、券の店の暦 3.60 / 3.60MB（自前の JS 1,862KB、外のタグ 約8.5MB を足すと 11.7MB）、暦で日を押して +5.93 / +5.64MB、詳細へ +0.11 / +0.15MB、営業カレンダー 12.75 / 10.89MB（トップの TOPICS の PNG 5.75MB を読む）、規約 7.94 / 7.13MB。
 
+### Rijksmuseum（https://www.rijksmuseum.nl/en ・2026-12-21・アムステルダムの国立美術館の時間指定入場。券の店は同じドメインの /en/tickets〔Nuxt の /_ticketshop/〕に、券売りの Enviso の web components〔shadow DOM〕を載せる）
+条件：Entrance Museum・大人2名。PC 1440 と SP 390 で計測（tools/measure.js・flow.js・Playwright）。日時の段の Continue（3. Overview でかごを作る）は押していない。
+
+- **検索フォーム（券の段）**：日付より先に券の数。入口の「Plan your visit」に券2行（展示つき／常設のみ）、右に橙 #CC4C28 の「Tickets」95×50。押すと同じページの下に7種の券の行（Adults｜From €25・18歳以下 Free・Museum Pass・EYCA From €12,50 ほか）。− ＋ は 50×50、行の間 110px（SP は部品 148×80・行の間 96px）。0 の − は灰で押せない。上限は API の maximumTicketQuantity（大人15・18歳以下5）で画面に言葉なし。「From €25」は値段の表示でなく券の名前の文字（price 25.0）。右下に貼り付く箱の「Choose date and time」200×50（SP は下の帯 390×82）。0枚でも帯は橙で出ている。
+- **段**：1. Tickets → 2. Date, Time and Extras → 3. Overview → 4. Your info → 5. Payment。3〜5 はタブが DOM にあり大きさ0で、2段だけが見える。
+- **空きと料金（日時の段）**：1か月の暦（升 70×70・23.3px、SP 50×60）。2か月の並びは入れ物が 766px 以上のときだけで、PC 1440 でも1か月。過ぎた日は地なし・取り消し線・aria-disabled。空いている日は #40474F、選んだ日は rgba(0,0,0,.5)＋白の下線。日の値段の欄（enviso-prices-per-day）は display:none。開いた時は今日と最初の枠（9:00）を選んだ状態で、Continue は白、日を押すと #CC4C28。時間枠は 1時間ごとに8つ（9:00〜15:00 開始、最後だけ 15:30〜17:00 の90分）、193×61・3列（SP 175.5×58・2列）。選ぶと黒地＋白の下線、background-color .2s linear。
+- **残り**：capacities の quantity が枠の残り（12/21 は 1,342〜1,702、12/24〜1/2 は 1,761〜1,939）、totalQuantity はどの枠も 12,000（日に 96,000）。枠の中に残りの span と「1548 tickets remaining.」を描いて display:none、枠に last-tickets-percentage="25"。残り÷12,000 は 11〜16% だが印は出ない。休館日なし（12/25・1/1 も枠あり）。暦は availabledays を quantity=0 で引き、人数で変わらない。
+- **反応**：日を押すと capacities（その日と翌日）を 0.50〜0.64秒・+2KB。月を送ると availabledays 1か月を 0.51秒・+3KB。券の段を開くまで +515KB、日時の段へ +108KB。
+- **見出しの書式**：英語の画面でも端末の言語で組む。en「Available time slots for Monday, December 21, 2026」、ja「Available time slots for 2026年December月27日Sunday」、時刻も「9:00 AM - 10:00 AM」→「9:00 - 10:00」で枠の列が3→4に替わる。
+- **追加の品**：日時を選ぶと暦の下にガイドツアー（€7,50 per person・English・日に60人で 12/21 は残り51、画面に数なし）の札と「Add to order」。データは「入場から7時間のうちの枠」「数は本の券と同じに」（MustMatch）。
+- **値段**：展示のページの箱に Adults €25／From 2027 €26,50／Students €12,50。FAQ は2027年の日へ移すと差額 €1,50。券の店は日を選んでも値段も合計も出さない。EYCA の半額は FAQ €12.50・券の店 €12,50・英語版の案内 €11,25（「vanaf 2027」とオランダ語が残る）。
+- **予約前の不安**：券と日時の段の見える文に refund・cancel・non-refundable が0語。FAQ の開閉に「paid tickets are non-refundable」（無料券だけ取り消せる）と、日の変更は問い合わせのフォームで2〜5営業日前まで。規約は「Right of withdrawal」で、入場券が対象外の1文は最後。日時の段の売り文句は「Choose your start time below. We are open until 5 PM」1行。
+- **データ・重さ**：5ページとも JSON-LD なし、地図の埋め込みなし。PC 2.69〜3.10MB・SP 2.24〜2.64MB。写真は焦点の座標つきで幅ごとに切った webp（元 8192×5464 → 1440×432 が 104KB）。いちばん重いのは券の店の JS 723KB。書体は自前の RijksText 1つ（woff2 30KB）。公式 CSS の券の部品の大きさの変数6つが「[object Object]」。
+
 ## 真似る型
-（見本：JUNGLIA OKINAWA・Othership・チームラボプラネッツ・Lost Shore Surf Resort・東京スカイツリー・はとバス・SHIBUYA SKY・地中美術館・アンネ・フランクの家・Sky Lagoon・GoBoat・LAAX・Flight Club。2つ以上で同じだったことを先に、1つだけの型は出典を添えて書く。）
+（見本：Rijksmuseum・JUNGLIA OKINAWA・Othership・チームラボプラネッツ・Lost Shore Surf Resort・東京スカイツリー・はとバス・SHIBUYA SKY・地中美術館・アンネ・フランクの家・Sky Lagoon・GoBoat・LAAX・Flight Club。2つ以上で同じだったことを先に、1つだけの型は出典を添えて書く。）
 
 1. **枠は時刻順に全部並べ、満員・過ぎた枠も消さずに残す。** 1日なら時刻の行（Othership：23行・行の間 117px／プラネッツ：26行・492×55）、1週間を見せるなら行＝時刻・列＝7日の升（Lost Shore：1時間 45px・升 40×40）。満員・過ぎた枠の文字は 4.5:1 以上にする（プラネッツ #e0e0e0＝1.32:1、Lost Shore の opacity .5 で白字 1.62〜1.85:1 は直す）。
 2. **在庫が場所で分かれるなら、場所ごとに別の行・別の升にする。** Othership：Sauna 1〜6 を別の行／Lost Shore：Reef Left・Reef Right・教室を別の升（423px、頭の帯に名前と色）。日付より先に場所を選ばせる形もある（Othership の店）。SP は升を幅に収めて場所をタブで替える（Lost Shore の横 2,531px は反面教師）。
@@ -260,6 +274,9 @@
 54. **値段が日で変わらない入場券は、暦を「売っている／売っていない」の2値にし、日で替わる「並ぶ券」は次の一覧で。**（JUNGLIA：24日分で値段は同じ、升 103.7×64 に日付と ○×、日で替わるのは券の数 17〜30）。値段が日で変わるなら型8・42。
 55. **時間枠は一覧のカードから窓で先に見せ、窓で選んだ枠を詳細の選択へ持っていく。窓の題に「後から選べる」と書く。**（JUNGLIA：「予約可能時間を見る」→「予約可能時間（後から選択可）」の窓 → 「詳細を見る」で select にその枠）。詳細の側でも残りの印を同じ決まりで出す（JUNGLIA は詳細の select に数が無い）。
 56. **カートが在庫を押さえないなら、そう書く。押さえるなら押す前に書く（型41）。**（JUNGLIA：「カートに入れた時点では商品は確保されません。購入完了画面が表示された時点で確保」）。
+
+- **（Rijksmuseum）日を押すまで次へのボタンを弱い色で開き、押すと強い色に。** 今日と最初の枠を選んだ状態で開いても Continue は白、日を押すと #CC4C28。作るときは弱い間に足りないものを1行で言う。
+- **（Rijksmuseum）値段が年で替わるなら、券の行の値段を選んだ日で替える。** 本家は券の名前に「From €25」を書き込み、2027年の €26,50 は展示のページの箱と FAQ だけ。
 
 ## 反面教師
 - 詳細の URL を直接開くとエラー（JUNGLIA：/ticket/item/<ID>#detail → COMMON-ERROR-00014）。日付が画面の中だけにある。一覧の ?date_id=… と同じく詳細にも日を入れる。
@@ -331,3 +348,6 @@
 - 暦の単位の行「Prices shown in CHF for 1 day」が人数を言わない（升は2名の合計）。季節の外れ（リフトと斜面が少ない）は「Further information」の窓だけで、升に印なし。季節の後の5〜7月も送れて理由なし（LAAX）。
 - 取り消し・Flex+（CHF 5）・悪天候は返さない・6歳未満無料・キーカードの費用が券の面に0語、規約はドイツ語の PDF だけ。Next は言葉なしにかごを作る。Next の色が券で違う（灰と赤）（LAAX）。
 - 過ぎた日 opacity .6（約 2.6:1）、SP の値段・注記 12px が本文の70%。Offer の price が 0。英語の店の Cookie の窓がドイツ語（LAAX）。
+- 時間枠の残りの数を枠の中に描きながら display:none で隠し、8枠を同じ見た目で並べる（Rijksmuseum：残り 1,342〜1,939・定員 12,000・last-tickets-percentage="25" を持つ）。
+- 英語の画面の日付を端末の言語の書式で組み、「2026年December月27日Sunday」と混ざる（Rijksmuseum の Enviso）。
+- 券の段・日時の段に値段の合計も払い戻しなしも0語。上限（大人15）で ＋ が黙って止まり、0枚でも次へのボタンが橙（Rijksmuseum）。
