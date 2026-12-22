@@ -173,8 +173,19 @@
 - **見た目の値**：字は ui-1000 #1a1f2e（見出し、16.41:1）と ui-800 #50565d（本文、7.42:1）の2つ。地は白と ui-100 #faf8f8。色は ui・green・blue・lime・pink・red・purple・yellow の8系統×50／100／200／400／600／800／1000。書体は Matter（Displaay、Webflow から自前配信）1つ、太さ 500／400。html の字の大きさを calc(0.84rem + 0.32vw)（1440 で 18.05px、390 で 14.93px）にして全部 rem で組む：h2 46.92px（SP 32.85px）、h3 21.66px、カードの一文 16.24px（SP 13.44px）。角は .8rem・1.2rem・1.6rem・2.4rem（1440 で 14.4・21.7・28.9・43.3px）。ボタンの hover は perspective(1200px) translateZ(16px)・.24s cubic-bezier(.22,.61,.36,1)、カードの :active は translateZ(−12px)・.3s cubic-bezier(.165,.84,.44,1)、ばねは --spring: linear() の12点。GSAP 3.15（ScrollTrigger・SplitText ほか）。prefers-reduced-motion は CSS に0か所で、reduce でも animation 7つ（5秒の送り・90秒のアイコンの流れ×2・2.5秒の光×4）が動く。
 - **データと重さ**：PC で top 11.89MB（SP 8.06）/ features 5.21 / pricing 5.01 / customers 13.60（Cloudflare Turnstile 4.7MB、一覧の2・3ページ目の HTML を先に 690KB）/ docs 2.86MB。トップのホスト別は Wistia 5.7MB、Webflow 2.6MB、GTM 2.2MB、contentsquare・segment・osano・intellimize 各 0.4〜0.6MB。JSON-LD はトップに SoftwareApplication（featureList 6、offers 無し）、機能と料金に FAQPage、事例に CollectionPage。inspect（トップ）は FAIL 5／WARN 11（SP の tiny-text 17%・グラデーションの字・星の記号）。
 
+### Ashby（採用管理：ATS・CRM・面接の日程・分析、海外）https://www.ashbyhq.com/ — 2026-12-22
+- **最初の画面**：告知のピル（白地・紺→桃の縁、「Meet our new AI Interviewer」＋紫の Learn more）→ h1「What an ATS should be.」72px／575／行間 1.1／字間 −0.04em（SP 45.5px）→ 一文 20px #717075 の中の言いたい語だけ #141415／575 → メール欄 311×44（placeholder だけでラベル無し、type="text"）＋ Get in Touch 193×44（linear-gradient(#6857db, #473bce)、白の字 5.16〜7.36:1、角 6px）→ ロゴ2段。h1 は GSAP で語ごとに translateY(100%) rotateX(−45deg) opacity 0 から約1秒・語の間 約0.1秒、reduce でも動く。
+- **製品の見せ方**：DOM の模型は無い。top は製品のタブ5つ（Ashby Platform・ATS・Scheduling・CRM・Analytics、選んだタブ地 #eeedef、role="tab" なし、押すまで替わらない）と画像、規模別4枚はアイソメの絵。features は mp4 898×494（autoplay・loop・preload="metadata"、19.9〜33.8秒、PC で 6,828KB）。
+- **機能の並べ方**：仕事の流れ別。/platform/recruiting/ats は h1 72px → ロゴ → 「Legacy ATS／Ashby ATS」の2枚の図 → 3章（札 20px #473bce＋h2 30px＋動画＋下のタブ3つ、タブの button の中に題 20px と一文）→ 章の後に細かい機能を題 16px で（2＋3、5、2）→ 証言 → Explore the platform の4枚。
+- **料金表**：カード4枚 270×778（角 12px・影 elevation1、4枚同じ形、強調なし）。値段が出るのは Foundations（〜100人）だけ：select「Company size」5段の value がそのまま月額（300・400・500・700・900）、「Payment term」Yearly で ×0.9（$270〜$810）と「-10%」の札。合計は古い数字が下へ（translateY 150%・scale .9、position:absolute）、新しい数字が上から（−100%→0）、ばね約0.5秒。Plus（101-1000）・Enterprise（1000+）・Analytics は値段なしで決まり方を文で。比較表は11区分155行、見出しの行 sticky top:60px・高さ 60px、行 40px・ホバー #f7f7f8、全部の行名に 1px dotted と tabindex=0（Radix Tooltip、280px の説明）、検索欄 240×36（名前と説明の部分一致で「AI」が email・InMail の行も残す）、0件は「No features match “…”.」＋Clear search。SP は html 14px で列の頭 10.5px・行名 12.25px、検索欄なし。Add-ons 4（値段なし）、FAQ 11（Radix Accordion、FAQPage なし）。
+- **試すまで**：試用は無い。全ページの行動は /request-demo の「Get in Touch」1つ、top だけページの中にメール欄。カード不要などの表記は無い（試用が無い）。FAQ「Why take a demo?」。
+- **事例と信頼**：/customers は数字3つ（5+ hours・Replace 3+ tools・Up to 2x、30px #473bce、時点と数え方なし）→ 動画15本 → 事例35件を会社名の abc 順（ロゴを桃・灰・橙・薄紫の額 347×164 に入れ、題は「How 会社 …」、絞り込みなし）→ 証言を5ページ送り。top の証言はロゴ5つのタブで4〜8秒ごとに送る。Why Ashby は札の2列（紫 #ebe9fe／#0c092a 16.19:1、桃 #fce8f8／#3b0c2f 14.1:1、橙）を下へ白に溶かす。認証の帯は無く、docs の冒頭にセキュリティ担当への案内。
+- **ドキュメント**：docs.ashbyhq.com は Archbee。区分19、Ctrl K の検索、本文の頭に役割6つの入口（Admin・Hiring Managers・Interviewers・Sourcers・Recruiters・Coordinators、絵文字つき）、右に目次と Yes／No。reCAPTCHA の JS 866KB を3回読む。
+- **見た目の値**：地 #fcfcfe、字は gray13 #141415（見出し 17.97:1）・gray12 #373739・gray11 #717075（本文 4.79:1、本文の 45%）。紫 primary 13段（#0C092A → #FCFCFE、主は primary10 #473bce）・灰13段。影は card0（1px の輪 #0e3f7e15）・card1・card2（6層）と elevation1〜4。角 6・8・12・16・20・24px。書体は TT Norms Pro の可変1本（150KB、見出し 575・ボタン 545）、ロゴは Signifier の SVG。大きさ 0.75〜4.5rem の12段、SP は html 14px で本文 12.25px。移り変わりは microTransform 150ms／longTransform 400ms の cubic-bezier(0.16,1,0.3,1)、色 120ms ease-out。transition は prefers-reduced-motion: no-preference の中で付ける（57か所）。灰の弱い所：#9c9ca0 の段の札・h2 の後半 2.67〜2.74:1、placeholder 2.45:1、入力欄の縁 1.38:1。
+- **データと重さ**：PC で top 19.14MB（SP 18.80）/ features 19.82 / pricing 11.36 / customers 91.06（SP 57.10）/ docs 12.04。どのページも自社の求人の全件 api.ashbyhq.com/posting-api/job-board/ashby 2,573KB と、事例一覧の _next/data customers.json 2,249KB を読む。top は YouTube を押す前に 4,622KB。/customers は事例のリンクが見えるたびに事例ページの JSON（1件約 2.1MB、うち 99% は otherStories 2,142KB、本文 story 16.6KB）を先読みし、下まで行くと35本・75,712KB。構造化データは Organization・ImageObject・Person・WebSite だけ。
+
 ## 真似る型
-見本14（Backlog・コドモン・Linear・Attio・Plain・Ramp・Clay・Dovetail・Notion・Pitch・Cal.com・Basecamp・Mercury・Lattice）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
+見本15（Backlog・コドモン・Linear・Attio・Plain・Ramp・Clay・Dovetail・Notion・Pitch・Cal.com・Basecamp・Mercury・Lattice・Ashby）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
 1. **行動の数は、試す入口の有無で決める**：試せる製品は「試す」を主に（Backlog は試す＋資料、Linear は Get started と Contact sales）、試せない製品は資料請求＋問い合わせ（コドモン）。主は塗り、副は白地か枠か半透明。Linear のように最初の画面から行動を消さない（ヘッダーの 73×32 だけでは小さい）。
 2. **実績の数字には時点と数え方**：Backlog「2026年6月末」、コドモン「2026年10月1日時点」＋※の数え方と調査元。Linear は「40,000」を3通りに言い、時点なし（真似ない）。
 3. **料金は規模で決める**：Backlog は「31人以上か」を診断の1問に、コドモンは定員3段、Linear と Attio は per user/month の4列（Attio は 4列とも同じ 271×398 のカード）。人数で決まるなら、入力させる前に段を見せ、大きく出す価格は1つ（コドモン 88px、ほか 30px）。
@@ -243,6 +254,12 @@
 58. **料金は「まとめ1枚＋相談1枚」の下で製品を席単価で選ばせる**：Lattice は Foundations $13 と Enterprise の2枚、その下に基本3つ（$10・$8・$4）・全部に付く3つの帯・追加2つ（+$6・+$4）。真似るときは、払い方・最低額・通貨をカードの下に1行で書き、席数を入れると年額が出る計算を足す（本家は FAQ だけ）。
 59. **1製品の機能ページは左に sticky の名前、右にカードを縦に**：Lattice /platform/performance は名前4つ（今 #1a1f2e・ほか #92959c）、カード 663×459 全体がリンク。ほかの名前は 4.5:1 を超える灰にする（本家 3.00:1）。同じページに Changelog（目盛りと更新3件）を置いて、製品が動いている証拠を売り文句の隣に。
 
+60. **試せない製品は、いちばん小さい段だけ計算機で値段まで出す**：Ashby は Foundations（〜100人）だけ select 2つ（人数5段・払い方2つ）で Total を出し、上の3枚は決まり方を1文で（company size, usage, and commitment）。Lattice の「まとめ1枚＋相談1枚」（型58）と同じく、相談のカードにも何で決まるかを書く。
+61. **select の value を月額そのものにし、label をつなぐ**：Ashby は `<option value="400">11–25</option>`、年払いは ×0.9 と「-10%」の札を Total の横に。select は 105×36・16px・縁 #dbdbdc（縁は 3:1 以上に直して使う）。
+62. **合計の数字は古い方を下へ、新しい方を上から**：Ashby は translateY(0→150%)・scale .9（古い方は absolute）と (−100%→0)・scale .9 のばね約0.5秒。Mercury の桁ごとの回転（型55）より軽い。reduce では即替え、読み上げは今の値だけ。
+63. **比較表の行が100を超えるなら、検索欄と0件の戻り道を**：Ashby は155行に検索欄 240×36、0件は「No features match “…”.」＋Clear search、見出しの行 sticky top:60px、全行に tabindex=0 の説明。一致は語の頭にする（部分一致だと「AI」が email に当たる）。SP でも検索欄を消さない。
+64. **一文は灰にして、言いたい語だけ見出しと同じ黒と太さに**：Ashby は #717075 の中の「all-in-one」「that evolves at the speed of AI.」を #141415／575。題の下の一文が長くても、拾い読みで意味が通る。
+
 ## 反面教師
 - 商談予約ウィジェットを全ページで読み込み、どのページでも一番重いファイルにする。診断の途中で日時の枠を開いて結果と重ねる（Backlog）。
 - カルーセルの複製で同じ事例見出しの h2 を3回ずつ出す（Backlog トップ）。
@@ -272,3 +289,5 @@
 - 料金の A/B の版が決まるまで本文を visibility:hidden（最大 5,000ms）、SP の料金のラジオと札が 8.75px、test の版の表を SP で横に流して説明の列が切れる、FAQ の「$329/month total on Pro Unlimited」と行の「$199/mo, billed annually」が食い違う、棚のタイル 64／64 が tabindex −1、声 1,015件に絞り込みなし（SP 109,275px）、ナビの「Sign up free」が /pricing へ行く（Basecamp）。
 - 札「Annual Pricing (15% off)」に対し Plus・Pro とも 14.57%。機能ページと FAQ は「starting at $35/month」、すぐ下のカードは年払いの $29.90。JSON-LD の Plus の説明（Invoicing API 500/mo・Xero 6か月）がカードと違う。スイッチのオフが 1.21:1、「Expand all」に aria-expanded なし、桁のローラーが reduce でも動く、top の字の 53% が 12px の注記（SP 10px）、事例の一覧で RSC の先読み 96件、docs は3回の転送で API の1関数に着く（Mercury）。
 - 「free tour」の前に6項目（メール・名・姓・会社・規模・国）を全部必須にする。年払いだけ・最低年額 $4,000・USD だけを FAQ にしか書かない。prefers-reduced-motion が0か所で、5秒の自動送り・90秒の流れ・光が reduce でも動く。SP のカードの一文 13.44px・ボタン 11.95px。事例一覧で Turnstile 4.7MB を読む。同じ人の肩書が料金の帯と事例で違う（Lattice）。
+- 事例のリンクが見えるたびに約 2.1MB の JSON を先読みし（中身の 99% は全事例の一覧の重複）、/customers が 91.06MB。どのページでも自社の求人の全件 2,573KB を読む。YouTube を押す前に 4,622KB（Ashby）。
+- SP で html を 14px にして本文 12.25px・比較表の列の頭 10.5px、比較表の検索欄を消す。最初の画面のメール欄にラベルが無く type="text"。h1 の語の動きが reduce でも動く。FAQ 11問に FAQPage なし（Ashby）。

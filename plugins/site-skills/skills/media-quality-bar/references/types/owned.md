@@ -199,8 +199,22 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/・5,849px）、Typo
 - **広告と同意**：広告 0・同意のバナー 0。GTM 2件 897KB（展開後）と GA。CLS PC 0〜0.019・SP 0.007〜0.047。
 - **データと重さ**：JSON-LD 0（4ページ）。og:url・og:image が相対パス、トップの og:description が「TKTK」、記事の modified_time（2022-11-21）が published_time（2022-12-01）より前。measure.js でトップ PC 7.03／SP 5.97MB、一覧 2.44／2.44、記事 3.57／3.57（最初の図の GIF 1,351KB を SP にも）、長い記事 9.35／9.35（最初の画面から2秒で 10,477KB・45件）。ホストは自前・GTM・GA・cdnjs の4つ。jQuery 3.7.1・slick・lazysizes・Waypoints・Modernizr 2.8.3、main.css 224KB の多くが Bootstrap 3。
 
+### SSENSE Editorial（https://www.ssense.com/en-us/editorial ・2026-12-22 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ（/en-us/editorial・3,513px）、Culture の一覧（/en-us/editorial/culture・3,643px）、聞き書きの記事（/culture/chris-black-hanover-profile・17,982px・問答 33組・写真 11）、論の長い記事（/fashion/anti-surveillance-clothing・9,168px・2,122語・引用 2）。通販 SSENSE の編集部の読みもの。
+- **本文**：JHA Times Now SemiLight 20px／26px（1.3）・字間 −0.05px・#333、SP 18／24。文の列 625px（.ed-BodyText 705px の左右 40px）、1行 68〜77字（SP 約40字）。段落の間 0、1行目を text-indent 56px（SP 28px）。小見出し 0（2本とも）。本文前のリード 40／44・字間 −1px・幅 1000px（SP は本文と同じ 18／24）。
+- **記事の頭**：左右半分（.ed-HeaderAlpha、高さ 1,080px）。左に題 Favorit SSENSE Inter1 95／94・字間 −4.5px・大文字・幅 640px → 70px 空けてリード Times Now 70／72・字間 −2.8px → 役割 14.25px サンセリフ＋名前 15px セリフのクレジット → 共有 3（20px）。右半分に写真 720×1080（2:3、帯の真下から）。SP は題 38／44 → リード 40／44 → クレジット → 写真 342×513。日付・分類・読む時間は画面に無い。
+- **目次**：無い。帯は fixed 55px（SP 50px）で形が変わらない。区切りは写真だけ。
+- **部品**：写真の置き方は4つ：頭の半分 720×1080・全幅 1440×960（3:2、SP 390×260）・本文幅 625×938（2:3）・2枚並び 660×990×2（間 40px、SP は縦に）。全部 .ed-LoadImage の padding-bottom で高さを先に取り、lazysizes の data-sizes="auto" と Cloudinary の w_480〜2048・f_auto（avif）。figcaption 0、写真の担当は頭と終わりのクレジットに。問答：問いは Favorit Regular 20／26・左 56px（padding）、答えは Times Now 20／26・1行目 56px 下げ。聞き手と相手の名前は問答の前に1回だけ。引用は本文の列のまま Favorit 38／44・字間 −1.25px・大文字・上下 40px（SP 20／26・左右さらに 35px）。本文のリンクは #979797（2.92:1）・下線・Favorit Regular 19px。
+- **記事の終わり**：書き手紹介 1段落 → 中央のクレジット（Written by／Photographed by）→ 罫 1px #979797 の上の小見出し 14.25px 大文字で、左半分に RELATED STORIES 2本（310×222）、右半分に NEXT STORY 1本（660 幅）。共有・購読・コメントは無い。カードのホバーの変化 0。
+- **一覧**：左 102px の列（STORIES・CATEGORIES 11、いまの分類に underline）＋「CULTURE／2026」66.5／72・字間 −2px ＋3列のカード（350px・写真 350×250・題 19／26 大文字 → 分類｜日付 15／18 の time datetime → 抜粋 20／26）18本 → NEXT（a href="…/page/2"・40px・最小幅 160px・1px #979797・角丸 10px）。SP は列を「Currently Displaying: CULTURE」の引き出しに替え、その箱が右端 413px まで出て横スクロール。トップも同じ組み（「STORIES 2026」）。
+- **色**：top の CSS（HTML の中に 257KB）の上位は #000 74・#fff 68・#ccc 25・#888 21・rgba(0,0,0,.75) 21・#b6b6b6 14。読む字は計算値で全部 #333（12.63:1）、罫と NEXT の枠とリンクが #979797（2.92:1）、#c00・#ff2b00 はセールだけ。
+- **文字**：Favorit SSENSE（Inter 40,976B・Regular 39,976B の woff2）と JHA Times Now SemiLight（16,200B）を res.cloudinary.com から。指定の太さは全部 100、段は 95・70・66.5・40・38・20・19・15・14.25・11 の10段で、太さで段を作らない。lang(ja)・(zh) に別の書体の積み重ね。
+- **動き**：keyframes 3（読み込み中の点）。all .2s ×8、.2s ease left ×5、.25s ease top ×5、.35s ease transform ×3（SP のメニュー）。reduced-motion 0、暗い表示 0。
+- **広告と同意**：広告の枠 0。OneTrust の帯が PC 1440×131（画面の 14.6%）・SP 390×158（18.7%）、otBannerSdk 480KB。Zendesk のチャット 2本 1,107KB・自前のチャット 844KB・Braze 197KB を読みものにも。
+- **データと重さ**：記事は NewsArticle（headline・url・datePublished「2026-09-10T09:45:17」時差無し・articleSection・creator ["83"]、author・image・dateModified 無し）と OGP 一式。top・list は JSON-LD 0・OGP 0・title が通販の総称「Luxury fashion & independent designers | SSENSE」。measure.js で top PC 8.39／SP 8.59MB、list 8.38／8.57、記事 9.70／9.03（JS 7.3MB・76%、写真 1,123KB）、長い記事 8.70／8.73。タグ込みで記事 12,518KB・29ホスト。HTML に INITIAL_STATE（top 699KB）と CSS（記事 362KB）。
+
 ## 真似る型
-見本13（北欧、暮らしの道具店・Quanta Magazine・YAMAP MAGAZINE・ほぼ日・Works in Progress・Linear Now・Google Design・Emergence Magazine・サイボウズ式・Noema Magazine・MUBI Notebook・IDEO・AIGA Eye on Design）から。
+見本14（北欧、暮らしの道具店・Quanta Magazine・YAMAP MAGAZINE・ほぼ日・Works in Progress・Linear Now・Google Design・Emergence Magazine・サイボウズ式・Noema Magazine・MUBI Notebook・IDEO・AIGA Eye on Design・SSENSE Editorial）から。
 1. **本文は細い列に、行間 1.75〜2.0**：518px・16/28（北欧）、560px・16/30（Quanta）、728px・18/36・字間 1px（YAMAP）、490〜700px・16/32・字間 .05em（ほぼ日、PC は手で 20〜26字に改行）。段落の間は行の高さ以上（北欧 PC 32px、Quanta 30px、YAMAP 60px、ほぼ日 32px、Emergence 32px＝行の高さ）。英文のセリフ体で大きく組むなら Emergence の 22.8/32（1.40）・684px・1行約65字（SP 17/22・約46字）。補足は列の外に出し、本文の幅を変えない（Quanta：右 64px あけて 300px、YAMAP：書き手は左 100px・共有は右 45px）。
 2. **色は墨と灰に、ブランドの色を1つだけ**：北欧は灰の変数 #444 が 242回で橙 #f39800 はカートだけ、Quanta は #1a1a1a・#fff と橙 #ff8600 を線と点にだけ、YAMAP は #222・#545454・#fafafa で、赤はロゴの印とストアへのリンクだけ。ブランドの色を白地の小さな文字に使わない（Quanta の橙は 2.42:1）。
 3. **運営の関わりを札と本文の外で言う**：北欧は「SPONSORED」の札、Quanta は記事の終わりの編集注記、YAMAP は記事の頭と一覧のカードの右端に「Sponsored」とタグ「PR」。札はすべてのカードに（YAMAP は関連のカードで抜けた）。
@@ -267,6 +281,12 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/・5,849px）、Typo
 58. **関連の入口を2つ：記事の下の一覧と、読みながら押せる端のタブ**：右端 74px の縦書きのタブを押すと、画面の右 68% に幕（地 #ece2e2・2列）、タブは「CLOSE」に。ホバーで1字ずつ 50ms ずつ跳ねる（Eye on Design）。タブにフォーカスの輪を残す。
 59. **カードのホバーは写真を動かさず、文字（分類・題・抜粋）を全部差し色に .3s**：Eye on Design の一覧・関連・トップで同じ。#19（写真の色で染める）より軽い。
 60. **一覧から記事へ行くとき、戻り先（ページ:カード）を URL に残す**：Eye on Design は #2:post_ID を replaceState で残し、戻ると2ページ目まで読み直してそのカードへスクロールする。続きは #4 のとおり URL のあるページでも読めるようにする（Eye on Design は /page/2/ が無く、読み込みが 403 でも無言）。
+
+61. **書体を2つ、細さを1つにして、段は大きさと大文字で作る**：SSENSE Editorial は題 95 大文字サンセリフ → 頭のリード 70 セリフ → 本文前のリード 40 → 本文 20 で、指定の太さは全部 100。太字を使わないので写真に字が負けない。日本語に移すなら細いゴシックの題＋明朝の本文、行の高さは 1.3 のままにせず 1.8 以上。
+62. **聞き書きは、問いと答えを書体で分け、名前は最初の1回だけ**：SSENSE は問いをサンセリフ 20／26・左 56px、答えをセリフの1行目 56px 下げ、段落の間 0（33問）。ほぼ日の「名前を dt にして色を替える」と並ぶ、もう1つの組み方（#8）。
+63. **長い記事の拍を、写真の4つの幅で作る**：頭の半分 720×1080・全幅 1440×960（3:2）・本文幅 625×938（2:3）・2枚並び 660×990×2 を順に替える（SSENSE の聞き書き 17,982px に写真 11）。比率は 3:2 と 2:3 だけ。全部比率の箱で先に高さを取る。小見出しが無いなら、写真の前に節の見出しを足して目次につなぐ（SSENSE は 0）。
+64. **記事の頭を左右に半分ずつ**：左に題・リード・クレジット、右に縦長の写真を帯の真下から画面の下まで（SSENSE 720＋720）。SP は題 → リード → クレジット → 写真の縦の順。#54（中央に4段）と並ぶ、写真の強い記事の頭。
+65. **記事の終わりは、関連2本と次の1本を罫の上の小見出しで左右に**：SSENSE は RELATED STORIES 2本（310×222）＋NEXT STORY 1本（660 幅）、その前に中央のクレジット。Quanta の全幅の NEXT ARTICLE（#5）を、関連と同じ段に収める形。
 
 ## 反面教師
 - 日付を記事の最後に置く。頭では「いつの話か」が分からない（北欧、暮らしの道具店：編集部のおすすめの下に 12px）。
@@ -348,3 +368,8 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/・5,849px）、Typo
 - 31,728px の長い記事に小見出し 0・目次 0、題は h3 で h1 は帯の中（AIGA Eye on Design）。
 - 次の12本の読み込みが 403 でも画面に何も出ず、/page/2/ も無い（AIGA Eye on Design の一覧）。
 - woff を woff2 より先に書いて woff を落とす、SP にも元の GIF 1,351KB、長い記事は最初の画面から2秒で 10,477KB（AIGA Eye on Design）。
+- 記事の画面に公開日が無い（頭にも終わりにも）。JSON-LD は datePublished が時差無し、creator が "83"（番号）で author 無し（SSENSE Editorial）。
+- トップと一覧の title が通販全体の総称のまま、OGP・JSON-LD 0（SSENSE Editorial）。
+- 本文のリンクを #979797（2.92:1）にし、セリフの文中で 19px のサンセリフに替える（SSENSE Editorial）。
+- SP の一覧の分類の引き出しが右端 413px まで出て横スクロール（SSENSE Editorial の top・list）。
+- 読みものに通販の本体 2.4MB・記事用 1.06MB・チャット 1.95MB・同意 480KB（SSENSE Editorial：記事 PC 9.70MB のうち JS 76%、タグ込み 12.5MB・29ホスト）。

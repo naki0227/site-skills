@@ -353,3 +353,7 @@
 - [ ] 品の横送りの a に品の名前（img の alt か aria-label）を入れ、見えない札は inert にした（Gorillaz：14本の a に名前なし、見えない札にも Tab）
 - [ ] ツアー・券の区画のポスターと日程を同じ元から出し、年と地域が合っている（Gorillaz /tour：2027年インドの日程に 2026年中南米のポスター）
 - [ ] 地図・決済・登録の外部 JS（mapbox・Stripe・reCAPTCHA）は使うページ・押した時だけ読む（Gorillaz：地図も決済も無い FAQ で mapbox 1,318KB・Stripe 1,248KB）
+- [ ] 1組・1か所のモーダルを開いたら URL に残し、直接開いても同じものが出る（FUJI ROCK FESTIVAL '26：iframe のモーダルで /artist/index・/area/index のまま。ARABAKI も同じ）
+- [ ] 近道の札・ナビの字が SP で 12px 以上・地と 4.5:1 以上（FUJI ROCK FESTIVAL '26：SP の近道の札 7.5px、#e64219／#f2efeb 3.55:1）
+- [ ] 夜通しの催しの時刻・有効期限を、24時を超える書き方か「翌日 朝5:00まで」で、曜日つきで書いた（FUJI ROCK FESTIVAL '26：時間割 08:00〜29:00、券「7/27(月)朝5:00まで」）
+- [ ] 和文の Web フォントを、どのページもページの字だけの部分集合で読んでいる（FUJI ROCK FESTIVAL '26：ラインナップ・チケットだけ丸ごと 8,152KB）
