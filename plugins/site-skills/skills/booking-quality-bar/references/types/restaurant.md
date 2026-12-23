@@ -224,8 +224,22 @@
 - **見た目**：blue #101e49・beige #fffbee（15.56:1）・見出しの brown #82563a（6.07:1）の3色。書体は SangBleu Versailles（題 60／30／24px）と SangBleu Sunrise（18／16／12px）を next/font で4本 214KB、太さは1つずつ。動きは色の .15s・メニューの幕 .2s・押さえを待つ点 1.5s、reduce の指定は1か所。
 - **重さ（PC / SP）**：予約の面 2.71 / 2.70MB、トップ 6.22 / 5.24MB、店 7.60 / 6.58MB、一覧 6.62 / 7.61MB、FAQ 4.74 / 4.91MB。予約の面以外は Freshworks のチャット 2,029KB が乗る。SP は予約の暦を開いた数秒後に Exponea のニュースレターの窓が下 60% を覆い、日の升が押せなかった。
 
+### Mugaritz（https://www.mugaritz.com/en/ ＋ 自前の予約の段 https://reservas.mugaritz.com/reservas-detalles/nueva-reserva/en〔jQuery の pickadate 3・Vue・Cloudflare Turnstile〕・2026-12-23・スペイン・バスク、エレンテリアの1店、コース €319）
+条件：2026-12-23 は季節（2026年は5月1日〜10月25日）の外。人数 1・2・6・14・15・30、日 2027-01-08・05-07・05-08・05-10・06-04 を読んだ。名前・連絡先・カードの欄には触れていない。PC 1440 と SP 390 で計測。
+- **最初の窓**：予約の段を開いて 600ms 後（300ms で灰の幕が fadeIn、さらに 300ms で opacity）に 600×434 の窓（角 8px・余白 40px）。題「Welcome to Mugaritz’s booking system.」32/40px、本文 16/20.8px で前金を5つ言う：1人 €145・コースは飲み物なしで €319（税込）・会計から引く・日を変えるか人に譲れる・返さない。ボタンは1つ「Understood」157×44・24px・黒・角 100px。SP は右上に × も。
+- **欄の順**：人数（input type=number・min 0・初期値 0・450×28・下線 1px）→ 日付。**人数が0の間は日付の欄が disabled**。人数を変えると placeholder を「Checking availability...」にして POST ajax-disabled-days-new（comensales）、272〜388ms で返ると暦が自分で開く。人数の (i) 24×24 は fadeToggle 300ms で「1卓14人まで、超えると2卓以上を並べ、前金はコースの税抜の50%」。
+- **暦**：pickadate 278×327・升 36×36・月曜はじまり・年の select は100年分（1977〜）・Today と Close。押せない日は #ededed に #969696（2.53:1）、選んだ日は #5280ff に黒（5.89:1）。凡例は無い。
+- **押せない日の作り方**：disable を全部 → flip → 昨日まで → 返ってきた日。返ってきたのは今月の残りの9日（2026-12-23〜31）だけで、人数 1〜30 で同じ。結果 **2027-01-01 から先は季節の外も休みの月〜木も全部押せる**。押すと ajax-available-hours が `{"estado":"disponible","horas":[]}`（5日とも）を返し、画面は「Booking time*」と凡例だけで文は0。
+- **時刻の札**（CSS と JS から。季節の外で画面では札0）：高さ 28px・余白 9px 12px 8px・縁 1px #000・角 60px・間 16px。ホバー #ededed、選ぶと縁と字が #5280ff（白地 3.57:1）。**満席は同じ大きさで縁だけ dashed**（estado が completa、または 15:00 前で comida_completa・15:00 以後で cena_completa）。凡例は札の下に常に「○ Available／点線の○ Waitlist available」12px・印 8×8。時刻は 昼 12:30・12:45、夜 20:00・20:15 の4つ（左の柱にも同じ）。昼夜は時刻の16時で分けて隠し欄 turno_reserva 1／2。
+- **待ちの名簿**：満席の札を押すと「There is no availability on the desired dates」の箱と「Add to the waiting list」（縁 1px・角 100px・14px）。押すと Date from*・Date to* の2つの暦（Clear つき・ajax-disabled-days-lista-espera）で幅を聞き、始まりを選ぶと終わりの min がその日になり、空なら同じ日が入る。名簿はカードの4欄（番号・種類5つ・期限・CCV）が必須。
+- **左の柱**：320px・#f7f7f7・角 8px・余白 24px に、2026 SEASON（5/1〜10/25）・CONTACT（電話の受付が11〜4月は月〜金、5〜10月は水〜日）・TIMETABLE（到着の時刻4つと Friday, Saturday and Sunday noon and evening）・LOCATION。見出し 12px、本文 14px/18.9px。SP は欄の下へ回り、画面の下に暦の印の黒い丸 48×48 とメニュー 56×56 の帯。
+- **予約前の不安**：前金の決まりは4か所で言い方が違う。窓（上）・送信の上の青い字の箱（#5280ff 14px、白地 3.57:1。「正当な不可抗力を除き返さない・取り消しは確認のメールに返信か電話」）・カードの (i)（「申し込みの時点では請求しない」、cancellation policy のリンクは href=“” で行き先が無い）・FAQ（人数の変更は48時間前まで、以後は €145／人を失う。無断は日を変えることも譲ることもできない。「2065 season」の打ち間違いと途中で切れた文）。カードはこのページの input に直に入れる（jquery.creditCardValidator で Luhn を確かめる）。送信の前に Turnstile。
+- **データ**：サイトは Yoast の WebPage・BreadcrumbList・WebSite だけで Restaurant も ReserveAction も無い。予約の段は JSON-LD 0・html lang=""・欄 27 のうちラベルなし 16・h1〜h3 0。14人を超えた注意（#aviso10）は、ページに無い #num-ninos を足すので NaN になり出ない。
+- **見た目**：サイトは CSS 変数に5色（--amarillo #ffff52・--cyan #80ffff・--verde #87ff87・--rojo #ff4b4b・--azul #5180ff）、字は黒、ボタンは黒の丸い札。書体は ABC Diatype 1つ（woff2 68KB、予約の段では "Mugaritz" の名前で同じ字）。トップの h1 80/84px・字間 -3.2px（SP 32/33.6px）、メニュー 24px。トップは画面を縦に割った幕（黄の文の面／写真の面）で、--curtain-x を GSAP で 0.5s power2.inOut に 50 → 0／100。黄の面の青い字は白に mix-blend-mode: difference。
+- **重さ（PC / SP）**：トップ 6.31 / 4.34MB、体験 11.06 / 8.86MB（頭の動画 5,038KB）、予約の段 4.03 / 4.01MB（Turnstile 3.2MB）、FAQ 3.61 / 3.61MB。サイトの3ページは reCAPTCHA の recaptcha__ja.js 866KB を3回読む（2.60MB、フォームの無いトップでも）。予約の段は使わない Google Fonts の CSS を3本。
+
 ## 真似る型
-見本：TableCheck・Resy・ポケットコンシェルジュ・Dishoom・Septime・Disfrutar・Padella・sketch・The Fat Duck・BAO London・Central・権八・天のめし・Côte Brasserie。
+見本：TableCheck・Resy・ポケットコンシェルジュ・Dishoom・Septime・Disfrutar・Padella・sketch・The Fat Duck・BAO London・Central・権八・天のめし・Côte Brasserie・Mugaritz。
 
 1. **一覧のカードに、その日の空き時刻を4つのボタンで並べ、「+」「…」で残りへ。** 押すと日付・時刻・人数を持って予約へ進む（TableCheck 118×36・SP 71×36／Resy 101×40・SP 3つ）。時刻を指定したら、その前後の4つに入れ替える（Resy：7:00 PM で 6:15〜7:00 PM）。ポケットコンシェルジュはカードに時刻を出さず件数だけ減らす（97→53件）ので、作るときは時刻のボタンの型にする。
 2. **席の種類で在庫が分かれるなら、時刻ボタンの2行目に席の名前を書く。**（Resy：11px「Dining Room／Bar／Patio」。TableCheck は予約フォームでカテゴリーを先に、ポケットコンシェルジュは時刻の下の「座席指定」チップ 96×34 で選ぶ）
@@ -300,6 +314,12 @@
 62. **店のページの予約のボタンに、店の番号と催しの日を入れて予約の面を開く。**（Côte Brasserie：?brasserieId=175638&date=2026-12-31。開くと店と日が入っている）
 63. **人数でカードを預ける決まりに替わるなら、その人数を選んだ時点で欄の下に額と締めを出す。**（Côte Brasserie の弱点：API は10名から Hold、面に0語。Dishoom の SevenRooms も 4名から £50 の預かりの枠を同じ升で並べた）
 
+64. **人数を入れるまで日付の欄を押せなくし、入れたら押せない日を人数で取り直して暦を自分で開く。**（Mugaritz：人数0の間 disabled、入れると placeholder「Checking availability...」→ 272〜388ms で暦が開く。Zenchef・Septime の人数が先〔型15〕と同じ順）
+65. **到着の時刻を昼夜2つずつの丸い札にし、満席の札は消さずに縁を点線にして、押すと待ちの名簿の箱を出す。凡例を札の下に常に。**（Mugaritz：28px・角 60px・間 16px、12:30・12:45／20:00・20:15、凡例 12px「○ Available／点線 Waitlist available」。Côte の破線〔型60〕と同じく形で残す）
+66. **待ちの名簿は1日でなく日付の幅（この日から・この日まで）で聞き、始まりを選んだら終わりの最小をその日にする。**（Mugaritz：Date from・Date to、空なら同じ日が入る。Disfrutar の昼夜の名簿〔型22〕・Central の待ちの升〔型45〕より広く取れる）
+67. **前金の決まりは、予約の段の入口で1度、5つ（1人いくら・全額・会計から引く・日を変える／譲る・返さない）をまとめて言う。ただし後の段にも同じ文で置く。**（Mugaritz の最初の窓 600px・ボタン1つ。弱点は、送信の上・カードの (i)・FAQ で言い方が違い、人数の変更の48時間は FAQ だけ）
+68. **季節で開く店は、暦の押せる日を季節と開く曜日で決め、季節・到着の時刻・電話の受付の時間を欄の横の柱に置く。**（Mugaritz の柱 320px・#f7f7f7 の「2026 SEASON From May 1st to October 25th」。弱点は、暦が季節の外の1月も休みの月〜木も押せて、時刻が0のとき文が0）
+
 ## 反面教師
 - 過ぎた日・受付前・その人数で満席の日を同じ灰 #bbbfc4（1.85:1）にし、凡例も無い（トレタ・権八 西麻布）。
 - 予約の面の店の URL が切れて別のページへ飛ぶ、店を選んでいないページのナビの「WEB予約」が1店の予約へ飛ぶ（権八）。
@@ -372,3 +392,7 @@
 - FAQ が「予約のときに外の席を選べる」と言うのに、予約の面に席の区分の欄が無い（Côte Brasserie：43店が outsideArea）。
 - 場所で探した「近い3店」を距離の順に並べない（Côte Brasserie：24.4 mi が 21.2 mi より先）。
 - SP で予約の暦を開いている最中にニュースレターの窓を出し、日の升を覆う（Côte Brasserie の Exponea「Free glass of fizz?」）。
+- 季節の外の日も休みの曜日も押せて、押すと時刻の段が凡例だけになり文が0（Mugaritz：押せない日の一覧は今月の残りの9日だけ、2027年はどの日も horas が0）。季節の外は押せなくし、暦の上に「次の季節の予約は◯月◯日から」、0件の日は近い日を出す。
+- 前金の決まりを4か所で違う言い方にし、FAQ に打ち間違い（「2065 season」）と途中で切れた文（Mugaritz）。
+- カードの番号と CCV を自前のページの input に直に入れ、(i) の規定のリンクは行き先が無い（Mugaritz）。
+- 規定の字を青 #5280ff 14px（白地 3.57:1）にし、押せない日を #969696 on #ededed（2.53:1）にする（Mugaritz）。

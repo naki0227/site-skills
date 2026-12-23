@@ -169,22 +169,37 @@
 - **重さ**：measure.js：top PC 3.41／SP 3.22MB（＋最初の mp4 約 20MB）、/ja-jp 8.15／16.75MB、bungie.net の一覧 11.62／11.00MB、記事 5.03／5.17MB。top の上位は OneTrust 535KB・JS 390KB・HTML 355KB・縦のロゴの SVG 244KB。写真は Contentstack の `width=1920&quality=80&auto=webp` で top の webp 539KB。
 - **inspect（top）**：FAIL 4（見出しの上の小さなラベル6・書体4、PC・SP）・WARN 8。
 
-## 真似る型（Z-A・P3R・Expedition 33・Baldur's Gate 3・Sea of Stars・Cyberpunk 2077・FINAL FANTASY VII REBIRTH・ドラゴンクエストVII Reimagined・モンスターハンターワイルズ・スプラトゥーン3・オクトパストラベラー0・龍が如く 極３・VALORANT・Marathon の14で確かめた）
+### 『Lies of P』公式（https://www.liesofp.com/en-us ・2026-12-23 解剖、海外〔NEOWIZ、韓国〕。DLC『Overture』と Switch 2 の Complete Edition が出たあと。歩いた4ページ：/en-us/home・/en-us/base-game・/en-us/news・/en-us/dlc-overture と、全ページ共通の Buy Now の引き出し〔flow.js は「Buy Now」で止まるので、中身は HTML の DatoCMS のデータと閉じたままの DOM から読んだ〕。人物の一覧・1人のページは無い）
+- **枠**：Next.js（App Router・RSC）＋Tailwind＋DatoCMS、10言語（hreflang 10）。JSON-LD 0。書体は brilon（自前 woff2、見出し）・Loretta（Adobe Fonts、本文・ナビ・ボタン）・Montserrat（自前、日付・特徴の文）。
+- **最初の画面**：top は人物の群像の静止画に h1 58.66px（SP 41.6px）を中央 662 幅、説明4行（269字）、左にパッケージの絵（Switch 2、y 180〜610）。**行動のボタンが無く**、買う入口はヘッダーの Buy Now 69×24 だけ。world・DLC は「Available Now」→ h1 → 1文 → BUY NOW 180×59。動画・音なし。左右の上の角に金の飾り線、右端に SNS 7つの固定の列。
+- **動画**：react-player の light。押す前は i.ytimg.com のサムネ 15KB＋noembed 1KB、押して3秒で 1,484KB（SP 1,257KB）、`autoplay=1&mute=0&controls=0`。菱形 91×91 は名前なしで `pointer-events:none`（押すのは下の div）、Tab・Enter では再生できた。Esc では止まらない。
+- **人物**：一覧・1人のページ・声優なし。名前が出るのは DLC の章の文の「Lea, the Legendary Stalker」だけ。
+- **世界**：夜 #12161a から、上端をインクのにじみ（986KB の webp）で破いた羊皮紙 #d4ccc4 の章へ。章の題は頭文字 66.07px を四角い額に入れ、残りを 54px の lowercase（h2 の中で `span` に割る）。特徴は4枚の送り「01 / 04」（brilon 46px／29px の金）、菱形の矢印 95×95（名前なし）、絵が opacity .5s ease で入れ替わる。自動で送らない・矢印キーなし・URL なし。
+- **ナビ**：固定 68px、ロゴを真ん中に Home・The Game▾ ｜ ロゴ ｜ Community▾・Buy Now・English (US)▾。▾の3つは `span` でなぞって開き Tab が届かない。言語の一覧をなぞって 9件・1,393KB。SP は羊皮紙の全面のメニュー（行 76px、× の箱 59×59）、Esc で閉じない。
+- **買う**：ヘッダー・最初の画面・下の帯の Buy Now がどれも同じ `aside`（672px、地 #D4CCC4、.2s cubic-bezier(.4,0,.2,1)、role なし）を右から出す。中は `summary` の2段「1 Edition Selection」「2 Platform Selection」と Clear Filters。版4つに店：Complete Edition 2（Nintendo・iam8bit）・本編 5（Xbox・PlayStation・Steam・Epic・Mac）・DLC 4・衣装 4。値段・発売日・年齢区分 0件、版の絵の alt は null。閉じていても summary 2つに Tab が届く。
+- **ニュース**：29件・1頁6件。種類3つ（Patch Notes・Troubleshoot・Updates、`li`）を押すと `?category=patch+notes`（108ms）、頁は `&page=2`。「Showing 6 / 9 (29)」。選んだ種類は赤 #c73a3a に血しぶきの下線。もう一度押しても外れず、Patch Notes で1枚目に Updates の記事が残った。en-us でも日付が 05/08/2026（日／月）。h1 なし。
+- **色と字**：#12161a 18・#c73a3a 16・#3e4a50 16・#fff 14・#796741 10・#413723 5（金をなぞった色）・#d4ccc4 3（CSS 4本 71KB の回数）。ボタンは全部、金 #796741 の地に内側の点線と両端の鍵の飾り、Loretta 19.79px 字間 1.2px uppercase（BUY NOW 180×59・SIGN UP 164×59・VISIT SUPPORT 240×59・クッキーの帯も）、白で 5.48:1。フッターの字 #3e4a50 は夜の上で 1.99:1。
+- **動き**：transition .15s cubic-bezier(.4,0,.2,1) が中心、スクロールの演出・自動の動きなし（読み込み後の getAnimations 0）。reduce は lightbox の1件だけ。
+- **表記**：ESRB M の絵 125×68 をフッターだけ、alt「PEGI Rating card」。SNS のリンクの名前が中の絵の alt「blood splatter」。
+- **重さ**：measure.js：top PC 6.50／SP 5.50MB、world 6.39／5.42、news 6.68／6.25、DLC 6.43／6.00MB。うち Next の Link の先読み（RSC）が展開後 1.33〜2.33MB（20〜35%、top で他の8ページ、news で15ページ）。上位はにじみの webp 986KB・JS 480KB・HTML 464KB。転送（圧縮後）は top で自ホスト 3,190KB・DatoCMS 466KB。
+- **inspect（top）**：FAIL 0・WARN 14（説明 269字・暗い最初の画面・本文の 54% が灰色・中央揃え 88% など）。
+
+## 真似る型（Z-A・P3R・Expedition 33・Baldur's Gate 3・Sea of Stars・Cyberpunk 2077・FINAL FANTASY VII REBIRTH・ドラゴンクエストVII Reimagined・モンスターハンターワイルズ・スプラトゥーン3・オクトパストラベラー0・龍が如く 極３・VALORANT・Marathon・Lies of P の15で確かめた）
 - **機種×版の値段・発売日・年齢区分を、1か所に文字で並べる。**Z-A は商品詳細の仕様表（14項目の定義リスト）、P3R は全ページ末尾の SPEC（7項目、価格は全版を1つの欄に）。どちらも値段と CERO が文字で読めるのはそこだけだった。作るときは、その表を購入の区画にも置き、年齢区分を値段の横に出す。
 - **パッケージの買う先は、ストアのボタン1つでなく店の一覧にする。**Z-A はダウンロードカード16チェーン＋ダウンロード番号6ショップの店名リスト、P3R は26店のカード（店舗オリジナル特典つき）を PS5／PS4 で切り替え。店ごとの特典があるなら、店のカードに特典名と版のボタンを入れる。ボタンの名前には店・版・機種を書く（P3R は117個とも名前が無い）。
 - **版は「パッケージ／ダウンロード」の2つのタブか区画で分ける。**Z-A は商品5枚を1つの詳細ページの `#anc01〜04` に分け、価格をパッケージ・DL・Switch 2 Edition の別に書く、P3R は 640×60 のタブ2つ。限定版の同梱物は版×品の ○×表にする（P3R：4版×6品）。
 - **トップの最初の数画面に「購入」への入口を置く。**Z-A は左の縦帯に「購入はこちら！」「予約はこちら！」、P3R は2画面目（y=1,139）に「BUY NOW!」。特設ページは「購入はこちら」を固定する（P3R：/expansion/ 300×97、/switch2/ 257×51）。 スプラトゥーン3 もトップと相関図の右下に固定の板 209×51（SP 156×72、地 rgba(6,8,10,.75) で KV の上でも読める、赤い点 9.48px）。字を mask の絵にすると名前が空になるので、字は HTML に。
 - **最初の画面の真下に機種のリンクを並べ、ヘッダーの右端に買う入口を1つだけ別扱いで置く。**Expedition 33 は AVAILABLE NOW の帯の直下 y=828 に機種4つ（234×91）、ヘッダーは他 15px に対して Out Now だけ 20px の札（132×56）で、▾ の button（aria-expanded）から店4つ（100×41、新しいタブ）。Baldur's Gate 3 も AVAILABLE NOW の下 y 745〜751 に機種5つ、ヘッダー右に Buy now 144×58。Cyberpunk 2077 も題の下 y=584 に機種のロゴ8つ（高さ 32px・2段）、ナビ右端に BUY NOW 140×38 だけ地を塗る。 Marathon（2026-12-19）もヘッダーの右端の BUY NOW 288×60 だけ地を #c0fe04 で塗り、最初の画面の左下の帯に機種のロゴ3つ（416×52、押せない）。Z-A の縦帯・P3R の2画面目の BUY NOW! と同じく、入口は最初の数画面に。
 - **版×品の比較は、PC は表、SP は版ごとに開く。**P3R は 4版×6品の ○×（ul と背景の絵）、Expedition 33 は 4版×6品（PC は画像1枚、SP は 362×46 の button 4つで1つだけ開く）。どちらも表が文字の table でないので、作るときは table と `button[aria-expanded]` を同じデータから作る。
-- **トレーラーは押してから埋め込む。**龍が如く 極３ は MEDIA 14本を押してから youtube-nocookie の iframe（押して 49ms、閉じると remove）。Z-A はサムネの `<button>` を押して `iframe_api`、Expedition 33 は菱形の再生を押して `iframe_api` → `autoplay=1&mute=1`。どちらも押す前の YouTube の通信は 0（P3R は読み込み時に iframe で 1.5MB）。Baldur's Gate 3 も再生の輪を押して embed の iframe（押す前 0件、押して 1,155KB）。 Sea of Stars も `a.magnific-video` を押して 100ms で embed（押す前 0件、押して 1,406KB）。Cyberpunk 2077 は埋め込まず YouTube の watch へ新しいタブで（押す前 0件）。 FINAL FANTASY VII REBIRTH（2026-11-21）も押す前 0件、押して 150ms で embed（Magnific Popup）。 VALORANT（2026-12-15）は動画でも同じ形：人物の能力の4つのうち、読み込み時は1本目の mp4 612KB だけで、2〜4本目は押して 3,816・2,574・2,021KB。
+- **トレーラーは押してから埋め込む。**龍が如く 極３ は MEDIA 14本を押してから youtube-nocookie の iframe（押して 49ms、閉じると remove）。Z-A はサムネの `<button>` を押して `iframe_api`、Expedition 33 は菱形の再生を押して `iframe_api` → `autoplay=1&mute=1`。どちらも押す前の YouTube の通信は 0（P3R は読み込み時に iframe で 1.5MB）。Baldur's Gate 3 も再生の輪を押して embed の iframe（押す前 0件、押して 1,155KB）。 Sea of Stars も `a.magnific-video` を押して 100ms で embed（押す前 0件、押して 1,406KB）。Cyberpunk 2077 は埋め込まず YouTube の watch へ新しいタブで（押す前 0件）。 FINAL FANTASY VII REBIRTH（2026-11-21）も押す前 0件、押して 150ms で embed（Magnific Popup）。 VALORANT（2026-12-15）は動画でも同じ形：人物の能力の4つのうち、読み込み時は1本目の mp4 612KB だけで、2〜4本目は押して 3,816・2,574・2,021KB。 Lies of P（2026-12-23）も react-player の light で押す前はサムネ 15KB だけ、押して 1,484KB。ただし音ありで操作の帯を消すので（mute=0&controls=0）、作るときは「音が出ます」をボタンの名前に書き、止めるボタンを置く。
 - **人物は一覧の列と1人の詳細を同じ画面に置く。**Baldur's Gate 3 は右の縦の列 7人と能力の札（押して 35ms）、Sea of Stars は上にドット絵のタブ 6つ（150×146）と下に名前 52px の詳細（押して 73ms）。Cyberpunk 2077 は横一列の立ち絵 6人（240×540）の名前の札を押すと、その場で 350ms で名前 44px・文 22px が開く。3つとも URL がそのまま・札が button でないので、作るときは名前のある button と `?chara=`（pushState）を足す。
-- **買うは「版 → 機種 → 形 → 店」の段で選ばせ、版に無い機種・形は出さない。**Baldur's Gate 3 は版3つで同梱物と店が替わり Physical では Steam・GOG が消える、Cyberpunk 2077 は版3つ→機種（Ultimate 5・本編 6）→ Digital／Retail → 店（押して 58ms）。どちらも値段0件・選んだ値が URL に残らない・版の部品に Tab が届かないので、作るときは版と機種を button（aria-pressed）にし、値段を出し、`?edition=&platform=` に残す。 FINAL FANTASY VII REBIRTH（2026-11-21）は逆の「機種 → 版 → 店」で、機種4つごとに出ている版だけを残す（Switch 2 3・Xbox 2・PS5 6・PC 3）。機種が4つ以上で版の揃い方が機種ごとに違うときは機種を先に、版が主役（Ultimate・拡張）のときは版を先に。FF7 は値段を会社共通の API の23件から文字で入れており、値段0件の2つより一歩進んでいる。
+- **買うは「版 → 機種 → 形 → 店」の段で選ばせ、版に無い機種・形は出さない。**Baldur's Gate 3 は版3つで同梱物と店が替わり Physical では Steam・GOG が消える、Cyberpunk 2077 は版3つ→機種（Ultimate 5・本編 6）→ Digital／Retail → 店（押して 58ms）。どちらも値段0件・選んだ値が URL に残らない・版の部品に Tab が届かないので、作るときは版と機種を button（aria-pressed）にし、値段を出し、`?edition=&platform=` に残す。 FINAL FANTASY VII REBIRTH（2026-11-21）は逆の「機種 → 版 → 店」で、機種4つごとに出ている版だけを残す（Switch 2 3・Xbox 2・PS5 6・PC 3）。機種が4つ以上で版の揃い方が機種ごとに違うときは機種を先に、版が主役（Ultimate・拡張）のときは版を先に。FF7 は値段を会社共通の API の23件から文字で入れており、値段0件の2つより一歩進んでいる。 Lies of P（2026-12-23）も版が先：引き出しの「1 Edition Selection → 2 Platform Selection」で、版4つに出ている店だけ（Complete Edition 2・本編 5・DLC 4・衣装 4）。値段0件は同じ。
 
 - **人物は1人1URL にし、顔の札を陣営→小見出しで分けて詳細の下に常に置く。**Z-A は3グループ（5・2・14人）で1人1ページ、FINAL FANTASY VII REBIRTH は「仲間たち 9」「神羅カンパニー（統べる者1・タークス4・ソルジャー2）」の見出しの下に 31.5px の顔の札16個を、どの人物のページにも出す（swup で 650ms）。札は名前のある a にし、今の人に aria-current を付ける（FF7 は class だけ）。 VALORANT（2026-12-15）は30人を /en-us/agents/jett の形で、title・h1 も人名。一覧は 3:4 のカード 312×475 を4列。
 
 - **機種を先に選ばせ、その機種で出ている版だけを出し、機種ごとに選んだ版を覚える。**FINAL FANTASY VII REBIRTH は機種4 → 版（3・2・6・3、出ない版は width 0）、ドラゴンクエストVII Reimagined は機種8 → 版（5・5・5・2・2、体験版・DLC・特典早見表は版を隠す）で、機種を行き来しても版が残る（押して 59〜92ms・0KB）。作るときは role="tab" と矢印キー、選んだ機種と版を `?product=&edition=` に書く（DQVII R は読むだけ）。 モンスターハンターワイルズも機種4（191×92、選んだ地は機種の色）→ 版のカード（PS5・Xbox・Steam は2、Switch 2 はDL 2＋パッケージ4）で、値段を文字で出し店名のボタンを版ごとに（Steam は2店）。ただし Switch 2 は値段の行が消える（rule 38）。 基本無料なら、機種を選ぶ1問だけのページにし、各ボタンから店（PC は自社の配布）へ直接（VALORANT：/platform-selection/ の3つ 203×64）。
 - **ニュースの種類（や機種）の札は、0件になるものを押せなくする。**FINAL FANTASY VII REBIRTH は機種の札（opacity .5）、ドラゴンクエストVII Reimagined は種類のタブ（JSON にある種類だけ --disabled を外す）。DQVII R はタブの色（緑・赤・橙・青）と札の種類の色をそろえる。作るときは件数を札に書き、disabled の字も 4.5:1 を保つ。
-- **全ページの部品を、作品の世界の1つの形にそろえる。**Cyberpunk 2077 は角を落とした cp-btn 232×48 と切り欠きのナビ、ドラゴンクエストVII Reimagined はゲームの窓の金の額縁（ナビ 1440×76・見出し 461×165・お知らせの札 405×366）と緑のフェルトの地。ただし DQVII R のように字まで画像にしない（値段・物語が読めない）。 モンスターハンターワイルズはロゴの「輪」を右の縦ナビの印・メニューの丸 83×83・メニューのいまのページの印に繰り返し、なぞったときの反応を全部品で同じ黄緑の drop-shadow 2重（rgba(240,255,0,.3/.4)、filter .3s ease）にそろえる。 スプラトゥーン3 は作品の中のインク・テープ・ステッカーを、MENU の紫の丸 97×96・閉じる「トジル」のしぶき・傾けたテープの見出し・ピンで留めた写真の人物の札・研究所の紙のレポートにし、なぞる反応を全部 transform 250ms cubic-bezier(.34,1.3,.64,1)（index.css に138回）にそろえる。 VALORANT（2026-12-15）は色3つ（#ece8e1 239回・#0f1923 222回・#ff4655 165回）と Tungsten の題で5ページをそろえ、章の地を 生成り・紺・赤 で替えて区切る。
+- **全ページの部品を、作品の世界の1つの形にそろえる。**Cyberpunk 2077 は角を落とした cp-btn 232×48 と切り欠きのナビ、ドラゴンクエストVII Reimagined はゲームの窓の金の額縁（ナビ 1440×76・見出し 461×165・お知らせの札 405×366）と緑のフェルトの地。ただし DQVII R のように字まで画像にしない（値段・物語が読めない）。 モンスターハンターワイルズはロゴの「輪」を右の縦ナビの印・メニューの丸 83×83・メニューのいまのページの印に繰り返し、なぞったときの反応を全部品で同じ黄緑の drop-shadow 2重（rgba(240,255,0,.3/.4)、filter .3s ease）にそろえる。 スプラトゥーン3 は作品の中のインク・テープ・ステッカーを、MENU の紫の丸 97×96・閉じる「トジル」のしぶき・傾けたテープの見出し・ピンで留めた写真の人物の札・研究所の紙のレポートにし、なぞる反応を全部 transform 250ms cubic-bezier(.34,1.3,.64,1)（index.css に138回）にそろえる。 VALORANT（2026-12-15）は色3つ（#ece8e1 239回・#0f1923 222回・#ff4655 165回）と Tungsten の題で5ページをそろえ、章の地を 生成り・紺・赤 で替えて区切る。 Lies of P（2026-12-23）は押せるもの全部（BUY NOW 180×59・SIGN UP・VISIT SUPPORT・クッキーの帯）を、金 #796741 の地・内側の点線・両端の鍵の飾り・19.79px 字間 1.2px の1つの形にし、章の題を全部「頭文字 66px の額＋54px の小文字」に、章の地を夜 #12161a と羊皮紙 #d4ccc4 の交代にそろえる。
 - **最初の画面に体験版の箱を、機種のボタンごと置く。**ドラゴンクエストVII Reimagined：336×390 に機種6つ（240×27、機種の色）と「詳しく」→ 商品情報の体験版のタブ。FINAL FANTASY VII REBIRTH：最初の画面の右下に体験版の箱 413×139（Switch 2・Xbox の2ボタン）。
 
 - **先の話・くわしい話の前に幕を挟み、「読まなくても遊べる」と先に言い、覚えるかを本人に選ばせる。**FINAL FANTASY VII REBIRTH は人物相関図の前に「ネタバレを含みます」、スプラトゥーン3 はイカ研究所極秘レポートの前に全面の幕（rgba(0,0,0,.93)・のぞいてみる! 267×81・「今後は表示しない」で localStorage）。作るときは幕を章の中だけに置き（画面全体を止めない）、dialog なら Esc とフォーカスを戻し、幕を開けるまで裏の画像を取らない（スプラトゥーン3 は幕の裏で 45,007KB）。
@@ -195,9 +210,14 @@
 
 - **最初の画面の行動を1つ（遊ぶ／買う）にし、その上に説明を1〜2文だけ置く。**VALORANT は h1 の一行の説明（28px）の下に PLAY FOR FREE 188×64 の1つ、Marathon は黄緑の帯に AVAILABLE NOW 24px と2文 15px の下に BUY NOW 200×52 の1つ（ヘッダーの BUY NOW も同じ重ねを開く）。どちらも発売日・値段は最初の画面に無いので、作るときは行動のボタンの字か横に値段の始まり（「4,378円から」）を足す。
 
+- **買う入口を何か所に置いても、同じ1つの重ね（引き出し）を開き、ページを移らせない。**Marathon（2026-12-19）はヘッダーと最初の画面の BUY NOW が同じ `<dialog>`（showModal）を、Lies of P（2026-12-23）はヘッダー・最初の画面・下の帯の Buy Now が全ページ共通の `aside` 672px を開く。どちらも role・値段が足りないので、作るときは `dialog` と aria-modal、Esc で閉じて押したボタンへ戻し、閉じているときは inert、版の札に値段を書く。
+- **特徴・特集の切り替えは自動で送らず、押した時だけ替え、いまの位置を大きく出す。**Marathon は札5つ（aria-pressed、押して 92ms）、Lies of P は4枚の送りに「01 / 04」（brilon 46px）と菱形の矢印（8秒待っても送らない）。作るときは矢印・札に名前、← → キー、`?card=` に残す（Lies of P の矢印は名前なし・キーなし）。
+
 ## 真似る候補（見本1つ。2つ目で確かめたら「真似る型」へ上げる）
+- 章の題を「頭文字を四角い額に入れた大きな1字＋小文字の残り」にし、全ページの章で同じ形にする（Lies of P：66.07px の額＋54px lowercase）。頭文字は `span` で割らず `::first-letter` で（Lies of P は「L ies of p」と読まれる）。
+- 章の地を2つ（夜・羊皮紙）で交代させ、境目を作品の素材の形（インクのにじみ）で破る。羊皮紙の章の下の角を大きく丸める（Lies of P：#12161a／#d4ccc4、にじみ 986KB は重いので SVG か小さい画像に）。
+- 版の札の店の行き先を、パッケージの通販（iam8bit）まで同じ段に並べる（Lies of P の Complete Edition：Nintendo と iam8bit）。
 - 最初の画面の右に縦の列（288px＝画面の 20%）を1本置き、縦に組んだ題と世界の細かい記号だけを入れ、その幅をヘッダーの「買う」の札と同じにする（Marathon：x 1152・幅 288 でそろい、列が流れ去っても札が残る）。
-- 特集の札を button と aria-pressed・aria-controls にし、上の大きな札を替える。自動では送らない（Marathon：288×360 の札5つ、選ばれた帯 #f30041 に黒 4.89:1、押して 92ms）。作るときは ?card= を足す。
 - 開幕の動きを PC の幅と `prefers-reduced-motion: no-preference` のときだけにし、全部 1.8 秒で止める（Marathon：四角 .8s・ナビの clip-path .8s・帯 .6s・点滅 .5s）。
 - 外へ出るリンクは字の後ろに等幅の `[↗]` を付ける（Marathon：ナビ・メニュー・フッター。ニュースのカードに付けていないのは rules 54）。
 - 1つのサイトで2本の作品を売るなら、作品ごとに地の色を1つずつ決め、最初の画面を左右 50:50 に割り、ナビの札も2つにする（龍が如く 極３：左 #c20909・右 #000、札 276×30、STORE の地も左右 #000／#920000）。
@@ -242,6 +262,11 @@
 - 世界観の物語のページの代わりに、遊ぶ場所の一覧を世界にする：名前＋1〜2文＋俯瞰図＋写真5枚の横送り（VALORANT /maps/：14 マップ、写真 169／170枚が lazy）。名前は h2 に。
 
 ## 反面教師
+- 頭文字を飾るために見出しの1字目を `span` で割り、読み上げ・検索で別の語になる（Lies of P：h2「L ies of p: complete edition」「A wards & accolades」「S tep into the darkness」「F eatured news」）。
+- 英語（米国）版のニュースの日付を日／月／年で出す（Lies of P：05/08/2026・23/09/2025）。`<time datetime>` と地域の書き方に。
+- 絞り込みの件数と中身が合わない（Lies of P：Patch Notes で「Showing 6 / 9 (29)」なのに1枚目が Updates の記事）。もう一度押しても外れない。
+- 他のページの先読み（Next の Link の RSC）がページの 20〜35%（Lies of P：展開後 1.33〜2.33MB、言語の一覧をなぞるだけで 9件・1,393KB）。先読みはなぞった1件だけに。
+- トップの最初の画面に行動のボタンが無く、買う入口がヘッダーの 69×24 の字だけ（Lies of P の /en-us/home。本編と DLC のページには BUY NOW 180×59 がある）。
 - 最初の画面の 15 秒の mp4 が PC・SP とも約 20MB で、reduce でも流れる。止めるボタン（60×60）はある（Marathon）。reduce では poster だけにし、SP は短い・小さい版にする。
 - 存在しない URL（/buy・/xyzabc）がステータス 200 で title「Error」（Marathon）。404 を返す。
 - 言語で章を出し分ける：世界の資料の章（地表データ）が日本語版にだけあり、英語版から辿れない（Marathon）。

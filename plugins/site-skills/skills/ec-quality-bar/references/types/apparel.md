@@ -185,8 +185,19 @@
 - **買う前の不安**：詳細の Customer Service（開閉）から Returns・FAQ へ2手。返品は届いて14日・交換か店のクレジットのみ（返金なし）、ホリデーの品は返品不可。FAQ に出荷まで5〜8営業日・支払い7種・DDP の43か国は関税込み。送料の金額はどこにも無い。サイズ表は胸囲（体の寸法）の 10px の表だけ。
 - **データ・重さ**：5ページとも JSON-LD 0、パンくずなし、ニュースレターの h1 が全ページに。alt は人・服・部屋まで書いた1文で、無い物 0。PC で top 9.15・list 9.98・item 8.80・cart 9.48・guide 7.57MB（SP 9.26・10.33・8.08・9.50・7.72MB）、どのページも JS 6.7MB（手続きの JS 1,734KB・不正検知 527KB・Klaviyo 314KB）。全ページの下にニュースレターの板が PC 208〜244px・SP 247〜259px。本家のトップの inspect は FAIL 4 / WARN 8（本文 12px・13px 未満 100%）。
 
+### Story mfg.（https://www.storymfg.com/ ・2026-12-23 計測・服（天然染め・手刺繍・手織りの服、小物）・英国（ロンドン）・Shopify の自前のテーマ「Story mfg. RSW [Baseline]」t/102＋Alpine.js。構造化データは GBP、画面は開き方で £／$）
+- **位置づけ**：字は Untitled Sans Regular（Klim、自前の woff2）の1書体・太さ 400 だけ、--base-font-size 81.25%（13px）・行 1.3・字間 0、段は 1.25 倍（10.4・13・16.25・20.3・25.4・31.7・49.6px）。地は白（一覧）と #F9F5F4（詳細）、字 #000／#0E0E0E、上の帯 #A9A275（白い字で 2.59:1）、指を乗せた色 #975941、札の地 #F4EFEC、Exclusive #6A6479。トップは写真2枚を左右に並べた全面の段（821px）×15で、季節の言葉（WINTER SALE・SUN & MOON）は写真に貼った白い紙テープに印刷した字（DOM に無い）。
+- **一覧**（/collections/clothing-accessories）：PC 4列・カード 360（写真 334×418＝4:5、間 0、内側 13px）、SP 2列 182×228。名前 13px と値段（PC 13px・SP 10.4px）の2行を中央に、色数・レビューなし。右上の札は Exclusive だけ（71×30、最初の20件で11件）。最初の画面に見えたカードは全部、同じ白い波板の壁の前で人が着た写真。指を乗せると2枚目（ショールーム・木箱の前の別の写真）が opacity .2s cubic-bezier(.4,0,.2,1) で重なり、名前と値段が #975941。品切れは写真をそのままに、名前と「Sold out」に打ち消し線（20件中3件、並びはそのまま）。20件ずつ、下へ送ると読み足して URL を ?page=n に書き換える（6回送って 412件・page=21）。View More と Next は隠す。件数はどこにも無い。
+- **絞り込み**：題の上に札の3段（ブランド2・品目19・売り方3、段の名前は隠した h3）。札は label＋隠した checkbox・#F4EFEC・13px・高さ 30px。押すと @input.debounce の 1,000ms 後に読み直し（URL ?filter.p.m.product.category=Shirts+%26+Tops、通信 PC 699KB）。選んだ札はその札の色（品目 #975941・Story mfg. #E09C5E・R.T.S. #7AAAD9・Sale #AB1F1F）と ×、1つ選ぶと「Clear」。SP は品目の段だけ横送り（scrollWidth 1,463px）、PC は 1,131px の枠からはみ出して右端が切れる。並べ替えは「Price, Low To High／High To Low」の2つだけ。
+- **詳細のファーストビュー**：PC は左に写真 454×568 を縦に12枚と動画、右の列 sticky top 48px（#F9F5F4）に h1 25.4px（y=173）・値段 13px と「1 Remaining」#AB1F1F（y=219）・Size の文字の箱（y=285）・Add to cart 520×32 の 1px の枠（y=343）・説明 16.25px。その下に工程と染めの札（y=661）と開閉6行（Colour & Variation・Size Guide・Model Wears・Care・Contact Us・Shipping Info）、Styled With の 130×163 の小さなカード4枚。SP は写真の横送り 377×471（点12）→ 名前 y=674 → ボタン y=877（画面 844 の外、固定の帯なし）。
+- **工程と染めの札**：商品のタグ「Craft: Hand Embroidered」「Dye: Natural Indigo」「Materials: Cotton」から、札ごとに決めた色の札を説明の下に並べる（Hand Embroidered #B2CE86・Natural Indigo #589ADA・Cotton #E09C5E・Story mfg. #EA825F、30px・padding 6.5px 13px・角なし・黒い字 7.05〜12.07:1）。札は /collections/natural-indigo などへのリンクで、行き先の一覧は題「Natural Indigo Dyed」の下に説明4段落（濃い色は数日かけて16回まで浸ける、など）を置いてからカード。/pages/glossary は CRAFT 10（Appliqué・Block Printed・Hand Crochet・Hand Embroidered・Hand Knit・Hand Woven・Intarsia・Patchwork・Resist Dyed・Wonky-Wear）と DYE（Kaduka・Karuvelam Pattai…）を、その色の大きな字・3行の説明・同じ色の View Products の札で1行ずつ。
+- **サイズと在庫**：文字だけの箱（padding 8px、XXS 42×32・S 24×32）、選んだ箱だけ 1px #0E0E0E の枠。開いた時点で XXS（在庫あり）。品切れの L は打ち消し線で押せ、押すとボタンが「Sold out」・disabled・opacity .5、URL ?variant=。入荷通知なし。値段と写真はサイズで替わらない。「1 Remaining」は6サイズ全部（品切れの L も）で同じに出たまま（PC・SP で確かめた）＝弱点。Model Wears に「Seong is 185cm / 6"0 and wears size M」「Phoebe is 175cm / 5"9 and wears size S」。
+- **カートに入れる**：右から 364px の引き出し（opacity と translateX、300ms ease）、PC 1.37秒・SP 0.92秒。写真・名前・サイズ・−1+・Remove・Subtotal・「Tax included and shipping calculated at checkout」・黒の Check out・Shop Pay と PayPal。送料無料までの残りは無い。
+- **買う前の不安**：詳細の開閉「Shipping Info」1手に、地域ごとの1行（UK DPD Next Day £5・£150 以上無料／USA £15・£250／Europe £18・£250／Rest of world £20・£250／London の工房で受け取り無料）と「平日12時までの注文は当日に梱包・集荷」。/pages/shipping-returns に年末の締め（12月23日12時 GMT 以降は12月29日から出荷）、米国は DDP、返品は受け取りから14日以内に申し込み＋14日以内に送る、英国はサイズ交換・店のクレジット・返金、セールも同じ条件。
+- **データ・重さ**：詳細の JSON-LD は Product とサイズごとの Offer 6つ（GBP 425、InStock／OutOfStock）、AggregateRating・BreadcrumbList・送料と返品なし。詳細に h1 が4つ、Styled With の写真8枚の alt が全部「Story mfg.」。PC で top 18.01・list 21.63・item 30.26（動画 13.4MB）・cart 14.88・guide 14.60MB（SP 10.18・16.28・10.39・9.74・9.84MB）。どのページも JS 6〜7MB、Klaviyo のメール登録の窓の GIF 4,517KB（PC の全ページ）、サイズ表のアプリの JS 1,092KB。本家のトップの inspect は FAIL 2 / WARN 7（本文 13px、帯 2.59:1、本文 100% 中央）。
+
 ## 真似る型
-見本は Allbirds・Tracksmith・土屋鞄製造所・ASKET・VEJA・SOU・SOU・スキマ・minä perhonen・AURALEE・45R・Mame Kurogouchi・KAPITAL・Paloma Wool・BODE の14。2つ以上で同じだったことを型にする（値はどれのものかを添える）。
+見本は Allbirds・Tracksmith・土屋鞄製造所・ASKET・VEJA・SOU・SOU・スキマ・minä perhonen・AURALEE・45R・Mame Kurogouchi・KAPITAL・Paloma Wool・BODE・Story mfg. の15。2つ以上で同じだったことを型にする（値はどれのものかを添える）。
 1. **品切れのサイズ・色は消さずに斜線で残し、押せるようにする。押したら購入のボタンを入荷通知に替える**（Allbirds：14個の四角に斜線＋薄く、押すと「NOTIFY ME」。Tracksmith：50×32 の枠に 1px の斜線、押すとメールか電話の欄。土屋鞄：34px の丸に斜線、押すと「在庫なし」と白の「売り切れ」＋藍の「入荷お知らせ登録」413×48）。ASKET：丈の格子で打ち消し線（灰）＋黒の「Notify Me」、押すと「Available: Spring 2027」）。VEJA：#888 の枠で残して押せ、押すと黒の「NOTIFY ME」（斜線なし・3.54:1＝斜線は足す）。入荷の時期を書いたのは ASKET だけ（季節で）。作るときは時期を書き、メールマガジンの登録を最初からチェックしない（ASKET は未チェック、土屋鞄は入っている）。 45R：サイズの行に「Thank you Sold out ×」と書いて残し、選ぶとボタンが「次回入荷のお知らせを受け取る」（#436381）に替わる。
 2. **サイズを選ぶまで、購入のボタンに何を選ぶかを書いて押せなくする**（Allbirds・Tracksmith とも「SELECT A SIZE」）。選ぶと URL にバリエーションを残す（Allbirds ?size=…&variant=…、Tracksmith ?sku=…、土屋鞄 ?variant=）。VEJA は押せるまま、押すとサイズの下に「*Please select a size」11px #d80000（13px 以上にする）。押せない状態の文字は読めるように（Tracksmith は opacity .2 で 1.28:1、ASKET は「Add to cart」のまま #b2b2b2 に白で 2.12:1 で、何を選ぶかも言わない＝反面教師）。 Mame Kurogouchi：ボタンは押せるまま「ADD TO CART」で、押すと「※SIZEを選択してください。」11px #cc0000 を出して止める（VEJA と同じ形。字を 13px 以上にし、欄へ戻す）。
 3. **色は丸い見本、選んだ色の名前を上の行で言い直す**（Allbirds 36px の丸を2色に斜めに塗り分け、Tracksmith 36px（SP 40px）に「COLOR: NAVY/IVORY」、土屋鞄 34px に「Color: 【数量限定色】シェードウォームグレー」）。色ごとに写真が替わる。見本には枠を付ける（土屋鞄のアクアグリーン #88bfbf は白に 2.05 で溶ける）。
@@ -235,7 +246,14 @@
 43. **押せる物を全部1つの箱の形にする**（BODE：サイズ・絞り込みの色/サイズ/在庫/並べ替えが同じ 40px・1px #d4d4d4・選んだら #000。AURALEE の括弧の言葉（型26）と同じ考え）。かごと絞り込みの板も同じ形（rules 73）。
 44. **一点ものと定番を同じサイズの行で売り、一点ものは生きた箱を1つにする**（BODE：mens-one-of-a-kind 52品も7つの箱、Montgomery Pinks Jacket は M だけ）。作るなら「一点もの」と来歴（どこの布・何年ごろ）を名前の下に書き、売り切れが進んだ定番と見分けさせる（BODE は書かない＝弱点）。
 
+45. **工程・染め・素材を、その物で決めた色の札にして詳細の説明の下に並べ、札1つを「その工程の説明を頭に置いた一覧」へのリンクにする**（Story mfg.：Natural Indigo #589ADA → /collections/natural-indigo、題の下に説明4段落。用語集のページで工程の名前を同じ色の 49.6px の字で並べ、View Products の札で同じ一覧へ戻す）。札の色は詳細・絞り込み・用語集で同じ物を指すようにし、字と地は 4.5:1 以上（Story mfg. は黒い字で 7.05〜12.07）。商品のタグを「Craft:」「Dye:」「Materials:」の種類つきで持つと、札と絞り込みを同じ元から出せる。
+46. **絞り込みを、押すとすぐ効く札の列にし、選んだ札だけを色で塗って × を付け、1つでも選んだら「Clear」を出す**（Story mfg.：3段 24枚、1,000ms まとめて待ってから読み直し、URL に filter。Paloma Wool の型38、Allbirds・Tracksmith・土屋鞄の型5の × と同じ考えを、選ぶ場所そのもので）。件数を言い直す（Story mfg. は件数が無い＝直し）。
+47. **一覧のカードに指を乗せたら、撮った場所の違う2枚目の写真を重ね、名前と値段を印の色にする**（Story mfg.：白い波板の壁 → ショールーム・木箱の前、opacity .2s、#975941。Paloma Wool の型40「寄り→引き」、Tracksmith の「平置き→着用」に並ぶ）。品切れのカードは写真を薄くせず、名前と「Sold out」に打ち消し線（Story mfg.）。
+48. **残りの数の言葉は、選んだサイズの在庫で言い直す**（Story mfg. の反面教師：「1 Remaining」が品切れの L を選んでも残る。SOU・SOU は行ごとに「※残り在庫数：8」、45R は行ごとに「残りわずか △」）。品切れのサイズを選んだら残りの言葉を消し、「L は品切れ」と次の手（入荷の知らせ・別のサイズ）にする。
+
 ## 反面教師
+- 残りの数「1 Remaining」を商品に1つだけ持ち、サイズを替えても、品切れのサイズを選んでも出したままにする（Story mfg.）。
+- 品数が 400 を超える一覧を、件数を出さずに読み足しだけで続け、足もとに届かせない（Story mfg.：20件×21回）。
 - 有料の返品保証（$4.98）を込みにした金額を、いちばん目立つ購入ボタンに出し、保証なしを文字リンクにする（Allbirds）。
 - 「Returns/Exchanges」のリンク先が説明ではなくログイン窓口で、返品条件はフッターの小さな窓にしかない（Allbirds）。
 - 一覧に全件のサイズ表を HTML で埋め込み、HTML だけで3.9MB（Allbirds）。

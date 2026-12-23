@@ -213,8 +213,23 @@ PC 1440×900 / SP 390×844。見たページ：トップ、分類「フロント
 - **データと重さ**：JSON-LD 0（4ページ）、og:type website、一覧の title に分類名なし、メガメニューに空の h2 が7つ（h1 より前）。記事 7.39MB（解析を除く・93件、全部込み 10.4MB）の 86% が JPEG・PNG（webp 0・srcset 3／23）、long 6.14MB、一覧 3.87MB、トップ 5.96MB。HTML 323KB。トップで JS のエラー（exports is not defined）。
 - **inspect（トップ）**：FAIL 1（pageerror）／WARN 10。#999 の日付 2.85:1、単語の途中の折り返し PC 14か所。
 
+### KINTO Tech Blog（https://blog.kinto-technologies.com/ ・2026-12-23 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ（記事件数：604件）、2ページ目の一覧（/page/2/）、記事（AIポン出しPR・h3 7・PC 11,267px）、長い記事（tomono のモノレポ化・h3＋h4 34・表・コード・PC 20,145px）。KINTOテクノロジーズの技術ブログ。Next.js の自前、Tailwind、本文は zenn-content-css（.znc）。
+- **本文**：列 902〜973px（右の目次 lg:w-1/4 で記事ごとに変わる）、18px／34.2px（1.9）・#2c353b（12.5:1）、段落の下 24px。1行 約50〜54字（SP 358px で約19字）。本文の節は h3 27.9px／45.3px 700（1.55em）、小節 h4 24.3px（1.35em）で、本文に h2 が無い。リンク #0f83fd・下線なし（3.69:1、Zenn と同じ）。インラインコード 15.3px・#edf2f7。Web フォント 0（ui-sans-serif, system-ui）。
+- **記事の頭**：パンくず 14px → 日付「December 22, 2026」16px と「約8分で読めます」→ 札 1（#e5e7eb の丸）→ 題 h1 36px／40px 700（SP 24px／36px）→ 顔 28px＋名前 14px → 表紙の絵 16:9（cover.png 599KB）→ 要約の箱。更新日は画面に無く、dateModified＝datePublished。
+- **要約の箱**：地 #f9fafb・1px #e5e7eb・角 8px・内 12px。「要約を聴く」（Web Speech API・ja-JP、要約を文に切って順に話す）・再生速度 遅い 1／普通 1.2／速い 1.4（aria-pressed、localStorage「listen-summary-rate」、既定 1.2）・「AI が生成した要約です。正確な内容は本文をご確認ください。」12px・details「要約を読む」14px。一覧のカードにも高さ 24px の「要約」（aria-label「「題」の要約を聴く」→「…読み上げを停止」）で、/page-data/summaries/{slug}.json を押したときに読む。
+- **目次**：右の aside の div が sticky top 128px、「目次 / Index」24px 600、項目 14px／20px・下 16px。long は h3・h4 の 34項目を字下げなしで1列（max-height 75vh）。いまの節は最初の項目が太字のまま動かない。飛ぶと smooth 約1秒・scroll-padding-top 80px で、帯 96px の下に 16px 隠れる。1024px 未満は SP 用の開閉ごと aside が hidden で、目次 0。
+- **進み具合と帯**：帯 sticky・PC 96px／SP 62px・drop-shadow-xl。SP は下へ送ると translateY(−62px)、戻すと出る（300ms）。帯の下に .progress-bar 8px・#00708d（5.67:1）・scaleX（transition 0s）で、ページ全体の高さで割る。
+- **部品**：shiki github-dark・地 #151e2c（13.13:1）・角 4px・16.2px／30.78px（SP 15.3px）・内 17.6px。表 17.1px・th 地 #f3f4f6・1px #e5e7eb・内 8px。脚注は section.footnotes「脚注」＋↩︎。図は PNG（figcaption 0）と SVG 242KB。
+- **記事の終わり**：脚注 → 共有 4（32px）→ 関連記事 | Related Posts 6枚（一覧と同じカード、2022〜2026年と英語の記事が混ざる）→ We are hiring! 2 → Follow Us。著者の紹介・前後の記事は無い。
+- **一覧**：カード 293×367px・3列・間 24px。上に顔 28px＋名前＋札＋「要約」、絵 1280×720、文字の箱 156px 固定（題 16px／24px 700 を2行・説明 14px #4b5563 を3行・日付 12px 右）。9本ずつ 68ページ（48px の四角）。右の列にイベント（Swiper・reduced-motion で止まる）・検索欄 256×53・札 24。札は button・aria-pressed で /?category=Frontend（26件）、「記事件数：○件」。言葉は「Kotlin」で 40件、札と重ねて 0件なら「検索結果がありません」。
+- **テーマ**：hidden の `<select id="theme-selector">` と `:root:has(#theme-selector [value=dark]:checked)` で --primary-color・--color-50〜900 を差し替え（System は prefers-color-scheme、localStorage「theme-current」）。Dark 地 #0a0a0a・本文 #a3a3a3（7.85:1）、ロゴは filter: invert(var(--blog-header-logo-invert))。Sakura は地 #fdf2f8・本文 #db2777（4.21:1）・題 #f472b6（2.43:1）と花びら 46枚（top・left の keyframes・reduced-motion で止まらない）。
+- **広告と同意**：どちらも 0。GTM・GA4 890KB。SP の article の CLS 0。
+- **データと重さ**：BlogPosting（author は Person の name と /authors/{uuid}/、inLanguage ja）＋BreadcrumbList（2段目 /?category=）。og:image 960×540 PNG。トップ 11.06MB（PC＝SP・78件）の 70% が /search-index/ja.json（展開 7.98MB・転送 2.21MB・max-age=0）を一覧の度に。list 11.10MB、article 2.28MB（SP 2.06MB）、long 1.82MB（SP 1.55MB）。画面に入ったカードの _next/data を先読み。
+- **inspect（トップ）**：FAIL 1（最初の3画面の枠線 43）／WARN 14。単語の途中の折り返し PC 21・SP 12か所、SP の説明 14px、書体の指定なし。
+
 ## 真似る型
-見本14（メルカリエンジニアリング・LINEヤフー Tech Blog・DeNA Engineering・Smashing Magazine・SmartHR Tech Blog・The Fly Blog・CyberAgent Developers Blog・Josh W. Comeau・Visional Engineering Blog・Increment・pixiv inside・Zenn・ICS MEDIA・GMO Developers）から。作るときの出発点。
+見本15（メルカリエンジニアリング・LINEヤフー Tech Blog・DeNA Engineering・Smashing Magazine・SmartHR Tech Blog・The Fly Blog・CyberAgent Developers Blog・Josh W. Comeau・Visional Engineering Blog・Increment・pixiv inside・Zenn・ICS MEDIA・GMO Developers・KINTO Tech Blog）から。作るときの出発点。
 - 本文の箱は 780〜790px、16〜18px、行間 1.75〜2.0、段落の間は 20〜35px。1行は約43〜49字（メルカリエンジニアリング 780px・18px／36px、LINEヤフー Tech Blog 790px・16px／28px・字間 -0.4px）。DeNA Engineering の 870px・17px は約51字で長い。
 - 本文の色は題より1段薄い灰にし、比は 6:1 以上を保つ（LINEヤフー Tech Blog：本文 #616161 6.19:1・題 #1f1f1f 16.48:1）。
 - 節の切れ目は罫でなく上の余白で見せる（メルカリエンジニアリング：h2 の上 120px＋60px、DeNA Engineering：h2 の上 100px＋左 4px の線、LINEヤフー Tech Blog：h2 の上 40px）。h3 は h2 より一段小さく（DeNA Engineering は h2 と同じ 33px で崩れる）。SP でも h1 を一番大きく。
@@ -301,6 +316,11 @@ PC 1440×900 / SP 390×844。見たページ：トップ、分類「フロント
 - h2 も区画の見出しも、全幅の淡い 2px の罫に主の色の 60px を重ねる形にそろえ、h3 は左の 2px の縦線だけにする（GMO Developers：#ebebeb＋#005bab）。
 - 一覧に「縦並び（説明つき）／格子（説明なし3列）」の切り替えを置く（GMO Developers：25×22 のボタン2つ・0KB）。
 - 企画の記事（Advent Calendar など）は、枠の模様と題の決まった型でアイキャッチを作り、一覧で企画の記事と分かるようにする（GMO Developers）。
+- 本文の前に要約の箱を置き、「聴く」「速さ」「読む」を1つにまとめる（KINTO Tech Blog：地 #f9fafb・1px #e5e7eb・角 8px、Web Speech API の ja-JP、速さ 1／1.2／1.4 を localStorage に、文字の要約は details で畳む。誰が書いた要約かを 12px で1行）。一覧のカードからも、題を入れた aria-label のボタンで開かずに聴ける。要約のデータは押したときに読む。
+- テーマは CSS の `:has()` で、変数の段（--color-50〜900・--primary-color）だけを差し替える（KINTO Tech Blog：hidden の select の :checked）。テーマを足すたびに題・本文・リンクの比を計算する（Sakura の題 2.43:1 で落ちる）。
+- カードの文字の箱の高さを固定し、題 2行・説明 3行で切ると、3列のカードの高さがそろう（KINTO Tech Blog：絵 16:9＋箱 156px・カード 293×367px）。
+- カテゴリの札をそのまま絞り込みのボタン（aria-pressed）にし、URL の ?category= と「記事件数：○件」を変える。記事の BreadcrumbList の2段目も同じ URL に（KINTO Tech Blog）。
+
 ## 反面教師
 - コードの言語を書かずに自動判定させ、全言語分の色づけ JS を全記事で読む（メルカリエンジニアリング：1.2MB、判定も外れる）。言語は書き手が指定し、使う言語だけ読む。
 - 長い技術記事に目次が無い（メルカリエンジニアリング：本文の h2 8・h3 8、高さ15,659px でも無し）。
@@ -382,3 +402,7 @@ PC 1440×900 / SP 390×844。見たページ：トップ、分類「フロント
 - SP の本文を 13px／26px に下げる（GMO Developers：PC 18px の 72%、リード・目次 12px）。
 - 目次で飛んだ見出しが固定の帯 29px の下に隠れる（GMO Developers：上端 −4px・0ms、scroll-margin 無し）。図の拡大の窓が Esc で閉じない。
 - ページ送りの数字を #ccc（1.61:1）、日付を #999（2.85:1）の 10〜12px にする（GMO Developers）。
+- 一覧を開くたびに全文検索の索引 7.98MB（転送 2.21MB・max-age=0）を読み、トップの 70% になる（KINTO Tech Blog）。検索欄に触れたときに読む。
+- SP 用の目次の開閉を作りながら、広い画面の aside の中に入れて一緒に隠し、1024px 未満で目次 0。いまの節の印も最初の項目のまま動かない（KINTO Tech Blog）。
+- 進み具合の線をページ全体の高さで割り、関連記事と採用の札の下で端に届く（KINTO Tech Blog）。本文の終わりで1にする。
+- 日本語の記事の日付を「December 22, 2026」と英語の月名で出し、更新日が無い（KINTO Tech Blog）。

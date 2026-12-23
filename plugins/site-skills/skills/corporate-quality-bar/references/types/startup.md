@@ -181,7 +181,20 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - **動き**：既定 .15s cubic-bezier(.4,0,.2,1)、CSS 6本に @keyframes 96・prefers-reduced-motion 38。ナビの開閉は 0s。トップの canvas は reduce で出さない（止まる）。**採用の地球儀の線は SVG の &lt;animate&gt; 24（dur 5.5s・indefinite）で、reduce でも動く**。
 - **重さ**：top 9.09MB（SP 8.81）・about 6.89・enterprise 5.69・careers **35.38MB（SP 40.51）**・blog 9.64。採用は下まで送ると求人の詳細の RSC を1件 270〜276KB、鍵の違う2回ずつ先読みして text/x-component だけで 30,096KB。ほぼ全部が vercel.com（外は sentry だけ）。読み込み時の LCP 0.64〜1.14 秒。
 
-## 真似る型（LayerX・Mistral AI・Linear・Mercury・Runway・Clay・Resend・Oxide・PostHog・Attio・Ramp・Railway・Raycast・Vercel の14で確かめた）
+### Cursor（https://cursor.com/ 、日本語の画面 /ja、2026-12-23 解剖。選んだ理由：AI のコーディングエージェントの会社〔運営 Anysphere, Inc.〕。製品の画面を HTML で組んで風景画〔壁紙の PNG 1,423KB〕の上に重ね、自社書体 CursorGothic を 400 の1つの太さだけで使い、色を字の色 #26251e の透明度の段で作る。2026-08-14 に SpaceX に買収され、12月のトップは Grok Build の告知。事例集・Web の賞は確かめられなかった）
+見たページ：トップ・/future（/company と /about は 404 の画面を状態 200 で返すので、会社はこれ）・/product・/careers・/blog。
+- **ナビ（PC）**：白・52px（900px 未満は 56px）。ロゴ → モデル↓・プロダクト↓・企業・料金プラン・リソース↓（14px・左右 15px）｜サインイン・営業担当に問い合わせる（縁 1px・丸）・ダウンロード（#26251e の丸）。下がり窓は全幅の板でなく**項目の真下の小さな箱**（#f2f1ed・影も枠も無し）：モデル 2項目・プロダクト 8項目は 158px の1列、リソース 8項目は 296px の2列。.14s cubic-bezier(.25,1,.5,1) で translateY(-.4rem) から下り、閉じるときは visibility を .14s 遅らせる。**採用情報はリソースの8番目**。SP は全面の板に5項目 33.75px。
+- **フッター**：5群・32本（会社情報 7＝採用情報・ブログ・コミュニティ・学生・ブランド・未来・Anysphere↗）。認証は1行（SOC 2 | ISO27001 | ISO42001 | AIUC-1）、言語 11、テーマ3。絵文字5つ。
+- **トップの順番**（9,081px）：告知（h1「Grok Build」36px・900px）→ 事業の一文 h2 26px（y=1,012）＋ダウンロード・デモを依頼する → 製品の窓 → ロゴ8（100px・.6s で rotateX(180deg) に裏返る）→ 4区画（左に h3 22px＋2行＋「〜について学ぶ →」、右に窓、区画ごとに入れ替え）→ 声6 → 最前線 → Changelog 4 → 研究チームの1文＋「私たちのチームに加わる →」→ 最新のハイライト3 → 52px「今すぐ Cursor を試す。」＋ボタン1。数字の帯は0。
+- **信頼の材料**：会社概要が無い。設立は JSON-LD の foundingDate「2023」だけ。会社の歴史の代わりに /future に**計算機の歴史の年表 23行**（1837 Ada Lovelace & Charles Babbage → 2023 Cursor → 2026 You「What are you building today?」。年 14px・人 22px・仕事 22px の 60%、点を左右交互）、その下に 72px「Build the future of coding.」＋Join us。
+- **用事への導線**：営業はヘッダー右と最初の画面（1手）で、来た場所を /contact-sales?source=navbar・?source=hero_request_demo に残す。採用は1〜2手で **0件**：/careers は中央寄せの英語の3段の文と All teams↓・All locations↓（押せるが選ぶ物が無い）と「No open positions at this time.」1行。外の採用システムの読み込み 0。
+- **ブログ**：大1（863×620px）＋小2 → 分類のリンク 11本（パス /ja/blog/topic/<分類>、押すと全体を読み直して 1,622ms）→ 1行 52px の表 12本（日付 · 分類 14px の 60%／題 16px／書いた人／読了の分）＋さらに表示 → 導入事例4・プレス4（外の記事）・Videos4・変更履歴4。**分類が英語の分類と訳した分類で二重**（プロダクト・研究・お客様が2本ずつ、会社と企業が別）、札は「会社名」「リサーチ」で一覧の「会社」「研究」と揃わない。
+- **配色**：var(--color-theme-…) の参照 fg 87・text 53・accent 39・border-02 33・bg 27・text-sec 26・card 22。地 #f7f7f4・札 #f2f1ed・段 #ebeae5／#e6e5e0・字 #26251e（14.33:1）・60%（4.06:1）・40%（2.36:1）・罫 10%。差し色 #f54e00 は「→」のリンクだけで 3.28:1（札の上 3.11:1）。ダーク #14120b／#edecec。
+- **文字**：CursorGothic（Regular・Italic・Bold・BoldItalic の woff2）を **400 だけ**。段 72／52／36／26／22／16／14／12px、字間 -.03em／-.025em／-.02em／-.0125em／-.005em／+.005em／+.01em（大きいほど詰める）。和文の書体の指定が無く端末任せ（この環境で 74%）。html は 900px 未満で 15px になり、SP の本文 15px。
+- **動き**：既定 .15s cubic-bezier(.4,0,.2,1)、独自は --duration .14s・--duration-slow .25s・--ease-out-spring cubic-bezier(.25,1,.5,1) の3つ。@keyframes 23、reduce 5。年表は動かない。
+- **重さ**：top 14.88MB（SP 13.30）・future 7.83・product 11.65（SP 9.22）・careers 7.84・blog 12.00。**どのページも statsig の初期化 JSON 1,037KB・自社のパス /an/ に通したタグ 1,378KB（GTM を含む）・同意の窓 857KB の 3.27MB**。文3段と 0件の採用のページも 7.84MB。
+
+## 真似る型（LayerX・Mistral AI・Linear・Mercury・Runway・Clay・Resend・Oxide・PostHog・Attio・Ramp・Railway・Raycast・Vercel・Cursor の15で確かめた）
 - 会社サイトは「志・事業の地図・ニュース・連絡先」に絞り、事業は1ページ（LayerX：アンカー、Mistral：/products/ のタイル5枚・2,344px、Linear：トップの柱4本＋柱ごとのページ、Runway：トップの3製品の3列＋製品ごとのページ）で並べ、プロダクトの本体と採用の応募は外へ渡す（LayerX：別ドメインと外部ATS、Mistral：Ashby、Linear：募集の詳細は自サイト・Apply だけ Ashby、Runway：Ashby と Google フォーム）。
 - ヘッダーの右端に、目立つ形の行動を置く（LayerX：Join Us の丸いボタン、Mistral：黒の Login と Get in touch、Linear：#e5e5e6 の Sign up）。ヘッダーは隠さない（Mistral 48px、Linear 73px・blur(20px)・下線 白8%、Runway 68px・白95%＋blur(12px)、上の告知の帯 48px だけ送ると流れる）。下がり窓は、項目が8つ以下なら1列の小さな窓（LayerX 5項目、Mistral 1行 57px）、段階と1語の項目が混ざるなら1枚の板（Linear：860px に2行4つ＋1語4つ＋「New と最新の更新」の行、opacity と scale(.98→1) .16s、大きさの替わり .22s）。
 - トップは1文で始め、数字の帯を置かない（LayerX：h1 60px、Mistral：96px の1文＋最新の1件、Linear：h1 64px＋1文＋「New Loops →」、Runway：動画の上に h1 56px＋1文 16px＋ボタン1つ）。1文は h1 にし、最初から見える状態で HTML に置く（Mistral は aria-hidden の p、Linear は JS を待って 6.4〜8.2 秒見えない）。
@@ -259,6 +272,10 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - 使い道の区画は「顧客を主語にした数の1文」と「顧客の画面」を組にして、左右を区画ごとに入れ替える。1文は主語と数までを濃い字、残りを灰色に（Vercel：Notion・Zapier・Mintlify の3区画、24px #171717／#4d4d4d）。
 - 採用の2軸（場所・部門）はリンクの札にして URL に残し、求人の詳細の下に同じページの応募フォームと JobPosting を置く（Vercel：?location=・?function=、82件、応募 17項目）。札に件数を足し、都市は国の行の下に必ず親を置く（Vercel は件数なし・London の親が無い）。
 
+- 色は字の色1つを透明度で段にし（Cursor：#26251e の 100・60・40・10%）、差し色は「→」のリンクの1種類だけにする（Cursor：#f54e00）。差し色の字は 4.5:1 を越える濃さに（Cursor は 3.28:1）。太さを1つ（400）にして、大きさの段と字間（大きいほど詰める：72px -.03em〜14px +.01em）で差をつける（Cursor）。灰色の段で組む Vercel と同じく、色に頼らない。
+- 下がり窓は、項目が8つ以下なら項目の真下の小さな箱にし、項目の数で列を変える（Cursor：158px の1列・296px の2列、#f2f1ed、.14s で -.4rem から下りる。LayerX・Mistral の1列の窓と同じ型）。
+- 会社の歴史が浅い会社は、分野の歴史の年表を置き、最後の行を「あなた」にして採用へつなぐ（Cursor：/future の 23行、2026 You → Join us）。ただし会社概要の表は別に置く（Cursor は無く、foundingDate が JSON-LD だけ）。
+- 変更履歴の札4つ（日付＋題）を、トップ・製品・ブログに同じ形で置く（Cursor：3ページとも同じ4枚。Linear のトップの変更履歴と同じ考え）。営業の入口は来た場所を URL に残す（Cursor：?source=navbar・?source=hero_request_demo）。
 
 ## 反面教師
 - 会社概要に規模の数字（社員数・資本金）が無く、導入社数が本文に埋もれる（LayerX）。数字は会社概要かトップに置く。
@@ -311,3 +328,7 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - 求人の JobPosting の働き方が本文と食い違う（Vercel：本文「Berlin では週3日の出社」に jobLocationType TELECOMMUTE）。給与の額も無い（rules.md 37 の反対の例）。
 - ブログの札の分類が絞り込みのピルに無い（Vercel：最初の15本のうち7本が General、ピル9つに General なし）。日付に年が無い（「16 December」）。
 - 長い一覧のリンクを全部先読みする（Vercel：採用 82行を送ると RSC 30,096KB、ページ 35.38MB）。SVG の <animate> は CSS の reduce が効かない（Vercel：採用の線 24本が reduce でも動く）。
+- 会社のページが無く、/company・/about が 404 の画面を状態 200 で返す。設立・所在・人数・代表が画面に無く、JSON-LD の foundingDate「2023」だけ（Cursor）。
+- 採用が 0件なのに、選ぶ物の無い絞り込み2つを残し、次の時期も窓口も書かない。トップと /future の「加わる」「Join us」がそこに着く（Cursor：「No open positions at this time.」1行）。
+- ブログの分類のリンクが英語の分類と訳した分類で二重になり（11本のうち4語）、札の分類の字（「会社名」「リサーチ」）も一覧と揃わない（Cursor。rules.md 76）。
+- 最初の 900px を告知に使い、事業の一文が2画面目（y=1,012px）。和文の書体を指定しておらず端末任せ、SP の本文 15px。どのページも計測・テスト・同意の窓の 3.27MB を読み、GTM は自社のパスに通す（Cursor）。
