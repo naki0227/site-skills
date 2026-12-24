@@ -407,3 +407,8 @@
 - [ ] 要約を読み上げるなら、速さの段（1／1.2／1.4 など）を覚え、文字で読める要約を同じ箱に畳んで置いたか。読み上げが無い端末では何が出るか（KINTO Tech Blog：localStorage「listen-summary-rate」・details「要約を読む」）
 - [ ] テーマを増やしたら、どのテーマでも題・本文・リンクの比を計算したか（KINTO Tech Blog：Sakura の題 #f472b6 2.43:1・本文 #db2777 4.21:1）
 - [ ] 日本語の記事の日付を英語の月名で出していないか。更新日を画面と dateModified の両方に書いたか（KINTO Tech Blog：「December 22, 2026」、dateModified＝datePublished）
+- [ ] JSON-LD の author が、画面の署名（By の名前）と同じ人か。投稿した人・編集者の名前になっていないか（Inside Climate News：Caroline Jones／By Amy Green）
+- [ ] ニュースレター・問い合わせの欄ごとにボット避け（Turnstile・reCAPTCHA）を最初から読んでいないか。欄の数と、その部品の転送量を数えたか（Inside Climate News：記事 3つ・928KB＝35%）
+- [ ] 登録の窓の文と動きが合っているか。閉じれば読めるのに「続きを読むには」と書いていないか（Inside Climate News：Esc・外側で閉じて全文が読める）
+- [ ] 本文の横に空いた列があるなら、そこを目次か読み進めに使ったか（Inside Climate News：左 330px が読む間は空）
+- [ ] 連載・特集の写真の調子をそろえる filter（grayscale＋multiply など）に、触れたときの戻りと reduced-motion の止めがあるか（Inside Climate News：scale(1.05) が reduced-motion でも動く）

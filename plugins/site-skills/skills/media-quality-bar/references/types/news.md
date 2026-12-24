@@ -231,8 +231,25 @@ PC 1440×900 / SP 390×844。見たページ：トップ、分類の一覧（/en
 - **動き**：テーマの CSS に keyframes 0・transition 3（top .5s の跳ね・transform .2s ease・height 333ms linear）。ナビのホバーは下 3px #ff6900。帯・下の寄付の帯・右の列の広告はどれも scroll のたびに計算（IntersectionObserver 0）。prefers-reduced-motion 0。
 - **データと重さ**：JSON-LD は5ページとも 0。meta は article:published／article:modified（published_time ではなく、modified 2026-12-17T21:11 が公開 12-18T07:30 より前）と Parse.ly。measure.js PC top 29.21MB / list 25.76 / article 35.75 / long 25.13 / feature 41.33（SP 22.36 / 20.67 / 35.11 / 32.40 / 36.75）。全部込みの article PC 34,641KB・1,587件・315ホスト（SP 38,935KB・269ホスト）。reCAPTCHA の api.js を HTML に4回書き recaptcha__ja.js 862KB を9回、編集用の wp-includes/js/dist を29本（block-editor 2,404KB・components 1,763KB）。feature の頭の絵は PNG 2,878KB。
 
+### Inside Climate News（https://insideclimatenews.org/ ・2026-12-24 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ、分野の一覧（/category/science/）、ふつうの記事（/news/22122026/florida-utility-will-continue-burning-coal/・30段落）、長い調査記事（/news/23122026/a-mining-company-wanted-a-law-passed-…/・58段落・15,203px）、連載のページ（/project/unprotected/）。選んだ理由：記事の終わりの署名入りの手紙＋開いたままの寄付の形と、連載の写真を灰＋薄緑の multiply でそろえる見せ方。帯に「Pulitzer Prize-winning」（2013年 National Reporting）。デザインの事例集・賞への掲載は確かめられなかった。
+- **本文**：Tiempos Text 400 20px／28px（1.4）・#000・箱 684px を x=378 に（左に 330px の空いた列＋すき間 24px）、1行 約68字（英字）。段落の下 12px・字下げ無し。SP 18px／23.994px・342px。リンク #058740・下線なし（地 #f7f7f7 で 4.31:1）。小見出しは article 0・long 0（58段落）、引用・表 0。
+- **記事の頭**：分類 Garnett 16px 500 #06a950 → 題 Doyle 400 42px／47.88px（SP 28／36）→ リード h2.entry-subtitle Garnett 24px／31.92px・792px（SP 20／28）→ 顔 48px の丸＋「By 名前」と日付「December 22, 2026」16px／24px → 写真 1032px（srcset 1536w、sizes「(max-width: 4200px) 100vw」）・キャプション Garnett 16px／24px #666 にクレジットを続ける。更新日は画面に無い（meta だけ）。
+- **目次**：無い（長い記事も）。article-meter の JS が本文の 25・50・75・100% を localStorage と dataLayer に書くが、読み手には見せない。
+- **部品**：本文3段落目の後に Newsletters の6枚（1038px・label 338×232・1px #666・角 4px・下に #024420 の帯と checkbox。SP は横に送る）、半ばに寄付の箱 684×244（内 24px・ふちに影・題 24px 500・Donate Now 130×48 #df3e34）。本文の写真 684px・lazy・width/height あり。
+- **記事の終わり**：About This Story（上 4px の緑・薄緑の面・創業者と編集長の署名の5段落の手紙）→ 開いたままの寄付の形（One-time／Monthly・$40・$60・$100・Other）→ 共有5つ＋Republish → 著者（顔・肩書・経歴・メール）→ 左 330px に sticky のニュースレター（615px）｜Related 3 → Most Popular 3 → 最新の主役 → 寄付の帯。次の1本の導線は無い。
+- **読書メーター**：本文の 50% で、その年にこの端末で読んだ本数＋1 が 5 の倍数なら、寄付の箱を「You have read N articles this year on this device.」に替え、ボタンを毎月 $15 に向ける。
+- **ポップアップ**：data-popup の JSON（audience new＝pageviews 0 か最初から30分・scrollPercent 15・dismissDays 1・seenDays 1・engageDays 365）。全画面の窓に「To continue reading, please enter your email address.」、実際は Esc・外側・「I'm already a subscriber」で閉じて読める。Tab を窓の中で回し、閉じたら元のフォーカスへ。opacity・transform .22s cubic-bezier(.2,.8,.2,1)、サイトで唯一の reduced-motion。
+- **一覧**：h1 Garnett 28px／35.84px 500（上 1px #666）→ 一文 18px／27px → 先頭1本は題 Doyle 24px（437px）｜写真 553×368 → 3列×6行（330px・題 Doyle 18px／23.94px）→ 1 2 … 125 Next（18px 500・内 12px・角 4px・いまのページ #cdeedc）・rel="next"。
+- **トップと連載**：Top Stories（684＋330×2）→ Latest 4列×2 → ICN Local（州の札）→ Newsletters 6枚 → Projects 4枚（地 #cdeedc に写真を grayscale(100)＋mix-blend-mode:multiply、題の帯 #ffc24d、ホバー・フォーカスで scale(1.05) .25s と grayscale(0)）→ 分野の棚5つ＋右に Most Popular 5本（薄緑の丸の番号）→ 寄付の帯。連載のページは黒の面に #ffc24d の連載名＋灰＋薄緑の写真。
+- **広告と同意**：広告 0。同意は下に固定の黒い帯（PC 72px・SP 120px）「By continuing to use this site, you accept this policy.」と Accept だけ。
+- **色**：CSS の出現 #000 58・#fff 47・#666 31・#06a950 21・#024420 12・#cdeedc 12・#df3e34 10・#046530 9。地 #f7f7f7。カテゴリ #06a950 は 2.88:1、白／#df3e34 は 4.31:1、#000／#ffc24d 13.08:1。ダークモード無し。
+- **文字**：自前の woff2 5つ（Doyle 400・Garnett 400／500／Semibold・Tiempos 400／斜体／semibold、転送 293KB）。font-display の指定なし。トップの題は Doyle に weight 500 を指定（面は 400 だけなので合成の太字）。
+- **動き**：小さな帯は scrollY>200 を scroll の listener で見て .active、CSS は top -200px→0 を transition:all .5s ease-in-out。連載のカード transform .25s、ボタン background .15s。keyframes 0・:hover 70・:focus-visible 2・reduced-motion はポップアップだけ。
+- **データと重さ**：JSON-LD は Yoast の @graph（Article・WebPage・ImageObject・BreadcrumbList・WebSite）。Article の author が画面の署名と別の人（article：Caroline Jones／By Amy Green、long：Jamie Hopkins／By Jake Bolster, Alex Mitchell）。measure.js PC top 4.32MB / list 2.70 / article 4.14 / long 4.43 / project 4.74（SP 5.09 / 3.71 / 3.79 / 4.15 / 5.00）。転送 article PC 2.64MB のうち challenges.cloudflare.com 928KB（35%）：ニュースレターの form ごとの Turnstile の iframe（記事 3つ・各 830〜846KB 展開後＝2.5MB、展開後の 61%）。使っていない SoundCite（4ページとも class 0）と Four Corners 230KB も全ページで読む。
+
 ## 真似る型
-ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利の報道）と Tansa（日本の非営利の探査報道）、東洋経済オンライン（日本の出版社の経済ニュース・広告あり）、nippon.com（日本の財団の8言語のニュース）、Bellingcat（オランダの公開情報の調査報道）、The Pudding（米国のデータと絵の報道）、Mother Jones（米国の非営利の雑誌・広告と寄付あり）から。
+ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利の報道）と Tansa（日本の非営利の探査報道）、東洋経済オンライン（日本の出版社の経済ニュース・広告あり）、nippon.com（日本の財団の8言語のニュース）、Bellingcat（オランダの公開情報の調査報道）、The Pudding（米国のデータと絵の報道）、Mother Jones（米国の非営利の雑誌・広告と寄付あり）、Inside Climate News（米国の非営利の気候報道・広告なし）から。
 1. **本文は 600〜754px・18〜22px・行間 1.6〜1.7・段落の間を取り、SP で縮めすぎない**。字下げ無し。SP は The Markup が 18px、Grist が 22px のまま、ProPublica は 16px。段落の間は 18〜32px（Grist は上 18px＝行間の半分）。
 2. **色は役割の少ない組で持つ**：本文・題の濃い色、リード・日時の灰1段、罫の灰1段、アクセント1色。ProPublica は灰6段＋青＋赤、The Markup は紺・灰・桃の3つ、Grist は文字と罫を #3c3830 の1色にして面（ライム・ラベンダー・桃）だけを替える。アクセントを文字の地に使うなら 4.5:1 まで濃くする（3サイトとも Donate が 3.3〜3.6:1）。
 3. **記事の頭は 分類 → 題 → リード → 書き手 → 日時（タイムゾーンか時刻まで）**。Tansa は「2026年10月23日 17時26分」と日本語で時分まで。日時は「October 5, 2026, 5:00 am」（ProPublica）「8:00 a.m. UTC」（The Markup）のように時刻まで書く。Grist は日付・分類・共有を本文の左 300px の `dl` にまとめる。更新日は3サイトとも画面に無いので、足す。
@@ -301,6 +318,11 @@ ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利�
 59. **写真の記事は題を中央に寄せ、写真を本文の2倍の幅にし、取材した人の声を音声の枠と1文の説明で挟む**（Mother Jones：本文 634px・写真 1268px・説明 13px＋撮影者は灰の太字・音声6本）。見出しか目次は足す（本家は 42,211px に 0）。
 60. **寄付を3か所で違う長さで頼む**：頭の帯は長い文、読み進めたら下の固定の帯に1行＋寄付＋「今回は閉じる」、記事の終わりに金額の段（Mother Jones）。頭の帯は SP の最初の画面の半分を取らない高さに（本家は 442px＝52%）。
 61. **題の書体の部分集合を data URI で CSS に入れて先に描き、全体の書体は読めてから切り替え、2ページ目からは最初から**（Mother Jones：fonts-stage-1 → stage-2、FontFaceObserver と sessionStorage）。
+62. **本文の左に 330px の列を空けて本文 684px を置き、その列を記事の終わりで使う**（Inside Climate News：本文 x=378、記事の終わりで sticky のニュースレター 615px）。読む間の列には目次を置ける（本家は空のまま）。
+63. **記事の終わりに、編集長と創業者の署名の手紙と、開いたままの寄付の形を置く**（Inside Climate News：上 4px の緑・薄緑の面・5段落、One-time／Monthly・$40／$60／$100／Other）。途中は箱1つだけ（684×244）。
+64. **連載の写真は灰に落として地の色に multiply で重ね、触れたら色を戻す**（Inside Climate News：grayscale(100)＋multiply で #cdeedc、ホバーで grayscale(0)・scale(1.05) .25s、題の帯 #ffc24d）。写真の調子がばらばらでも棚がそろう。reduced-motion で拡大を止める（本家は止めない）。
+65. **端末で読んだ本数を数え、5本ごとにだけ寄付の文を替える**（Inside Climate News：本文 50% で数え「You have read N articles this year on this device.」）。毎回は頼まない。
+66. **知らせの窓は、誰に（新しい人・30分）・いつ（15%）・何日あけるか（閉じたら1日・登録で365日）を設定で持ち、Esc・外側・「すでに登録」で閉じて Tab を窓の中で回す**（Inside Climate News：popups/frontend.js）。読む前に止めないなら「To continue reading」とは書かない。
 
 ## 反面教師
 - 編集用 JS（block-editor・editor・components で 2.8MB）を訪問者に配り、1ページ 10〜13MB になる（ProPublica）。
@@ -390,3 +412,10 @@ ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利�
 - トップに h1 が4つ（Mother Jones：Sponsored Post の題も h1）。
 - SP の本文に広告の枠を4段落ごとに挟み、調査記事が PC の 1.55 倍の長さになる（Mother Jones：feature で 383px×7）。
 - 固定の帯を top と跳ねるイージングで動かし、scroll を毎回拾い、reduced-motion が無い（Mother Jones：cubic-bezier(.5,-.5,.5,1.5)）。
+
+- フォームの守り（Cloudflare Turnstile）をニュースレターの欄の数だけ最初から読み、記事の転送の 35%・展開後の 61% になる（Inside Climate News：記事 3つ・各 830〜846KB）。
+- JSON-LD の author に、画面の署名と別の人（投稿した人）が入る。meta author に「By」まで入る（Inside Climate News：Caroline Jones／By Amy Green）。
+- 「To continue reading, please enter your email」と言いながら、閉じれば読める全画面の窓（Inside Climate News）。
+- カテゴリの緑 #06a950 が 2.88:1、本文のリンク #058740 が 4.31:1 で下線なし（Inside Climate News）。
+- 15,203px・58段落の調査記事に小見出しも目次も無く、左の 330px の列が空いたまま（Inside Climate News）。
+- 同意の帯が「使い続ければ同意」と Accept だけで、SP の下 120px を覆う（Inside Climate News）。

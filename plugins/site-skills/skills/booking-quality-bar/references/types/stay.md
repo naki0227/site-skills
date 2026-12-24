@@ -213,8 +213,25 @@
 - **見た目**：公式は --paper #F1EFE8・--ink #30322F（11.25:1）・--terracotta #B44D3C・--rule #B9B0A3。Newsreader 300（題 76px／SP 36px）と Noto Serif JP 400（章 44px・本文 16px／34px）。写真は 13枚を opacity 1500ms ease-in-out で 6000ms ごとに重ね替え、ほかは .35s ease-in-out、prefers-reduced-motion は CSS 13か所。予約の画面は白・#2e2e2e・#195988・赤 #ff0000（白地で 4.0:1）、Noto Sans JP 14px。
 - **重さ（PC / SP）**：公式トップ 8.23 / 9.26MB（書体 3,505KB・東海道の地図の SVG 1,030KB）、客室 4.52 / 4.52MB、アクセスと FAQ 4.19 / 4.09MB（Google マップ 1,549KB）、予約のプラン一覧 11.02 / 11.01MB（225px の写真に元の JPG 9,382KB、同じ写真を .JPG と .jpg で2度）、プランの空室状況 2.97 / 2.95MB。jQuery を 1.4.2・1.9.1・1.10.2・2.2.4 の4つ。
 
+### Hotel Sanders（https://www.hotelsanders.com/ ・2026-12-24・コペンハーゲンのデザインホテルの公式サイト〔WordPress の独自テーマ hotelsanders、jQuery〕＋予約エンジン GuestCentric〔自社のドメイン book.hotelsanders.com、Vue 3・Pinia・Tailwind・vue-datepicker、API crs-api.guestcentric.net〕。部屋の型6〔2名の一覧には5〕・料金5）
+条件：2027-01-15（金）から2泊・大人2名・1室。PC 1440 と SP 390。一覧の「Select」の手前まで。事例集の掲載・サイトの受賞は確かめられなかった（足に SLH・MICHELIN 2025・Virtuoso・Green Key の印、報道のページに54件）。
+
+- **公式トップ**：PC は頭に BOOK TABLE・BOOK ROOM の金の札（130×37、#001d13 on #D3BB7B＝9.42:1）、日付の欄は無い。SP だけ頭の動画の上に Arrival・Departure・Guests（310×40、jQuery UI の datepicker → GuestCentric の book.php に startDay）と、右下に貼り付く BOOK NOW 154×69（開くと BOOK TABLE・BOOK ROOM の2つ）。
+- **予約の段の最初の面**：左に2か月の暦、右に Check-in／Check-out の日付の札2枚（数字 約72px、SP 56px）・Occupancy・Promos・View Rates（PC 342×60）。SP は暦を隠して札から開く。
+- **暦の升**：44×44・角 6px・日 16px（Darby Sans Poster）・その日の1泊の値段 9px（Kohinoor Bangla、#011a11 on #F8F8F8＝17.09:1）。空きなしは升ごと #d76969 に白で「x」（3.43:1）。過ぎた日 #c0c4cc（1.65:1）で値段は残す。凡例は「No Availability」1つ、単位は暦の下「Approximate prices in kr per room, per night, based on 2 adults (Some taxes may not be included)」12px。
+- **暦の値段は何の値段か**：GET calendar/0/0（3か月で 1.2〜1.7KB、{bar:{日:値段}, unavailable_days}）の値は、その日の一番安い部屋×一番安い料金。1/15 の「4080」は Double Room × Winter Pause（期間の料金、Best Available Rate 4,800 の 0.85）で、一覧の1枚目の1行目と同じ数字。注はどの料金かを言わない。
+- **部屋ごとの暦**：一覧で部屋の「View details」を押すとカードが広がり、左の暦が GET calendar/0/2（部屋の型2）に替わる。1月の × は全館 0日 → Double Room 10日（2・8・9・11・19・21・23・25・28・29、金土が5日）、2月 0 → 12。暦の上の行も部屋の名前も替わらない。
+- **範囲の選び方**：着く日を押す（通信 0・100ms）→ 発つ日を押す（154ms で URL が /search?…&startDay=2027-01-15&nrNights=2 に変わり、3秒で find_offers 98KB）。最初の面を開いた時点で今日の日付の find_offers を1本先に取る。
+- **一覧**：部屋のカード（幅 1,012・縁 1px #011a11・角 20px）に写真の輪・部屋名 24px・Sleeps・m²・説明1行、残り「Only N room(s) available」12px #842323（在庫 1・3・4 で出て 6 で出ない）。料金は一番安い2つだけ（料金名 18px・「DKK 4,080」＋「/per night」12px・取り消しの1行・Select 160×48 #011a11）、残りは幅いっぱい 40px の「Load more Rates」（850ms で2行）。1枚目の右上に Best Offer 104×28。2泊の合計と支払いの時（API は pay_now 0・pay_at_checkout 8,160）は一覧に出ない。SP は暦の柱を外し、頭に「Fri, Jan 15 - Sun, Jan 17 (2 Nights)」と鉛筆の印。
+- **棒グラフ**：暦の右上の 34×34 のボタンで、同じ値段を1日1本の棒（16日・高さが値段・空きなしは高さいっぱいの赤）に替える。12/31 の 24,900 が一番高い。
+- **人数**：Occupancy の札 310×80 を押すと右から 504px の引き出し（後ろは backdrop-blur）。Adults「13 years or older」・Children「Ages 0 - 12」・− ＋ 32×32・Done。上限（部屋の max_persons：Double 2・Plus 3・Residence 6）は書かない。
+- **取り消し**：料金の行に「Free cancellation until 12 Jan 2027 at 00:00 local time.」／「Non refundable」（API の cancellation_rules：before_days 3・hours 00:00・1泊）。公式の規約は「72 hours prior … before 3pm local time」で、同じ予約が15時間ずれる。チェックイン 15:00・アウト 12:00 とデビットカード不可は規約だけ。
+- **データ**：公式トップに Hotel（PostalAddress・telephone・email）の JSON-LD、予約の段は0。ラベルの辞書（labels の API）に「11 reservations were made in the last 48 hours」「Availability is decreasing rapidly … Book now!」がある（今回の画面では出なかった）。左下に AI のチャットの印 48px（SP で料金の札に重なる）。
+- **見た目**：公式は #001d13（84回）・#D3BB7B（53回）・#f8efde（51回）、姉妹館の名残の #1b5866（65回）・#8aaeba（40回）。予約の段は be.css の変数で #011a11・#D3BB7B・#F8F8F8 に塗り替え。書体は自前の Darby Sans Poster（題 25px・注 12px）と Kohinoor Bangla（本文 16px・部屋名 24px・暦の値段 9px）。ボタンは color・background-color 0.5s cubic-bezier(0.4,0,0.2,1)。
+- **重さ（PC / SP）**：公式トップ 5.67 / 8.14MB（SP だけ頭の動画 4,411KB、KohinoorBangla.ttc 680KB を全ページ、browser-update.org の帯の Chrome の印 176KB）、客室 3.98 / 3.16MB、規約 3.13 / 2.85MB、予約の最初の面 2.44 / 3.59MB、一覧 4.87 / 5.85MB（JS 2.4〜2.8MB：GuestCentric・HOVR〔script.gethovr.com 1,206KB〕・lottie-web 300KB）。
+
 ## 真似る型
-（見本：じゃらんnet・星野リゾート・Relux・白井屋ホテル・あさば・強羅花壇・由縁 新宿・kieto 秩父・HOTEL講 大津百町・城崎温泉 深山・Bed and Craft・SHIJIMA ATAMI・The Hoxton・箱根本箱。2つ以上の見本で同じだったことを先に、1つの型は出典を添えて書く。）
+（見本：じゃらんnet・星野リゾート・Relux・白井屋ホテル・あさば・強羅花壇・由縁 新宿・kieto 秩父・HOTEL講 大津百町・城崎温泉 深山・Bed and Craft・SHIJIMA ATAMI・The Hoxton・箱根本箱・Hotel Sanders。2つ以上の見本で同じだったことを先に、1つの型は出典を添えて書く。）
 1. **PC の日付は2か月を並べる**（あさば〔予約番〕は空室の暦を6か月・PC 3列で並べ、日を押すとその日の一覧を開く。範囲は泊数の select／白井屋ホテル〔tripla〕は1か月 318×416 で、出の日を押した 163ms 後に探し直す。1か月でも、出を押した時点で探し直すなら手数は少ない／じゃらんnet：`numberOfMonths: 2`／星野リゾート：870×481／Relux：2か月の面・13か月まで）。チェックインを押したら選べない日（前の日・上限の泊数より先）を灰にし（Relux：29〜30泊）、泊数を出す（じゃらんnet「宿泊日数：N泊」。Relux は出さない）。**SP は全画面で月を縦に並べ、下に固定のボタン**（星野リゾート 390×60「決定」／Relux 390×844 の面に「検索」）。
 2. **残りは少ないときだけ数で出し、多いときは印か何も出さない**（白井屋ホテル：暦の日の右上に宿全体の残り1〜9だけ 13×13 の札、凡例「残り10部屋未満」を暦の下に／じゃらんnet：○10室以上・▲4〜9・1〜3は数字／星野リゾート：1〜5室は「残りN室」／Relux：部屋の写真の角に「3室以上」か「満室」）。0は「満室」で、部屋も升も消さない（星野リゾート・Relux：満室の部屋5つを理由の文つきで残す）。
 3. **料金カレンダーの升に、その人数の1泊の値段を入れる**（星野リゾート：61×61 に1泊1名の最安値／Relux：67.6×88.8 に2名1泊「¥65,522〜」、選べない日は「-」）。人数・泊数を替えたら升の値段も替える。凡例と「何の値段か」は升の上に1行（じゃらんnet は「?」の中、星野リゾートは下、Relux は無い）。
@@ -289,6 +306,12 @@
 61. **一覧に「カレンダーより選ぶ」の見せ方を置き、プランごとに同じ升を並べ、升には人数分の1泊の合計を入れる**（箱根本箱：4プラン×7部屋×10日、「￥121,990」と「※上記の金額は1泊当たりの合計金額(消費税込)です。」）。
 62. **空きの印のしきい値は部屋の型の室数から決める**。4室以下の型ばかりの宿で「残りわずか」の線を全体で引くと、○ が出ない（箱根本箱：77升で △65・×12・○0）。公式の部屋の説明に室数（「2階・1室」）を書いているなら、その数で ○・残りN室・× を出し分ける。
 63. **土日は升の地の色で分け、字の色は変えない**（箱根本箱：土 #e4f9f8・日 #f7e9e9、字 #2e2e2e で 12.42:1・11.50:1）。
+64. **部屋を選んだら、同じ暦をその部屋の型の空きに差し替え、暦の上に部屋の名前を出す**（Hotel Sanders：View details で calendar/0/0 → 0/2、1月の × が 0日 → 10日。本家は名前を出さないので、誰の空きかが分からない）。部屋が1〜6室ずつの宿で「全館は空いているのに選んだ部屋は無い」を選ぶ前に見せる。
+65. **暦の升の値段は「その日の一番安い部屋×料金の1泊」にし、注にどの料金かを書き、一覧の1枚目の1行目と同じ数字・同じ書き方にする**（Hotel Sanders：升「4080」＝ Double Room × Winter Pause「DKK 4,080」。注はどの料金か言わず、書き方もカンマ・通貨の有無が違う）。
+66. **部屋のカードの料金は安い順に2行だけ出し、残りは幅いっぱいの「もっと見る」で足す**（Hotel Sanders：料金5・組み18、40px の Load more Rates で 850ms に2行）。
+67. **料金の行の取り消しは、選んだ日から計算した日付と時刻で書く**（Hotel Sanders：「Free cancellation until 12 Jan 2027 at 00:00 local time.」12px、返さない料金は同じ位置に「Non refundable」）。規約と同じ締めの時刻で。
+68. **値段の暦と棒グラフを1つのボタンで切り替える**（Hotel Sanders：1日1本・16日・高さが値段・空きなしは高さいっぱいの赤）。高い日と安い週がひと目で分かる。
+
 ## 反面教師
 - キャンセル規定・支払方法を、予約ボタンより下・プラン詳細まで出さない（じゃらんnet）。値段の横に短く出す。
 - 空室カレンダーの日付を押すたびにページ全体を読み直す（じゃらんnet、約0.9MB）。
@@ -345,3 +368,8 @@
 - 日付の窓の過ぎた日が押せ、一覧のカレンダーの表示は過ぎた日を「満室」と書く（箱根本箱）。
 - 一覧の札の値段が、日付と人数を入れても日付なしと同じ「大人一名 ￥39,380～」のまま。値段の言い方が4通り。× の升の仮の値段 99,999 がプランの範囲「～￥99,999」に出る（箱根本箱）。
 - 「人数未定」のチェックが select の onclick でしか外れず、キーボードで選ぶと人数未定で探す。予約の流れの段の数が 5 と 6 で食い違う（箱根本箱）。
+- 取り消しの締めが、規約「到着の72時間前の 3pm」と料金の行「3日前の 00:00」で15時間ずれる（Hotel Sanders）。締めは1つのデータから出す。
+- 部屋を開くと暦がその部屋の空きに替わるのに、暦の上の行も名前も替わらない（Hotel Sanders）。
+- 一覧のカードに2泊の合計も支払いの時（現地払い・前払い）も無く、1泊の値段だけ（Hotel Sanders：API には pay_now・pay_at_checkout がある）。
+- SP の左下に貼り付くチャットの印（48px）が、料金の札と文に重なる（Hotel Sanders の予約の段）。
+- macOS の書体の束 KohinoorBangla.ttc 680KB を全ページで読み、SP だけ頭の動画 4.4MB を読む（Hotel Sanders：トップ SP 8.14MB は PC より 2.47MB 重い）。

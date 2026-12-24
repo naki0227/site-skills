@@ -178,8 +178,20 @@
 - **見た目**：色は #000（335回）・#fff（149）・#ff5924（103）・#748297（39）。主ボタンの白字は #ff5924 に 3.13:1。題は Louize の 400 だけで、本文は Nunito・Inter、一部 Avenir（fonts.net）。2026-10-06 に Typekit と Google Fonts を外して自前の woff2 に（fonts.css の注記）。描かれた書体はトップで5種。
 - **重さ**：PC top 10.53／how 6.48／pricing 3.28／reviews 0.92／help 0.59MB（SP 10.34／6.48／3.25／0.92／0.59）。解析は Fathom 7KB だけ、チャットなし、先読みは Louize の woff2 の preload 1つ。料金のカードの地のグラデーションが画像 746KB。reduce は reviews.css の1か所と reviews.js だけ（main.js の GSAP・トップの scrub 12・動画は止めない）。
 
+### Flighty（Flighty Inc.）https://flighty.com/ — 2026-12-24
+- **最初の画面**：h1「Get the truth when you travel」system-ui 700・65px・行 78px・字間 -1px（SP も 65px で3行）。一文 17px・rgba(0,0,0,.65)（白に 7.0:1、PC 59語・SP は短い版に差し替え）。賞2つ（Apple Design Award Winner 2023・App of the Year Finalist 2023、年は rgba(0,0,0,.5) 13px で 3.95:1）。手に持った iPhone の写真のまわりに通知カード9枚（白・角 20px）、スクロール 0〜100px と 200〜400px で4枚／5枚の組が opacity で入れ替わる（reduce でも同じ）。下に sticky の段のタブの帯 525×43・角 70px・rgba(0,0,0,.85)、リンク4つ（Preflight・At the airport・After landing・Download）、今の段は #f7be00 に黒字（12.32:1）。行動のボタンは最初の画面の中央に無く、右上の Get the app と帯の Download だけ。inspect：最初の画面 PC 793字。
+- **製品の見せ方**：写真（avif）＋ DOM の通知。下の章に Rive（.riv 1,127KB・1,077KB＋rive.wasm 1,111KB）と three.js（.glb 487KB＋HDR 1,505KB を raw.githubusercontent.com から）、動画5本は autoplay なしで見えてから再生。
+- **機能の並べ方**：旅の段（前・空港・着いた後）の順で、段のタブと同じ。遅れの章は原因の順位（#1 前の機体の遅れ・#2 管制）と時間（25時間前から追う・6時間前に予測）を本文に。1機能のページ /passport は、発着の掲示板の盤（IBM Plex Mono 21px・721マス・止まったまま）の上に NEW の札・h1 56px・一文 21px・白いボタン1つ、下は段落3つだけ。
+- **料金表**：プランは Pro 1つ。h1「Level up with Flighty Pro. Free on your first flight.」48px（SP 28px）。搭乗券の形のカード 1,000×297（半券 242px に値段 28px・500・-0.84px とボタン、ミシン目の点線、本体 #141414 に5行）。タブ4つ（div・tabindex=0・role なし）：Annual $4.99 per month／$59.99 billed annually「Most popular plan」、Weekly $4.99 per week「Pay per trip」（Flight import の行だけ灰）、Lifetime $299「No subscription」、Family $9.99 per month／$119「Share with 6 Apple Family members」で後ろに券4枚が 2°・-3°・1°・-2° に重なる。月払いは無い。税・通貨の表記なし（USD）。比較表は3区分30行×2列（Free Features 12・Exclusive 8・Even More 10）、開閉なし、SP の値は 9px。
+- **SP の料金**：券を縦にし（半券が上）、タブの帯は横に送る形で Family が x=368〜412 と 390px の外にはみ出す。
+- **試すまで**：試用は「最初の1便」（h1・ボタンの下 11px・FAQ・比較表の「Pro Flight Features：First flight only」）。PC の「Try it for free」「Get the app」は href の無い a で、押すと旅券のページの形の窓（手書きの「SCAN TO DOWNLOAD」・QR 190px・「or download on Mac →」）。SP は apps.apple.com へ直接。解約は料金ページに無く、Help の1問。
+- **事例の代わり**：導入事例なし。賞2つ、報道のロゴ8枚（トップ）と4枚（料金）、報道の見出しの引用5つ（EB Garamond 700・24px）、声13件（ツイート6・App Store 7）。利用者の数が PC「+3 million users」・SP「+4 million」と違う。会社向けは /business の4項目（Bulk purchasing・Business accounts・API・Perks program）とメールだけ。フッターに競合と比べるページ5つ。
+- **ヘルプ**：/help に5区分33問（11・6・10・3・3）を1ページに。問いは 18px・500 の黒字。問い合わせはアプリの Settings → Send Feedback だけ（「typically respond within 24 hours」）。「Search」の箱はあるが input は0。
+- **見た目**：字は黒の透明度の段（.8 が 4,056字・.65・.55・.5）、暗い章は #05010d など章ごとに少し違う黒。差し色は料金の紫 #bf59f2（白字 3.54:1）と段の黄 #f7be00。描く書体は system-ui（Apple では SF Pro）で、@font-face 114 は引用・盤・手書きにだけ使う。動きは Framer の motion で keyframes 0、ヘッダーはスクロールで 724×56・角 50px・blur(24px) のピルに。
+- **重さ**：PC top 14.32／passport 3.56／pricing 3.62／business 2.45／help 2.87MB（SP 11.15／3.47／3.62／2.44／2.70）。トップは Framer の1モジュール 2,963KB・HDR 1,505KB・Rive 3.3MB が開いた直後に走る。解析は GTM 531KB・Amplitude 151KB・Cloudflare、チャットなし、JSON-LD 0。
+
 ## 真似る型
-（Todoist・TimeTree・マネーフォワード ME・Moneytree・くふう Zaim・ワンバンク・みてね・Raycast・CLIP STUDIO PAINT・スタディサプリENGLISH・Gyazo・YAMAP・Craft・mymind の14件から）
+（Todoist・TimeTree・マネーフォワード ME・Moneytree・くふう Zaim・ワンバンク・みてね・Raycast・CLIP STUDIO PAINT・スタディサプリENGLISH・Gyazo・YAMAP・Craft・mymind・Flighty の15件から）
 - 最初の画面の行動は1つ（「無料で開始する」／ストアの入口／「Webで無料登録」）にし、相談・資料の副は置かない（3件とも）。その1つは PC の 900px に入れる（TimeTree のバッジは y=1,121px で外）。SP は主をアプリに替え、下に帯で常に出す（マネーフォワード ME の 75px の帯）。
 - 製品画面は言語ごとに作り直し、その言語の暮らしの値で埋める（Todoist /sequences/ja/、TimeTree hero_ja.png、マネーフォワード ME の「食費 ¥64,080」「ドラッグストア 田町店」）。キリのいい数（¥300,000・¥9,800,000）は避ける。
 - 最初の画面で「誰の悩みが、どの画面で解けるか」を3組回す（マネーフォワード ME：利用歴7年・1年・13年の声と、家計・資産・共有の画面、28.233秒）。組の順を機能の並びとそろえる。文字は HTML にし、止めるボタンと reduce で止める（本家は画像で止まらない）。
@@ -249,6 +261,12 @@
 - 比較表の代わりに「なぜ払うのか」（広告なし・データを売らない・会員だけで支える）を料金ページに置き、安い下の段は表の外に1行の誘いで残す（mymind：The Bookmarker $4.99/mo）。
 - 声は主題で4つに束ね、主題の札をページの中のリンクにし、主題ごとに要約の段落と吹き出しを置く。名前・会社・星を出さないなら、要約の段落が「何人もがそう言う」を受け持つ（mymind /reviews：吹き出し21）。
 
+- 試用の長さを日数でなく、使う単位（最初の1便・1釣行）で言い、料金の題・ボタンの下・FAQ・比較表の行の4か所で同じ言葉にする（Flighty「Free on your first flight」「First flight only」）。日数で区切るアプリ（スタディサプリENGLISH の終わりの日付、くふう Zaim の 30日／7日）より、使う頻度の低い道具に合う。
+- プランが1つなら、払い方（年・週・買い切り・家族）をタブにし、タブごとに値段・下の1行・札・使えない行の灰まで替える。札は払い方を選ぶ理由（Pay per trip・No subscription・Share with 6）にする（Flighty）。週払いには年に直した額と年払いの何倍かを書く（本家は $4.99/週＝年 $259.48・4.33倍を書かない）。タブは role="tab" の button にし、SP では4つを1段に収める（本家は div で、Family が 390px の外）。
+- 料金カードを題材の紙ものの形にし（搭乗券の半券・ミシン目）、家族のプランでは券を何枚か傾けて重ねて人数を形で見せる（Flighty：4枚・2°・-3°・1°・-2°）。人数の言い方はサイトで1つに（本家はトップ「up to 5」・料金「6」）。
+- 最初の画面の製品のまわりに、使う段ごとの通知を組で置き、下の帯の段のタブで今の段を示す。機能の章も同じ段の順に並べる（Flighty：通知9枚を2組、帯 525×43 の黄のタブ、Preflight → At the airport → After landing）。reduce では最初の組のまま止める（本家は止めない）。
+- PC の「試す」はストアの Web ページへ飛ばさず、QR の窓を開く。窓は題材の紙ものの形にし、Mac 版などほかの入口を1行添える。SP は同じボタンをストアへのリンクにする（Flighty の旅券のページの窓、YAMAP の QR とバッジの板）。窓には閉じるボタンと Esc を付ける。
+
 ## 反面教師
 - 主ボタンの白文字 4.09:1、小見出しの色 #6b9fa0 2.91:1・#78a271 2.87:1・#ee6449 3.15:1、料金の「月額」「$60 年払い」12px・3.05:1（Todoist）。
 - 料金の切り替えの checkbox に名前が無い。SP のシートで通貨の select が AUD のまま、カードは US $（Todoist）。
@@ -286,3 +304,5 @@
 - 取り消し線の $8.0・$5 が JSON の「Winter26」25%引きの前の値なのに、画面に名前・率・期限が0。月額に切り替えても「CRAFTと一緒に $6.0」が変わらない。年額の合計・税がカードに無く、構造化データの Offer が古い（Plus $8・Teams $10・Business $25）（Craft）。
 - 取り消し線の値段 .35 の墨 2.40:1・「含まれない」.25 1.81:1・✓ #4caf50 2.78:1。SP の h1 が「メモもタスク／も」と1字の行。最初の画面の製品の窓が英語のまま。ヘルプが YouTube 4,598KB を最初から読む（Craft）。
 - 札の字 1.48〜2.95:1、主ボタンの白字 3.13:1、「SAVE ~20%」が実際は 17.6%・17.2%、買えない Newton $299/year を3枚目に値段つきで置く、試用・無料・カードの要否が料金ページに無い、トップの動画 7.9MB と /how の Lottie 4.26MB、GSAP と動画を reduce で止めない、料金の画像 36枚中 35枚に alt なし（mymind）。
+- 料金のタブが div（tabindex だけ、role・aria-selected なし）、SP ではタブの帯が画面の外にはみ出す。主ボタン #bf59f2 の白字 3.54:1、ボタンの下の注 11px、SP の比較表の値 9px（Flighty）。
+- PC と SP で利用者の数が違う（「+3 million users」と「+4 million」）。家族の人数がトップと料金で違う（5人と6人）（Flighty）。
