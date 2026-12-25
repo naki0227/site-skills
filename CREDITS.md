@@ -129,10 +129,6 @@
 | `onsen-ryokan` | `photos/Yufuin-Onsen-Rotenburo.jpg` | Yufuin Onsen Rotenburo | R34SkylineGT-R V-SpecⅡNür | CC BY 3.0 | https://commons.wikimedia.org/w/index.php?curid=14884187 |
 | `onsen-ryokan` | `photos/Yukata-tokyo.jpg` | Yukata tokyo | No machine-readable author provided. Sputnikcccp~commonswiki assumed (based on copyright claims). | CC BY-SA 3.0 | https://commons.wikimedia.org/w/index.php?curid=272921 |
 | `parfait-stand` | `photos/Grape-picking-at-Okazaki-6985499802.jpg` | Grape picking at Okazaki (6985499802) | Emran Kassim from Jhb, my, Japan | CC BY 2.0 | https://commons.wikimedia.org/w/index.php?curid=133115444 |
-| `parfait-stand` | `photos/Malus-domestica-Fuji-Apple-Hirosaki-Aomori-Japan-20161016b.jpg` | File:Malus domestica Fuji Apple Hirosaki Aomori Japan 20161016b.jpg | あおもりくま,Aomorikuma | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=52337189 |
-| `parfait-stand` | `photos/Okayama-Omotecho-Shotengai--02.jpg` | Okayama Omotecho Shotengai -02 | Aimaimyi | CC BY-SA 3.0 | https://commons.wikimedia.org/w/index.php?curid=14150512 |
-| `parfait-stand` | `photos/Tsuitachi-Mochi-Queues-at-Akafuku-Honten.jpg` | Tsuitachi Mochi Queues at Akafuku Honten | Miyuki Meinaka | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=75771598 |
-| `parfait-stand` | `photos/Yaoya-closing-in-the-evening-two-employees-take-the-vegetabl.jpg` | Yaoya closing in the evening, two employees take the vegetables inside | Syced | CC0 1.0 | https://commons.wikimedia.org/w/index.php?curid=125735891 |
 | `parfait-stand` | `photos/cut-te-to-budou.webp` | Grape picking at Okazaki (6985499802)（手とぶどうを切り抜き、少し明るくし、影をつけた） | Emran Kassim from Jhb, my, Japan | CC BY 2.0 | https://commons.wikimedia.org/w/index.php?curid=133115444 |
 | `parfait-stand` | `photos/cut-tsubu.webp` | Grape picking at Okazaki (6985499802)（粒を5つ切り抜き、少し明るくした） | Emran Kassim from Jhb, my, Japan | CC BY 2.0 | https://commons.wikimedia.org/w/index.php?curid=133115444 |
 | `phrase-app` | `photos/2013-04-25-Roma-Termini-Metro-B.jpg` | 2013-04-25 Roma Termini Metro B | Blackcat | CC BY-SA 3.0 | https://commons.wikimedia.org/w/index.php?curid=25799322 |

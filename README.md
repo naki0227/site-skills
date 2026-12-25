@@ -30,7 +30,7 @@ Web サイトを、AIっぽくなく作り、動きを付け、確かめるた�
 - `plugins/site-skills/skills/`：集めたスキル。`*-quality-bar` は `tools/sync.sh` が元のリポジトリから写す。**ここで直さない**（元のリポジトリで直す）。`site-skills`・`web-quality-audit`・`motion-design` の3つは、このリポジトリで直す。
 - `examples/`：スキルで作った使用例（題材はどれも架空）。
 - `notes/`：見比べ・整理の記録と、使用例のやり直しの記録（`notes/examples/`）。スキルは読まない。
-- `tools/`：写す・確かめる道具。`test-audit.js` と `test-motion.js` は、検査の道具そのものの試験。
+- `tools/`：写す・確かめる道具。`test-audit.js`・`test-motion.js`・`test-vertical.js` は、検査の道具と動きの部品そのものの試験。
 - `SYNCED.md`：どのコミットから写したか。
 - `sources.json`：集める元のリポジトリと接頭辞。種類を足すときはここに1行足し、選ぶスキルの表にも1行足す。
 - `SYNC.md`：毎日の集め直しの手順。
