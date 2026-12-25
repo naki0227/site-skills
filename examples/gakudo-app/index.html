@@ -12,7 +12,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"おかえりノート","applicationCategory":"BusinessApplication","operatingSystem":"iOS, Android, Web","offers":[{"@type":"Offer","name":"ライト","price":"6980","priceCurrency":"JPY"},{"@type":"Offer","name":"スタンダード","price":"11480","priceCurrency":"JPY"},{"@type":"Offer","name":"ワイド","price":"17800","priceCurrency":"JPY"},{"@type":"Offer","name":"法人・自治体","price":"9860","priceCurrency":"JPY"}]}
 </script>
-<script type="application/ld+json" id="faq-ld"></script>
+<script type="application/ld+json" id="faq-ld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "お試し期間が終わると、自動で有料になりますか。", "acceptedAnswer": {"@type": "Answer", "text": "なりません。30日が過ぎると見るだけになり、契約を申し込んだ時点で記録をそのまま使えます。お試しの申し込みでは支払い情報を入れません。"}}, {"@type": "Question", "name": "月払いと年払いのちがいは何ですか。", "acceptedAnswer": {"@type": "Answer", "text": "年払いは12か月分をまとめて払う代わりに、月払いの合計から5%を引きます。年度の途中から始める場合は、3月までの月割りの年払いも選べます。"}}, {"@type": "Question", "name": "表示の価格は税込ですか。", "acceptedAnswer": {"@type": "Answer", "text": "すべて税抜・日本円です。請求書には消費税（10%）を足した金額を書きます。"}}, {"@type": "Question", "name": "登録児童数がプランの上限を超えたらどうなりますか。", "acceptedAnswer": {"@type": "Answer", "text": "翌月から上のプランに切り替わります。長期休みだけ利用する児童で一時的に超える月は、切り替えません。"}}, {"@type": "Question", "name": "長期休みだけ利用する児童も、登録児童数に入りますか。", "acceptedAnswer": {"@type": "Answer", "text": "利用のある月だけ数えます。夏休みだけ利用する児童は、7月と8月だけ人数に入ります。"}}, {"@type": "Question", "name": "支払い方法は何がありますか。", "acceptedAnswer": {"@type": "Answer", "text": "請求書払い（銀行振込）と口座振替です。公費での支払いに合わせて、見積書・納品書・請求書を年度の様式で出します。"}}, {"@type": "Question", "name": "補助金の申請に使えますか。", "acceptedAnswer": {"@type": "Answer", "text": "このページで作る見積書と資料を、申請に使えます。対象になるかは、各市区町村の担当課に確かめてください。"}}, {"@type": "Question", "name": "保護者がスマホを持っていない場合はどうしますか。", "acceptedAnswer": {"@type": "Answer", "text": "お知らせは紙に印刷でき、電話で受けた欠席やお迎えの連絡は職員がボードに入れられます。"}}, {"@type": "Question", "name": "入口のタブレットは用意してもらえますか。", "acceptedAnswer": {"@type": "Answer", "text": "手持ちのタブレット（iPadOS 16以上、Android 11以上）で動きます。レンタルは1台 月額￥1,200（税抜）、QRカードの印刷は無料です。"}}, {"@type": "Question", "name": "途中で解約できますか。", "acceptedAnswer": {"@type": "Answer", "text": "月払いは翌月末で解約できます。年払いは途中で解約しても返金はありませんが、期間の終わりまで使えます。解約の前に、全データをCSVで受け取れます。"}}, {"@type": "Question", "name": "児童の個人情報はどこに保存されますか。", "acceptedAnswer": {"@type": "Answer", "text": "国内のデータセンターに暗号化して保存します。自治体の情報セキュリティのチェックシートへの回答書を、資料と一緒に渡します。"}}]}</script>
 <style>
 /* 現場の色：ホワイトボードの白とアルミの枠、マーカーの黒・赤・青、名前マグネットの4色（学年ごと）、連絡帳の青い罫。
    文字：題と本文は Zen Maru Gothic（Web Design Clip の子ども・保育向け12件でいちばん多い）、マーカーと連絡帳は手書きの書体（Klee One）、学校のおたよりと下校時刻表は明朝（Shippori Mincho）。
@@ -114,7 +114,7 @@ ul,ol{padding:0;list-style:none}
 .wb{border:10px solid var(--frame);border-radius:6px;background:var(--board);box-shadow:inset 0 0 0 1px var(--frame-d);position:relative}
 .wb-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;padding:12px 18px 4px;font-family:var(--hand);font-size:20px;line-height:1.6}
 .wb-head .date{font-weight:600;font-size:20px}
-.wb-head .down{color:var(--blue)}
+.wb-head .down{color:var(--blue);display:inline-flex;flex-wrap:wrap}
 .wb-head .down span{margin-right:12px;white-space:nowrap}
 .wb-cols{display:grid;grid-template-columns:1.25fr 1fr 1fr;min-height:300px}
 .wb-col{padding:8px 14px 16px;border-left:2px solid #2a2d31}
@@ -124,12 +124,13 @@ ul,ol{padding:0;list-style:none}
 .wb-col.c-wait h2{color:var(--red)}
 .mags{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
 .mag{position:relative;display:inline-grid;grid-template-columns:auto auto;align-items:baseline;gap:0 6px;padding:5px 10px 6px;border-radius:5px;border:0;background:var(--c,var(--m1));color:var(--ink);font-size:16px;font-weight:700;line-height:1.3;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.13),0 1px 0 rgba(0,0,0,.18);text-align:left}
-.mag .g{font-size:13px;font-weight:600;opacity:.8}
-.mag .t{grid-column:1 / -1;font-size:13px;font-weight:600;color:#34393e}
-.mag.late{outline:3px solid var(--red);outline-offset:2px}
+.mag .g{font-size:13px;font-weight:600;color:#3a3f45}
+.mag .t{grid-column:1 / -1;font-size:13px;font-weight:600;color:#2b3035}
+/* 状態の印は box-shadow で。outline はキーボードの輪が使う */
+.mag.late{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--red)}
 .mag.late .t{background:var(--red);color:#fff;border-radius:3px;padding:0 5px;justify-self:start}
-.mag.checked{outline:2px dashed var(--blue);outline-offset:2px}
-.mag.before{opacity:.6}
+.mag.checked{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--blue)}
+.mag.before{filter:saturate(.35) brightness(1.08);box-shadow:none}
 .mag[disabled]{cursor:default}
 .mag.arrive{animation:arrive .6s var(--ease) both}
 @keyframes arrive{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
@@ -583,6 +584,7 @@ dialog::backdrop{background:rgba(31,34,38,.55)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+@media (max-width:350px){.logo .mg{display:none}.hd .wrap{gap:8px;padding:0 12px}.btn-sm{padding:4px 10px}.hd-cta{gap:8px}}
 </style>
 </head>
 <body>
@@ -781,7 +783,7 @@ dialog::backdrop{background:rgba(31,34,38,.55)}
 </div>
 
 <!-- =============== 機能 =============== -->
-<div class="page" data-page="features" hidden>
+<div class="page" id="features" data-page="features" hidden>
   <section class="page-head">
     <div class="wrap">
       <h1 id="h-features" tabindex="-1">おかえりノートでできること</h1>
@@ -858,7 +860,7 @@ dialog::backdrop{background:rgba(31,34,38,.55)}
 </div>
 
 <!-- =============== 料金 =============== -->
-<div class="page" data-page="pricing" hidden>
+<div class="page" id="pricing" data-page="pricing" hidden>
   <section class="page-head" style="padding-bottom:48px">
     <div class="wrap">
       <h1 id="h-pricing" tabindex="-1">料金プラン</h1>
@@ -949,13 +951,25 @@ dialog::backdrop{background:rgba(31,34,38,.55)}
   <section class="sec faq" aria-labelledby="faq-h">
     <div class="wrap" style="max-width:860px">
       <div class="sec-head"><h2 class="h2" id="faq-h">よくある質問</h2><p class="lead">料金・支払い・個人情報について、よくいただく11の質問です。</p></div>
-      <div id="faq"></div>
+      <div id="faq">
+        <details><summary>お試し期間が終わると、自動で有料になりますか。</summary><p class="a">なりません。30日が過ぎると見るだけになり、契約を申し込んだ時点で記録をそのまま使えます。お試しの申し込みでは支払い情報を入れません。</p></details>
+        <details><summary>月払いと年払いのちがいは何ですか。</summary><p class="a">年払いは12か月分をまとめて払う代わりに、月払いの合計から5%を引きます。年度の途中から始める場合は、3月までの月割りの年払いも選べます。</p></details>
+        <details><summary>表示の価格は税込ですか。</summary><p class="a">すべて税抜・日本円です。請求書には消費税（10%）を足した金額を書きます。</p></details>
+        <details><summary>登録児童数がプランの上限を超えたらどうなりますか。</summary><p class="a">翌月から上のプランに切り替わります。長期休みだけ利用する児童で一時的に超える月は、切り替えません。</p></details>
+        <details><summary>長期休みだけ利用する児童も、登録児童数に入りますか。</summary><p class="a">利用のある月だけ数えます。夏休みだけ利用する児童は、7月と8月だけ人数に入ります。</p></details>
+        <details><summary>支払い方法は何がありますか。</summary><p class="a">請求書払い（銀行振込）と口座振替です。公費での支払いに合わせて、見積書・納品書・請求書を年度の様式で出します。</p></details>
+        <details><summary>補助金の申請に使えますか。</summary><p class="a">このページで作る見積書と資料を、申請に使えます。対象になるかは、各市区町村の担当課に確かめてください。</p></details>
+        <details><summary>保護者がスマホを持っていない場合はどうしますか。</summary><p class="a">お知らせは紙に印刷でき、電話で受けた欠席やお迎えの連絡は職員がボードに入れられます。</p></details>
+        <details><summary>入口のタブレットは用意してもらえますか。</summary><p class="a">手持ちのタブレット（iPadOS 16以上、Android 11以上）で動きます。レンタルは1台 月額￥1,200（税抜）、QRカードの印刷は無料です。</p></details>
+        <details><summary>途中で解約できますか。</summary><p class="a">月払いは翌月末で解約できます。年払いは途中で解約しても返金はありませんが、期間の終わりまで使えます。解約の前に、全データをCSVで受け取れます。</p></details>
+        <details><summary>児童の個人情報はどこに保存されますか。</summary><p class="a">国内のデータセンターに暗号化して保存します。自治体の情報セキュリティのチェックシートへの回答書を、資料と一緒に渡します。</p></details>
+      </div>
     </div>
   </section>
 </div>
 
 <!-- =============== 導入事例 =============== -->
-<div class="page" data-page="cases" hidden>
+<div class="page" id="cases" data-page="cases" hidden>
   <section class="page-head" style="padding-bottom:64px">
     <div class="wrap">
       <h1 id="h-cases" tabindex="-1">導入事例</h1>
@@ -1396,21 +1410,6 @@ $('#est-form').addEventListener('submit', e => {
   $('#est-out').textContent = txt; $('#est-out-box').hidden = false;
 });
 
-const FAQ = [
-  ['お試し期間が終わると、自動で有料になりますか。', 'なりません。30日が過ぎると見るだけになり、契約を申し込んだ時点で記録をそのまま使えます。お試しの申し込みでは支払い情報を入れません。'],
-  ['月払いと年払いのちがいは何ですか。', '年払いは12か月分をまとめて払う代わりに、月払いの合計から5%を引きます。年度の途中から始める場合は、3月までの月割りの年払いも選べます。'],
-  ['表示の価格は税込ですか。', 'すべて税抜・日本円です。請求書には消費税（10%）を足した金額を書きます。'],
-  ['登録児童数がプランの上限を超えたらどうなりますか。', '翌月から上のプランに切り替わります。長期休みだけ利用する児童で一時的に超える月は、切り替えません。'],
-  ['長期休みだけ利用する児童も、登録児童数に入りますか。', '利用のある月だけ数えます。夏休みだけ利用する児童は、7月と8月だけ人数に入ります。'],
-  ['支払い方法は何がありますか。', '請求書払い（銀行振込）と口座振替です。公費での支払いに合わせて、見積書・納品書・請求書を年度の様式で出します。'],
-  ['補助金の申請に使えますか。', 'このページで作る見積書と資料を、申請に使えます。対象になるかは、各市区町村の担当課に確かめてください。'],
-  ['保護者がスマホを持っていない場合はどうしますか。', 'お知らせは紙に印刷でき、電話で受けた欠席やお迎えの連絡は職員がボードに入れられます。'],
-  ['入口のタブレットは用意してもらえますか。', '手持ちのタブレット（iPadOS 16以上、Android 11以上）で動きます。レンタルは1台 月額￥1,200（税抜）、QRカードの印刷は無料です。'],
-  ['途中で解約できますか。', '月払いは翌月末で解約できます。年払いは途中で解約しても返金はありませんが、期間の終わりまで使えます。解約の前に、全データをCSVで受け取れます。'],
-  ['児童の個人情報はどこに保存されますか。', '国内のデータセンターに暗号化して保存します。自治体の情報セキュリティのチェックシートへの回答書を、資料と一緒に渡します。']
-];
-$('#faq').innerHTML = FAQ.map(([q, a]) => `<details><summary>${q}</summary><p class="a">${a}</p></details>`).join('');
-$('#faq-ld').textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
 
 /* ---------- 事例 ---------- */
 const CASES = [

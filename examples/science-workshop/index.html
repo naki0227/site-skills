@@ -211,12 +211,16 @@ footer .credit li{margin:0 0 6px}
   .row .left{grid-column:2;grid-row:1/4}
   .row .why{grid-column:1/3}
   .picked{grid-template-columns:1fr}
-  .lab-grid{grid-template-columns:1fr}
+  .lab-grid{grid-template-columns:minmax(0,1fr)}
+  .grow figure{flex:1 1 0;min-width:0}
+  .grow svg{max-width:100%;height:auto}
+  .grow b{font-size:clamp(17px,6vw,26px)}
+  .lab h3{font-size:min(48px,15vw)}
   .lab-slime{grid-row:auto;padding-right:0}
   .lab-slime .ph{height:520px;margin:0 calc(-1 * var(--gutter))}
   .lab-battery .ph,.lab-star .ph{height:280px;margin:0 calc(-1 * var(--gutter))}
-  .lab-crystal{grid-column:auto;grid-template-columns:1fr}
-  .lab dl{grid-template-columns:5.5em 1fr}
+  .lab-crystal{grid-column:auto;grid-template-columns:minmax(0,1fr)}
+  .lab dl{grid-template-columns:5.5em minmax(0,1fr)}
   .day-band{grid-template-columns:1fr}
   .day-band figure{order:-1}
   .day-band figure img{height:300px}

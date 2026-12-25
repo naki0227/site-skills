@@ -79,7 +79,7 @@ description: Webサイトや画面を作る・直すときに、最初に使う�
    - HTML で組んだ題材の物（名刺・レシート・整理券・製品の画面）は、その要素に `data-object` を付けると、inspect の photo-text-only が「絵・札」として数える。飾りに付けて検査を通すことはしない。
    - inspect の WARN のうち、大きな日本語の題（jp-head-size）・写真が覆う割合（photo-cover）・SVG の形（svg-hero）・橙のボタン（orange-cta）は、台帳の好みに寄せると出る。台帳に寄せた理由を1文で書けば残してよい。
 3. `references/ai-tells.md`（AIっぽさの見直し）を全部当てはめる。特に末尾の「ユーザーが見て『AI』と言った部品」（カレンダーみたいなカード・カードの横の縦線）と「人の目で読めるか」。
-4. `web-quality-audit` の `scripts/audit.js` と `scripts/findable.js` を通す。横のはみ出し・コントラスト・キーボード・飛び先の無いリンク・最初の HTML を、4つの幅で確かめる。FAIL は 0 に、「未確認」は画面で見る。
+4. `web-quality-audit` の `scripts/audit.js` と `scripts/findable.js` を通す。横のはみ出し・コントラスト・キーボード・飛び先の無いリンク・最初の HTML を、5つの幅で確かめる。FAIL は 0 に、「未確認」は画面で見る。
 5. 報告には、考えの一文・触れる1つ・inspect の結果・批評の点数と残った問題を書く。測っていないことを測ったと書かない。
 
 ## このスキルの範囲

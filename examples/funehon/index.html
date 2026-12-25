@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#1d3fcf;--wh:#f4f1e8;--or:#ff5a1f}
+:root{--blue:#1d3fcf;--wh:#f4f1e8;--or:#ff5a1f;--or-t:#ff7a3d} /* --or-t：青い地の上の大きな字にするときの1段明るい橙（3.04:1） */
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--blue);color:var(--wh)}
 body{font-family:"Zen Kaku Gothic New",sans-serif;font-size:16px;line-height:1.8;word-break:auto-phrase;overflow-x:hidden}
@@ -33,7 +33,7 @@ nav a{text-decoration:none;background:var(--wh);color:var(--blue);padding:6px 16
 .w3{left:51vw;top:44vh;width:19vw;height:30vh;border-radius:999px}
 .w3 img{object-position:30% 50%}
 .name{position:absolute;left:3vw;bottom:5vh;font-family:"Dela Gothic One";font-weight:400;font-size:clamp(64px,9.4vw,150px);line-height:1;letter-spacing:-.02em;z-index:4;color:var(--wh)}
-.name span{color:var(--or)}
+.name span{color:var(--or-t)}
 .flag{position:absolute;width:120px;height:120px;z-index:5;background:conic-gradient(var(--or) 25%,var(--wh) 0 50%,var(--or) 0 75%,var(--wh) 0);background-size:60px 60px;border-radius:14px}
 .f1{left:calc(4vw + 44vw - 70px);top:8vh;transform:rotate(9deg)}
 .ring{position:absolute;right:calc(6vw + 24vw - 60px);top:calc(11vh + 24vw - 80px);width:130px;height:130px;z-index:5}
@@ -66,7 +66,8 @@ nav a{text-decoration:none;background:var(--wh);color:var(--blue);padding:6px 16
 .sec.bl{background:var(--blue);color:var(--wh)}
 .sec.cr{background:var(--wh);color:var(--blue)}
 .big{font-family:"Dela Gothic One";font-weight:400;font-size:clamp(56px,8.4vw,132px);line-height:1.05;letter-spacing:-.02em;position:relative;z-index:3}
-.big span{color:var(--or)}
+.big span{color:var(--or-t)}
+.on-wh span{color:#f04c0f} /* 白い地の上では1段濃い橙（3.24:1） */
 .lead{font-size:18px;font-weight:700;max-width:34em;margin:24px 0 40px;position:relative;z-index:3}
 .pw{position:absolute;overflow:hidden;background:#0d2690;z-index:2}
 .pw img{width:100%;height:100%;object-fit:cover;display:block}
@@ -123,7 +124,7 @@ nav a{text-decoration:none;background:var(--wh);color:var(--blue);padding:6px 16
 .route{width:min(660px,100%);height:auto;position:relative;z-index:3;display:block;margin-bottom:28px}
 .route text{font-family:"Zen Kaku Gothic New";font-weight:700;font-size:20px;fill:var(--wh)}
 dl.info{display:grid;grid-template-columns:5em 1fr;gap:12px 16px;font-size:17px;max-width:600px;position:relative;z-index:3}
-dl.info dt{font-weight:700;color:#ffb08f}
+dl.info dt{font-weight:700;color:#ffbb9d}
 .nextblob{position:relative;z-index:3;margin:-120px 4vw 0 auto;width:min(620px,100%);background:var(--wh);color:var(--blue);padding:64px 64px 56px;border-radius:46% 54% 40% 60%/55% 45% 55% 45%}
 .nextblob b{font-family:"Dela Gothic One";font-weight:400;font-size:clamp(34px,4vw,54px);display:block;line-height:1.15}
 .nextblob p{font-size:18px;font-weight:700;margin:10px 0 18px}
@@ -265,7 +266,7 @@ footer small{grid-column:1/-1;font-size:14px;padding-top:18px;line-height:1.7}
     <div class="pw p-wake"><img src="photos/Paris-75005-Quai-de-Montebello-Bouquinistes-20071014.jpg" alt="パリのセーヌ河岸の古本屋の箱"></div>
     <p class="cap cap-wake">セーヌ河岸の古本屋。箱の前で、手に取って選びます。</p>
     <div class="c2">
-      <h2 class="big">来る<span>前</span>に</h2>
+      <h2 class="big on-wh">来る<span>前</span>に</h2>
       <div class="qa">
         <div><h3>雨の日</h3><p>雨でも開きます。甲板の8店は客室の後ろの広間に移ります。風が強く船の出入りに差し支える日は、前の日の18時までにこのページでお知らせします。</p></div>
         <div><h3>お金と袋</h3><p>支払いは店ごとに違います。現金だけの店が半分ほどあるので、小銭を持ってきてください。袋は出ないことが多いので、大きめの袋があると便利です。</p></div>

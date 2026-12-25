@@ -148,9 +148,10 @@ section{position:relative;overflow:hidden}
 #days .wrap{padding:0 var(--gut)}
 #days .h2{max-width:12em}
 #days .lead{font-size:18px;margin-top:22px;max-width:34em}
-#days .wrap{position:relative}
+#days .wrap{position:relative;display:flex;flex-direction:column}
 #days .roll{position:absolute;--d:min(38vw,540px);right:calc(var(--d) * -.18);top:-60px}
-#days .photo-credit{position:absolute;right:var(--gut);top:calc(min(38vw,540px) - 40px);max-width:300px;text-align:right;color:var(--ink)}
+/* 丸い写真の下はテープが通って隠れるので、暦の下に置く */
+#days .photo-credit{order:9;margin-top:30px;text-align:right;color:var(--ink)}
 #days .h2,#days .lead{position:relative;z-index:2}
 .cal{position:relative;z-index:3;margin:56px -60px 0;display:grid;gap:34px}
 .cal .tape{display:grid;grid-template-columns:repeat(7,1fr);padding:22px 80px 24px}
@@ -292,7 +293,7 @@ footer .fic{margin-top:18px;font-size:14px;color:#fff}
   #online .roll{position:relative;--d:min(76vw,320px);right:auto;top:auto;margin:-40px calc(var(--gut) * -1 - 40px) 0 auto}
   #online .photo-credit{position:static;text-align:left;max-width:none;margin:6px 0 20px}
   #days .roll{position:relative;--d:min(84vw,360px);right:auto;top:auto;margin:20px calc(var(--gut) * -1 - 40px) 0 auto}
-  #days .photo-credit{position:static;text-align:left;margin-top:6px;max-width:none}
+  #days .photo-credit{text-align:left}
   #access .roll{--d:min(90vw,400px);margin-right:calc(var(--gut) * -1 - 60px)}
   .steps li{grid-template-columns:1fr;gap:0}
   .map,.route{overflow-x:auto}

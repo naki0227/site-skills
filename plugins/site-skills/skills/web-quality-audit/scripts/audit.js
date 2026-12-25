@@ -1,4 +1,4 @@
-// 使い方: node scripts/audit.js <html のパス か URL> [--widths 320,390,768,1440] [--links] [--allow id,id] [--out フォルダ] [--json]
+// 使い方: node scripts/audit.js <html のパス か URL> [--widths 320,390,768,1024,1440] [--links] [--allow id,id] [--out フォルダ] [--json]
 // 種類を問わず、ページが「壊れていないか・だれでも使えるか」を、実際に描いた画面で測る（CSS の記述だけでは判断しない）。
 // 結果は FAIL／WARN／未確認 の3つ。測れなかったものは合格にせず、必ず「未確認」に出す。FAIL が残っていれば終了コード 1。
 // しきい値は WCAG 2.2 の A・AA（達成基準の番号を msg に書く）。出典は references/standards.md。
@@ -27,7 +27,7 @@ function probe(w) {
     for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e); if (s.backgroundImage !== 'none' || ['::before', '::after'].some(k => { const z = getComputedStyle(e, k); return z.content !== 'none' && z.position === 'absolute' && (z.backgroundImage !== 'none' || (rgb(z.backgroundColor) || [0, 0, 0, 0])[3] > 0) && parseFloat(z.width) * parseFloat(z.height) > 2000; })) return null; const c = rgb(s.backgroundColor); if (!c) return null; if (c[3] > 0) layers.push(c); if (c[3] === 1) { base = e; break; } if (s.backdropFilter && s.backdropFilter !== 'none') return null; }
     let c = [255, 255, 255, 1]; for (const l of layers.reverse()) c = over(l, c); return { c, base };
   };
-  const out = { w, overflow: 0, stick: [], overlap: [], lowContrast: [], unknownContrast: 0, textEls: 0, colorLink: [], smallTarget: [], broken: [], badAlt: [], skips: [], bigText: [], noMain: false, zoom: null, deadHash: [] };
+  const out = { w, overflow: 0, stick: [], overlap: [], lowContrast: [], unknownContrast: 0, hiddenLow: 0, textEls: 0, colorLink: [], smallTarget: [], broken: [], badAlt: [], skips: [], bigText: [], noMain: false, zoom: null, deadHash: [] };
   const root = document.scrollingElement || document.documentElement;
   // elementsFromPoint は pointer-events:none の写真を返さないので、測る間だけ外す
   const pe = document.createElement('style'); pe.textContent = '*{pointer-events:auto!important}'; document.head.append(pe);
@@ -36,12 +36,16 @@ function probe(w) {
 
   // 横のはみ出し（1.4.10 は 320px で2方向のスクロールが要らないこと）
   out.overflow = Math.max(0, root.scrollWidth - document.documentElement.clientWidth);
-  if (out.overflow > 1) out.stick = [...document.body.querySelectorAll('*')].filter(e => { if (!vis(e) || clipped(e)) return false; const r = e.getBoundingClientRect(); return r.right + scrollX > document.documentElement.clientWidth + 1 && getComputedStyle(e).position !== 'fixed'; }).filter((e, i, a) => !a.some(x => x !== e && e.contains(x))).slice(0, 5).map(e => q(e));
+  // 途中の箱で切られている物は、はみ出しの原因ではない
+  const cut = e => { for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) if (getComputedStyle(a).overflowX !== 'visible') return true; return false; };
+  if (out.overflow > 1) out.stick = [...document.body.querySelectorAll('*')].filter(e => { if (!vis(e) || clipped(e)) return false; const r = e.getBoundingClientRect(); return r.right + scrollX > document.documentElement.clientWidth + 1 && getComputedStyle(e).position !== 'fixed' && !cut(e); }).filter((e, i, a) => !a.some(x => x !== e && e.contains(x))).slice(0, 5).map(e => q(e));
 
   // 文字どうしの重なり。行の箱を比べる（固定の帯は、動かせば外れるので数えない）
   const fixed = el => { for (let e = el; e; e = e.parentElement) if (/fixed|sticky/.test(getComputedStyle(e).position)) return true; return false; };
   const lines = []; const rg = document.createRange();
-  for (const el of text) { if (fixed(el) || el.closest('[aria-hidden="true"],rt,ruby')) continue; const fs = parseFloat(getComputedStyle(el).fontSize); for (const n of el.childNodes) { if (n.nodeType !== 3 || !n.textContent.trim()) continue; rg.selectNodeContents(n); for (const r of rg.getClientRects()) if (r.width > 4 && r.height > 4) { const cut = Math.max(0, (r.height - fs) / 2); lines.push({ el, x: r.left, X: r.right, y: r.top + cut + scrollY, Y: r.bottom - cut + scrollY }); } } }
+  // 箱で切られて見えない所（「…」で省いた字など）は重なりに数えない
+  const frame = el => { let l = -1e9, r = 1e9, t = -1e9, b = 1e9; for (let a = el; a && a !== document.body; a = a.parentElement) { const s = getComputedStyle(a); if (s.overflowX === 'visible' && s.overflowY === 'visible') continue; const q = a.getBoundingClientRect(); l = Math.max(l, q.left); r = Math.min(r, q.right); t = Math.max(t, q.top); b = Math.min(b, q.bottom); } return { l, r, t, b }; };
+  for (const el of text) { if (fixed(el) || el.closest('[aria-hidden="true"],rt,ruby')) continue; const F = frame(el), fs = parseFloat(getComputedStyle(el).fontSize); for (const n of el.childNodes) { if (n.nodeType !== 3 || !n.textContent.trim()) continue; rg.selectNodeContents(n); for (const r of rg.getClientRects()) if (r.width > 4 && r.height > 4) { const cut = Math.max(0, (r.height - fs) / 2); { const g = { el, x: Math.max(F.l, r.left), X: Math.min(F.r, r.right), y: Math.max(F.t, r.top + cut) + scrollY, Y: Math.min(F.b, r.bottom - cut) + scrollY }; if (g.X - g.x > 2 && g.Y - g.y > 2) lines.push(g); } } } }
   lines.sort((a, b) => a.y - b.y);
   for (let i = 0; i < lines.length && out.overlap.length < 6; i++) for (let j = i + 1; j < lines.length && lines[j].y < lines[i].Y; j++) {
     const a = lines[i], b = lines[j]; if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el)) continue;
@@ -60,6 +64,7 @@ function probe(w) {
     el.scrollIntoView({ block: 'center', inline: 'nearest' }); const b = el.getBoundingClientRect(); const st = document.elementsFromPoint(Math.min(innerWidth - 1, Math.max(0, b.left + b.width / 2)), Math.min(innerHeight - 1, Math.max(0, b.top + b.height / 2))); const me = st.findIndex(x => x === el || el.contains(x));
     const under = me < 0 ? null : st.slice(me + 1).find(x => !x.contains(el) && (/^(IMG|VIDEO|CANVAS|PICTURE|IFRAME)$/i.test(x.tagName) || x.closest('svg') || getComputedStyle(x).backgroundImage !== 'none' || (rgb(getComputedStyle(x).backgroundColor) || [0, 0, 0, 1])[3] > 0));
     if (me < 0 || (under && !(g.base && under.contains(g.base)))) { out.unknownContrast++; continue; }
+    if (el.closest('[aria-hidden="true"]')) { out.hiddenLow++; continue; } // 飾りの字は 1.4.3 の対象外。飾りかどうかは見て決める
     out.lowContrast.push({ t: q(el), r: +(Math.floor(r * 100) / 100).toFixed(2), need: large ? 3 : 4.5, px: Math.round(px) });
   }
 
@@ -102,13 +107,13 @@ async function keyboard(p, max = 30) {
     await p.keyboard.press('Tab');
     const c = await p.evaluate(() => { document.querySelector('[data-audit-focus]')?.removeAttribute('data-audit-focus'); const e = document.activeElement; if (!e || e === document.body || e === document.documentElement) return null; if (!window.__auditId) window.__auditId = 0; if (!e.__auditId) e.__auditId = ++window.__auditId; e.setAttribute('data-audit-focus', ''); const b = e.getBoundingClientRect(); const pts = [[.5, .5], [.1, .1], [.9, .1], [.1, .9], [.9, .9]].map(([x, y]) => [b.left + b.width * x, b.top + b.height * y]).filter(([x, y]) => x >= 0 && y >= 0 && x < innerWidth && y < innerHeight); const seen = pts.some(([x, y]) => { const t = document.elementFromPoint(x, y); return t && (t === e || e.contains(t) || t.contains(e) || [...(e.labels || [])].some(l => l.contains(t))); }); return { id: e.__auditId, n: `${e.tagName.toLowerCase()}「${(e.innerText || e.getAttribute('aria-label') || e.name || e.querySelector?.('img')?.alt || '').replace(/\s+/g, ' ').trim().slice(0, 14)}」`, size: b.width * b.height, inView: pts.length > 0, seen, frame: e.tagName === 'IFRAME', parts: /^(date|time|datetime-local|month|week)$/.test(e.type) || /^(VIDEO|AUDIO)$/.test(e.tagName) }; });
     if (!c) { r.end = i > 0; break; }
-    if (c.id === last) { if (++same >= 3) { r.trap = c.n; break; } } else same = 0; last = c.id;
+    if (c.id === last) { if (++same >= (c.parts ? 8 : 3)) { r.trap = c.n; break; } } else same = 0; last = c.id;
     if (c.id === 1 && i > 0) { r.end = true; break; }
     r.tried++; if (c.frame || c.size < 4) continue;
     if (c.inView && !c.seen) r.hidden.push(c.n);
     const on = await p.evaluate(sig); await p.evaluate(() => { const e = document.querySelector('[data-audit-focus]'); e.blur(); }); const off = await p.evaluate(sig);
     if (!on || !off) r.redrawn.push(c.n); // フォーカスで描き直される部品は、同じ要素で比べられない
-    else if (on === off) r.noRing.push(c.n);
+    else if (on === off && !same) r.noRing.push(c.n); // 日付の欄の中の2つめから先は、ブラウザが描く印なので見えない
     // 日付の欄や動画は、中に止まる所が何個もあり、戻すと先頭からになって抜けられない。戻さずに次へ進む
     if (!c.parts) await p.evaluate(() => document.querySelector('[data-audit-focus]')?.focus({ focusVisible: true, preventScroll: true }));
   }
@@ -123,7 +128,7 @@ async function links(ctx, target, hrefs, limit = 40) {
   return { checked: local.length + web.length, skipped: list.length - local.length - web.length, dead, unknown };
 }
 
-async function run(browser, target, { widths = [320, 390, 768, 1440], checkLinks = false, out = null } = {}) {
+async function run(browser, target, { widths = [320, 390, 768, 1024, 1440], checkLinks = false, out = null } = {}) {
   const isUrl = /^https?:/.test(target), url = isUrl ? target : 'file://' + path.resolve(target); const res = { target, pages: [], errors: [], consoleErrors: [], failed: [] };
   if (out) fs.mkdirSync(out, { recursive: true });
   await Promise.all(widths.map(async w => {
@@ -149,6 +154,7 @@ function judge(r, allow = []) {
   const ov = ok.filter(p => p.overflow > 1); if (ov.length) add('FAIL', 'overflow', `横にはみ出す：${ov.map(p => `${p.w}px で +${p.overflow}px`).join('、')}（${top(ov[0].stick)}）［1.4.10］`, '幅の固定・長い英数字・大きな表を見る。表と地図は、その箱の中だけ横に送る。縦書きで横へ送る設計なら --allow overflow');
   const lap = ok.filter(p => p.overlap.length); if (lap.length) add('WARN', 'overlap', `文字が重なっている（${at(p => p.overlap.length)}）：${top(lap[0].overlap)}`, '画面を見て、読めないなら直す');
   const lc = new Map(); for (const p of ok) for (const x of p.lowContrast) if (!lc.has(x.t)) lc.set(x.t, x); if (lc.size) add('FAIL', 'contrast', `文字と地の差が足りない所が ${lc.size}：${[...lc.values()].sort((a, b) => a.r - b.r).slice(0, 4).map(x => `${x.t} ${x.r}:1（要 ${x.need}）`).join('、')}［1.4.3］`, '文字を濃くするか地を替える。大きな文字（24px 以上・太字 18.66px 以上）だけ 3:1');
+  if (wide.hiddenLow) add(U, 'contrast-decor', `読み上げから外した（aria-hidden）薄い字が ${wide.hiddenLow} か所`, '飾りなら対象外。読ませたい字なら、aria-hidden を外して濃くする');
   if (wide.unknownContrast) add(U, 'contrast-photo', `写真・グラデーション・重ねた面の上の文字 ${wide.unknownContrast} か所は、差を計算できない`, 'スクリーンショットで、文字のすぐ下のいちばん近い色を拾って測る');
   const cl = wide.colorLink; const bad = cl.filter(x => x.r < 3); if (bad.length) add('FAIL', 'color-link', `文の中のリンクが色だけで、まわりの文字との差も 3:1 未満：${top(bad.map(x => `${x.t} ${x.r}:1`))}［1.4.1］`, '下線を付ける'); else if (cl.length) add('WARN', 'color-link', `文の中のリンクの印が色だけ：${top(cl.map(x => x.t))}`, '下線を付ける。付けないなら、指を乗せたとき・フォーカスで下線を出す');
   if (narrow.smallTarget.length) add('WARN', 'target-size', `24×24px より小さく、隣とも近い押す所が ${narrow.smallTarget.length}（${narrow.w}px）：${top(narrow.smallTarget)}［2.5.8］`, '余白で押せる範囲を広げる。同じ働きの大きい部品が別にあれば例外');
@@ -176,8 +182,8 @@ function judge(r, allow = []) {
 module.exports = { run, judge };
 if (require.main === module) (async () => {
   const args = process.argv.slice(2); const opt = k => { const i = args.indexOf('--' + k); return i >= 0 ? args[i + 1] : null; }; const target = args.find((a, i) => !a.startsWith('--') && !['--widths', '--allow', '--out'].includes(args[i - 1]));
-  if (!target) { console.error('usage: node scripts/audit.js <file.html|url> [--widths 320,390,768,1440] [--links] [--allow id,id] [--out dir] [--json]'); process.exit(2); }
-  const widths = (opt('widths') || '320,390,768,1440').split(',').map(Number).filter(Boolean).sort((a, b) => a - b);
+  if (!target) { console.error('usage: node scripts/audit.js <file.html|url> [--widths 320,390,768,1024,1440] [--links] [--allow id,id] [--out dir] [--json]'); process.exit(2); }
+  const widths = (opt('widths') || '320,390,768,1024,1440').split(',').map(Number).filter(Boolean).sort((a, b) => a - b);
   const b = await loadPw().chromium.launch({ proxy: /^https?:/.test(target) && process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined });
   const r = await run(b, target, { widths, checkLinks: args.includes('--links'), out: opt('out') }); await b.close(); const f = judge(r, (opt('allow') || '').split(','));
   const n = lv => f.filter(x => x.lv === lv).length;

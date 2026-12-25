@@ -72,7 +72,7 @@ h1 small{font-size:20px;letter-spacing:.04em;margin-bottom:.6em;display:inline-b
 .when .p{font-size:20px;font-weight:700;margin-top:10px}
 /* 申込締切：白いカード（ピンの穴つき）は「カレンダーみたいなカードがすごいAI」と言われた（2026-11-09）。カードにせず、日付と同じ大きな字で緑の地に直接置く */
 .tag{position:absolute;z-index:4;right:52px;bottom:150px;width:360px;color:#fff;text-align:right}
-.tag .k{font-size:17px;font-weight:800}
+.tag .k{font-size:20px;font-weight:800}
 .tag .v{font-weight:800;font-size:24px;line-height:1;margin:6px 0 16px}
 .tag .v .en{font-size:84px;color:#fff;letter-spacing:-.01em}
 .tag .btn{justify-content:center}
@@ -256,7 +256,8 @@ footer .fict{margin-top:40px;font-size:14px}
   .aid{grid-template-columns:1fr;margin-top:64px}
   .aid figure{margin:0 -16px}
   .aid .txt{margin:-40px 0 0 24px;padding:28px 22px}
-  .events .photo{position:relative;width:auto;height:340px;margin:0 0 70px}
+  .events .photo{position:relative;width:auto;height:auto;margin:0 0 28px}
+  .events .photo img{height:340px}
   .events .photo figcaption{position:static;max-width:none;padding:8px 16px;background:var(--net)}
   .bibs{grid-template-columns:1fr;margin-top:40px;gap:30px}
   .bibs .bib:nth-child(2){margin-top:0}
@@ -278,10 +279,11 @@ footer .fict{margin-top:40px;font-size:14px}
   .day .head{padding-top:150px}
   .tt li{grid-template-columns:84px 1fr}
   .tt li .en{font-size:30px}
-  .access .band{height:300px}
-  .access .band .w{font-size:96px;bottom:10px;left:16px}
+  .access .band{height:auto}
+  .access .band img{height:300px}
+  .access .band .w{font-size:96px;top:213px;bottom:auto;left:16px}
   .access .band figcaption{position:static;max-width:none;margin:0}
-  .access .wrap{padding-top:70px}
+  .access .wrap{padding-top:36px}
   .ways{grid-template-columns:1fr;gap:28px}
   .park th,.park td{padding:8px 6px;font-size:14px}
   .road{padding:20px 18px}

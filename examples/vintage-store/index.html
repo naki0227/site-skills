@@ -61,7 +61,7 @@ h1,h2,h3,p{margin:0}
 .top .logo{font:700 26px/1 var(--stencil);letter-spacing:.02em;text-decoration:none;color:var(--ink)}
 .top nav{display:flex;gap:28px;font-size:16px;font-weight:500}
 .top nav a{text-decoration:none}
-.cartlink{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}
+.cartlink{border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none}
 .cartlink b{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;background:var(--tag);color:#fff;font:700 18px/1 var(--stencil)}
 @media (hover:hover) and (pointer:fine){.top nav a:hover,.foot a:hover{text-decoration:underline;text-underline-offset:4px}}
 
@@ -244,7 +244,7 @@ table.manifest{width:100%;border-collapse:collapse;font-size:16px}
     <a href="#store">店舗情報</a>
     <a href="#shipping">送料と返品</a>
   </nav>
-  <a class="cartlink" href="#cart" id="cartlink" aria-label="カート（0点）">カート <b id="cartcount">0</b></a>
+  <button class="cartlink" type="button" id="cartlink" aria-label="カート（0点）">カート <b id="cartcount">0</b></button>
 </header>
 
 <main>
@@ -456,6 +456,8 @@ table.manifest{width:100%;border-collapse:collapse;font-size:16px}
   // カートに入れる：ページを移さず、押した所とヘッダーの数で返す（ec-quality-bar rules 1）
   const count = document.getElementById('cartcount'), link = document.getElementById('cartlink'), status = document.getElementById('status');
   let timer;
+  const say = t => { status.textContent = t; status.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => status.classList.remove('on'), 4000); };
+  link.addEventListener('click', () => say(cart.size ? `カート ${cart.size}点：${[...cart].map(k => `${k} ${items.find(x => x.no === k).nm}`).join('、')}。合計 ¥${yen([...cart].reduce((s, k) => s + items.find(x => x.no === k).price, 0))}` : 'カートは空です。今週の入荷の表から入れられます。'));
   tbody.addEventListener('click', e => {
     const b = e.target.closest('.addbtn'); if (!b) return;
     const no = b.dataset.no, it = items.find(x => x.no === no);
