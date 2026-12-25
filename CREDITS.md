@@ -133,6 +133,8 @@
 | `parfait-stand` | `photos/Okayama-Omotecho-Shotengai--02.jpg` | Okayama Omotecho Shotengai -02 | Aimaimyi | CC BY-SA 3.0 | https://commons.wikimedia.org/w/index.php?curid=14150512 |
 | `parfait-stand` | `photos/Tsuitachi-Mochi-Queues-at-Akafuku-Honten.jpg` | Tsuitachi Mochi Queues at Akafuku Honten | Miyuki Meinaka | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=75771598 |
 | `parfait-stand` | `photos/Yaoya-closing-in-the-evening-two-employees-take-the-vegetabl.jpg` | Yaoya closing in the evening, two employees take the vegetables inside | Syced | CC0 1.0 | https://commons.wikimedia.org/w/index.php?curid=125735891 |
+| `parfait-stand` | `photos/cut-te-to-budou.webp` | Grape picking at Okazaki (6985499802)（手とぶどうを切り抜き、少し明るくした） | Emran Kassim from Jhb, my, Japan | CC BY 2.0 | https://commons.wikimedia.org/w/index.php?curid=133115444 |
+| `parfait-stand` | `photos/cut-tsubu.webp` | Grape picking at Okazaki (6985499802)（粒を5つ切り抜き、少し明るくした） | Emran Kassim from Jhb, my, Japan | CC BY 2.0 | https://commons.wikimedia.org/w/index.php?curid=133115444 |
 | `phrase-app` | `photos/2013-04-25-Roma-Termini-Metro-B.jpg` | 2013-04-25 Roma Termini Metro B | Blackcat | CC BY-SA 3.0 | https://commons.wikimedia.org/w/index.php?curid=25799322 |
 | `phrase-app` | `photos/Athens-21-68746047.jpg` | File:Athens 21 (68746047).jpeg | Sascha Kohlmann | CC BY-SA 3.0 | https://commons.wikimedia.org/w/index.php?curid=72657889 |
 | `phrase-app` | `photos/Bergen-Airport-Flesland-Norway-2019-11-21-Passengers-waiting.jpg` | Bergen Airport Flesland, Norway 2019-11-21 Passengers waiting Gate B16 B17 Widerøe Counter Screens Seating (utgang, avgangshall) etcDSC01017 | Wolfmann | CC BY-SA 4.0 | https://commons.wikimedia.org/w/index.php?curid=84490120 |
