@@ -1,0 +1,321 @@
+<!doctype html>
+<!-- 主の色：#1d3fcf（船体の青） -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ふねの古本市 2026 秋 — 鴨谷港 第2岸壁</title>
+<!--
+  題材の特色：年に2回だけ、港に泊まったフェリーの船室と甲板が古本の売り場になる。
+  考えの一文：このページでは、船の青い外板が地になり、窓（丸窓・角の丸い客室窓）から甲板と本が見える。
+  好みの台帳（taste.md）：第5回いちばんの dokomi.de の組み方（青の地を写真の窓で抜く・色の形を散らす・日付と数字の札）に寄せた。
+  色：地 #1d3fcf（船体の青）／明 #f4f1e8（甲板の白ペンキ）／差し色 #ff5a1f（救命浮環の橙）。飾りの形は国際信号旗（市松の N 旗）と救命浮環。
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1d3fcf;--wh:#f4f1e8;--or:#ff5a1f}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--blue);color:var(--wh)}
+body{font-family:"Zen Kaku Gothic New",sans-serif;font-size:16px;line-height:1.8;word-break:auto-phrase;overflow-x:hidden}
+a{color:inherit}
+.hero{position:relative;height:100svh;min-height:680px;overflow:hidden}
+nav{position:absolute;top:22px;left:32px;right:32px;display:flex;justify-content:space-between;align-items:center;z-index:6;font-weight:700;font-size:15px}
+nav .logo{font-family:"Dela Gothic One";font-size:22px;letter-spacing:.02em}
+nav ul{display:flex;gap:10px;list-style:none}
+nav a{text-decoration:none;background:var(--wh);color:var(--blue);padding:6px 16px;border-radius:999px}
+.win{position:absolute;overflow:hidden;background:#0d2690}
+.win img{width:100%;height:100%;object-fit:cover;display:block}
+.w1{left:4vw;top:12vh;width:44vw;height:52vh;border-radius:120px 120px 24px 120px}
+.w1 img{object-position:50% 70%}
+.w2{right:6vw;top:11vh;width:24vw;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 14px #0d2690}
+.w3{left:51vw;top:44vh;width:19vw;height:30vh;border-radius:999px}
+.w3 img{object-position:30% 50%}
+.name{position:absolute;left:3vw;bottom:5vh;font-family:"Dela Gothic One";font-weight:400;font-size:clamp(64px,9.4vw,150px);line-height:1;letter-spacing:-.02em;z-index:4;color:var(--wh)}
+.name span{color:var(--or)}
+.flag{position:absolute;width:120px;height:120px;z-index:5;background:conic-gradient(var(--or) 25%,var(--wh) 0 50%,var(--or) 0 75%,var(--wh) 0);background-size:60px 60px;border-radius:14px}
+.f1{left:calc(4vw + 44vw - 70px);top:8vh;transform:rotate(9deg)}
+.ring{position:absolute;right:calc(6vw + 24vw - 60px);top:calc(11vh + 24vw - 80px);width:130px;height:130px;z-index:5}
+.blob{position:absolute;right:-6vw;bottom:-14vh;width:36vw;height:36vw;border-radius:46% 54% 40% 60%/55% 45% 55% 45%;background:var(--wh);z-index:2}
+.card{position:absolute;right:4vw;bottom:7vh;z-index:5;background:var(--blue);color:var(--wh);border-radius:22px;padding:20px 24px;width:380px;border:3px solid var(--wh)}
+.card .date{font-family:"Dela Gothic One";font-size:38px;line-height:1.1;white-space:nowrap}
+.card .date small{font-size:17px}
+.card p{font-size:15px;font-weight:700;margin:6px 0 14px;line-height:1.7}
+.card .num{display:flex;gap:16px;font-size:14px;margin-bottom:14px}
+.card .num b{font-family:"Dela Gothic One";font-size:30px;font-weight:400;display:block;line-height:1}
+.card a{display:block;text-align:center;background:var(--or);color:#fff;text-decoration:none;padding:10px;border-radius:999px;font-weight:700;font-size:19px}
+.credit{line-height:1.5;position:absolute;left:51vw;right:calc(4vw + 400px);bottom:7vh;font-size:14px;z-index:5;line-height:1.5}
+@media (max-width:700px){
+  .hero{height:auto;min-height:100svh;padding:76px 0 24px}
+  nav{left:16px;right:16px;top:16px}nav ul{display:none}
+  .win{position:relative;left:auto;right:auto;top:auto}
+  .w1{width:78vw;height:44vh;margin-left:4vw;border-radius:80px 80px 18px 80px}
+  .w2{position:absolute;width:40vw;right:4vw;top:42vh;box-shadow:0 0 0 8px #0d2690}
+  .w3{display:none}
+  .f1{width:72px;height:72px;background-size:36px 36px;left:auto;right:8vw;top:84px}
+  .ring{display:none}
+  .name{position:relative;left:0;bottom:auto;margin:28px 16px 0;font-size:16.5vw}
+  .blob{display:none}
+  .card{position:relative;right:auto;bottom:auto;margin:20px 16px 0;width:auto}
+  .credit{line-height:1.5;position:relative;left:auto;top:auto;max-width:none;margin:16px}
+}
+
+/* ---- 下の章：最初の画面の部品（窓で抜いた写真・市松の旗・浮環・極太の字・クリームの形）を下まで主役で運ぶ ---- */
+.sec{position:relative;overflow:hidden;padding:120px 6vw}
+.sec.bl{background:var(--blue);color:var(--wh)}
+.sec.cr{background:var(--wh);color:var(--blue)}
+.big{font-family:"Dela Gothic One";font-weight:400;font-size:clamp(56px,8.4vw,132px);line-height:1.05;letter-spacing:-.02em;position:relative;z-index:3}
+.big span{color:var(--or)}
+.lead{font-size:18px;font-weight:700;max-width:34em;margin:24px 0 40px;position:relative;z-index:3}
+.pw{position:absolute;overflow:hidden;background:#0d2690;z-index:2}
+.pw img{width:100%;height:100%;object-fit:cover;display:block}
+/* 1 船と24店 */
+.p-kanda{right:-3vw;top:70px;width:46vw;height:430px;border-radius:200px 200px 24px 200px}
+.p-kanda img{object-position:40% 60%}
+.p-quai{right:31vw;top:400px;width:250px;height:250px;border-radius:50%;box-shadow:0 0 0 14px #0d2690;z-index:3}
+.p-quai img{object-position:70% 50%}
+.p-jimbo{left:-4vw;top:760px;width:30vw;height:1000px;border-radius:24px 220px 220px 24px}
+.cap{font-size:14px;line-height:1.55;position:relative;z-index:3}
+.cap-shops{position:absolute;right:4vw;top:500px;width:22vw}
+.shopcol{margin-left:30vw;margin-top:230px;position:relative;z-index:3}
+.decks{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;position:relative;z-index:3}
+.decks button{font:inherit;font-weight:700;font-size:17px;border:3px solid var(--wh);background:transparent;color:var(--wh);border-radius:999px;padding:8px 20px;cursor:pointer}
+.decks button[aria-pressed=true]{background:var(--wh);color:var(--blue)}
+.plan{width:100%;height:auto;display:block;position:relative;z-index:3;margin-bottom:48px}
+.plan .floor{fill:#2f52e0;stroke:var(--wh);stroke-width:4;transition:fill .2s}
+.plan .floor.on{fill:var(--wh)}
+.plan .fl-t{font-family:"Dela Gothic One";font-size:30px;fill:var(--wh);pointer-events:none}
+.plan .floor.on+.fl-t{fill:var(--blue)}
+.plan .st circle{fill:var(--or);transition:opacity .2s}
+.plan .st text{font-family:"Dela Gothic One";font-size:15px;fill:#fff;text-anchor:middle;pointer-events:none}
+.plan .st.off{opacity:.18}
+.count{font-family:"Dela Gothic One";font-size:28px;margin-bottom:16px;position:relative;z-index:3}
+.list{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:relative;z-index:3}
+.list li{background:var(--wh);color:var(--blue);border-radius:14px;padding:16px 18px 16px 22px;display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:baseline;
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 9px,#000 10px);mask:radial-gradient(circle at 0 50%,transparent 9px,#000 10px)}
+.list .no{font-family:"Dela Gothic One";font-size:24px;color:#c93700;grid-row:span 2}
+.list b{font-size:18px;line-height:1.5}
+.list span{font-size:16px;line-height:1.6}
+.list li[hidden]{display:none}
+/* 2 来る前に */
+.flagbig{position:absolute;left:-90px;top:70px;width:300px;height:300px;border-radius:36px;background:conic-gradient(var(--or) 25%,var(--wh) 0 50%,var(--or) 0 75%,var(--wh) 0);background-size:100px 100px;border:6px solid var(--or);transform:rotate(-12deg);z-index:1}
+.ringbig{position:absolute;right:-110px;bottom:-90px;width:380px;height:380px;z-index:1}
+.c2{margin-left:18vw;position:relative;z-index:3}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:calc(20vw - 60px);position:relative;z-index:3;margin-right:6vw}
+.qa>div{background:var(--blue);color:var(--wh);padding:40px 30px 34px}
+.qa>div:nth-child(1){border-radius:120px 120px 24px 120px}
+.qa>div:nth-child(2){border-radius:24px;margin-top:60px}
+.qa>div:nth-child(3){border-radius:24px 120px 120px 120px}
+.qa h3{font-family:"Dela Gothic One";font-weight:400;font-size:30px;margin-bottom:12px}
+.qa p{font-size:17px}
+.p-wake{right:4vw;top:60px;width:38vw;height:20vw;border-radius:999px;box-shadow:0 0 0 14px var(--blue)}
+.cap-wake{position:absolute;right:6vw;top:calc(60px + 20vw + 22px);width:30vw;text-align:right}
+/* 3 行き方 */
+.p-deck{right:-4vw;top:120px;width:42vw;height:640px;border-radius:220px 220px 24px 220px}
+.p-deck img{object-position:96% 75%}
+.cap-deck{position:absolute;right:4vw;top:780px;width:34vw;text-align:right}
+.tickets{display:flex;gap:16px;margin:30px 0 40px;position:relative;z-index:3;flex-wrap:wrap}
+.tk{background:var(--wh);color:var(--blue);border-radius:16px;padding:16px 26px;display:flex;gap:16px;align-items:baseline;
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 10px,#000 11px),radial-gradient(circle at 100% 50%,transparent 10px,#000 11px);-webkit-mask-composite:source-in;mask:radial-gradient(circle at 0 50%,transparent 10px,#000 11px),radial-gradient(circle at 100% 50%,transparent 10px,#000 11px);mask-composite:intersect}
+.tk b{font-family:"Dela Gothic One";font-weight:400;font-size:56px;line-height:1}
+.tk span{font-size:17px;font-weight:700;line-height:1.5}
+.route{width:min(660px,100%);height:auto;position:relative;z-index:3;display:block;margin-bottom:28px}
+.route text{font-family:"Zen Kaku Gothic New";font-weight:700;font-size:20px;fill:var(--wh)}
+dl.info{display:grid;grid-template-columns:5em 1fr;gap:12px 16px;font-size:17px;max-width:600px;position:relative;z-index:3}
+dl.info dt{font-weight:700;color:#ffb08f}
+.nextblob{position:relative;z-index:3;margin:-120px 4vw 0 auto;width:min(620px,100%);background:var(--wh);color:var(--blue);padding:64px 64px 56px;border-radius:46% 54% 40% 60%/55% 45% 55% 45%}
+.nextblob b{font-family:"Dela Gothic One";font-weight:400;font-size:clamp(34px,4vw,54px);display:block;line-height:1.15}
+.nextblob p{font-size:18px;font-weight:700;margin:10px 0 18px}
+.nextblob a{display:inline-block;background:var(--or);color:#fff;text-decoration:none;font-weight:700;font-size:19px;padding:10px 26px;border-radius:999px}
+footer{background:#0d2690;color:var(--wh);padding:64px 6vw 40px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px;font-size:16px}
+footer .logo{font-family:"Dela Gothic One";font-size:40px;line-height:1.1;margin-bottom:10px}
+footer .logo span{color:var(--or)}
+footer ul{list-style:none;line-height:2.1}
+footer a{text-decoration:none}
+footer small{grid-column:1/-1;font-size:14px;padding-top:18px;line-height:1.7}
+@media (max-width:900px){
+  .sec{padding:80px 16px}
+  .list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p-kanda{position:relative;right:auto;top:auto;width:100%;height:46vh;margin:24px 0 0;border-radius:120px 120px 18px 120px}
+  .p-quai{position:relative;right:auto;top:auto;width:44vw;height:44vw;margin:-60px 0 0 auto}
+  .p-jimbo{display:none}
+  .cap-shops,.cap-wake,.cap-deck{position:relative;right:auto;top:auto;width:auto;text-align:left;margin:12px 0}
+  .shopcol{margin:32px 0 0}
+  .flagbig{width:160px;height:160px;background-size:53px 53px;left:-50px;top:30px}
+  .ringbig{width:220px;height:220px;right:-80px;bottom:-60px}
+  .c2{margin-left:0;padding-top:110px}
+  .qa{grid-template-columns:1fr;margin-right:0;margin-top:32px}
+  .qa>div:nth-child(2){margin-top:0}
+  .p-wake{position:relative;width:100%;height:40vw;right:auto;top:auto;margin-top:120px}
+  .c2{padding-top:24px}
+  .p-deck{position:relative;right:auto;top:auto;width:100%;height:44vh;margin:24px 0}
+  .nextblob{padding:48px 32px;border-radius:40px;margin:40px 0 0}
+  footer{grid-template-columns:1fr}
+}
+@media (max-width:520px){.list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <nav><span class="logo">ふねの古本市</span><ul><li><a href="#shops">出店する本屋</a></li><li><a href="#shops">船内の地図</a></li><li><a href="#access">行き方</a></li></ul></nav>
+  <div class="blob" aria-hidden="true"></div>
+  <div class="win w1"><img src="photos/Islands-in-the-Seto-Inland-Sea-6453371577-.jpg" alt="フェリーの甲板と瀬戸内海の島"></div>
+  <div class="win w2"><img src="photos/Plymouth-through-a-ferry-porthole-16783618309-.jpg" alt="フェリーの丸窓から見た港の町（プリマス）"></div>
+  <div class="win w3"><img src="photos/Books-bookshelf-bookstore-159778.jpg" alt="棚に並んだ本の背"></div>
+  <div class="flag f1" aria-hidden="true"></div>
+  <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="#ff5a1f" stroke-width="24"/><circle cx="50" cy="50" r="36" fill="none" stroke="#f4f1e8" stroke-width="24" stroke-dasharray="13 43.5" transform="rotate(-6 50 50)"/></svg>
+  <h1 class="name">ふねの<br>古本<span>市</span></h1>
+  <div class="card">
+    <div class="date">11.22<small> 土 </small>–23<small> 日</small></div>
+    <p>鴨谷港 第2岸壁に泊まるフェリー「かもや丸」。<br>船室と甲板が、2日だけ<wbr>古本の売り場になります。</p>
+    <div class="num"><span><b>24</b>古本屋</span><span><b>10–16</b>時</span><span><b>0</b>円で乗船</span></div>
+    <a href="#shops">出店する本屋を見る</a>
+  </div>
+  <p class="credit">写真（Wikimedia Commons）<br>甲板：Maarten Heerlien（CC BY 2.0）<br>丸窓：Jeremy Segrott（CC BY 2.0）<br>本の背：Pixabay（CC0）<br>架空の催しの作例です。</p>
+</section>
+
+<main>
+  <section class="sec bl" id="shops">
+    <div class="pw p-kanda"><img src="photos/Kanda-furuhon-matsuri-2019-60th-.jpg" alt="神田古本まつり（2019年）の、棚の前を歩く人たち"></div>
+    <div class="pw p-quai"><img src="photos/Bouquinistes-Paris-2013-PD-4.jpg" alt="パリのセーヌ河岸の古本屋で本を見る人たち"></div>
+    <div class="pw p-jimbo"><img src="photos/Used-bookstore-in-Jimbocho-50495926321-.jpg" alt="神保町の古本屋の店先"></div>
+    <p class="cap cap-shops">写真は神田古本まつり（2019年）、パリのセーヌ河岸、神保町の古本屋。古本市の人の流れはこんな感じです。</p>
+    <h2 class="big">24の古本屋が<br>乗ります</h2>
+    <p class="lead">売り場は3つの階。甲板は外の風の中、客室はじゅうたんの和室と椅子席、車両甲板には移動書店のトラックが入ります。乗り口は船尾の車両甲板です。</p>
+    <div class="shopcol">
+    <div class="decks" role="group" aria-label="階を選ぶ">
+      <button type="button" data-deck="all" aria-pressed="true">ぜんぶ</button>
+      <button type="button" data-deck="D" aria-pressed="false">4階 甲板</button>
+      <button type="button" data-deck="C" aria-pressed="false">3階 客室</button>
+      <button type="button" data-deck="V" aria-pressed="false">2階 車両甲板</button>
+    </div>
+        <svg class="plan" viewBox="0 0 1200 470" role="img" aria-label="フェリーかもや丸を横から見た図。上から4階の甲板に8店、3階の客室に10店、2階の車両甲板に6店">
+        <rect x="820" y="0" width="60" height="40" fill="#f4f1e8"/><rect x="820" y="0" width="60" height="14" fill="#ff5a1f"/>
+        <rect class="floor on" data-deck="D" x="300" y="40" width="620" height="92" rx="14"/><text class="fl-t" x="324" y="82">4階 甲板</text>
+        <g class="st" data-deck="D"><circle cx="374" cy="108" r="17"/><text x="374" y="114">1</text></g>
+        <g class="st" data-deck="D"><circle cx="441" cy="108" r="17"/><text x="441" y="114">2</text></g>
+        <g class="st" data-deck="D"><circle cx="509" cy="108" r="17"/><text x="509" y="114">3</text></g>
+        <g class="st" data-deck="D"><circle cx="576" cy="108" r="17"/><text x="576" y="114">4</text></g>
+        <g class="st" data-deck="D"><circle cx="644" cy="108" r="17"/><text x="644" y="114">5</text></g>
+        <g class="st" data-deck="D"><circle cx="711" cy="108" r="17"/><text x="711" y="114">6</text></g>
+        <g class="st" data-deck="D"><circle cx="779" cy="108" r="17"/><text x="779" y="114">7</text></g>
+        <g class="st" data-deck="D"><circle cx="846" cy="108" r="17"/><text x="846" y="114">8</text></g>
+        <rect class="floor on" data-deck="C" x="180" y="142" width="860" height="96" rx="14"/><text class="fl-t" x="204" y="184">3階 客室</text>
+        <g class="st" data-deck="C"><circle cx="259" cy="214" r="17"/><text x="259" y="220">1</text></g>
+        <g class="st" data-deck="C"><circle cx="337" cy="214" r="17"/><text x="337" y="220">2</text></g>
+        <g class="st" data-deck="C"><circle cx="415" cy="214" r="17"/><text x="415" y="220">3</text></g>
+        <g class="st" data-deck="C"><circle cx="493" cy="214" r="17"/><text x="493" y="220">4</text></g>
+        <g class="st" data-deck="C"><circle cx="571" cy="214" r="17"/><text x="571" y="220">5</text></g>
+        <g class="st" data-deck="C"><circle cx="649" cy="214" r="17"/><text x="649" y="220">6</text></g>
+        <g class="st" data-deck="C"><circle cx="727" cy="214" r="17"/><text x="727" y="220">7</text></g>
+        <g class="st" data-deck="C"><circle cx="805" cy="214" r="17"/><text x="805" y="220">8</text></g>
+        <g class="st" data-deck="C"><circle cx="883" cy="214" r="17"/><text x="883" y="220">9</text></g>
+        <g class="st" data-deck="C"><circle cx="961" cy="214" r="17"/><text x="961" y="220">10</text></g>
+        <rect class="floor on" data-deck="V" x="80" y="248" width="1060" height="92" rx="14"/><text class="fl-t" x="104" y="290">2階 車両甲板</text>
+        <g class="st" data-deck="V"><circle cx="202" cy="316" r="17"/><text x="202" y="322">1</text></g>
+        <g class="st" data-deck="V"><circle cx="365" cy="316" r="17"/><text x="365" y="322">2</text></g>
+        <g class="st" data-deck="V"><circle cx="528" cy="316" r="17"/><text x="528" y="322">3</text></g>
+        <g class="st" data-deck="V"><circle cx="692" cy="316" r="17"/><text x="692" y="322">4</text></g>
+        <g class="st" data-deck="V"><circle cx="855" cy="316" r="17"/><text x="855" y="322">5</text></g>
+        <g class="st" data-deck="V"><circle cx="1018" cy="316" r="17"/><text x="1018" y="322">6</text></g>
+        <path d="M20 350 L1180 350 L1090 460 L120 460 Z" fill="#f4f1e8"/>
+        <circle cx="230" cy="402" r="22" fill="#1d3fcf"/>
+        <circle cx="335" cy="402" r="22" fill="#1d3fcf"/>
+        <circle cx="440" cy="402" r="22" fill="#1d3fcf"/>
+        <circle cx="545" cy="402" r="22" fill="#1d3fcf"/>
+        <circle cx="650" cy="402" r="22" fill="#1d3fcf"/>
+        <circle cx="755" cy="402" r="22" fill="#1d3fcf"/>
+        <circle cx="860" cy="402" r="22" fill="#1d3fcf"/>
+        <circle cx="965" cy="402" r="22" fill="#1d3fcf"/>
+        </svg>
+    <p class="count" aria-live="polite">24店</p>
+    <ul class="list">
+      <li data-deck="D"><span class="no">D-1</span><b>汐見書房</b><span>船と海の本・海図（鴨谷）</span></li>
+      <li data-deck="D"><span class="no">D-2</span><b>古書いかり</b><span>山と旅の本（汐留町）</span></li>
+      <li data-deck="D"><span class="no">D-3</span><b>ほんの港</b><span>絵本・児童書（鴨谷）</span></li>
+      <li data-deck="D"><span class="no">D-4</span><b>ひなた文庫</b><span>文庫・新書 3冊500円（東浜）</span></li>
+      <li data-deck="D"><span class="no">D-5</span><b>凪書店</b><span>詩集・句集（島崎）</span></li>
+      <li data-deck="D"><span class="no">D-6</span><b>とんぼ堂</b><span>昆虫と植物の図鑑（古町）</span></li>
+      <li data-deck="D"><span class="no">D-7</span><b>紙ひこうき</b><span>古い雑誌・付録（鴨谷）</span></li>
+      <li data-deck="D"><span class="no">D-8</span><b>浜の本棚</b><span>料理と暮らしの本（西浜）</span></li>
+      <li data-deck="C"><span class="no">C-1</span><b>二階堂古書店</b><span>郷土史・古地図（古町）</span></li>
+      <li data-deck="C"><span class="no">C-2</span><b>青灯社</b><span>美術書・図録（鴨谷）</span></li>
+      <li data-deck="C"><span class="no">C-3</span><b>くじら書房</b><span>漫画（昭和〜平成）（島崎）</span></li>
+      <li data-deck="C"><span class="no">C-4</span><b>ふるほん波止場</b><span>ミステリーと推理小説（東浜）</span></li>
+      <li data-deck="C"><span class="no">C-5</span><b>文月堂</b><span>和本・古い教科書（汐留町）</span></li>
+      <li data-deck="C"><span class="no">C-6</span><b>みちくさ文庫</b><span>エッセイ・随筆（鴨谷）</span></li>
+      <li data-deck="C"><span class="no">C-7</span><b>Book & Tide</b><span>洋書・ペーパーバック（港通り）</span></li>
+      <li data-deck="C"><span class="no">C-8</span><b>灯台書林</b><span>写真集（島崎）</span></li>
+      <li data-deck="C"><span class="no">C-9</span><b>こぐま書店</b><span>絵本の原書（西浜）</span></li>
+      <li data-deck="C"><span class="no">C-10</span><b>古本 帆</b><span>建築とデザインの本（古町）</span></li>
+      <li data-deck="V"><span class="no">V-1</span><b>トラック書店 ろ号</b><span>100円均一の棚（移動書店）</span></li>
+      <li data-deck="V"><span class="no">V-2</span><b>しまめぐり号</b><span>旅と鉄道の本（移動書店）</span></li>
+      <li data-deck="V"><span class="no">V-3</span><b>古書 錨屋</b><span>全集・箱入りの本（鴨谷）</span></li>
+      <li data-deck="V"><span class="no">V-4</span><b>レコードと本 ソナー</b><span>音楽の本とレコード（港通り）</span></li>
+      <li data-deck="V"><span class="no">V-5</span><b>ぶっくまる</b><span>学習参考書・辞書（東浜）</span></li>
+      <li data-deck="V"><span class="no">V-6</span><b>港の古道具 ふなだんす</b><span>古本と古道具（古町）</span></li>
+    </ul>
+    </div>
+  </section>
+
+  <section class="sec cr">
+    <div class="flagbig" aria-hidden="true"></div>
+    <svg class="ringbig" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="36" fill="none" stroke="#ff5a1f" stroke-width="24"/><circle cx="50" cy="50" r="36" fill="none" stroke="#1d3fcf" stroke-width="24" stroke-dasharray="13 43.5" transform="rotate(-6 50 50)"/></svg>
+    <div class="pw p-wake"><img src="photos/Paris-75005-Quai-de-Montebello-Bouquinistes-20071014.jpg" alt="パリのセーヌ河岸の古本屋の箱"></div>
+    <p class="cap cap-wake">セーヌ河岸の古本屋。箱の前で、手に取って選びます。</p>
+    <div class="c2">
+      <h2 class="big">来る<span>前</span>に</h2>
+      <div class="qa">
+        <div><h3>雨の日</h3><p>雨でも開きます。甲板の8店は客室の後ろの広間に移ります。風が強く船の出入りに差し支える日は、前の日の18時までにこのページでお知らせします。</p></div>
+        <div><h3>お金と袋</h3><p>支払いは店ごとに違います。現金だけの店が半分ほどあるので、小銭を持ってきてください。袋は出ないことが多いので、大きめの袋があると便利です。</p></div>
+        <div><h3>船の中で</h3><p>乗船券も乗船名簿もいりません。靴のまま入れます。船は岸壁に泊まったままで、出航はしません。車両甲板は床に段差があるので、足もとに気をつけてください。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec bl" id="access">
+    <div class="pw p-deck"><img src="photos/Vanino-ferry-boarding-2016.jpg" alt="岸壁を歩いてフェリーに乗りに行く人たち（ワニノ港）"></div>
+    <p class="cap cap-deck">岸壁を歩いて船へ（ワニノ港）。かもや丸も、船尾の車両甲板から歩いて乗ります。</p>
+    <h2 class="big">行き方</h2>
+    <div class="tickets">
+      <div class="tk"><b>11.22</b><span>土曜<br>10:00–16:00</span></div>
+      <div class="tk"><b>11.23</b><span>日曜・祝日<br>10:00–16:00</span></div>
+    </div>
+    <svg class="route" viewBox="0 0 640 230" role="img" aria-label="鴨谷駅 南口から港通りを南へ歩いて12分でフェリーターミナル、その先の第2岸壁にかもや丸が泊まる">
+      <line x1="40" y1="60" x2="560" y2="60" stroke="#f4f1e8" stroke-width="5" stroke-dasharray="4 12" stroke-linecap="round"/>
+      <circle cx="40" cy="60" r="18" fill="#f4f1e8"/><text x="10" y="26">鴨谷駅 南口</text>
+      <text x="220" y="26">港通り 徒歩12分</text>
+      <circle cx="560" cy="60" r="18" fill="#ff5a1f"/><text x="380" y="106">フェリーターミナル</text>
+      <line x1="560" y1="78" x2="560" y2="160" stroke="#ff5a1f" stroke-width="5"/>
+      <path d="M180 160 L620 160 L590 220 L210 220 Z" fill="#f4f1e8"/><text x="300" y="198" style="fill:#1d3fcf">第2岸壁 かもや丸</text>
+    </svg>
+    <dl class="info">
+      <dt>場所</dt><dd>鴨谷港 第2岸壁（フェリーターミナルの南）</dd>
+      <dt>電車</dt><dd>鴨谷駅 南口から港通りを南へ、徒歩12分</dd>
+      <dt>バス</dt><dd>鴨谷駅前 3番乗り場から「フェリーターミナル」行き、終点すぐ（約6分）</dd>
+      <dt>車</dt><dd>ターミナルの駐車場 120台（2日とも無料）。満車のときは港通りの市営駐車場へ</dd>
+      <dt>入場</dt><dd>無料</dd>
+    </dl>
+    <div class="nextblob">
+      <b>次は<br>2027年5月</b>
+      <p>春の回の出店の受付は、2027年2月に始めます。</p>
+      <a href="#">出店の案内を見る</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div><p class="logo">ふねの<br>古本<span>市</span></p><p>主催：鴨谷港古本市実行委員会</p></div>
+  <ul><li><a href="#shops">出店する本屋</a></li><li><a href="#shops">船内の地図</a></li><li><a href="#access">行き方</a></li></ul>
+  <ul><li><a href="#">出店の案内</a></li><li><a href="#">お問い合わせ</a></li><li><a href="#">過去の古本市</a></li></ul>
+  <small>写真（Wikimedia Commons）：甲板 Maarten Heerlien（CC BY 2.0）、丸窓 Jeremy Segrott（CC BY 2.0）、本の背 Pixabay（CC0）、神田古本まつり みそがい（CC BY-SA 4.0）、セーヌ河岸 Thirunavukkarasye-Raveendran（CC BY-SA 4.0）・Benh LIEU SONG（CC BY-SA 3.0）、神保町 Real Estate Japan（CC BY 2.0）、ワニノ港 Vladimir Elistratov（CC BY-SA 4.0）。<br>これは site-skills の使用例で、催し・港・船・店はすべて架空です。</small>
+</footer>
+<script>
+(()=>{const bs=[...document.querySelectorAll('.decks button')],li=[...document.querySelectorAll('.list li')],fl=[...document.querySelectorAll('.plan .floor')],st=[...document.querySelectorAll('.plan .st')],ct=document.querySelector('.count');
+const names={all:'',D:'4階 甲板に',C:'3階 客室に',V:'2階 車両甲板に'};
+bs.forEach(b=>b.addEventListener('click',()=>{const d=b.dataset.deck;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+let n=0;li.forEach(l=>{const on=d==='all'||l.dataset.deck===d;l.hidden=!on;if(on)n++});
+fl.forEach(f=>f.classList.toggle('on',d==='all'||f.dataset.deck===d));st.forEach(c=>c.classList.toggle('off',!(d==='all'||c.dataset.deck===d)));ct.textContent=names[d]+n+'店';}));})();
+</script>
+</body>
+</html>
