@@ -234,6 +234,10 @@ footer .credits li{font-size:13px;line-height:1.6;font-weight:500}
   .seats dd,.access dd{margin-bottom:12px}
   .house{margin-left:-16px;width:calc(100% + 32px)}
 }
+/* 字が写真や札の下に隠れないように */
+@media (max-width:374px){.hero .ticket{top:268px;transform:rotate(-7deg) scale(.86);transform-origin:100% 0}}
+@media (max-width:374px){.hero .lead p:first-child{max-width:9.5em}}
+@media (min-width:600px) and (max-width:820px){.hero .ticket{top:460px;right:40px}} /* 名前の「の」に札がかからない高さ */
 </style>
 </head>
 <body>

@@ -85,7 +85,7 @@ body:not(.detail) .crumb{display:none}
 .moon{position:absolute;left:4%;top:36%;width:clamp(150px,20vw,300px);transform:rotate(-18deg)}
 .poster h1 .vh{font-size:16px}
 .next{z-index:2}
-.script{position:absolute;left:6%;top:56%;margin:0;font:700 clamp(40px,4.5vw,68px)/1 "Caveat",cursive;color:var(--stamp);transform:rotate(-5deg)}
+.script{position:absolute;left:6%;top:56%;margin:0;font:700 clamp(40px,4.5vw,68px)/1 "Caveat",cursive;color:var(--stamp);-webkit-text-stroke:.16em var(--amber);paint-order:stroke fill;transform:rotate(-5deg)} /* 三日月にかかる字を読めるように、地の琥珀の縁を付ける */
 .star{position:absolute;left:33%;top:64%;width:clamp(110px,12vw,176px);transform:rotate(12deg)}
 .star text{font:700 34px "Fraunces",serif;fill:var(--amber)}
 .next{position:absolute;left:4%;bottom:44px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
@@ -382,6 +382,8 @@ dialog[open]{animation:pop .2s var(--ease)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+#main{min-height:100vh} /* 中身が入る前にフッターが画面に出て、ずれるのを防ぐ */
+a.vh:focus{width:auto;height:auto;clip:auto;left:12px;top:12px;z-index:60;padding:12px 18px;background:#2b1a14;color:#fff}
 </style>
 </head>
 <body>

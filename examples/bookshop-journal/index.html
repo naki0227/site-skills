@@ -291,6 +291,20 @@ footer p{margin:0}
   .prev-band img{height:260px}
   footer{padding:40px 16px}
 }
+/* 棚：7冊が切れずに入る幅に縮む */
+.shelf li{flex:0 1 calc(var(--w)*1px);min-width:0}
+.shelf .spine{width:100%}
+@media (max-width:900px){.shelf li{flex-basis:calc(var(--w)*.72px)}}
+/* 間の幅：題と日付が写真に隠れない。大きな棚も画面に収まる */
+@media (min-width:901px) and (max-width:1280px){
+  h1{font-size:clamp(60px,7.1vw,90px)}
+  .plane{padding-right:32px}
+  .hero-photo{left:calc(61.8% - 60px);width:calc(38.2% - 20px)}
+  .hero-photo .cap{margin-left:72px}
+  .byline{max-width:calc(100% - 60px)}
+  .bigshelf .spine{width:calc(var(--w)*.075vw)}
+}
+@media (max-width:360px){.bigshelf .spine{width:max(24px,calc(var(--w)*.25px))}}
 </style>
 </head>
 <body>
@@ -341,13 +355,13 @@ footer p{margin:0}
     <p class="byline">店主 三栖 はるか　<time datetime="2026-11-08T07:00:00+09:00">2026年11月8日（日）</time>　<time datetime="2026-11-09T10:30:00+09:00">11月9日（月）在庫を更新</time></p>
     <a class="go" href="#book-1">1冊目から読む</a>
     <ol class="shelf" aria-label="目次（7冊の背表紙。幅はページ数）">
-      <li><a class="spine c-w" href="#book-1" style="--w:60;height:236px">湯たんぽの夜<small>128p</small></a></li>
-      <li><a class="spine c-y" href="#book-2" style="--w:72;height:262px">十二月の切符<small>176p</small></a></li>
-      <li><a class="spine c-k" href="#book-3" style="--w:52;height:214px">ストーブのそばで<small>96p</small></a></li>
-      <li><a class="spine c-w" href="#book-4" style="--w:64;height:250px">雪かきの朝の物理<small>144p</small></a></li>
-      <li><a class="spine c-y" href="#book-5" style="--w:40;height:270px">ふくろう郵便局<small>40p</small></a></li>
-      <li><a class="spine c-k" href="#book-6" style="--w:68;height:244px">おでんの鍋は眠らない<small>160p</small></a></li>
-      <li><a class="spine c-w" href="#book-7" style="--w:56;height:226px">夜行列車の読書灯<small>112p</small></a></li>
+      <li style="--w:60"><a class="spine c-w" href="#book-1" style="height:236px">湯たんぽの夜<small>128p</small></a></li>
+      <li style="--w:72"><a class="spine c-y" href="#book-2" style="height:262px">十二月の切符<small>176p</small></a></li>
+      <li style="--w:52"><a class="spine c-k" href="#book-3" style="height:214px">ストーブのそばで<small>96p</small></a></li>
+      <li style="--w:64"><a class="spine c-w" href="#book-4" style="height:250px">雪かきの朝の物理<small>144p</small></a></li>
+      <li style="--w:40"><a class="spine c-y" href="#book-5" style="height:270px">ふくろう郵便局<small>40p</small></a></li>
+      <li style="--w:68"><a class="spine c-k" href="#book-6" style="height:244px">おでんの鍋は眠らない<small>160p</small></a></li>
+      <li style="--w:56"><a class="spine c-w" href="#book-7" style="height:226px">夜行列車の読書灯<small>112p</small></a></li>
     </ol>
   </div>
   <figure class="hero-photo">

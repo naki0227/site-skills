@@ -248,7 +248,11 @@ footer a{text-decoration:none}
 .fine{margin-top:28px;font-size:14px}
 
 /* ---------- スマホ ---------- */
-@media (max-width:760px){
+@media (max-width:1040px) and (min-width:961px){
+  .end-wrap{width:270px;right:4vw}
+  .dl > *:not(.end-wrap){max-width:calc(100% - 290px)}
+}
+@media (max-width:960px){
   body{font-size:16px}
   .top{padding:16px}
   .top .logo{visibility:hidden}
@@ -307,6 +311,12 @@ footer a{text-decoration:none}
   .f-grid{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* タブレット：大きな名前の下から写真とレシートを始める */
+@media (min-width:601px) and (max-width:960px){.hero{min-height:1000px}.h-shot{top:calc(25.5vw + 110px);height:340px}.h-credit{top:calc(25.5vw + 474px)}.h-rcpt{top:calc(25.5vw + 96px)}}
+@media (min-width:961px) and (max-width:1240px){.tate{font-size:16px}.h-credit{left:39vw;width:18vw}}
+/* 店の名前が「…」で切れないように、狭い幅では値段を名前の下に置く */
+@media (min-width:961px) and (max-width:1240px){.rows li{grid-template-columns:3.4em minmax(0,1fr) auto auto;gap:2px 8px}.rows li .yen{grid-column:2;grid-row:2;text-align:left}.rows li .tg{grid-row:span 2}}
+@media (max-width:1240px){.rows li .st{white-space:normal;overflow:visible}}
 </style>
 </head>
 <body>

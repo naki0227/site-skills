@@ -307,6 +307,13 @@ footer .note{font-size:14px;color:#d6e2dc;margin-top:28px}
   .program li.p2{break-before:auto}
   .stage .photo{height:420px}
 }
+@media (min-width:761px) and (max-width:1100px){
+  .count{font-size:min(34vw,310px)}
+  .lead .btn{width:auto}
+}
+@media (prefers-reduced-motion:reduce){.btn:hover,.btn:active,.bar .go:hover,.ages button:hover{transform:none}}
+/* 字が写真や札の下に隠れないように */
+@media (max-width:1100px){.trial .window{margin-bottom:44px}.trial .window .strip{display:none}}
 </style>
 </head>
 <body>

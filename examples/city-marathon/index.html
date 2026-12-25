@@ -223,6 +223,9 @@ footer li a{color:var(--paper)}
 footer .fict{margin-top:40px;font-size:14px}
 
 /* ===== スマホ ===== */
+@media (max-width:1240px){
+  .entry .cap{position:relative;right:auto;top:auto;width:auto;margin:40px 32px 0;text-align:right}
+}
 @media (max-width:900px){
   body{font-size:16px}
   .top{padding:14px 16px}
@@ -263,7 +266,7 @@ footer .fict{margin-top:40px;font-size:14px}
   .bibs .bib:nth-child(2){margin-top:0}
   .bib .cat{font-size:80px}
   .entry .photo{position:relative;right:auto;top:auto;width:320px;height:320px;margin:0 -60px 0 auto}
-  .entry .cap{position:relative;right:auto;top:auto;width:auto;margin:10px 16px 0}
+  .entry .cap{margin:10px 16px 0;text-align:left}
   .entry .head{margin-top:30px}
   .big-date{font-size:24px}
   .big-date .en{font-size:78px}
@@ -291,6 +294,8 @@ footer .fict{margin-top:40px;font-size:14px}
 }
 .capsp{display:none}
 .tscroll{overflow-x:auto}
+/* 字が写真や札の下に隠れないように */
+@media (max-width:900px){.aid .txt{margin-top:18px}}
 </style>
 </head>
 <body>
