@@ -213,7 +213,20 @@
 - **データ**：JSON-LD はトップの Organization（slogan つき）・WebSite・SearchAction だけ。h1 はトップ「Visit our sites」、沿革 0、our promise 2（1つは空）。SP は5ページ中4ページで横はみ出し 417px／390。inspect（トップ）FAIL 2（overflow）／WARN 16。
 - **重さ（PC/SP、測定ツール）**：top 5.95/5.78MB（JS 5,132KB＝86%、うち Shopify の決済画面 checkout-web の JS 5本 2,304KB、Sentry の録画 261KB）、about 5.46/5.79、business 6.05/5.89、recruit 3.23/3.23（JS 1,819KB・PNG 1枚 824KB）、news 5.67/5.62。転送量（圧縮後）はトップ PC で自ドメイン 2,207KB・GTM 138KB・Sentry 89KB・Klaviyo 77KB。
 
-## 真似る型（竹中庭園緑化・由紀精密・Vitsœ・能作・玉川堂・HOSOO・Heath Ceramics・Pentagram・Snøhetta・FREITAG・Fairphone・Carl Hansen & Søn・Heatherwick Studio・Tony's Chocolonely の14サイトから）
+### Vipp（https://vipp.com/en 、2026-12-25 解剖。選んだ理由：商品・キッチン・会社の世界の3つのフライアウトで板の地の色を替え（#f4f3ec・#d6d6d6・#222325）、幕 blur 20px と .3s cubic-bezier(.4,0,.6,1) 80ms の動きにそろえたナビ、余白を 90・72・54・45・18px の部品にしたトップ、採用の題「We have vacant chairs」。事例集の掲載・Web の受賞歴は確かめられなかった。採用ページの「60 colleagues」・3代の家族経営で、中小・地域企業に入れた）
+コペンハーゲンの家族経営のメーカー（1939年のペダル付きのごみ箱 → 2011年キッチン → 2014年宿）。Next.js＋Umbraco（media.umbraco.io の動画・写真）。言語は en だけ（/en/）。採用は Elvium の iframe。この測定環境ではパスに %5Blang%5D を含む chunk 6本がブラウザから 404 になり白い画面だけになったので、chunk の要求を route で取り直して測った（curl では 200）。
+- **ヘッダー**：48px、余白 22px、項目 13px の5つ（Products・Kitchens・Guesthouses・World of Vipp・Professionals）。3つが button（aria-expanded・aria-controls、Esc で閉じる）で、全幅 734px の板を開く。板の地は項目ごと：Products #f4f3ec、Kitchens #d6d6d6、World of Vipp #222325（字は白）。帯も同じ色になる。板は左の列 278px（Categories 12／Kitchens 5／Inspiration 5）と右の列（Collections 6／Kitchen Support 3＋本2冊／Our Story 3）、見出し 14px/600・字間 .8px、リンク 14px・行 40px。幕 rgba(0,0,0,.4)＋blur 20px。会社・採用・報道はヘッダーに無く、フッターの Company 9本だけ（Join us は6本目、About Vipp は沿革の記事へ、Press は Professionals へ）。SP は全画面の白に5行（17px・72px）、World of Vipp は墨の地に写真の札2枚。パンくずなし。
+- **トップの順番（PC 8,995px）**：左右2枚（709＋731px×766px、それぞれ 16px 大文字の札と IvyPresto 42/45 の題：季節の話と贈り物の案内。SP は右の1枚だけ）→ 季節の文 → キッチン4つのタイル（333×416、3つが自動再生の動画）→ 大きな動画 → 題＋2px の線＋テーブル3枚 → 限定の椅子の全画面動画 → 椅子4つ → GUESTHOUSES の全画面＋宿4つ → Vipp Apartment → #bab2a8 の帯に Inspiration 3枚。区画の間は m3-spacer の5段（90×8・72×1・54×1・45×6・18×2）。何の会社かは最初の画面に無い。
+- **信頼の材料**：会社概要の表・数字の帯は無い。沿革はフッターの About Vipp の行き先の記事（1939・1992・2009・2011・2014・2023 の6章、本文が DOM に2回ずつ、2023年で止まる）。持ち主（Jette Egelund と子2人）と人数 60人は採用ページの本文だけ（時点なし）。フッターに「Vipp A/S | CVR 19997049」。
+- **事業（/en/kitchens）**：4つのキッチンの 2×2 のタイル（720×480、ホバーで動画）→ Four Kitchens - One Modular Concept（42/45）と4本のリンク・注 13px → 大きな写真 → Get inspiration の札5つ（All Kitchens 31・V1 10・V2 7・V3 9・V4 12）と3列の写真。札は li（tabIndex −1）で URL も変わらない。
+- **問い合わせ（/en/contact）**：form 0。本社の住所・電話・info@、用件5つ（Customer service・Guesthouses・Become a Vipp retailer・For architects, designers & contract professionals・Press & media）、場所6つ（住所・電話・メール・曜日と時間か「Open by appointment」）。tel: 5・mailto: 25。
+- **採用（/en/join-us）**：Join our family＋serif の1文 → #bab2a8 の帯の1段落 → 「We have vacant chairs」と Elvium の iframe（499px、Closing at｜Position｜Location の3行：Business Developer・Sales Manager・Unsolicited application、Closing at は全部空）→ 持ち主の家族と「a team of 60 colleagues」→ 社員の言葉2つ（名前・役職、serif 43.2/66・字 #bab2a8 で白に 2.10:1）→ The Vipp way（社内の手引き）。1939年の段落が2回（1回目「beyound」）、Pencil Factory の札のリンクの字が「Go to Vipp Garage」。給与・選考なし。SP は横はみ出し 567px／390。
+- **物語の一覧（/en/world-of-vipp/inspiration）**：墨の地に札 a 5つ（18/26、いまは白・ほかは #d6d0c5、aria-current=page）。?cat=People 17・Home Stories 31・Spaces 20・Collaborations 8・all 60（重なりあり）。カード 451×714（2列ぶん 923×714 が混ざる）、題は IvyPresto Text 16px。日付・件数・続きのボタンなしで1ページ 19,142px。ニュース・IR・プレスのページは無い。
+- **見た目の値**：色の上位 #fff 55・#000 51・rgba(0,0,0,.07) 28・rgba(0,0,0,.1) 24。地の色は素材の名前の変数（--material-dark-oak 59,37,19・light-oak 204,188,162・sea-blue 48,55,67・burned-orange 128,74,46・bosco-green 82,88,74、--primary-pampas 244,243,236・silk 186,178,168・swirl 214,208,197）。書体は自前の Vipp Neue（400/600/700）と Adobe Fonts の IvyPresto Headline／Text。段は 42/45・30/36（serif italic と grotesk の両方）・18/26・16/24 大文字・14/22・13/20。動きは cubic-bezier(.4,0,.6,1) が 43か所、keyframes 24、板の項目を 8px ずらす。reduce は CSS に0、動画を止めるボタン 0。
+- **データ**：5ページとも h1 0・JSON-LD 0。about と recruit は description なし。トップの canonical は /en/home。inspect（トップ）FAIL 0／WARN 8（contrast 2.1:1 など）。
+- **重さ（PC/SP、測定ツールに chunk の取り直しを足した写し）**：top 43.39/43.29MB（mp4 38,256KB：最初の画面 14.5MB、333×416 のタイルに 7.5〜8.2MB を3本、preload=auto）、about 5.28/9.31、business 10.40/8.66、recruit 6.07/6.05（Elvium 840KB）、news 5.80/5.37。どのページにも計測 load.tracking.vipp.com 1,194KB・contentsquare 697KB・cookiebot 556KB。
+
+## 真似る型（竹中庭園緑化・由紀精密・Vitsœ・能作・玉川堂・HOSOO・Heath Ceramics・Pentagram・Snøhetta・FREITAG・Fairphone・Carl Hansen & Søn・Heatherwick Studio・Tony's Chocolonely・Vipp の15サイトから）
 - 会社概要は表で全部書く。右上に「（YYYY年MM月現在）」、従業員は部門別の内訳と合計（竹中庭園緑化 34行）。取引先は業界ごとに3〜5社＋「その他、約N社」、認証は範囲と登録番号まで（由紀精密）。3サイトとも数字の帯が無い（Vitsœ は表も無く、年数は本文だけ）。作るときは数字4つを表の上に、どれにも日付を添える。
 - 沿革は全部の年を1ページに並べる（竹中庭園緑化 49行、由紀精密 20行、Vitsœ 48年）。長いなら Vitsœ のように年の帯を貼りつけ（65px・今の年に下線）、押した年を URL（#1976）に残す。最後の行は今年か「今日」。
 - 何をしている会社かは、事業の名前より「客の言葉」か「事例」か「割り算」で見せる。竹中庭園緑化は悩みの吹き出し6つ、由紀精密は事例36件を材質と加工の札で、Vitsœ は値段を年と週に割る（£520→£52／年→£1／週）。
@@ -279,6 +292,13 @@
 - 問い合わせは手紙の形：宛名 →「〜のことで書いています」→ 用件5つ（質問・苦情・新しい案・褒め言葉・倫理の通報）→ その用件に要る欄だけ（3〜4）→「send letter」（Tony's Chocolonely）。通報の窓口も同じ紙の5つ目に置く（Fairphone の批判の窓口と同じ向き）。
 - 色の変数を商品の名前で持つ：土台6色＋味の12色（--color_almond-green など）。商品の地は味の色、ほかの部品は土台だけ（Tony's Chocolonely）。
 - 「Showing 32 of 46」の数と、商品の形の進み（板チョコの区画をページ数ぶん塗る）を続きのボタンにする（Tony's Chocolonely）。自動の読み足しはせず、ボタンだけにする。
+
+- ナビの板の地の色を柱ごとに替える：物（商品）は生成り、事業の柱（キッチン）は灰、会社の世界は墨に白い字。帯も板と同じ色になり、いまどの柱にいるかが色で分かる（Vipp：#f4f3ec・#d6d6d6・#222325、左の列 278px に分類・右にまとまり、幕 rgba(0,0,0,.4)＋blur 20px）。能作の3列の板・Carl Hansen & Søn のメガメニュー・Heatherwick の全画面の重ねと並ぶ4つ目の形。作るときは会社と採用の柱も帯に置く（Vipp はフッターだけ）。
+- ナビの動きを1つの曲線と遅れにそろえる：板・幕・字の色を全部 cubic-bezier(.4,0,.6,1)・.3s・遅れ 80ms、板の項目は 8px 横にずらして入れ替え（Vipp：43か所）。
+- 区画の間を余白の部品の5段だけにする（Vipp：90・72・54・45・18px、トップに 18個）。題の下の線も部品（2px #222325）。Vitsœ の1書体4段と同じく、部品を少なくして崩さない。
+- 物語の題は serif、事実と説明は grotesk にして、同じ大きさ（30/36）で書体だけを替える（Vipp：IvyPresto 30/36 italic「Tables shaped by one design language」と Vipp Neue 30/36「Unparalleled accommodations…」）。
+- 窓口はフォームを置かず、場所ごとに住所・電話・メール・曜日と時間か「予約で」を並べ、用件の窓口（客・宿・小売・設計者・報道）を上に（Vipp：場所6・用件5・tel 5・mailto 25）。Snøhetta の人の表・Vitsœ の窓口の表・FREITAG の地域の窓口と同じ向き。
+- 採用の題を、自分の商品の言葉で書く（Vipp：椅子の会社が「We have vacant chairs」）。持ち主の家族の名前と人数を1段落で、社員の言葉は名前と役職つき、社内の手引きへのリンク。ただし求人は自分の HTML の表で、締め切り・給与・選考を書く（Vipp は iframe 499px で締め切りが空）。
 
 ## 反面教師
 - 会社のこと（会社概要・採用・報道）をフッターと MISSION の奥だけに置き、PC のナビを商品と使命の2つにする（FREITAG）。採用は件数つきでヘッダーに、会社は板の群に（rules.md 55・58）。
@@ -348,3 +368,10 @@
 - 採用がヘッダーの上の段に無く contact の板の3行目、採用サイトの h1 0、0件は「0 jobs」の字だけ（Tony's Chocolonely。rules.md 58）。
 - ニュースは全部「news」の札で絞り込み0、スクロールで勝手に読み足して URL も替わらない（Tony's Chocolonely。rules.md 71）。
 - 会社の話のページにも決済画面の JS 2,304KB と Sentry の録画 261KB を読む。SP は横はみ出し 417px／390 がほぼ全ページ、本文 16px に行間 18px（Tony's Chocolonely）。
+- 会社・採用・報道をフッターだけにし、ヘッダー5項目を商品と世界観で埋める。フッターの About は沿革の記事、Press は設計者向けのページへ（Vipp。rules.md 58）。
+- 5ページとも h1 0・JSON-LD 0、description なし2ページ（Vipp。rules.md 71）。
+- 333×416 のタイル3つに 7.5〜8.2MB の動画、最初の画面に 14.5MB、preload=auto、止めるボタン 0・reduce 0。トップ 43MB（Vipp。rules.md 9）。
+- 求人を外の iframe（499px）に押し込み、締め切りの列が全部空、SP で横はみ出し 567px／390。同じ段落が2回で1回目に綴りの誤り（Vipp）。
+- 沿革の記事が 2023年で止まる。物語の一覧 60件に日付0（Vipp。rules.md 21・18）。
+- 帯の白い字が #bab2a8 の上で 2.10:1、社員の言葉も #bab2a8 で 2.10:1（Vipp）。
+- キッチンの絞り込みの札が li（tabIndex −1）で、キーボードで選べず URL も変わらない（Vipp）。

@@ -210,8 +210,21 @@
 - **見た目と動き**：見出し・ボタンは自前の JeanLuc（詰まった太い大文字、h1 行間 0.8）、本文は Publico 22px／1.45（SP 17.6px）、値段の数字と会員の帯に SimHei（woff2 2,883KB、数字の後ろに空きが出て「$30. 00」）。年末のトップは Muoto と筆記体（Pinyon Script）を足す。流れる帯（translate3d(-50%) linear）・回る星形（rotate 5s linear）・のこぎりの縁（15s cubic-bezier(.36,.45,.63,.53)）は prefers-reduced-motion: no-preference の中。ボタン .15s、opacity .2s cubic-bezier(.215,.61,.355,1)。
 - **重さ**：PC top 14.69MB / list 17.82MB / item 18.55MB / cart 10.99MB / guide 13.17MB（SP 13.10 / 16.78 / 17.90 / 11.31 / 12.33MB）。JS がどのページも 10.3〜11.7MB（画像の約4倍）。大きい順に SimHei 2,883KB・checkout-web 1,734KB・Rebuy 858KB・Alia 751KB。tools/inspect.js でトップは FAIL 4（絵文字・書体5種）・WARN 21。
 
+### Bellroy（https://bellroy.com/ ・2026-12-25 計測・財布と鞄と旅の小物・オーストラリア（表示は米国・US ドル）・自前の作り（Tailwind v4・自前の web components・品の JSON は products.bellroy.com）＋ Stripe）
+- **位置づけ**：薄い財布から始まった直営。財布の一覧 /products/category/wallets に37点。デザインの事例集・受賞は確かめられなかった（フッターに B Corporation の印）。
+- **一覧**：PC 4列（カード 286×420〜441・間 3px・地 #F7F7F7）、SP 2列。左に絞り込みの列 238px。カードは 写真 286×252 → 札（Bestseller・New・Value Set、12px/700 #CD4C20 の白地・角 5.25px）→ 名前 13px＋版の名前 #666 → 値段 13px/700（素材で違えば「$69 – $95」）→ 色の丸 19px（間 10px、12色ははみ出して切れる）→ 最後の行 12px #666「Billfold / 5 – 12+ cards, flat bills, coins」（型 ／ 入る物）。見本を押すと写真とリンク（?color=navy&material=…）が替わり、ページの URL は替わらない。右上 124×23 の「inside view」（11px/800・字間 1.65px、指を乗せると出る）を押すと写真が開いた中に替わり「CLOSE ×」。Apex の系統だけカードの地 #4E4E4E・白い字。格子の中に「Free shipping available」と Outlet の札のカード。件数「37 items sorted by」、並べ替え4つ（Most popular 初期）、ページ送りなしで全部（img 66枚中 64枚 lazy）。
+- **絞り込み**：Storage 8（Holds <5 cards・5–10・10+・Coins・Folded bills・Flat bills・Passport・Keys）・Color 10（28px の丸）・Material 2（Contains leather・Leather-free）・Edition 3。押してすぐ効き、Holds 10+ cards で 129ms に URL が ?filter[filter_storage]=cards_10ormore（+16KB）。色で絞るとカードの見本がその色だけ（Hide & Seek 12→3）になり写真もその色に。0件になる色は薄くして × を重ね押せない（Storage の箱には件数も×も無い）。SP は「Filters」で全画面の面、下に「SHOW 9 RESULTS」と件数入りのボタン（362×34）。
+- **詳細のファーストビュー**（/products/note-sleeve-wallet）：PC は左に写真、右の列の真ん中ぞろえで 名前 31.5px/800（y=232）→ $95 21px（y=284）→「Free Shipping Available!」12px/700 #5E7C7A（リンクでない）→ Material & color の面（幅456、rgba(247,247,247,.8)）→ ADD TO CART 428×52（y=828、900px に入る）→「Ships within 2 business days」。SP はボタンが y=1142 で最初の画面の外、固定の帯も無い。
+- **素材と色**：見本を素材の段に分け、段の見出しに値段「Premium leather (US$95)」7色・「Leather alternative (US$95)」1色。見本は品の写真 74×74（角 3.5px、1px #666、選ぶと #CD4C20）＋名前 11px。押すと写真と URL（?color=&material=）が替わる。指を乗せても何も替わらない。別の段（INNOVERA™）は別の商品ページへ移る。
+- **品切れ**：JSON-LD の Offer 11 のうち OutOfStock 4（Burnt Umber・Cocoa・Hazelnut・Sienna）。画面では3色を見本から消し、Burnt Umber だけ在庫ありと同じ見た目で残す。押すとボタンが「That color has sold out. Sign up to be notified when it’s back in stock.」とメールの欄に替わり、「Free Shipping Available!」も消える。
+- **カートに入れる**：ボタンの字が3つの点（keyframes：50% で opacity .4・scale .3）、約 0.06秒で右から 435px（SP 351px）の引き出しが transform .5s linear で出る。中身は品の行（色・仕上げ・数の select・値段）・SUBTOTAL・GO TO CHECKOUT（SP は上に Stripe Link の緑のボタン）。送料の行・送料無料までの残りは無い。role／aria-modal なし、焦点は Close へ。/cart はトップへ戻る。押した後 1.5秒までに +7.1MB（SP +6.2MB）。
+- **買う前の不安**：詳細の開閉「3-year warranty and extended returns」に「until January 31 2027 to return this item」。案内（フッター → Shipping & Returns、2手）：米国は送料無料、2営業日で発送、返品は届いて30日（心変わりは返送の送料が客の負担）、11/1〜12/31 の買い物は 2027/1/31 まで。年末の締め切りを国・地域×Regular／Express／Overnight の表で日付と時刻（計測では GMT+9 で出た）。電話の窓口は置かない理由のページがある。
+- **見た目**：地 #FFF と #F7F7F7、字 #333（11.79〜12.63）、差し色 #CD4C20 の1つ（白の字で 4.52）、Apex の #4E4E4E。書体は GT Ultra（自前の woff2 5本 222KB、Light を 400・Regular を 700 に当てる）、根 14px・本文 13px。動きは既定 .15s cubic-bezier(.4,0,.2,1)、引き出しだけ .5s linear。reduced-motion は4か所。
+- **データ**：JSON-LD は詳細だけで "@type":"product"・"offer" と小文字、availability「InStock」、BreadcrumbList・AggregateRating なし。値段・色は HTML の雛形「#[sku.price]」を JS で埋める。
+- **重さ**：PC top 22.72MB / list 9.50MB / item 9.78MB / guide 8.03MB（SP 21.01 / 9.01 / 8.72 / 7.68MB）。どのページも Stripe の JS 4.09MB と checkout の JS 761KB を最初から読む。トップは品の JSON 4本で 6.19MB。画像は imgix の avif。
+
 ## 真似る型
-見本14（Our Place・BASE FOOD・Graza・Fellow・BALMUDA・teenage engineering・Craighill・バーミキュラ・Material・Mill・Ghia・rhode・Fishwife・Fly By Jing）から。
+見本15（Our Place・BASE FOOD・Graza・Fellow・BALMUDA・teenage engineering・Craighill・バーミキュラ・Material・Mill・Ghia・rhode・Fishwife・Fly By Jing・Bellroy）から。
 1. **買い方の選択肢は、幅いっぱいのラジオカードか行にし、選んだ1つに条件や次の選択を出す。**Our Place は単品／セット3枚（464px、未選択 113〜129px、選んだ1枚 195〜203px に色）、BASE FOOD は継続／一回の2枚（432px、305px／76px）、Graza は1回／定期便の2行（約56px・点線の区切り、行の右に値段）で、定期便を選ぶと頻度の選択が出る。未選択の枠は 3:1 以上にする（Our Place #D2D5D8 1.47・BASE FOOD #c8c8c8 1.67 は足りない。Graza は #3C422E の 1px で足りる）。
 2. **選ぶ段を「形 → 数 → 買い方」と同じ形のカードで重ね、最初の画面（PC 900px）に全部入れる。**Graza：形 215×95 の2枚・数 4枚・買い方 2行・ボタン y=838。数のカードは「1・2・3・6組」、上の札に得を書く。札は実際に安くなる率か円にする（Graza は2つの率を足した数で 1〜1.5 ポイント大きい）。
 3. **金額は、比べる元を打ち消し線か「Value」で横に置き、選ぶたびに通信なしで言い直す。ボタンの文字にも合計を入れる。**Our Place「$239.95（$284 Value）」、BASE FOOD「¥3,060（打ち消し）¥2,448、2回目以降 ¥2,748」、Graza「Subscribe – $87.96 $77.40」（0.05秒）。比べる元は、実際に別々に買う合計にする（Graza の $43.98 は単品2本の合計 $42.98 より $1 高い＝反面教師）。
@@ -274,6 +287,11 @@
 52. **贈り物の売り場は「値段×相手」の札を2列に置き、押した瞬間に並べ替え、0件になる組の札を薄くして押せなくする。SP は同じ項目を select に。**Fly By Jing：48px の札、55ms で 17→6品、opacity .35＋disabled＋aria-disabled、0件の文と CLEAR FILTERS。URL には残す（Fly By Jing は残らず、一覧にも無い）。
 53. **カードから入れるボタンは、押した瞬間に薄くし、入ったら文で言い、そのあと引き出しを出す。選ぶ物がある品はボタンの文を「CHOOSE」に替えて詳細へ。**Fly By Jing：63ms で opacity .6、0.91秒「ADDED ✓」、1.26秒で引き出し。
 54. **カートの一番上で、送料無料とその次のおまけの2つの目標を1本のゲージに印で並べ、残りの額を1文で言う。目盛りは線形に。**Fly By Jing：「You're $19 away from free shipping」＋「Spend $100 and get $25 in store credit」、$75 と $100 に丸い印。ただし $75 の印が4割の位置で線形でない（直すなら $75 を 75% に）。
+
+55. **財布・小物は「何が入るか」で絞らせ、カードの最後の行で同じ言葉を言う。**Bellroy：Storage 8項目（Holds <5 cards・5–10・10+・Coins・Folded bills・Flat bills・Passport・Keys）と、カードの 12px の行「Billfold / 5 – 12+ cards, flat bills, coins」。
+56. **カードごとに「中を見る」を置き、そのカードの写真だけを開いた中に替える。**Bellroy：右上 124×23「inside view」（指を乗せると出る、タッチの画面では最初から出す）→「CLOSE ×」。詳細へ行かずに中の段を比べられる。
+57. **色で絞ったら、カードの見本と写真をその色だけにし、今の条件で0件になる色は×と薄さで残して押せなくする。SP は面の下のボタンに件数。**Bellroy：Green で 12色→3色、「SHOW 9 RESULTS」。
+58. **系統の違う品は、一覧のカードと詳細の地の色を系統ごとに替えて続ける。**Bellroy：Apex だけ #4E4E4E の地に白の字（版の名前 #BFBFBF で 4.53:1）。
 
 ## 反面教師
 - 購入ボタンを品の色で塗るのに字を白に固定し、9色中6色で 4.5:1 に届かない。品切れの灰の字も 2.56（rhode）。色ごとに白と濃い字の比を比べて選ぶ。
@@ -354,3 +372,7 @@
 - 引き出しに role／aria-modal が無く PC で焦点が移らない。隠れた見出しが「undefined items」。CHECK OUT は白 on #FC521C 3.30:1 で、SP はチャットの丸が重なる（Fly By Jing）。
 - 詳細を開いて数秒で全面の割引の窓が購入の列を覆う（Alia、JS と絵で約1.8MB）（Fly By Jing）。
 - 詳細で SOLD OUT の品が一覧では印なしの「SHOP NOW」。入荷通知のアプリは読むが欄を出さない（Fly By Jing）。
+- SP の詳細でカートのボタンが y=1142（844px の外）、下へ送っても固定の帯が出ない（Bellroy）。
+- 品切れの4色のうち3色を見本から消し、1色は在庫ありと同じ見た目で残す。押して初めて sold out と分かる（Bellroy）。
+- 引き出しに送料の行が無い。JSON-LD の型が小文字の product・offer。国を国旗の絵文字で言う（Bellroy）。
+- 一覧・案内・空のかごでも支払いの JS（Stripe 4.09MB）を最初から読む（Bellroy）。

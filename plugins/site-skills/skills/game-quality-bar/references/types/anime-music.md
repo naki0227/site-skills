@@ -209,6 +209,18 @@
 - **文字**：Balboa（Adobe Fonts、300、アルバム名 30px／SP 22px・TICKETS 22px）と Linotype Univers Condensed の自前 5本（420Cn・521CnMdIt・720CnHeavy.ttf 145KB・820CnBlack・920CnXBlack）。inspect：書体5種で FAIL、端末の標準の字 54%（フッター・同意の帯）、本文 14px。
 - **重さ**（measure.js）：top PC 17.13／SP 14.38MB（JS 8,974KB：Bandsintown 2,308・mapbox-gl 1,318・Stripe 1,247、ホスト別で reCAPTCHA の gstatic 2,660KB と os.fan 2,534KB は登録の iframe）、faq 5.80／5.58MB（地図も決済も無いのに mapbox 1,318・Stripe 1,248KB）、tour 8.24／7.76MB、ストア 14.53／13.44MB（299本、back-in-stock 1,805KB・checkout-web 1,734KB）。inspect.js（top）FAIL 2／WARN 12。
 
+### Bluey 公式（https://www.bluey.tv/ ・2026-12-25 解剖。BBC Studios の商用サイト、制作 Ludo Studio〔豪州〕。WordPress のテーマ「BBC Bluey」〔Guerrilla 制作〕＋React 18.3.1。幼児向け TV アニメ 3シーズン・152話、映画は 2027年8月6日公開〔別ドメイン thebluey.movie〕。歩いた5ページ：/・/blueys-world/〔ブリスベンの体験施設〕・/characters/ と /characters/bingo/・/blog/・/watch/。事例集・受賞歴は確かめられなかった）
+- **最初の画面（top）**：季節で差し替える家の絵〔この日はクリスマスの電飾、PC housechr2.jpg・SP MOB-22.jpg〕を 1440×867 の全面に、一家の切り抜き fam.png 432×432〔SP では出さない〕。題と説明1文は左の白い札 517×369 を rotate(−5°)、h1 35px＋ロゴ、説明 Open Sans 20px/32px。放送日・ボタン・音なし。10秒後に下からお知らせの帯〔PC 1285×72、New Quiz! の札 #c4f1e7、`details` で開く〕。
+- **ナビ**：白い棒 1285×70・角 12px・x78 y40、Hello Headline 24px #5a5a87 の7項目〔The Movie は別ドメインで印なし〕と▾3つ〔なぞって開く白い面・角 28px〕。固定しない（1,500px 送ると y −1,460）。いまのページは #f0f0f4 の丸い面。SP は丸 56×56 で全画面〔下の段は開いたまま縦に〕、aria-expanded なし・Esc 不可。world では棒の中身が施設のナビ6つ（Book Tickets〔Ticketek へ〕・Explore Rooms・Plan Your Visit・FAQs・News・Full Site）に替わる。
+- **人物**：107人が1人1URL（/characters/bingo/）。一覧は家族・学校・近所・おもちゃの横送り〔315×451 の札、全27枚〕と A-Z 12人ずつ＋Load More〔15→27件・411ms・1,006KB。API の応答 1,030,640 バイト〕。1人のページ：名前 h1 248px〔SP 76px〕#fbb070 を白い縁の2層〔`<span>BINGO</span>BINGO`〕→ 台詞の引用 → 本文 20px/30px → 早見の札 470×585 rotate(−7°)＋紫の裏の札 +16°〔Full name・Age「4 (S1-2) 5 (S2-3)」・Breed・Also known as 6つ〕→ 口ぐせの札 586×118・角 100px、丸 54×54「Play Catchphrase」で mp3 2.624秒 → Best Episodes 4話 → Highlights（押すまで YouTube 0KB、押すと PC +3,056KB）＋赤い風船の豆知識。声優の表記なし〔actor の欄は空〕。
+- **見る（買うの代わり）**：/watch/ の札に「Where To Watch」230×56〔#5a5a87・白 20px〕。押すと 56px の行4つ（Disney+・Disney Now App・Disney Junior・YouTube、ロゴ＋名前、target=_blank rel=nofollow）。並びはサーバーが `body[data-country]` で国を決めて HTML に書く〔測った日は US、同じ日に world は CA〕。aria-expanded なし・Esc 不可・2行が同じ URL。値段・発売日なし。全話 152 を1ページに並べ 1話1URL（/watch/season-3/cricket/）。
+- **ニュース（/blog/）**：地 #d8d7f8。Featured・Product・Features・Interviews の棚のあと All Posts。Filter by の札 109×58 を押すと種類10の checkbox に件数〔All (283)・News (242)・Feature (56)・Product (42)…Quiz (1)〕、Clear all／Apply。Movie で2件、URL は /blog/ のまま、+3,529KB。カードに日付なし。
+- **表記**：年齢区分なし。フッターに「BLUEY™ and character logo™ and © Ludo Studio. Licensed by BBC Studios Distribution Ltd.」と「This is a commercial website from BBC Studios.」、制作・資金のロゴ5つ。lang="en-AU"・hreflang 0、言語は More▾ の Languages。Cookiebot の帯 1440×170 が最初の画面の下に〔日本語で 254字〕。
+- **配色**：`--cl__*` の色の変数 60以上。#5a5a87 を comet・dusk-three・purple の3つの名前で持ち（var の出現 41＋40＋18）、題・本文・ボタンの地を全部この1色に。ボタンは5段の変数（background #5a5a87・hover #4e4e7a・active #43436d・focus #9e9e9f・foreground #fff）。地は空 #c2e3fe・world #daf1fc・news #d8d7f8。#5a5a87／#fff 6.47:1、／#c2e3fe 4.84:1、／#d8d7f8 4.62:1。
+- **文字**：Hello Headline（自前、400 だけ・capitalize）で h1 61px〔SP 40〕・h2 49px〔39〕・h3 39px〔31〕・ナビ 24px・ボタン 20px・人物名 248px まで全部。本文 Open Sans 20px/32px、カードの説明 16px/24px rgba(0,0,0,.6)。フォント 229KB。
+- **動き**：押せる物（ロゴ・上へ戻る・口ぐせ）だけ scale(1.2)・500ms・cubic-bezier(.47,2.02,.31,-.36)。雲 7s infinite alternate（translateX −90%→−95%、top で6つ）。帯 400ms ease-out。keyframes 39。reduce の指定は帯の1か所で、雲は止まらない。
+- **重さ**（measure.js、解析タグ除く）：top PC 32.36／SP 29.68MB、world 63.85／63.84MB（GIF 8,862KB・Brightcove の動画 5,524KB を押す前に）、chara 21.48／17.77MB、news 64.26／64.58MB、watch 68.79／69.62MB。どのページも画像が9割以上で原寸の PNG（top の1位 Macys-Announcement-Compressed.png 3,985KB）。inspect.js（top）FAIL 1／WARN 17。
+
 ## 真似る候補（見本1つ。2つ目で確かめたら「真似る型」へ上げる）
 - 入口で音の有無を選ばせ、音なしを文字のボタンにする（Wicked：72px の丸＋192×48）。音のファイルは「音あり」を押してから取る。
 - 世界観は場所の単位で URL を切り、どの場所にも同じ入口（ようこそ＋地名＋操作の説明3つ＋始める）を置く（Wicked：5部屋）。
@@ -309,6 +321,11 @@
 - （Wallace & Gromit で13個目、反対の例）人物のページを持たないシリーズの公式がまた1つ（チ。・ダンジョン飯と同じく人物の URL なし。W&G は一覧も無く、声の出演は本文の1段落）。主役が少ない作品でも、悪役・新しい人物を紹介する場所がニュースだけになる。
 - （Wallace & Gromit で13個目）作品ごとの色を、共通の部品の上に変数で上書きする（#theme-wandg の5色、部品は役の変数 --theme-* だけを見る）。1つのドメインで作品が増えても部品を作り直さない形。
 - （Wallace & Gromit で13個目、反対の例）予告を読み込み時に埋め込むのがまた1つ（映画のページの YouTube、押す前 約 3.9MB）。トップの背景の動画は止められず、reduce でも流れる。
+
+- （Bluey で14個目）題・ナビ・ボタン・札を自前の1書体で組む（Bluey：Hello Headline 400 だけで h1 61px〜ボタン 20px、本文だけ Open Sans）。作品の字を1つ決め、太さを1つにして大きさの段だけで分ける。見本1つ。
+- （Bluey で14個目、SAKAMOTO DAYS の /movie/ に続き2つ目）人物のページの動画は絵の置き場だけ置き、押してから YouTube を字幕つきで埋め込む（押す前 0KB）。口ぐせの音も押してから。
+- （Bluey で14個目）人物の詳細に「早見の札」を傾けて2枚重ね（−7° と +16°）、年は話の範囲つき（4 (S1-2) 5 (S2-3)）、別名は話の名前を添える。見本1つ。
+- （Bluey で14個目）配信先は1つのボタンの下に行を開き、国でサーバーが中身を替える（data-country）。どの国の一覧かを書き、aria-expanded と Esc を足す。見本1つ。
 
 ## 反面教師
 - 和文の本文を画面比で縮め、SP で 16px を割る（SAKAMOTO DAYS：750px 基準で 12.48px）。
