@@ -11,7 +11,9 @@ jobs:
         with:
           node-version: '22'
       - name: スクリプトの構文
-        run: for f in tools/*.js plugins/site-skills/skills/site-skills/scripts/*.js; do node --check "$f"; done && bash -n tools/sync.sh
+        run: for f in tools/*.js plugins/site-skills/skills/{site-skills,web-quality-audit,motion-design}/scripts/*.js; do node --check "$f"; done && bash -n tools/sync.sh
+      - name: ばねと曲線の計算（ブラウザの要る試験は、手元で node tools/test-motion.js と node tools/test-audit.js）
+        run: node tools/test-motion.js --math
       - name: カタログが最新で、選ぶスキルの表に全部のスキルが載っている
         run: node tools/catalog.js --check
       - name: 写真の出典がそろっていて、CREDITS.md が最新

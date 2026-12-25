@@ -374,6 +374,25 @@ function judge(m, width) {
       // カードの横の縦線（2026-11-09、ユーザー「カードの横に縦線とかめっちゃAI」）
       const bars = await p.evaluate(() => [...document.body.querySelectorAll('*')].filter(e => { const s = getComputedStyle(e); const r = e.getBoundingClientRect(); const L = parseFloat(s.borderLeftWidth), R = parseFloat(s.borderRightWidth), T = parseFloat(s.borderTopWidth), B = parseFloat(s.borderBottomWidth); return r.height >= 40 && r.width >= 120 && ((L >= 2 && !R && !T && !B) || (R >= 2 && !L && !T && !B)) && s.borderLeftStyle !== 'dashed'; }).length);
       if (bars && !allow.includes('side-bar')) all.push({ lv: 'WARN', id: 'side-bar', width: vp.width, msg: `箱やカードの片側だけに縦の線が ${bars} 個`, fix: 'カードの横の縦線は「めっちゃAI」と言われた（2026-11-09）。線を外し、余白・地の色・大きな字で分ける' });
+      // references/principles.md の 4・5・7・11・15。実在48件（2026-12-25、PC 1440px）で数え、少ない物だけを WARN にした：glow 0件・glyph 1件・vague-label 4件・live-dot 6件・nested-box 6件
+      const more = await p.evaluate(() => {
+        const vis = e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return s.display !== 'none' && s.visibility === 'visible' && +s.opacity > 0 && r.width > 0 && r.height > 0; };
+        const all = [...document.body.querySelectorAll('*')].filter(vis), rgb = c => (c.match(/[\d.]+/g) || []).map(Number), name = e => (e.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 14) || e.className || e.tagName.toLowerCase();
+        const dots = all.filter(e => { const r = e.getBoundingClientRect(); if (r.width < 3 || r.width > 14 || Math.abs(r.width - r.height) > 2 || parseFloat(getComputedStyle(e).borderRadius) < r.width / 2 - 1) return false; return [null, '::before', '::after'].some(q => { const s = getComputedStyle(e, q); return s.animationName !== 'none' && s.animationIterationCount.includes('infinite'); }); }).map(e => name(e.parentElement));
+        const V = /^(詳しく(は|見る)?|詳しくはこちら|こちら|もっと見る|詳細(を見る|はこちら)?|続きを読む|learn more|read more|click here|get started|view more|see more|more|view details|discover more)[\s→›>]*$/i, g = {};
+        for (const e of document.querySelectorAll('a[href],button,[role=button]')) { const t = (e.innerText || '').replace(/\s+/g, ' ').trim(); if (!V.test(t) || !vis(e) || e.getAttribute('aria-labelledby') || (e.getAttribute('aria-label') || t) !== t) continue; (g[t] = g[t] || new Set()).add(e.href || Math.random()); }
+        const text = all.map(e => [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('')).join(' ');
+        const glow = all.filter(e => { const s = getComputedStyle(e).boxShadow; return s !== 'none' && s.split(/,(?![^(]*\))/).some(x => { if (/inset/.test(x)) return false; const c = (x.match(/rgba?\([^)]*\)/) || ['rgb(0,0,0)'])[0], a = rgb(c), n = x.replace(c, '').match(/-?[\d.]+px/g) || [], M = Math.max(...a.slice(0, 3)), m = Math.min(...a.slice(0, 3)); return parseFloat(n[2]) >= 20 && M > 90 && (M - m) / M > .5 && (a[3] === undefined || a[3] > .15); }); }).map(name);
+        const box = e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); if (r.width < 120 || r.height < 50) return false; const a = c => { const v = rgb(c)[3]; return v === undefined ? 1 : v; }; return ['Top', 'Right', 'Bottom', 'Left'].every(k => parseFloat(s['border' + k + 'Width']) > 0 && s['border' + k + 'Style'] !== 'none' && a(s['border' + k + 'Color']) > .05) || s.boxShadow !== 'none' || (a(s.backgroundColor) > .05 && parseFloat(s.borderRadius) >= 6); };
+        const boxes = new Set(all.filter(box)), deep = [...boxes].filter(e => { let d = 1; const r = e.getBoundingClientRect(); for (let q = e.parentElement; q; q = q.parentElement) if (boxes.has(q)) { const a = q.getBoundingClientRect(); if (a.width - r.width > 12 && a.height - r.height > 12) d++; } return d >= 3 && !e.closest('[data-object],[data-ui]'); }).map(name);
+        return { dots, vague: Object.entries(g).filter(([, v]) => v.size > 1).map(([k, v]) => `「${k}」${v.size}`), glyph: [...new Set(text.match(/[✦✧✨✱✳✴✵✶✷✸✹✺✻✼❋❖◈⟡⬡⬢]/g) || [])], glow, deep };
+      });
+      const w = (id, hit, msg, fix) => { if (hit && !allow.includes(id)) all.push({ lv: 'WARN', id, width: vp.width, msg, fix }); };
+      w('live-dot', more.dots.length, `動き続ける小さな丸（ライブの点）が ${more.dots.length} 個：${more.dots.slice(0, 3).join(' / ')}`, '本当にいま変わる物が無いなら消す。あるなら、最後に更新した時刻を文字で添える（principles.md 5）');
+      w('vague-label', more.vague.length, `行き先の違うボタンが、同じあいまいな言葉：${more.vague.slice(0, 3).join('・')}`, '押すと起きることの名前にする。例：「料金を見る」「10月の空きを見る」（principles.md 11）');
+      w('glyph', more.glyph.length, `飾りの記号：${more.glyph.join(' ')}`, '消す。意味があるなら言葉で書く（principles.md 7）');
+      w('glow', more.glow.length, `色の付いた、ぼけた影（光）が ${more.glow.length} か所：${more.glow.slice(0, 3).join(' / ')}`, '消す。実在48件で0件だった（principles.md 4）');
+      w('nested-box', more.deep.length, `箱の中の箱の中の箱が ${more.deep.length} か所：${more.deep.slice(0, 3).join(' / ')}`, '外側か内側の枠・地を1つ外し、余白で分ける（principles.md 15）');
     } catch (e) { errors.push(`${name}: 写真の上の字を測れない ${String(e).slice(0, 80)}`); }
     // 実際に描かれた書体（CSS の指定でなく、ブラウザが字を描いた書体）。標準の書体・どこでも使われる定番は使わない
     try {

@@ -5,6 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const DIR = 'plugins/site-skills/skills';
 const ROUTER = 'site-skills';
+// このリポジトリで手で直す横断のスキル（元のリポジトリが無い）
+const LOCAL = { 'web-quality-audit': '横断：調べる・評価・改善', 'motion-design': '横断：動き' };
 const OUT = path.join(DIR, ROUTER, 'references/catalog.md');
 const sources = require('../sources.json');
 const errors = [];
@@ -14,7 +16,10 @@ const meta = name => {
   return Object.fromEntries((fm ? fm[1] : '').split('\n').map(l => l.match(/^(\w+):\s*(.*)$/)).filter(Boolean).map(m => [m[1], m[2].trim()]));
 };
 const rows = skills.map(name => {
-  const src = sources.find(s => name.startsWith(s.prefix + '-'));
+  const src = LOCAL[name] ? { kind: LOCAL[name], repo: 'このリポジトリ' } : sources.find(s => name.startsWith(s.prefix + '-'));
+  const len = (meta(name).description || '').length;
+  if (LOCAL[name] && (len < 40 || len > 1024)) errors.push(`${name}: description が ${len} 字（40〜1,024 字）`);
+  if (LOCAL[name]) for (const f of fs.readdirSync(path.join(DIR, name, 'references'))) if (!fs.readFileSync(path.join(DIR, name, 'SKILL.md'), 'utf8').includes('references/' + f)) errors.push(`${name}: references/${f} が SKILL.md から辿れない`);
   if (!src) errors.push(`${name}: sources.json のどの接頭辞にも当たらない`);
   return `| \`${name}\` | ${src ? src.kind : '?'} | \`${src ? src.repo : '?'}\` | ${(meta(name).description || '').replace(/\|/g, '／')} |`;
 });
