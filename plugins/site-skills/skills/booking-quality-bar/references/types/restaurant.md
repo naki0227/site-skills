@@ -238,8 +238,22 @@
 - **見た目**：サイトは CSS 変数に5色（--amarillo #ffff52・--cyan #80ffff・--verde #87ff87・--rojo #ff4b4b・--azul #5180ff）、字は黒、ボタンは黒の丸い札。書体は ABC Diatype 1つ（woff2 68KB、予約の段では "Mugaritz" の名前で同じ字）。トップの h1 80/84px・字間 -3.2px（SP 32/33.6px）、メニュー 24px。トップは画面を縦に割った幕（黄の文の面／写真の面）で、--curtain-x を GSAP で 0.5s power2.inOut に 50 → 0／100。黄の面の青い字は白に mix-blend-mode: difference。
 - **重さ（PC / SP）**：トップ 6.31 / 4.34MB、体験 11.06 / 8.86MB（頭の動画 5,038KB）、予約の段 4.03 / 4.01MB（Turnstile 3.2MB）、FAQ 3.61 / 3.61MB。サイトの3ページは reCAPTCHA の recaptcha__ja.js 866KB を3回読む（2.60MB、フォームの無いトップでも）。予約の段は使わない Google Fonts の CSS を3本。
 
+### Big Mamma Group・Pink Mamma（https://www.bigmammagroup.com/en ＋ 予約 SevenRooms https://www.sevenrooms.com/explore/pinkmamma/reservations/create/search?venues=eastmamma,pinkmamma,obermamma,mammaprimiparis,pizzeriapopolarebourse,libertinoparis ・2026-12-26・ヨーロッパなどのイタリアン多店舗、パリ 9区の1店〔4階建て、予約と予約なしの席〕）
+条件：日本時間 12/26 10:00 前後（パリ 02:00）。公式は Nuxt＋Sanity。SevenRooms は 2名・11名、12/26〜2/4 の41日を API で読み、窓は 2名 1/9 19:30・11名 1/9 21:45 まで（Selectionner は押していない）。PC 1440 と SP 390。
+- **一覧（/italian-restaurants/france/paris）**：題「Book, Delivery, Privatisation」110px（Book だけ濃い）→ 国の丸い札 11（10px・枠 .5px）→ 町の斜体 6 → LIST／MAP → カード 9枚3列。カードは写真の全面に名前 35px 大文字・「4.7 ★★★★★ (54865)」・住所・札（NEW・BAR・CLICK & COLLECT）・MENU と「Book a table」95×36（角 3px）。**予約を取らない2店（La Felicità・No Entry）は同じ場所が「See more」**。値段と空きはカードに0。
+- **人数で3つの入口**：店のページの「Bookings, Privatisations, and everything else」に箱4つ（題 Lora 26px）：With or without reservation (up to 10 guests)／Big Groups (11 - 25 guests)〔ボタンは party_size=11 と venues に1店を足した SevenRooms〕／Private Hire (26+ guests)〔問い合わせ〕／Gift Vouchers。**SevenRooms の人数の欄は 1〜25名を1本で並べ**（max_guests 25）、11名を選ぶと黙って団体の枠に替わる：1/9 は 45升のうち 12:15・15:00・21:45 の3つ、升の2行目「GROUP MENU 55 €」、席 180分、窓の題「SHARING IS CARING」で 1名 €65。合計（11×65）はどこにも出ない。
+- **条件の帯**：PC 918×66・角 50px に Personnes・Date・Heure（各 306×66、名前 12px #707070・値 15px）。SP は 358×72 の1本の札（虫めがね・2・25 déc.・Tous les horaires）→ 押すと「Rechercher une réservation」の全画面（3段、日付は1か月の暦が開いた状態、下に Rechercher）。
+- **既定の日と受付**：start_of_day_time 06:00 で、パリ 02:00 に開くと既定の日は前日の「25 déc.」と「Nous sommes fermés le ven. 25 déc.」（sketch 2026-11-28 と同じ）。暦（PC 2か月）は今日から90日押せる（valid_dates 12/26〜3/25、maxDaysOut 90）が、升が押せるのは 1/24 まで。**1/30 のような受付前の日も満席と同じ「Aucune disponibilité ne correspond à vos critères de recherche.」**。受付の言い方は「30 jours à l’avance」（面）・「30 days in advance at 9:00am」（店の FAQ）・「one month in advance」（問い合わせの FAQ）の3通り。
+- **時刻の升**：221×55・角 12px・#11563f に白 15px（8.65:1）を4列、押せる時刻だけ（1/9 の2名で 45升中22）。シフトは平日 昼 60分（12:00〜14:15）／夜 90分、土日は ALL DAY 90分。升のデータは15分ごとの pacing_limit 100 と残り 31〜100 を持つが画面に出さない。どの升も require_credit_card true・cost 0（save_for_later）。
+- **ほかの店**：venues= の6店で「Disponibilité à nos autres adresses」を開くと、5店が写真 92×92・名前・住所の行と、横に送る升 150×55（縁 1px・角 12px）。升の2行目に席の場所「COMPTOIR／INTÉRIEUR / INTERIOR／TERRASSE」（East Mamma）・「Comptoir / Counter／Salle intérieure／Terrasse」（Ober Mamma）。上には「Si vous ne trouvez pas…, réserver une table chez Mamma Primi」の1行と「Autres dates disponibles」（3日分）。
+- **窓と取り消し**：升を押すと 600幅の「Reservation Details」：写真 552×270 → 日時 → 英語の注意（15分で席を回す・席の場所は選べない）→ 同じ内容の仏語 → **一番下に「Politique d’annulation」48時間前まで、遅い取り消しと無断は 1名15€**（checkout-details の policy と同じ文）→ Selectionner 552×54。店の FAQ「CANCELLATION POLICY」は「no-show fees may apply」で数字なし。
+- **営業時間**：店のページの7日の表で今日（土曜）を枠で囲む。JSON-LD の OpeningHoursSpecification・SevenRooms のシフトと同じ値。
+- **データ**：店のページに Restaurant・OpeningHoursSpecification・AggregateRating（4.7・54,865）、問い合わせに FAQPage、一覧は0。SevenRooms の面は en-GB でもフランス語（default_language_code fr）。/en/italian-restaurants/pink-mamma は 500。
+- **見た目**：Tailwind の bean #321108 と floral #FFFDF4（16.9:1）、差し色 plum #802965。題とボタンは Instrument Serif（字間 −3%）、本文 Lora 200 16/20.8px、札は Red Hat Display 600 大文字 10〜16px（3書体で woff2 88KB）。動きは marquee 120s linear と予約の引き出し .3s cubic-bezier(.25,0,0,1)、reduced-motion の規則 0。
+- **重さ（PC / SP）**：トップ 9.82 / 9.17MB、一覧 8.04 / 7.88MB、店 9.03 / 8.15MB、SevenRooms 30.29 / 27.36MB（店の写真の PNG 7枚で 18.8MB）、問い合わせ 6.82 / 6.86MB。公式はどのページも HTML 2.1〜2.2MB（Nuxt の payload）と reCAPTCHA 866KB を3回。
+
 ## 真似る型
-見本：TableCheck・Resy・ポケットコンシェルジュ・Dishoom・Septime・Disfrutar・Padella・sketch・The Fat Duck・BAO London・Central・権八・天のめし・Côte Brasserie・Mugaritz。
+見本：TableCheck・Resy・ポケットコンシェルジュ・Dishoom・Septime・Disfrutar・Padella・sketch・The Fat Duck・BAO London・Central・権八・天のめし・Côte Brasserie・Mugaritz・Big Mamma（Pink Mamma）。
 
 1. **一覧のカードに、その日の空き時刻を4つのボタンで並べ、「+」「…」で残りへ。** 押すと日付・時刻・人数を持って予約へ進む（TableCheck 118×36・SP 71×36／Resy 101×40・SP 3つ）。時刻を指定したら、その前後の4つに入れ替える（Resy：7:00 PM で 6:15〜7:00 PM）。ポケットコンシェルジュはカードに時刻を出さず件数だけ減らす（97→53件）ので、作るときは時刻のボタンの型にする。
 2. **席の種類で在庫が分かれるなら、時刻ボタンの2行目に席の名前を書く。**（Resy：11px「Dining Room／Bar／Patio」。TableCheck は予約フォームでカテゴリーを先に、ポケットコンシェルジュは時刻の下の「座席指定」チップ 96×34 で選ぶ）
@@ -320,6 +334,10 @@
 67. **前金の決まりは、予約の段の入口で1度、5つ（1人いくら・全額・会計から引く・日を変える／譲る・返さない）をまとめて言う。ただし後の段にも同じ文で置く。**（Mugaritz の最初の窓 600px・ボタン1つ。弱点は、送信の上・カードの (i)・FAQ で言い方が違い、人数の変更の48時間は FAQ だけ）
 68. **季節で開く店は、暦の押せる日を季節と開く曜日で決め、季節・到着の時刻・電話の受付の時間を欄の横の柱に置く。**（Mugaritz の柱 320px・#f7f7f7 の「2026 SEASON From May 1st to October 25th」。弱点は、暦が季節の外の1月も休みの月〜木も押せて、時刻が0のとき文が0）
 
+69. **人数で入口を3つ（席だけ・団体のセット・貸切）に分け、境目の人数を箱の題に書く。団体の入口は人数を付けて予約の面を開き、面の人数の欄にも同じ境目の行を入れる。**（Big Mamma の店のページ：up to 10／11 - 25／26+ の箱、団体のボタンは party_size=11。弱点は、SevenRooms の欄が 1〜25名の1本で、11名で黙って「GROUP MENU 55 €」の枠に替わり、合計を出さないこと。BAO London の「Select a party size of 5 or higher」と同じく、境目は欄の中で言う）
+70. **多店舗は、選んだ店が埋まった時に同じ日のほかの店の升を同じ形で並べる開閉を置き、升の2行目に席の場所を書く。**（Big Mamma／SevenRooms venues=6店：写真 92×92 の店の行と升 150×55、2行目 COMPTOIR・TERRASSE。sketch の「ほかの部屋」の畳み・Flight Club の姉妹の店の窓と同じ流れ）
+71. **予約を取らない店も一覧に残し、ボタンの言葉だけ替える（Book a table／See more）。**（Big Mamma のパリ 9店のうち2店。BAO London の「Walk-in only」の札・Padella の順番待ちと同じく、予約なしの店を消さない）
+
 ## 反面教師
 - 過ぎた日・受付前・その人数で満席の日を同じ灰 #bbbfc4（1.85:1）にし、凡例も無い（トレタ・権八 西麻布）。
 - 予約の面の店の URL が切れて別のページへ飛ぶ、店を選んでいないページのナビの「WEB予約」が1店の予約へ飛ぶ（権八）。
@@ -396,3 +414,5 @@
 - 前金の決まりを4か所で違う言い方にし、FAQ に打ち間違い（「2065 season」）と途中で切れた文（Mugaritz）。
 - カードの番号と CCV を自前のページの input に直に入れ、(i) の規定のリンクは行き先が無い（Mugaritz）。
 - 規定の字を青 #5280ff 14px（白地 3.57:1）にし、押せない日を #969696 on #ededed（2.53:1）にする（Mugaritz）。
+- 受付前の日を暦で押せるままにし、押すと満席と同じ「Aucune disponibilité…」を返す。受付の言い方も面・店の FAQ・問い合わせの FAQ で3通り（Big Mamma／SevenRooms：暦は90日、取れるのは30日）。
+- 取り消しの数字（48時間・1名15€）を時刻の窓の一番下（英仏の注意の後）にだけ置き、FAQ は「fees may apply」と数字を言わない（Big Mamma）。

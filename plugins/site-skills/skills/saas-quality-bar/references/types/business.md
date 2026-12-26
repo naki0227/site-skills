@@ -184,8 +184,19 @@
 - **見た目の値**：地 #fcfcfe、字は gray13 #141415（見出し 17.97:1）・gray12 #373739・gray11 #717075（本文 4.79:1、本文の 45%）。紫 primary 13段（#0C092A → #FCFCFE、主は primary10 #473bce）・灰13段。影は card0（1px の輪 #0e3f7e15）・card1・card2（6層）と elevation1〜4。角 6・8・12・16・20・24px。書体は TT Norms Pro の可変1本（150KB、見出し 575・ボタン 545）、ロゴは Signifier の SVG。大きさ 0.75〜4.5rem の12段、SP は html 14px で本文 12.25px。移り変わりは microTransform 150ms／longTransform 400ms の cubic-bezier(0.16,1,0.3,1)、色 120ms ease-out。transition は prefers-reduced-motion: no-preference の中で付ける（57か所）。灰の弱い所：#9c9ca0 の段の札・h2 の後半 2.67〜2.74:1、placeholder 2.45:1、入力欄の縁 1.38:1。
 - **データと重さ**：PC で top 19.14MB（SP 18.80）/ features 19.82 / pricing 11.36 / customers 91.06（SP 57.10）/ docs 12.04。どのページも自社の求人の全件 api.ashbyhq.com/posting-api/job-board/ashby 2,573KB と、事例一覧の _next/data customers.json 2,249KB を読む。top は YouTube を押す前に 4,622KB。/customers は事例のリンクが見えるたびに事例ページの JSON（1件約 2.1MB、うち 99% は otherStories 2,142KB、本文 story 16.6KB）を先読みし、下まで行くと35本・75,712KB。構造化データは Organization・ImageObject・Person・WebSite だけ。
 
+### Tally（フォーム作成：文書のように打つと、フォームになる、海外）https://tally.so/ — 2026-12-26
+- **最初の画面**：中央ぞろえ。h1「The simplest way to create forms」64px／700／行 64px／字間 −2px、#000（SP 26px／行 31.2px／字間 0）。「simplest」の下に桃の手描きの下線（PNG 181px）。一文 22px／500／行 27.5px、#37352f、幅 600px（SP 16px）。行動は「Create a free form」180×36（#0070d7・角 8px・15px）の1つだけ、真下に 13px「No signup required」（SP は消える）。左右に手描きの顔と吹き出しの PNG（301px・490px、SP は h1 の上に 342px の1枚）。ヘッダーは Pricing・Log in・Sign up（14px・28px 高）と Create form 100×28。
+- **製品の見せ方**：窓は mp4 1本（1944×1276・60fps・54.7秒・1,316KB、表示 972×638、autoplay・muted・loop・playsinline・preload="metadata"、controls も止めるボタンも無い）。題を打つ → 「/」のメニュー → Name・Email → 0〜10 → Preview と条件の行、を早送りせずに見せる。窓の上だけ DOM の丸3つ。章の中の画面は PNG の切り抜き31枚（lazy）、DOM の模型は0。
+- **機能の並べ方**：top は仕事の段別の8章（作る・賢くする・自分の形に・配る・分析・つなぐ・役割別）。どの章も h2 36px の1語に桃の手描きの下線（PNG 5種を使い回す）→ 22px／500 の一文 → 右に線画 → 枠 976px・角 10px（輪 1px＋ぼかし2段の影）に製品 → 3列の「名前. 説明」16px／行 1.5（名前 600 #37352f、説明 #5f5e5a、桃の線のアイコン 20px）。章の間に引用5つ（30px／700 #5f5e5a、写真 40px）。/features は Notion の文書の描き出しで、7章の見出しが全部「…, for free.」（「for free」だけ #ad1a72）、無料55項目＋Pro 17＋Business 4。
+- **料金表**：h1「Build beautiful forms for free」の下 y=430 に、無料の20項目＋「And many, many more」の3列×7行の箱（978px）が先。有料はその下の「Do more with Tally」から2枚：Pro 566×1,405（機能16を2列、ボタン 502×36 桃 #f81ce5）、Business 378×853（1列4つ、「Everything in Pro.」から、ボタン青）。札「Popular」は無い。年払いで開き $24・$74、月払い $29・$89。札「2 months off」12px／500 #1aa82b on #d2f4d6（2.64:1）。年額 $290・$890 は /features にだけ。切り替えは button 2つの間に 30×18 のスイッチ（transition all 0s で飛ぶ、aria-pressed なし）。比較表なし。税・通貨の表記なし（$ だけ）。FAQ 7問（div の開閉、tabindex −1）。
+- **試すまで**：0手。「Create a free form」→ /create で登録の前に作り始める。FAQ「How can I get started?」に入口5つ（空のフォーム・Tally AI・取り込み・テンプレート・API）。カードの要否の表記は無い（無料に期限が無い）。
+- **事例と信頼**：/customers は 2,871px、事例6件を Notion の callout（幅 920px・角 4px・地は透明度 30% の紫・緑・青・桃・灰）に、会社名 24px＋太字の一文＋記事のリンク。数字は6件中1件（「30%+ response rates」）、絞り込みなし。top のロゴ7つと「Powering 2,500,000+ teams」に時点・数え方なし。信頼は FAQ の「Belgium-based (EU)・GDPR・データは欧州」とフッター「Made and hosted in the EU」。
+- **ドキュメント**：/help も Notion の描き出し（リンク 198）。ヘッダーの中央に検索 400×36（⌘K）、左に7区分の開閉＋窓口4つ（Contact support・What's new・Roadmap・Feature requests）、本文は h2 6つの下に絵文字つきのリンクの2列＋「→ All guides」。API は developers.tally.so。
+- **見た目の値**：地 #fff、字 #37352f（12.26:1、Notion と同じ）・見出し #000・説明 #5f5e5a（6.49:1）・注記 #777672（4.55:1）。行動の青 #0070d7（白字 4.88:1、ホバー #005bb5）、印の桃 #f81ce5（下線・アイコン・Pro のボタン・本文のリンク、白字 3.34:1）。枠線の代わりに輪の影 0 0 0 1px rgba(61,59,53,.16)。フォーカス outline 4px rgba(58,152,255,.36)。角 8px（ボタン）・7px（ナビ）・10px（枠・札）。書体は Inter の可変1本（next/font の分割 woff2、47KB）、字間は h1 の −2px だけ。動きは色の 100ms ease-in-out、読み込みの印 1.618s、メニュー 65ms。prefers-reduced-motion は0か所。
+- **データと重さ**：PC で top 8.01MB（SP 7.63、JS 4,877KB・mp4 1,842KB）/ features 4.62 / pricing 2.95（SP 2.86）/ customers 5.73（4096×4096 の PNG のアイコン 1,069KB×2 を 22px で表示）/ docs 4.06。どのページも Next.js の main・framework・_app の約1.2MB。外のホストは plausible.io と Sentry だけ、チャットのスクリプトなし。構造化データは top だけ（Organization・WebSite・SoftwareApplication・Offer・RegisterAction）、FAQ 7問に FAQPage なし。
+
 ## 真似る型
-見本15（Backlog・コドモン・Linear・Attio・Plain・Ramp・Clay・Dovetail・Notion・Pitch・Cal.com・Basecamp・Mercury・Lattice・Ashby）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
+見本16（Backlog・コドモン・Linear・Attio・Plain・Ramp・Clay・Dovetail・Notion・Pitch・Cal.com・Basecamp・Mercury・Lattice・Ashby・Tally）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
 1. **行動の数は、試す入口の有無で決める**：試せる製品は「試す」を主に（Backlog は試す＋資料、Linear は Get started と Contact sales）、試せない製品は資料請求＋問い合わせ（コドモン）。主は塗り、副は白地か枠か半透明。Linear のように最初の画面から行動を消さない（ヘッダーの 73×32 だけでは小さい）。
 2. **実績の数字には時点と数え方**：Backlog「2026年6月末」、コドモン「2026年10月1日時点」＋※の数え方と調査元。Linear は「40,000」を3通りに言い、時点なし（真似ない）。
 3. **料金は規模で決める**：Backlog は「31人以上か」を診断の1問に、コドモンは定員3段、Linear と Attio は per user/month の4列（Attio は 4列とも同じ 271×398 のカード）。人数で決まるなら、入力させる前に段を見せ、大きく出す価格は1つ（コドモン 88px、ほか 30px）。
@@ -259,6 +270,11 @@
 62. **合計の数字は古い方を下へ、新しい方を上から**：Ashby は translateY(0→150%)・scale .9（古い方は absolute）と (−100%→0)・scale .9 のばね約0.5秒。Mercury の桁ごとの回転（型55）より軽い。reduce では即替え、読み上げは今の値だけ。
 63. **比較表の行が100を超えるなら、検索欄と0件の戻り道を**：Ashby は155行に検索欄 240×36、0件は「No features match “…”.」＋Clear search、見出しの行 sticky top:60px、全行に tabindex=0 の説明。一致は語の頭にする（部分一致だと「AI」が email に当たる）。SP でも検索欄を消さない。
 64. **一文は灰にして、言いたい語だけ見出しと同じ黒と太さに**：Ashby は #717075 の中の「all-in-one」「that evolves at the speed of AI.」を #141415／575。題の下の一文が長くても、拾い読みで意味が通る。
+65. **無料に期限が無いなら、料金ページは無料の一覧を先に**：Tally は h1 の下に無料の20項目＋「And many, many more」を3列×7行の箱で置き、有料の2枚はその下。機能ページも7章の見出しを「…, for free.」で終える。試用の期限やカードの話をしなくて済む。
+66. **上のプランの差は、カードの幅と列で**：Tally は Pro 566px・機能16を2列、Business 378px・1列4つで「Everything in Pro.」から。おすすめの札は使わず、Pro のボタンだけ色を替える（ただし白字 4.5:1 を測る。Tally の桃は 3.34:1）。
+67. **章の型を1つ決めて全章で繰り返す**：Tally は h2 36px の1語に手描きの下線 → 22px／500 の一文 → 右に線画 → 枠 976px に製品 → 3列の「名前. 説明」16px → 章の間に引用 30px、を top で8回。読み手は2章目から型で読める。
+68. **製品は本物の操作を1本の動画で、早送りせずに**：Tally の 54.7秒（題を打つ → 「/」→ 欄 → 0〜10 → 条件）。preload="metadata" で 1,316KB。止めるボタンと reduce での停止は足す（Tally は無い）。
+69. **事例が少ないうちは1件1面、地の色だけ替える**：Tally は6件を Notion の callout（透明度 30% の5色）に名前・太字の一文・記事のリンク。数字の無い件に数字を作らない。
 
 ## 反面教師
 - 商談予約ウィジェットを全ページで読み込み、どのページでも一番重いファイルにする。診断の途中で日時の枠を開いて結果と重ねる（Backlog）。
@@ -291,3 +307,4 @@
 - 「free tour」の前に6項目（メール・名・姓・会社・規模・国）を全部必須にする。年払いだけ・最低年額 $4,000・USD だけを FAQ にしか書かない。prefers-reduced-motion が0か所で、5秒の自動送り・90秒の流れ・光が reduce でも動く。SP のカードの一文 13.44px・ボタン 11.95px。事例一覧で Turnstile 4.7MB を読む。同じ人の肩書が料金の帯と事例で違う（Lattice）。
 - 事例のリンクが見えるたびに約 2.1MB の JSON を先読みし（中身の 99% は全事例の一覧の重複）、/customers が 91.06MB。どのページでも自社の求人の全件 2,573KB を読む。YouTube を押す前に 4,622KB（Ashby）。
 - SP で html を 14px にして本文 12.25px・比較表の列の頭 10.5px、比較表の検索欄を消す。最初の画面のメール欄にラベルが無く type="text"。h1 の語の動きが reduce でも動く。FAQ 11問に FAQPage なし（Ashby）。
+- Pro のボタンを印の桃 #f81ce5 にして白字 3.34:1、本文のリンクも同じ桃で 3.34:1、札「2 months off」12px は 2.64:1。月年のスイッチは飛び aria-pressed なし、年額はカードに無く /features にだけ。比較表・税と通貨の表記・FAQPage が無く、FAQ の題は div（tabindex −1）。動画2本は止められず reduce でも回る。事例の 22px のアイコンに 4096px の PNG を2枚（2.14MB）（Tally）。

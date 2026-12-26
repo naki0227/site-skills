@@ -213,8 +213,22 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/en-us/editorial・3,
 - **広告と同意**：広告の枠 0。OneTrust の帯が PC 1440×131（画面の 14.6%）・SP 390×158（18.7%）、otBannerSdk 480KB。Zendesk のチャット 2本 1,107KB・自前のチャット 844KB・Braze 197KB を読みものにも。
 - **データと重さ**：記事は NewsArticle（headline・url・datePublished「2026-09-10T09:45:17」時差無し・articleSection・creator ["83"]、author・image・dateModified 無し）と OGP 一式。top・list は JSON-LD 0・OGP 0・title が通販の総称「Luxury fashion & independent designers | SSENSE」。measure.js で top PC 8.39／SP 8.59MB、list 8.38／8.57、記事 9.70／9.03（JS 7.3MB・76%、写真 1,123KB）、長い記事 8.70／8.73。タグ込みで記事 12,518KB・29ホスト。HTML に INITIAL_STATE（top 699KB）と CSS（記事 362KB）。
 
+### Ableton Blog（https://www.ableton.com/en/blog/ ・2026-12-26 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ（/en/blog/・4,458px）、Artists の一覧（/categories/artists/・4,590px）、インタビュー（/lusine-melting-into-the-moment/・10,776px・問い 29・動画 4）、8回の連載（/create-your-first-track-in-ableton-live/・2,361px）。音楽ソフトの会社 Ableton の読みもの。トップ・一覧は古い作り（Django）、記事・連載は新しい作り（Umbraco のサイトビルダー）。
+- **本文**：Futura PT 20px／28px・400・#000、地 #eee（body は #f3f3f3）。前書き x=278・幅 884px で1行 104〜117字（SP 16／22.4・325px・約50字）。段落の間 20px。記事は段落・問い・答え・動画を1つずつ別の section（usn_cmp_pods）にし、Lusine の記事で35区画、区画の上 60px。
+- **記事の頭**：灰の帯（上下 60px）に札 2（span.cat-tag 16／20・縁 1px #000・内 2px 10px 3px）＋日付「Nov 09, 2026」（span、更新日無し）→ h1 90／108・700（SP 30／36）→ 帯の外に全幅の写真 1440×721。著者は頭に無く、本文の最後に「Text and interview: …」。リード無し。
+- **目次**：無い（29の問いが h5）。右下に Back to top 60×60・rgba(0,0,0,.5)。連載は話のタブ：PC は左 300px に縦 8つ（20／26・500・内 5px 10px・間 8px・選ぶと黒地に白・background-color .15s）、SP は 325×39 のボタン（字 #dd4312）を押すと下に開く。回を替えても URL は変わらない。
+- **部品**：問い 24／36・700（h5 の strong）x=241、答え 20／28 x=303（push-left、前書きより 25px・問いより 62px 右）。動画 957×539 は lazyframe（押すまで iframe 無し）・説明 div 14／16.8・600。引用は記事に1回、全幅の帯 #b6ffc0・字 60／78・400・8行・上下 60px（SP 24／36）。配りものは h3 45／63・700 の青 #0000ff のリンクと斜体の注「*Requires Live 12 Suite」。表・コード・番号の手順 0。
+- **記事の終わり**：配りもの → 問答 → 「Follow … on Bandcamp and Instagram」と聞き手・写真の担当 → 空の section.meta-author-comments 60px → パンくず 14px。関連・次の記事・シェア・タグ 0。
+- **一覧**：h1 60／78。3列 360px・x=120／540／960（間 60px）、写真 360×203（600×340・loading=lazy・幅と高さあり）→ 札（14／21・700・内 2px 12px・角0、地 Tutorials #00d2be・Downloads #ff8389・Artists #fed134・News #d5b3ff、黒の字と 8.86〜14.38:1）→ 題 h2 24／36 → 要約 18／27 → 「Tags:」と青 14px 700 のタグ。日付無し。ホバーで題・写真・札の何も変わらない。18本＋Load More（青 #0000ff・20px 700・6.5px 30px、PC +784KB・25件、URL 変わらず）。
+- **色**：古い CSS の上位は #000 46・#fff 38・#eee 26・#ff00c2 12・#666 10、いまの所 #d34312（白で 4.58:1）。新しい CSS は区画ごとに色の組 --c1〜--c15（c4＝地 #eee・字 #000・リンク #0000ff、c15＝地 #b6ffc0）をクラスで選ぶ。リンク #0000ff は #eee で 7.41:1。
+- **文字**：Futura PT の Book・Book Oblique・Medium の woff2 3本（90・98・83KB）。@font-face で bold に Medium を当て、700 の指定で Medium を描く。段は 90・60・45・24・20・18・16・14 の8段、字間は全部 normal。ナビは2段（上 20px 700・下 16px 700、いまの所 #d34312）。
+- **動き**：区画ごとに fadeIn 1.2s（data-os-animation 36か所・jQuery Waypoints）、reduced-motion で .animated を 1ms。リンクは opacity・color .3s ease-in-out（40か所の transition に top・width・height まで並ぶ）。animate.css の keyframes 64個を読んで fadeIn だけ使う。
+- **広告と同意**：広告 0。同意の黒い箱が左下に固定（PC 460px 幅・文 216px＋ボタン 104px、SP は y=477〜834 で画面の約42%）。Accept は青の全幅、Close・More info は縁 2px 白。
+- **データと重さ**：JSON-LD 0（4ページ）。og:type website、canonical と og:url が http://、トップの description が空。measure.js（展開後）で top 2.52MB・list 2.57／SP 1.95・記事 6.94・連載 6.81（PC=SP）。転送は top 1,286KB／SP 902KB、記事 2,625KB、連載 2,505KB。記事の CSS 9本は link で読んだあと JS が XHR で同じ URL をもう一度取る（10件）。頭の写真は width=2500・q=100 の webp 1,154KB を SP にも、連載は見えない回の YouTube サムネイルまで i3.ytimg.com 1,377KB。
+
 ## 真似る型
-見本14（北欧、暮らしの道具店・Quanta Magazine・YAMAP MAGAZINE・ほぼ日・Works in Progress・Linear Now・Google Design・Emergence Magazine・サイボウズ式・Noema Magazine・MUBI Notebook・IDEO・AIGA Eye on Design・SSENSE Editorial）から。
+見本15（北欧、暮らしの道具店・Quanta Magazine・YAMAP MAGAZINE・ほぼ日・Works in Progress・Linear Now・Google Design・Emergence Magazine・サイボウズ式・Noema Magazine・MUBI Notebook・IDEO・AIGA Eye on Design・SSENSE Editorial・Ableton Blog）から。
 1. **本文は細い列に、行間 1.75〜2.0**：518px・16/28（北欧）、560px・16/30（Quanta）、728px・18/36・字間 1px（YAMAP）、490〜700px・16/32・字間 .05em（ほぼ日、PC は手で 20〜26字に改行）。段落の間は行の高さ以上（北欧 PC 32px、Quanta 30px、YAMAP 60px、ほぼ日 32px、Emergence 32px＝行の高さ）。英文のセリフ体で大きく組むなら Emergence の 22.8/32（1.40）・684px・1行約65字（SP 17/22・約46字）。補足は列の外に出し、本文の幅を変えない（Quanta：右 64px あけて 300px、YAMAP：書き手は左 100px・共有は右 45px）。
 2. **色は墨と灰に、ブランドの色を1つだけ**：北欧は灰の変数 #444 が 242回で橙 #f39800 はカートだけ、Quanta は #1a1a1a・#fff と橙 #ff8600 を線と点にだけ、YAMAP は #222・#545454・#fafafa で、赤はロゴの印とストアへのリンクだけ。ブランドの色を白地の小さな文字に使わない（Quanta の橙は 2.42:1）。
 3. **運営の関わりを札と本文の外で言う**：北欧は「SPONSORED」の札、Quanta は記事の終わりの編集注記、YAMAP は記事の頭と一覧のカードの右端に「Sponsored」とタグ「PR」。札はすべてのカードに（YAMAP は関連のカードで抜けた）。
@@ -222,7 +236,7 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/en-us/editorial・3,
 5. **記事の終わりに「同じ分類の続き」を置く**：同じ分類の最新4本（北欧）、Also in 分類 3本＋全幅の NEXT ARTICLE（Quanta）、関連3本＋おすすめ4本（YAMAP）。全幅の次の1本まで置くのは Quanta だけ。
 6. **記事とサービスをつなぐ場所を決める**：北欧は記事の終わりの商品の特集4件、YAMAP は写真の説明の終わりにアプリの地図・活動日記へのリンクと、本文の途中から出す自社の帯。Quanta は製品への導線を置かない。
 7. **連載ごとの意匠は、骨組み1つと属性で**：ほぼ日は地・リンク・罫・話し手の色を #wrap の data 属性に、書体と幅を連載ごとの 0.5〜3.5KB の CSS に置き、dl の組みと終わりの型は全連載で同じ。北欧も連載名を記事の頭に置き、題材アイコン15種で記事ごとの印を替える（骨組みは同じ）。
-8. **聞き書き・対談の組み**：話し手を dl の dt にして名前で色を替え、聞き手は「──」（ほぼ日）。北欧は「**岩佐さん**：」＋改行で、話し手を組みで区別しない。SP では名前を上の行に回す（ほぼ日）。
+8. **聞き書き・対談の組み**：話し手を dl の dt にして名前で色を替え、聞き手は「──」（ほぼ日）。北欧は「**岩佐さん**：」＋改行で、話し手を組みで区別しない。SP では名前を上の行に回す（ほぼ日）。名前を出さない問答なら、問いと答えで左の位置と太さを変える（Ableton Blog：問い 24／36・700 x=241、答え 20／28 x=303。SSENSE Editorial：問いは Favorit 20／26・左 56px）。
 9. **記事の終わりを毎回同じ順に**：結びの1行（「（つづきます）」）→ 写真の担当 → 日付 → 前へ・目次・次へ（ほぼ日）。北欧は連載のもくじ → 取材相手 → 感想を送る。どちらも、ほかの連載の1本は Quanta の NEXT ARTICLE を足す。
 
 10. **分類ごとに「地の色と字の色」の対を変数で持つ**：Works in Progress は --color--science #363b8f／#d8d9f1 など4組を、トップの特集カード 31枚と一覧の大きなカードの地に大きく使う。Quanta は記事ごとに --theme-accent など3つ、ほぼ日は連載ごとに #wrap の data 属性。どれも骨組みは1つで、色だけを差し替える。
@@ -287,6 +301,9 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/en-us/editorial・3,
 63. **長い記事の拍を、写真の4つの幅で作る**：頭の半分 720×1080・全幅 1440×960（3:2）・本文幅 625×938（2:3）・2枚並び 660×990×2 を順に替える（SSENSE の聞き書き 17,982px に写真 11）。比率は 3:2 と 2:3 だけ。全部比率の箱で先に高さを取る。小見出しが無いなら、写真の前に節の見出しを足して目次につなぐ（SSENSE は 0）。
 64. **記事の頭を左右に半分ずつ**：左に題・リード・クレジット、右に縦長の写真を帯の真下から画面の下まで（SSENSE 720＋720）。SP は題 → リード → クレジット → 写真の縦の順。#54（中央に4段）と並ぶ、写真の強い記事の頭。
 65. **記事の終わりは、関連2本と次の1本を罫の上の小見出しで左右に**：SSENSE は RELATED STORIES 2本（310×222）＋NEXT STORY 1本（660 幅）、その前に中央のクレジット。Quanta の全幅の NEXT ARTICLE（#5）を、関連と同じ段に収める形。
+
+66. **連載の回は、PC で縦のタブ・SP で同じ物の開閉に**：Ableton Blog の8回の連載（左 300px に 20／26・500 の回を縦に、選んだ回は黒地に白・background-color .15s。SP は 325×39 のボタンで下に開く）。回の番号を URL に持たせる（Ableton は持たない）。
+67. **記事の真ん中に1回だけ、全幅の色の帯で大きな引用**：Ableton Blog（#b6ffc0・60／78・上下 60px、SP 24／36）。色は区画の色の組（c15）として持ち、本文の地 #eee と1段で切り替える。
 
 ## 反面教師
 - 日付を記事の最後に置く。頭では「いつの話か」が分からない（北欧、暮らしの道具店：編集部のおすすめの下に 12px）。
@@ -373,3 +390,7 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/en-us/editorial・3,
 - 本文のリンクを #979797（2.92:1）にし、セリフの文中で 19px のサンセリフに替える（SSENSE Editorial）。
 - SP の一覧の分類の引き出しが右端 413px まで出て横スクロール（SSENSE Editorial の top・list）。
 - 読みものに通販の本体 2.4MB・記事用 1.06MB・チャット 1.95MB・同意 480KB（SSENSE Editorial：記事 PC 9.70MB のうち JS 76%、タグ込み 12.5MB・29ホスト）。
+- 英文の本文を 884px・20px で組み、1行 104〜117字（Ableton Blog）。
+- 問い 29 のインタビューに目次が無く、問いを h5 にして h1 から飛ぶ。記事の終わりに関連・次の記事が無く、空の区画 60px でフッターへ（Ableton Blog）。
+- 動画の facade の alt「Blank placeholder image」。canonical・og:url が http://、JSON-LD 0、og:type website（Ableton Blog）。
+- CSS 9本を link で読んだあと、JS が XHR で同じ9本をもう一度取る。animate.css の keyframes 64個を読み fadeIn だけ使う（Ableton Blog）。
