@@ -194,7 +194,22 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - **動き**：既定 .15s cubic-bezier(.4,0,.2,1)、独自は --duration .14s・--duration-slow .25s・--ease-out-spring cubic-bezier(.25,1,.5,1) の3つ。@keyframes 23、reduce 5。年表は動かない。
 - **重さ**：top 14.88MB（SP 13.30）・future 7.83・product 11.65（SP 9.22）・careers 7.84・blog 12.00。**どのページも statsig の初期化 JSON 1,037KB・自社のパス /an/ に通したタグ 1,378KB（GTM を含む）・同意の窓 857KB の 3.27MB**。文3段と 0件の採用のページも 7.84MB。
 
-## 真似る型（LayerX・Mistral AI・Linear・Mercury・Runway・Clay・Resend・Oxide・PostHog・Attio・Ramp・Railway・Raycast・Vercel・Cursor の15で確かめた）
+### Fly.io（https://fly.io/ 、2026-12-27 解剖。選んだ理由：サンフランシスコのクラウドの会社〔JSON-LD の legalName は Fly.io, Inc.、foundingDate 2017〕。/about のチームの格子に Illustrator として載る1人〔Annie Ruygt〕の手描きの絵〔熱気球・浮かぶ島・顔のあるサーバー〕を、トップ・事業・ブログの 220本の札・ページの終わりの丘まで通し、見出しは P22 Mackinac 500 の強める語だけを斜体の violet にする。事例集・Web の賞は確かめられなかった）
+見たページ：トップ・/about・/machines/（事業。Products の板の最初の App VMs）・/jobs/・/blog/（/news/ はプレスリリース1件だけ）。トップ・/about・/machines/ は新しい作り（/phx/ のアセット）、/jobs/・/blog/ は古い作り（/stylesheets/tailwind.css 217KB）で、ヘッダーの右のボタンの色・板の説明・フッターの群が違う。
+- **ナビ（PC）**：96px・追従しない（position relative）。中央に白 75%＋blur(24px)＋1px の輪の 530×43.75px のピル（Products▾・Docs・Customers・Pricing・Resources・Community、14.5px／450）、右に Log In と Sign Up（新しい作りは珊瑚 #f86d60、/about と古い作りは violet #7c3aed）。Products は**ホバーで**開く 1150×400px の白い板（aria-expanded は付かない・フェードなし）で、3列＋自動幅の格子（gap 28px）に4群：Compute 2・Storage 5・Networking 3＝題 15px／500＋説明 14.5px #5b4f78、4列目 Features 5 は説明なしで縦線で分ける。群名 12px／500／字間 .96px／大文字／#6d5f8f。**About と Jobs はヘッダーに無く、フッターの Company 群（About・News・Pricing・Jobs）だけ**。SP は全面の白い板に Products＋・Features＋・Resources＋・Pricing と全幅の Log In・Sign Up（中のリンク 26）。
+- **フッター**：#1e1442 の地に4群（Company 4・Resources 9・Contact 4・Legal 4）＋ニュースレターの欄（名前・メール）。
+- **トップの順番**（PC 6,968px・SP 10,299px）：最初の画面（h1「Computers for agents, / from sandboxes / to production」67.68px／-0.04em、2行目からは斜体の violet、最後の語に手描きの下線・説明 19px 2行・Start free と Onboard your agent・右下に絵、何も無い面 61%）→ 使う道具 3×3（494px）→ 用途の札 6（1,223px）→ 暗い #1e1442 の帯にフレームワーク 9 → データ 4行 → 信頼（ロゴ 12＝6×2・数字 2・声 2、1,020px）→ 安全 2×2 → テンプレートと比較の札 2 → 終わりの h2 2行＋「Get started without a credit card.」＋ボタン2。
+- **信頼の材料**：数字は2つだけ、ロゴの格子と声の間に：1.6M+ organizations on Fly.io／53% of app deployments done by agents（Mackinac 48px・#6d28d9 で 7.1:1、真ん中に縦の罫）。/about は絵の空（639px、h1 60px 白＋「since 2017」の2行）と **58人の顔の格子**（3列・顔 90px の丸・右下に国旗 24px・名前 19px／500・役 14.5px、米国 32・ほか14か国 26。CEO も同じ1人）だけで、沿革・代表の言葉・所在は画面に無い（所在 2261 Market Street #4990 は JSON-LD にだけ）。
+- **用事への導線**：使い始めは右上・最初の画面・終わりの帯（1手）。採用はフッターの Jobs → 札 → 詳細（2手）。/jobs/ は h1 44px＋福利4行＋求人の札 **1件**（Platform Security Engineer・Remote (US only)）。詳細は「Isolation is the product.」から始め、「We don’t want to sell you a bill of goods.」として大変なこと4つ、給与 $180,000〜$225,000 USD、選考「about five hours of your time end to end」＝書いて出す → 課題（非同期 2〜3時間、AI の作ったパッチの批評つき）→ 電話 15〜20分 → Workday 2時間（Slack で一緒に）→ CEO と 30分、応募は Lever。
+- **事業（/machines/）**：h1「Fly <i>Machines</i>」86.4px → How Machines work のタブ4（role=tab：Compute・Scaling・Networking・Monitoring、パネルに details の開閉 15）→ 用途の札 3 → 料金の札 3（shared-cpu-1x 256MB $2.19・performance-1x 2GB $33.00・Stopped $0.15 per GB、36px）→ FAQ 4 → 丘の絵の終わり。
+- **ブログ**：最新の1本を暗い地に（h1 36px）、下に 432px の札を 3列・gap 20px で **220本を1ページに**（PC 43,401px・SP 127,403px）。札は白・角 16px・影 0 1px 4px rgba(52,20,169,.15)・絵 416×256px（219枚 loading=lazy）・「BY 名前」「N MIN READ」の大文字・題 Mackinac 22.4px。**日付・分類・絞り込み・ページ送りが無い**。分類の代わりに Resources の板に別のブログ（Infra Log・Phoenix Files・Laravel Bytes ほか）。
+- **データ**：新しい作りの3ページは JSON-LD 8種（Organization＝所在・legalName・foundingDate・sameAs 9／WebSite／SoftwareApplication＝featureList 8／Service の OfferCatalog に Machines・Sprites・Managed Postgres）。/jobs/・/blog/ は 0。言語は en-US だけ。
+- **配色**：字は紫の1色相の段 #22183c（見出し、#faf8ff に 15.8:1）→ #42385f（本文 10.7:1）→ #5b4f78（説明 7.4:1）→ #6d5f8f（群名 5.7:1）。violet #7c3aed（CSS 44回）・#6d28d9（数字）、暗い区画 #1e1442、珊瑚 #f86d60 は新しい作りのボタンだけで**白い字 2.86:1**。
+- **文字**：P22 Mackinac（medium・medium italic を preload）・Fricolage Grotesque（可変。本文 325・--font-weight-light 275・bold 575・extrabold 625 に書き換え）・Fragment Mono の3つ。段 86.4（事業 h1）／67.68／60／52／48／44／28／22.4／19／16／14.5／12px（SP 46.8／35.35／36／34／—／30／24…）、字間 -0.04em（h1）・-0.025em（h2・h3）。
+- **動き**：--default-transition-duration .15s・--ease-out cubic-bezier(.23,1,.32,1)・--ease-in-out cubic-bezier(.77,0,.175,1)。keyframes 40（home-flight・home-twinkle など）あるが、トップを開いて動いている要素は 0（reduce でも 0）。reduce の指定 33か所。
+- **重さ（PC/SP、measure.js）**：top 7.51/7.04MB・about 5.90/5.90・machines 5.26/5.20・jobs 1.67/2.25・blog 11.32/7.42（webp 7,561KB）。**新しい作りの3ページとも js.stripe.com/dahlia/stripe.js 1,250KB と app.css 986KB・app.js 794KB を読む**（会社とチームのページでも）。計測は自前のドメイン analytics.fly.io を通した gtag 597KB を5ページとも。inspect.js：トップ FAIL 0・WARN 13（グラデ 11・影 9・2.86:1・大きさ 11段・問いかけの見出し）。
+
+## 真似る型（LayerX・Mistral AI・Linear・Mercury・Runway・Clay・Resend・Oxide・PostHog・Attio・Ramp・Railway・Raycast・Vercel・Cursor・Fly.io の16で確かめた）
 - 会社サイトは「志・事業の地図・ニュース・連絡先」に絞り、事業は1ページ（LayerX：アンカー、Mistral：/products/ のタイル5枚・2,344px、Linear：トップの柱4本＋柱ごとのページ、Runway：トップの3製品の3列＋製品ごとのページ）で並べ、プロダクトの本体と採用の応募は外へ渡す（LayerX：別ドメインと外部ATS、Mistral：Ashby、Linear：募集の詳細は自サイト・Apply だけ Ashby、Runway：Ashby と Google フォーム）。
 - ヘッダーの右端に、目立つ形の行動を置く（LayerX：Join Us の丸いボタン、Mistral：黒の Login と Get in touch、Linear：#e5e5e6 の Sign up）。ヘッダーは隠さない（Mistral 48px、Linear 73px・blur(20px)・下線 白8%、Runway 68px・白95%＋blur(12px)、上の告知の帯 48px だけ送ると流れる）。下がり窓は、項目が8つ以下なら1列の小さな窓（LayerX 5項目、Mistral 1行 57px）、段階と1語の項目が混ざるなら1枚の板（Linear：860px に2行4つ＋1語4つ＋「New と最新の更新」の行、opacity と scale(.98→1) .16s、大きさの替わり .22s）。
 - トップは1文で始め、数字の帯を置かない（LayerX：h1 60px、Mistral：96px の1文＋最新の1件、Linear：h1 64px＋1文＋「New Loops →」、Runway：動画の上に h1 56px＋1文 16px＋ボタン1つ）。1文は h1 にし、最初から見える状態で HTML に置く（Mistral は aria-hidden の p、Linear は JS を待って 6.4〜8.2 秒見えない）。
@@ -277,6 +292,13 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - 会社の歴史が浅い会社は、分野の歴史の年表を置き、最後の行を「あなた」にして採用へつなぐ（Cursor：/future の 23行、2026 You → Join us）。ただし会社概要の表は別に置く（Cursor は無く、foundingDate が JSON-LD だけ）。
 - 変更履歴の札4つ（日付＋題）を、トップ・製品・ブログに同じ形で置く（Cursor：3ページとも同じ4枚。Linear のトップの変更履歴と同じ考え）。営業の入口は来た場所を URL に残す（Cursor：?source=navbar・?source=hero_request_demo）。
 
+- 1人の描き手の手描きの絵を、最初の画面・用途の札・事業のページの終わり・ブログの札まで同じ線と色の組で通す（Fly.io：/about に Illustrator として載る1人、紫・珊瑚・青緑）。Railway の「列車の世界の言葉」、PostHog の OS の画面と並ぶ「1つの世界」の作り方。
+- メガメニューは、群名つきの3列（題 15px＋説明 14.5px の2行）と、説明なしの短い項目を縦線で分けた4列目にする（Fly.io：Products 1150×400px・4群 15項目・群名 12px .08em 大文字）。ホバーだけで開くなら、押す・↓キーでも開くようにする（Fly.io は aria-expanded なし）。
+- 会社の数字は2つだけ、顧客のロゴの格子と声の間に、見出しの書体で置く（Fly.io：1.6M+／53%、48px #6d28d9、縦の罫）。Railway の「1つを h2 の文の中で」と並ぶ選択肢。
+- 求人の詳細に、給与の幅・選考の段ごとの時間と合計・その仕事の大変なことを書く（Fly.io：$180,000〜$225,000、約5時間＝書く → 課題 2〜3時間 → 電話 15〜20分 → 一緒に 2時間 → CEO 30分、「We don’t want to sell you a bill of goods」の4項目）。Oxide の全員同じ給与・Railway の分の内訳と同じ考え。
+- 事業のページは、仕組みをタブ4つ（パネルごとに開閉）→ 用途 3 → 料金の札 3 → FAQ の順にする（Fly.io /machines/）。
+- 字の色は灰色を使わず、地の色相と同じ1色相で明るさの段にする（Fly.io：#22183c 15.8:1 → #42385f 10.7:1 → #5b4f78 7.4:1 → #6d5f8f 5.7:1）。Cursor の透明度の段と並ぶ選択肢。
+
 ## 反面教師
 - 会社概要に規模の数字（社員数・資本金）が無く、導入社数が本文に埋もれる（LayerX）。数字は会社概要かトップに置く。
 - 見出しを1文字ずつ span に分けて動かし、読み上げで切れて見える。PC 用と SP 用の見出しを二重に置く（LayerX）。
@@ -332,3 +354,6 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - 採用が 0件なのに、選ぶ物の無い絞り込み2つを残し、次の時期も窓口も書かない。トップと /future の「加わる」「Join us」がそこに着く（Cursor：「No open positions at this time.」1行）。
 - ブログの分類のリンクが英語の分類と訳した分類で二重になり（11本のうち4語）、札の分類の字（「会社名」「リサーチ」）も一覧と揃わない（Cursor。rules.md 76）。
 - 最初の 900px を告知に使い、事業の一文が2画面目（y=1,012px）。和文の書体を指定しておらず端末任せ、SP の本文 15px。どのページも計測・テスト・同意の窓の 3.27MB を読み、GTM は自社のパスに通す（Cursor）。
+- ブログの 220本を1ページに並べ、札に日付も分類も無い（Fly.io：PC 43,401px・SP 127,403px、いつの記事かは題の中の「October 16 ’26」でしか分からない）。Mercury のブログの札と同じ穴。
+- いちばん押してほしいボタンを珊瑚 #f86d60 に白い字で 2.86:1（Fly.io の Sign Up・Start free）。新旧2世代の作りが混ざり、ボタンの色（珊瑚と violet）・板の説明・フッターの群がページで違う（Fly.io：/jobs/・/blog/ が古い作り）。
+- 会社とチームのページでも決済の stripe.js 1,250KB と CSS 986KB を読む（Fly.io：top・about・machines）。会社のページにチームの顔しか無く、沿革・所在・代表の言葉が無い。About と Jobs がヘッダーに無い。/jobs/・/blog/ の JSON-LD 0（Fly.io）。

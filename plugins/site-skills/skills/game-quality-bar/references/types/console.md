@@ -184,7 +184,20 @@
 - **重さ**：measure.js：top PC 6.50／SP 5.50MB、world 6.39／5.42、news 6.68／6.25、DLC 6.43／6.00MB。うち Next の Link の先読み（RSC）が展開後 1.33〜2.33MB（20〜35%、top で他の8ページ、news で15ページ）。上位はにじみの webp 986KB・JS 480KB・HTML 464KB。転送（圧縮後）は top で自ホスト 3,190KB・DatoCMS 466KB。
 - **inspect（top）**：FAIL 0・WARN 14（説明 269字・暗い最初の画面・本文の 54% が灰色・中央揃え 88% など）。
 
-## 真似る型（Z-A・P3R・Expedition 33・Baldur's Gate 3・Sea of Stars・Cyberpunk 2077・FINAL FANTASY VII REBIRTH・ドラゴンクエストVII Reimagined・モンスターハンターワイルズ・スプラトゥーン3・オクトパストラベラー0・龍が如く 極３・VALORANT・Marathon・Lies of P の15で確かめた）
+### 『Hytale』公式（https://hytale.com/ ・2026-12-27 解剖、2026-01-13 から早期アクセス・海外〔Hypixel Studios、カナダ〕。PC 専用（Windows・macOS・Linux のランチャー）、自前のストア store.hytale.com。歩いた5ページ：/・/game・/news・store.hytale.com/・/download。人物のページは無い）
+- **最初の画面**：暗くした描き込みの絵1枚の真ん中にロゴ 480×253（y=172）→ h1「HYTALE IS AVAILABLE NOW!」Lexend 30px・字間 1.5px（白→水色のグラデーション）→ 1文 20px → PURCHASE 260×48（細い枠と画面幅の横線の台）。押せるのはこれだけ。発売日・機種は書かない。video・iframe 0。ヘッダー 100px は固定しない。
+- **動画**：トレーラーは「WATCH TRAILER (OPENS IN NEW TAB)」で YouTube の新しいタブへ。ページの通信 +0KB、サムネ 181KB だけ。Store の MIX 'N' MATCH は押すと GIF で +33,833KB。
+- **人物**：無い。だれが出るかに近いのは Store の版ごとのセット（衣装）で、`button aria-label="View … Set details"` → 絵3枚の丸送りのモーダル（+159KB）。Esc で閉じて押したボタンにフォーカスが戻る。URL は変わらない。
+- **世界（/game）**：六角の入口3つ（#adventure・#minigames・#tools、URL に残る）→ 銀の札の章題（Lexend 24px／56px、SP 20px）→ 左右交互のパネル（金の見出し 24px＋60% から消える 1px の線＋文 17.6px／31.68px）。作りかけの章に UNDER CONSTRUCTION。
+- **章の菱形ナビ**：左 32px・縦の真ん中に固定 48×149（地 黒 90%、上下 24px の三角）。scrollY が画面の 0.5 を過ぎて出る（opacity・visibility .3s）、いまの章は「上端から 200px の線」で `aria-current="location"`、押すと scrollIntoView（reduce なら auto）＋章に tabindex=-1 で focus。拾い方は window の scroll。SP では下に横向きに出て本文に重なる。
+- **ニュース（/news）**：約88件を1ページ（送り無し）。札は絵 272×140＋題 Lexend 16px 400 #d29f32＋抜粋2行＋日付・カテゴリ。カテゴリの選択（11項目）は別ページ /news/narrative-lore へ移り h1 も「BLOG: NARRATIVE/LORE」（1,057ms・+32KB）。札の絵は 3840×2160 の PNG（7,148KB）を lazy 0 で、/news 63.35MB・トップ 26.12MB の 97%。
+- **買う（Store）**：版3つの札 350×500（PC 3列／SP 1列）を名前の色で見分ける：STANDARD #bcd85e・SUPPORTER #fa7510・CURSEBREAKER #bf4af2（Lexend 15.6px 700）。下に値段の台（幅 350・地 #161f2a・角 8px、値段 18px 600 #69a2e3、値段の行は 44px を先に空ける）と PURCHASE:GIFT＝7:2（高さ 48px）。セールは取り消し線の元値・−15%・「Sale ends 1月7日 14:01」（見る人の言語と時刻）。読み込み中は同じ形の骨組み（札・値段の行・ボタン2本、shimmer 1.5s、reduce で止まる）。持っている人はボタンが Upgrade に。US$19.99／34.99／69.99→59.49。値段は headless.tebex.io から。
+- **買う前の注意**：早期アクセスの注意を /game の黄の帯・Store と /download の橙の枠の3か所で同じ言葉で。Store では「コントローラー未対応」まで書いて /accessibility へ。押すと PrePurchaseWarningModal（押していない）。
+- **配る（/download）**：見ている人の OS を当てた主ボタン1つ（Mac の UA で「DOWNLOAD FOR MACOS」約 360×60）＋下に Windows・macOS・Linux。
+- **表記**：年齢区分は5ページとも0件。権利はフッター。英語だけ（hreflang 0）。`forced-colors:active` 8か所でグラデーションの字を CanvasText に戻す。Skip to main content あり。
+- **重さ**：measure.js：top PC 26.12／SP 26.12MB（PNG 25,556KB）、/game 1.92MB、/news 63.35MB（PNG 47,562KB・JPEG 11,286KB）、Store 2.07／1.72MB、/download 0.79MB。書体は可変 woff2 2本 69KB＋寸法を合わせた Arial の代わり。全ページで Cloudflare Turnstile 89KB。
+
+## 真似る型（Z-A・P3R・Expedition 33・Baldur's Gate 3・Sea of Stars・Cyberpunk 2077・FINAL FANTASY VII REBIRTH・ドラゴンクエストVII Reimagined・モンスターハンターワイルズ・スプラトゥーン3・オクトパストラベラー0・龍が如く 極３・VALORANT・Marathon・Lies of P・Hytale の16で確かめた）
 - **機種×版の値段・発売日・年齢区分を、1か所に文字で並べる。**Z-A は商品詳細の仕様表（14項目の定義リスト）、P3R は全ページ末尾の SPEC（7項目、価格は全版を1つの欄に）。どちらも値段と CERO が文字で読めるのはそこだけだった。作るときは、その表を購入の区画にも置き、年齢区分を値段の横に出す。
 - **パッケージの買う先は、ストアのボタン1つでなく店の一覧にする。**Z-A はダウンロードカード16チェーン＋ダウンロード番号6ショップの店名リスト、P3R は26店のカード（店舗オリジナル特典つき）を PS5／PS4 で切り替え。店ごとの特典があるなら、店のカードに特典名と版のボタンを入れる。ボタンの名前には店・版・機種を書く（P3R は117個とも名前が無い）。
 - **版は「パッケージ／ダウンロード」の2つのタブか区画で分ける。**Z-A は商品5枚を1つの詳細ページの `#anc01〜04` に分け、価格をパッケージ・DL・Switch 2 Edition の別に書く、P3R は 640×60 のタブ2つ。限定版の同梱物は版×品の ○×表にする（P3R：4版×6品）。
@@ -214,6 +227,11 @@
 - **特徴・特集の切り替えは自動で送らず、押した時だけ替え、いまの位置を大きく出す。**Marathon は札5つ（aria-pressed、押して 92ms）、Lies of P は4枚の送りに「01 / 04」（brilon 46px）と菱形の矢印（8秒待っても送らない）。作るときは矢印・札に名前、← → キー、`?card=` に残す（Lies of P の矢印は名前なし・キーなし）。
 
 ## 真似る候補（見本1つ。2つ目で確かめたら「真似る型」へ上げる）
+- 版の札を名前の色で見分け、中身の一覧・PACK DETAILS の見出しも同じ色にして、上から下まで版を色で追えるようにする（Hytale：#bcd85e・#fa7510・#bf4af2）。
+- 値段の台に「買う」と「贈る」を 7:2・高さ 48px で並べ、読み込み中は札・値段の行・ボタンと同じ形の骨組みを出す（Hytale の Store：350×500、値段の行 44px）。
+- 早期アクセスの注意を、世界・買う・ダウンロードの3か所に同じ言葉で置き、足りない物（コントローラー未対応）を名前で書いて Accessibility へつなぐ（Hytale）。
+- PC のダウンロードは、見ている人の OS を当てた主ボタン1つ＋ほかの OS の小さな3つ（Hytale /download）。
+- 章の菱形ナビは画面の半分を過ぎてから出し、いまの章を aria-current="location"、押したら章にフォーカスを移し、reduce では smooth をやめる（Hytale /game）。作るときは IntersectionObserver で拾い、SP では本文に重ねない。
 - 章の題を「頭文字を四角い額に入れた大きな1字＋小文字の残り」にし、全ページの章で同じ形にする（Lies of P：66.07px の額＋54px lowercase）。頭文字は `span` で割らず `::first-letter` で（Lies of P は「L ies of p」と読まれる）。
 - 章の地を2つ（夜・羊皮紙）で交代させ、境目を作品の素材の形（インクのにじみ）で破る。羊皮紙の章の下の角を大きく丸める（Lies of P：#12161a／#d4ccc4、にじみ 986KB は重いので SVG か小さい画像に）。
 - 版の札の店の行き先を、パッケージの通販（iam8bit）まで同じ段に並べる（Lies of P の Complete Edition：Nintendo と iam8bit）。

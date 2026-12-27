@@ -423,4 +423,10 @@
 - [ ] 連載の回のタブで、回を替えると URL が変わるか。見えていない回の画像を最初に読んでいないか（Ableton Blog：URL 変わらず、8回分のサムネイル 1,377KB）
 - [ ] 動画の facade の画像の alt か、押すボタンの名前が、何の動画かを言っているか（Ableton Blog：「Blank placeholder image」）
 - [ ] CSS を link で読んだあと、JS が同じ CSS を取り直していないか（Ableton Blog：記事で XHR 10件）
-
+- [ ] 分類の絞り込みの印の形と、選べる数が合っているか。四角の印なら複数選べ、1つだけなら丸か押した札か（PFN Blog：四角の印 18個で、2つ目を押すと前が外れる）
+- [ ] 一覧のカードの絵に動く GIF が無いか。画像の最適化を通しても GIF は変換されないことを確かめたか（PFN Blog：next/image で 6,766KB のまま）
+- [ ] CSS に、その画面で描かない書体の base64 が入っていないか（PFN Blog：Inter・JetBrains Mono 約931KB を全ページで）
+- [ ] 図を base64 で HTML に入れていないか。RSC などの payload で HTML の中身が2回入っていないか（PFN Blog の図の記事：約827KB）
+- [ ] コードの pre が1つか。SP で white-space:pre-wrap にして字下げを崩していないか（PFN Blog：pre の中に pre・SP は折り返し）
+- [ ] og:image・JSON-LD の画像の URL に期限（署名つきの URL）が無いか（PFN Blog：7日で切れる S3 の URL）
+- [ ] SP で題 h1 が本文の h2 より大きいか（PFN Blog：SP は h1・h2 とも 24px）

@@ -196,8 +196,19 @@
 - **買う前の不安**：詳細の開閉「Shipping Info」1手に、地域ごとの1行（UK DPD Next Day £5・£150 以上無料／USA £15・£250／Europe £18・£250／Rest of world £20・£250／London の工房で受け取り無料）と「平日12時までの注文は当日に梱包・集荷」。/pages/shipping-returns に年末の締め（12月23日12時 GMT 以降は12月29日から出荷）、米国は DDP、返品は受け取りから14日以内に申し込み＋14日以内に送る、英国はサイズ交換・店のクレジット・返金、セールも同じ条件。
 - **データ・重さ**：詳細の JSON-LD は Product とサイズごとの Offer 6つ（GBP 425、InStock／OutOfStock）、AggregateRating・BreadcrumbList・送料と返品なし。詳細に h1 が4つ、Styled With の写真8枚の alt が全部「Story mfg.」。PC で top 18.01・list 21.63・item 30.26（動画 13.4MB）・cart 14.88・guide 14.60MB（SP 10.18・16.28・10.39・9.74・9.84MB）。どのページも JS 6〜7MB、Klaviyo のメール登録の窓の GIF 4,517KB（PC の全ページ）、サイズ表のアプリの JS 1,092KB。本家のトップの inspect は FAIL 2 / WARN 7（本文 13px、帯 2.59:1、本文 100% 中央）。
 
+### LEMAIRE（https://www.lemaire.fr/ ・2026-12-27 計測・服（シャツ・コート・鞄・靴）・フランス（パリ）・Shopify のテーマ t/133 を自前で作り替え（AKQA Paris、D&AD Wood Pencil）。表示は France・EUR・English）
+- **位置づけ**：地 #fdfbf9・字 #100a0d・灰4段（#3e3b3b・#77716e・#afa9a9・#dad5d0）・ボタンとフッター #242121 で、彩りの色は0。字は BrownStd（大文字の札、12〜24px・字間 .72〜1.44px）と GaramondPremrPro（本文・値段 14〜18px）の2書体だけ、行間は全段 1.2、html の文字の大きさ 10px で段を rem に。
+- **一覧**（/collections/men-shirts、76品）：PC 4列 349px・隙間 8px（SP 2列 191px）、写真 349×483（縦 1.385）。PC は名前を「TWO POCKETS SHIRT」12px 大文字と素材「Light cotton twill」Garamond 14px #77716e の2行に割り、値段は右端 16px、「2 colors」14px（色の見本なし）。SP は名前を割らず 14px で3行。指を乗せると写真の横送り・矢印・下端 1px の線・お気に入りが .3s で出る。16枚ずつ5ページ（1 2 3 … 5 ›）。
+- **絞り込み**：PC は「FILTER +」で格子の上に6列の板（SIZE 7・CATEGORY 1・PRODUCT TYPE 2・GENDER 2・MATERIAL 9・COLOR 12〔12px の四角〕）を差し込み、格子を押し下げる。押した瞬間に URL（?filter.p.m.product.filter_color=Black）で読み直し（PC +623KB）、「FILTER (1)」と項目の下線・×。下の「APPLY (23)」は閉じるだけのボタンで、見える件数はこの札だけ（項目ごとの「(23 products)」は読み上げ用の隠した字）。0件の項目は #afa9a9 で残す（Black で Lyocell）。SP は全画面の板で項目を2列。並べ替え 9種・初期値 Featured。
+- **詳細のファーストビュー**：PC は左 719px に1枚目の写真（sticky）、右にパンくず（y=206）・名前 18px 大文字（y=238）・素材・タブ3つ（説明の1行目にモデルの身長と着たサイズ「187 cm … size 48 (M)」）・COLOR と 16px の四角2つ（今の色に 16px の下線、色ごとに別の商品へのリンク）・黒い帯「SELECT SIZE　490€」354×40（y=551）・「Estimated delivery date: Dec 28」10px と SIZE GUIDE。SP は写真 390×540 の横送り、名前 y≈636、帯 y≈757。**詳細にサイズのボタンも数量も無い**。
+- **サイズの板（1押しで入る）**：帯を押すと、PC は右から幅 1/3（最大 482px）、SP は下から中身の高さ（約 360px）の板。後ろは #ffffff80＋blur(4px)、opacity .3s ease。サイズを 24px おきに1行ずつ：品切れは span に `<s>` 16px #77716e（4.65:1）と右端の「Notify me」12px 下線（押すと真ん中に入荷通知の窓がもう1枚）、在庫ありは button で、**押した瞬間に /cart/add.js へ送り、板をかごの板に入れ替える**（flow.js で PC +31KB・SP +27KB）。板の題は「Select a size」で、押すと入るとは書かない。在庫が1サイズだけの品は帯そのものがボタン（.single-variant、min-width 280px）。サイズ表（7か国の対照 FR・KR・US・JP・UK・EU・IT と cm の4寸法）・店の在庫・素材の出どころも同じ板の中身の差し替え。
+- **かご**：PC は右から 480px（translate(100%)→0、200ms ease、幕は同じ）、SP は全画面。行に写真 100×126・名前・「Size 52 ⌄」（かごでサイズを替えられる）・「Qty: − 1 +」・Delete、下に ESTIMATED TOTAL と CHECK OUT。空の板は「YOUR CART IS EMPTY」と CONTINUE SHOPPING だけ。送料はいつでも無料なので残りの部品は無い。/cart のページ（空）は崩れて h1 が見えない。
+- **固定の帯**：購入の帯が画面の上へ出て、フッターが見えないときだけ（IntersectionObserver）、下から PC 72.8px（名前・色・SELECT SIZE）、SP は帯だけを translateY .3s ease-in-out で出す。
+- **買う前の不安**：全ページのフッターに「Free standard shipping / Free returns within 14 days」と「Return period extended to 4th January 2027 for orders placed between 4th and 21st December 2026」、支払い6種。詳細の「SHIPPING & RETURN ›」で FAQ（1手、6段の開閉）。送料の額と届く日数は手続きの中（FAQ）。
+- **データ・重さ**：詳細の JSON-LD は Product と Offer 1つ（在庫のある 52 の SKU だけ、EUR 490.0）、BreadcrumbList・送料・返品なし。alt の無い img 0。PC で top 16.14・list 16.21・item 18.54・cart（空）16.35・guide 14.68MB（SP もほぼ同じ）、どのページも JS 12.7〜14.4MB（数の上限のアプリ minmaxify 1,682KB・手続きの JS 1,637KB・不正検知・同意・推薦など）で、写真は 0.3〜0.9MB。詳細を開くと一覧の HTML 1,432KB も取る。本家のトップの inspect は FAIL 0 / WARN 3（13px 未満 10%・写真と文字だけ・SP のピル 4）。
+
 ## 真似る型
-見本は Allbirds・Tracksmith・土屋鞄製造所・ASKET・VEJA・SOU・SOU・スキマ・minä perhonen・AURALEE・45R・Mame Kurogouchi・KAPITAL・Paloma Wool・BODE・Story mfg. の15。2つ以上で同じだったことを型にする（値はどれのものかを添える）。
+見本は Allbirds・Tracksmith・土屋鞄製造所・ASKET・VEJA・SOU・SOU・スキマ・minä perhonen・AURALEE・45R・Mame Kurogouchi・KAPITAL・Paloma Wool・BODE・Story mfg.・LEMAIRE の16。2つ以上で同じだったことを型にする（値はどれのものかを添える）。
 1. **品切れのサイズ・色は消さずに斜線で残し、押せるようにする。押したら購入のボタンを入荷通知に替える**（Allbirds：14個の四角に斜線＋薄く、押すと「NOTIFY ME」。Tracksmith：50×32 の枠に 1px の斜線、押すとメールか電話の欄。土屋鞄：34px の丸に斜線、押すと「在庫なし」と白の「売り切れ」＋藍の「入荷お知らせ登録」413×48）。ASKET：丈の格子で打ち消し線（灰）＋黒の「Notify Me」、押すと「Available: Spring 2027」）。VEJA：#888 の枠で残して押せ、押すと黒の「NOTIFY ME」（斜線なし・3.54:1＝斜線は足す）。入荷の時期を書いたのは ASKET だけ（季節で）。作るときは時期を書き、メールマガジンの登録を最初からチェックしない（ASKET は未チェック、土屋鞄は入っている）。 45R：サイズの行に「Thank you Sold out ×」と書いて残し、選ぶとボタンが「次回入荷のお知らせを受け取る」（#436381）に替わる。
 2. **サイズを選ぶまで、購入のボタンに何を選ぶかを書いて押せなくする**（Allbirds・Tracksmith とも「SELECT A SIZE」）。選ぶと URL にバリエーションを残す（Allbirds ?size=…&variant=…、Tracksmith ?sku=…、土屋鞄 ?variant=）。VEJA は押せるまま、押すとサイズの下に「*Please select a size」11px #d80000（13px 以上にする）。押せない状態の文字は読めるように（Tracksmith は opacity .2 で 1.28:1、ASKET は「Add to cart」のまま #b2b2b2 に白で 2.12:1 で、何を選ぶかも言わない＝反面教師）。 Mame Kurogouchi：ボタンは押せるまま「ADD TO CART」で、押すと「※SIZEを選択してください。」11px #cc0000 を出して止める（VEJA と同じ形。字を 13px 以上にし、欄へ戻す）。
 3. **色は丸い見本、選んだ色の名前を上の行で言い直す**（Allbirds 36px の丸を2色に斜めに塗り分け、Tracksmith 36px（SP 40px）に「COLOR: NAVY/IVORY」、土屋鞄 34px に「Color: 【数量限定色】シェードウォームグレー」）。色ごとに写真が替わる。見本には枠を付ける（土屋鞄のアクアグリーン #88bfbf は白に 2.05 で溶ける）。
@@ -250,6 +261,10 @@
 46. **絞り込みを、押すとすぐ効く札の列にし、選んだ札だけを色で塗って × を付け、1つでも選んだら「Clear」を出す**（Story mfg.：3段 24枚、1,000ms まとめて待ってから読み直し、URL に filter。Paloma Wool の型38、Allbirds・Tracksmith・土屋鞄の型5の × と同じ考えを、選ぶ場所そのもので）。件数を言い直す（Story mfg. は件数が無い＝直し）。
 47. **一覧のカードに指を乗せたら、撮った場所の違う2枚目の写真を重ね、名前と値段を印の色にする**（Story mfg.：白い波板の壁 → ショールーム・木箱の前、opacity .2s、#975941。Paloma Wool の型40「寄り→引き」、Tracksmith の「平置き→着用」に並ぶ）。品切れのカードは写真を薄くせず、名前と「Sold out」に打ち消し線（Story mfg.）。
 48. **残りの数の言葉は、選んだサイズの在庫で言い直す**（Story mfg. の反面教師：「1 Remaining」が品切れの L を選んでも残る。SOU・SOU は行ごとに「※残り在庫数：8」、45R は行ごとに「残りわずか △」）。品切れのサイズを選んだら残りの言葉を消し、「L は品切れ」と次の手（入荷の知らせ・別のサイズ）にする。
+
+49. **購入の列を色・名前・値段だけにし、サイズは値段を入れた帯（「SELECT SIZE　490€」）で開く板で選ばせ、在庫のある行を押したらそのままかごへ入れる**（LEMAIRE：PC 右から 1/3・最大 482px、SP 下から中身の高さ、幕 #ffffff80＋blur 4px）。作るなら、板の題で「選ぶとかごに入る」と言い、かごの行にサイズの select を置いて間違いを戻せるようにする（LEMAIRE は題が「Select a size」のまま、かごに「Size 52 ⌄」）。
+50. **サイズ表・店の在庫・素材の出どころ・かごを、全部同じ幅・同じ幕の板の中身の差し替えで出す**（LEMAIRE：__content-sizes／guide／stores／traceability、かごも 480px と同じ幕。BODE の型43・rules 73 と同じ考え）。
+51. **一覧のカードの名前を「品名／素材」の2行に割り、素材を書体と色で弱く出し、色は見本でなく「2 colors」の数だけ書く**（LEMAIRE：12px の大文字＋Garamond 14px #77716e。SP では割らずに3行）。
 
 ## 反面教師
 - 残りの数「1 Remaining」を商品に1つだけ持ち、サイズを替えても、品切れのサイズを選んでも出したままにする（Story mfg.）。
@@ -318,3 +333,5 @@
 - 品切れのサイズを押すと押せない「Out of stock」で止まり、入荷通知の form は data-waitlist="false" で隠したまま。FAQ は「メールで品名・サイズ・色を送って」（BODE）。
 - 送料の金額が詳細・かご・Returns・FAQ に0回、かごは Subtotal だけ。JSON-LD は5ページとも 0、選んだサイズで URL が変わらない（BODE）。
 - 全ページの下にニュースレターの板（PC 208〜244px・SP 247〜259px）と2つ目の h1。手続きの JS 1,734KB を返品のページでも読み、一覧の写真 49枚を lazy にしない（BODE）。
+- サイズの行を押した瞬間にかごへ入るのに、板の題が「Select a size」のままで言わない。品切れの入荷通知を、板の上にもう1枚の窓で重ねる（LEMAIRE）。
+- 件数を絞り込みの板を閉じるボタンの札「APPLY (23)」にだけ出し、一覧の題の横にも項目ごとにも見える字で出さない。空の /cart のページが崩れて h1 が見えない（LEMAIRE）。

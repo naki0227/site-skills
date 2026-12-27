@@ -228,8 +228,21 @@ PC 1440×900 / SP 390×844。見たページ：トップ（記事件数：604件
 - **データと重さ**：BlogPosting（author は Person の name と /authors/{uuid}/、inLanguage ja）＋BreadcrumbList（2段目 /?category=）。og:image 960×540 PNG。トップ 11.06MB（PC＝SP・78件）の 70% が /search-index/ja.json（展開 7.98MB・転送 2.21MB・max-age=0）を一覧の度に。list 11.10MB、article 2.28MB（SP 2.06MB）、long 1.82MB（SP 1.55MB）。画面に入ったカードの _next/data を先読み。
 - **inspect（トップ）**：FAIL 1（最初の3画面の枠線 43）／WARN 14。単語の途中の折り返し PC 21・SP 12か所、SP の説明 14px、書体の指定なし。
 
+### PFN Blog（https://www.preferred.jp/ja/blog ・2026-12-27 計測）
+PC 1440×900 / SP 390×844。見たページ：ブログのトップ（3つの棚）、テクノロジーの一覧（/ja/blog/tech、61ページ）、記事（DRANET の IPAM・h2 5・h3 12・h4 5・図10・コード4・表2・PC 19,516px）、図の記事（train loss と翻訳スコア・h2 6・h3 7・図3・表3・PC 10,103px）。Preferred Networks の会社のサイトの中のブログ。Next.js（App Router）・CMS は Kuroco・Tailwind v4・Splide・Mantine。
+- **本文**：.wysiwyg-body.blog-body が記事の列 1000px いっぱい（x=220）。16px／32px（2.0）・字間 .05em（.8px）・#333（12.63:1）・palt。1行 約59字（SP 358px・15px／30px で約20字）。段落の後 36px。h2 28px／42px 700・上 40px・下 20px、h3 24px・上 32px、h4 20px・上 26px（SP は 24・21・18px）。SP は題 h1 24px と h2 24px が同じ大きさ。リンクは #333 のまま下線 1px・offset 2px、かざすと #1a4aff で下線が消える .2s、:focus は outline:none。リストの li の下 21px。
+- **記事の頭**：パンくず 12px #90a1b9（2.63:1）→ 日付 time 16px（不透明度 .7）→ 分類の札（16px #1a4aff・1px の輪・全丸・内 4px 10px）＋#タグ3（16px #1a4aff・線なし）→ 題 h1 30px／45px 500・字間 1.5px（SP 24px／36px）→ 著者名 18px 500（顔なし）。間 16px、本文の前 40px。アイキャッチ・リード・読む時間・更新日は画面に無い。
+- **目次**：無い。h2・h3 の id は全部 ""（記事 17・図の記事 13）。進み具合の線も無い。頭は fixed 84px（SP 88px）で隠れない。
+- **部品**：コードは CMS が `<pre><pre><code class="hljs language-yaml">` と2重に書き出し、地 #1e293b・字 #e2e8f0（11.87:1）・角 8px・余白 13px＋13px。Courier New 14px／22.4px（SP 13px・内 16px・white-space:pre-wrap で YAML の字下げが折り返しで崩れる）。highlight.js の GitHub Dark の色（attr #79c0ff 7.52:1・string #a5d6ff・bullet #f2cc60）。コピー・言語名は無い。文中のコード #dc2626／#f1f5f9（4.41:1）・1px #e2e8f0。図は figure 上下 21px・img に width／height（元の大きさ）・縦長は 600px、figcaption 14px／25.2px #64748b（4.76:1）で「図1: …」を書き手が書く。alt は図の言っていることを文で（alt 無し 0）。図の凡例は色と線種の両方。表は .table-scroll で包み、上の罫と行の下だけ 1px rgba(0,0,0,.2)、th 500、768px 以下で tbody に min-width 600px。
+- **記事の終わり**：上 80px に「‹ テクノロジー一覧へ」20px（255×48px）1つだけ → 会社共通の採用の帯（写真＋紺のグラデーション、角 16px）→ 問い合わせの帯 → 足 927px。著者紹介・関連・前後・共有・購読は無い。
+- **一覧**：灰の面（#f7f7f8・1px rgba(0,0,0,.1)・角 16px）に、分類18個を四角の印（18px の SVG・#45556c／選択 #1a4aff）で並べ、下にキーワード欄（270px・下線 1px #90a1b9・placeholder を #000 で・label 無し）。四角なのに1つしか選べず、押すと URL が /ja/blog/tech/compiler に（84ms で反応・+144KB）、2つ目で /robotics に替わる。言葉は ?s=LLM（14ページ、ページ送りは /page/2?s=LLM で持ち越す）、当たらないと「該当する記事が見つかりませんでした。」の1文。SP は「絞り込む」356×72px（紺のグラデーション）の中に畳む。カード 373px・3列・間 40px・9本ずつ・61ページ（544本）。絵の箱 aspect-ratio 373/240・角 8px・地 #e9e9eb・cover・lazy、絵の無い記事は会社のロゴの絵。日付と札「tech」→ 題 18px／27px 500 → 顔 56px＋名前 18px。絵と題が別々の a。ページ送り 32×32px・角 4px。
+- **トップ**：題「PFN Blog」60px／78px 400 を linear-gradient(160deg,#010947,#0043af 51%,#0046ff) で文字に切り抜く（SP 48px）→ 説明1行 → 棚の切り替え3つ（同じ灰の面・内 40px 60px、button で URL を変えずにその棚へスクロール）→ 棚ごとに 題 48px・説明・「…をもっと見る ›」288×56px #1a4aff・Splide のカルーセル（PC 3枚ずつ・点 10px・自動で送らない・transform .4s cubic-bezier(.25,1,.5,1)）。ビジネス・カルチャー8本・テクノロジー9本・ランチタイムトーク（代表の紹介とメールマガジン、Vol.84〜82）。
+- **広告と同意**：広告 0。自前の cookie-consent（cdn.preferred.tech）の白い帯が下に重なる。PC 1440×212px（24%）、SP 390×446px（53%）。ボタン 30px の高さ・「拒否」無し（× で閉じる）。CLS：トップ PC 0.0017・SP 0.0561、記事 PC 0.0029・SP 0.0127。
+- **データと重さ**：記事は @graph に WebSite・ImageObject・WebPage・BlogPosting・Person・Organization（author は Person の配列と worksFor）。BreadcrumbList 無し。og:image と ImageObject の url が S3 の署名つき URL（X-Amz-Expires=604800・7日で切れる）。og:description は全記事共通。トップ・一覧の JSON-LD 0。HTML は no-store。重さ：トップ 10.25MB（SP 10.34）・一覧 9.92MB の 66% はカード1枚の動く GIF 6,766KB（_next/image を通すが GIF は変換されない）。記事 4.02MB・図の記事 4.12MB。全ページの CSS 1,002KB のうち約931KB は Mantine の CSS に base64 で埋め込んだ Inter 4本・JetBrains Mono 3本で、ブログでは描かない。図の記事の HTML 1,260KB は図3枚を base64 で入れ、RSC の payload にもう一度入る（約827KB）。Noto Sans JP は next/font で 400・500・700 を各124の unicode-range に分け、記事で 951KB。
+- **inspect（トップ）**：FAIL 2（グラデーションの文字 5か所、PC・SP）／WARN 15。パンくず 2.63:1、変な所の折り返し PC 10・SP 11か所、最初の画面の説明 83字。本文 18px（PC）・13px 未満 0%。
+
 ## 真似る型
-見本15（メルカリエンジニアリング・LINEヤフー Tech Blog・DeNA Engineering・Smashing Magazine・SmartHR Tech Blog・The Fly Blog・CyberAgent Developers Blog・Josh W. Comeau・Visional Engineering Blog・Increment・pixiv inside・Zenn・ICS MEDIA・GMO Developers・KINTO Tech Blog）から。作るときの出発点。
+見本16（メルカリエンジニアリング・LINEヤフー Tech Blog・DeNA Engineering・Smashing Magazine・SmartHR Tech Blog・The Fly Blog・CyberAgent Developers Blog・Josh W. Comeau・Visional Engineering Blog・Increment・pixiv inside・Zenn・ICS MEDIA・GMO Developers・KINTO Tech Blog・PFN Blog）から。作るときの出発点。
 - 本文の箱は 780〜790px、16〜18px、行間 1.75〜2.0、段落の間は 20〜35px。1行は約43〜49字（メルカリエンジニアリング 780px・18px／36px、LINEヤフー Tech Blog 790px・16px／28px・字間 -0.4px）。DeNA Engineering の 870px・17px は約51字で長い。
 - 本文の色は題より1段薄い灰にし、比は 6:1 以上を保つ（LINEヤフー Tech Blog：本文 #616161 6.19:1・題 #1f1f1f 16.48:1）。
 - 節の切れ目は罫でなく上の余白で見せる（メルカリエンジニアリング：h2 の上 120px＋60px、DeNA Engineering：h2 の上 100px＋左 4px の線、LINEヤフー Tech Blog：h2 の上 40px）。h3 は h2 より一段小さく（DeNA Engineering は h2 と同じ 33px で崩れる）。SP でも h1 を一番大きく。
@@ -321,6 +334,13 @@ PC 1440×900 / SP 390×844。見たページ：トップ（記事件数：604件
 - カードの文字の箱の高さを固定し、題 2行・説明 3行で切ると、3列のカードの高さがそろう（KINTO Tech Blog：絵 16:9＋箱 156px・カード 293×367px）。
 - カテゴリの札をそのまま絞り込みのボタン（aria-pressed）にし、URL の ?category= と「記事件数：○件」を変える。記事の BreadcrumbList の2段目も同じ URL に（KINTO Tech Blog）。
 
+- 絞り込みと棚の切り替えを、同じ灰の面1つの形にする（PFN Blog：#f7f7f8・1px rgba(0,0,0,.1)・角 16px・内 40px 60px）。罫は rgba の .1 と .2 の2段にして、灰の16進を増やさない。
+- 分類を URL の道にし（/ja/blog/tech/compiler・/compiler/page/2）、言葉は ?s= でページ送りに持ち越す（PFN Blog）。1つしか選べないなら、印は四角でなく丸か aria-pressed の札に（本家は四角の印で、押すと前の印が外れる）。KINTO Tech Blog の ?category= の札と同じ考え。
+- 研究の図は、凡例を色と線種（実線・破線・一点鎖線・点線）の両方で分け、figcaption 14px に「図1: …」の番号を書き、本文から「（図1）」で指す。alt は図が言っていることを文で（PFN Blog の図の記事：alt の無い画像 0）。
+- 図の img に元の大きさの width・height を書き、CSS は max-width:100%・height:auto、縦長の図は 600px に抑える（PFN Blog：図10枚で記事の CLS 0.0029）。Visional Engineering Blog の「図の高さを画面の 80% まで」と組み合わせる。
+- 段落の後を 36px と広く取り、見出しの上は h2 40px・h3 32px・h4 26px と段で減らす（PFN Blog の .blog-body）。ただし本文の幅は 680〜790px に（本家 1000px は約59字）。
+- SP の表は tbody に min-width 600px、包む箱で横に送り、罫は上と行の下の 1px だけ（PFN Blog）。Smashing Magazine の「1行を1つの箱に積む」と、列の数で選ぶ（4列までなら積む、5列以上は送る）。
+
 ## 反面教師
 - コードの言語を書かずに自動判定させ、全言語分の色づけ JS を全記事で読む（メルカリエンジニアリング：1.2MB、判定も外れる）。言語は書き手が指定し、使う言語だけ読む。
 - 長い技術記事に目次が無い（メルカリエンジニアリング：本文の h2 8・h3 8、高さ15,659px でも無し）。
@@ -406,3 +426,9 @@ PC 1440×900 / SP 390×844。見たページ：トップ（記事件数：604件
 - SP 用の目次の開閉を作りながら、広い画面の aside の中に入れて一緒に隠し、1024px 未満で目次 0。いまの節の印も最初の項目のまま動かない（KINTO Tech Blog）。
 - 進み具合の線をページ全体の高さで割り、関連記事と採用の札の下で端に届く（KINTO Tech Blog）。本文の終わりで1にする。
 - 日本語の記事の日付を「December 22, 2026」と英語の月名で出し、更新日が無い（KINTO Tech Blog）。
+- 一覧のカードの絵に、動く GIF をそのまま出す（PFN Blog：6,766KB の GIF 1枚がトップと一覧の重さの 66%。next/image は GIF を変換しない）。一覧は止まった webp にし、動く絵は記事の中で video に。
+- 使わない書体を CSS に base64 で埋め込み、全ページで読む（PFN Blog：Mantine の CSS 1,002KB のうち Inter・JetBrains Mono の約931KB）。
+- 図を base64 で HTML に入れる（PFN Blog の図の記事：HTML 1,260KB、RSC の payload にもう一度入って約827KB）。図はファイルにして lazy で。
+- コードの pre を2重に書き出し、SP で pre-wrap にして字下げを崩す（PFN Blog：余白 13px＋13px、YAML が折り返す）。コピー・言語名も無い。
+- og:image を期限つきの署名 URL にする（PFN Blog：S3 の X-Amz-Expires=604800、7日で切れる）。
+- 本文の箱を記事の列いっぱいの 1000px にする（PFN Blog：1行 約59字）。目次も見出しの id も無い（19,516px・22見出し）。

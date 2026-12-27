@@ -182,8 +182,19 @@
 - **データと重さ**：PC top 6.45 / features 3.01 / pricing 3.51 / customers 9.29 / docs 3.01MB（SP 4.69 / 2.88 / 3.52 / 7.40 / 2.89）。全ページで style.css 523KB（色の字面 2,280・異なり 449、MDL の名残 #3f51b5 52回）・jQuery 3.7.1＋migrate・Vue の components.js 166KB・Material Icons 126KB。トップは声の動画 1,844KB も読む。タグ込みはトップ 11.48MB・66ホスト（GTM 3,351KB）。構造化データは BreadcrumbList だけ。トップに pageerror「headerSearch must be a HTMLElement」。
 - **見た目**：地 #f5f3f3、見出し #1f2124、本文 #3c3c3c・#403230、押すもの #04132b（角 8）・#10131c（角 4）、赤 #ef2e08・#ff2a00、赤橙のグラデーション #fe6248→#ff8431→#ffa86e→#ffe2cf。Noto Sans JP の1本・palt、body 14px/1.78・字間 .06em、700 と 600 が中心。transition は .3s・.2s・.25s の ease が中心、跳ねは (.34,1.56,.64,1) と (.2,1.12,.32,1)。reduce の規則 12。inspect（トップ）FAIL 5（pageerror・13px 未満 28%・グラデーションの字 6）・WARN 19。
 
+### DeployGate（株式会社DeployGate、テスト版アプリの配布・国内）https://deploygate.com/ja — 2026-12-27
+- **最初の画面**：148deg の #12100f（35.07%）→ #363433 の面 819px（下 120px はロゴの帯、地 rgba(255,255,255,.08)・上下 40px・20s linear infinite）。h1「開発中のアプリを URL ひとつで チームに届ける」72px/86.4px・700・3行（SP 40px）、説明 20px/32px・93字。主ボタン「無料で試す」360×50・#19b368・白 20px/700・角 6、副ボタン「Claude Code / Codexではじめる」360×46・白・#363433 16px・星の印 → 同じページの AI Setup（4,882px 下）。右に製品の画面の PNG 960×960 を 480px（725KB、緑の光は画像に描き込み、768px 未満で display:none）。ヘッダー 72px は地なし・absolute。Intercom が右下で4択の吹き出しを自分から開く。
+- **製品の見せ方**：実画面の画像1枚・Vimeo の動画（サムネイル 1040×585、押すと iframe autoplay）・AI Setup のコマンド4行。機能の章の絵は緑一色の服の人物の PNG 480px、後ろに淡い三角 triangle.png（840×680・282KB）を4回、大きさと位置を替えて敷く。
+- **機能の並べ方**：機能別（Distribution・Capture・Workspace・Integration＝製品のメニューの名前）を「英字の小見出し 20px/700 #19b368・下線 3px → 題 48px/57.6px 2行 → 2段落 16px/24px → 『機能の詳細をみる』320×50 → 絵 480px（左右交互）」で4回。課題別の入口は Use Case の業種3枚（ゲーム・金融・小売）で、トップと /features の下の両方に同じ3枚。/features/distribution はトップの題を h1 56px にし、小機能4つ（h3 40px・画像 400px 左右交互、動かない）。AI Setup は 720×539 の面（119.88deg の rgba(209,237,255,.88)→rgba(237,219,255,.88)・縁 #45a6e5・角 16）に Claude Code／Codex の 120×38 のボタン2つ（aria-pressed・all .15s）、替えると前置き・手順の名前（紫 #8e52cc）・コマンド（等幅 16px の欄 654×46）の4つが全部替わる。コピーは 28×28（aria-label「コマンドをコピー」）、押しても印が替わらない。
+- **料金表**：4枚、名前の上に規模の札（個人開発向け・小規模企業向け・中小企業向け・大企業向け 13px/700）。Free 無料（2名）／Lite 3,520円/月(税込)＋クレジット（人数無制限）／Flexible 16,500円(税込)〜・4メンバー/月・1メンバー追加ごとに+2,200円（4〜49名）／Enterprise 見積もり（ボタン2行目に「45日間無料トライアル」）。月年の切り替えなし。トップの4枚は Flexible だけ縁 4px #19B368 と緑の頭、「オススメ」#FFB10D の丸い札（16px/700・-15px はみ出す）、赤 #d1436d で「年間契約は2ヶ月分OFF ※請求書払いのみ」。/pricing は古い Rails の画面（Lato・inspinia の CSS）で4枚とも縁 1px #19b368・274×428・札なし。比較表 26行×5列・1130px・区分の見出し4（アプリ配布・キャプチャ・Instant Device・サポート・その他）・全部開いたまま・頭は sticky でない。超過は Lite だけクレジット：1,000cr＝1,760円（1cr＝1.76円、2,000・10,000・50,000cr も同じ単価）、注「1,000crはデータ転送量の場合10GB相当、Instant Deviceの場合約14分相当」＝比較表の 100cr/GB・70cr/分。Free・Flexible の超過は「転送停止」「利用停止」。FAQ は details 6（開いて +108px、動きなし）。
+- **試すまで**：/app/register/signup は Workspace Name（Can be changed later）と Email の2つ＋「Agree and proceed to registration」、別に Sign up with GitHub／Google。日本語のブラウザでも英語で出る。「カード不要」の表記は無い。
+- **事例と信頼**：ロゴ6社の帯（高さ 40px）。User's Voice は緑 #19b368 の帯 835px にカード 720px（白・角 12・影 lg・内側 32・間 80px）、今以外 opacity .5、矢印 48×48（名前なし）、800px を一度に移す・自動送りなし。インタビュー7件、1件（/interviews/mixi）は写真の頭 1440×640 → 企業情報の箱（#f0efed、ロゴ・URL・事業内容・ご利用中のプラン）→ 問答（本文 20px/40px、問い #82807e、話し手の名前は緑）・写真 1800×1200 を 800×533 で5枚 → その他の導入事例3枚（371×384・角 16・box-shadow .15s）。導入社数・稼働率・認証の数字は無い。JSON-LD は5ページとも0。
+- **ドキュメント**：docs.deploygate.com（Docusaurus・Algolia・Lato・Statuspage の埋め込み）。入口は読む人の役割の6枚（開発者・管理者・テスター向けガイド、API リファレンス、Developer Tools、リリースノート、300×323・#faf8f7・角 8）。h1〜h3 は0。
+- **データと重さ**：PC top 7.37 / features 5.97 / pricing 6.77 / customers 8.12 / docs 1.19MB（SP 7.47 / 6.07 / 2.47 / 8.22 / 1.33）。Intercom の JS 6本がトップで 3,709KB、自前のドメインの mixpanelTracking-*.js 449KB、製品の画面 PNG 725KB（SP で描かないのに読む）。/pricing は inspinia の CSS 630KB＋429KB・Lato 896KB・Google Optimize の optimize.js 317KB。事例は JPEG 2,618KB。WebP・AVIF・先読みなし。
+- **見た目**：Tailwind v4（root.css 50KB）。色は #19b368（CSS に19回）・#363433・#12100f の3つが骨、紫 #8e52cc と青の面は AI Setup だけ。白 on #19b368 は 2.73:1。書体の指定は "Open Sans", sans-serif だけで和文は端末の標準、字間はどこも normal（Inter も読むが先頭に指定した要素なし）。動きは color・background-color の .2s／.15s cubic-bezier(.4,0,.2,1) と marquee 20s だけ、prefers-reduced-motion の規則0。
+
 ## 真似る型
-見本15（Resend・microCMS・Studio・Supabase・Vercel・Mackerel・Railway・PAY.JP・PostHog・WorkOS・MagicPod・SkyWay・SORACOM・Takumi byGMO・ロリポップ！）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
+見本16（Resend・microCMS・Studio・Supabase・Vercel・Mackerel・Railway・PAY.JP・PostHog・WorkOS・MagicPod・SkyWay・SORACOM・Takumi byGMO・ロリポップ！・DeployGate）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
 1. **行動は「試す」が主、副は読み手で決める**：Resend は「Documentation」（開発者がそのまま読む）、microCMS は「ビジネス職向けページ」（決める人を分ける）。Studio は「製品資料をダウンロード」（決める人へ渡す資料）。主は塗り、副は枠か文字（Studio は副を青い絵のボタンにして、主より目立つ）。登録の欄はメールとパスワードほどに少なく、カード欄なし（microCMS は「＼ クレジットカードの登録不要 ／」をボタンの直前に）。
 2. **コードをどこに置くかを先に決める**：使う人が開発者だけなら2画面目に言語の切り替えのあるコード欄（Resend 13言語）。編集者や決める人も読むなら、トップは「管理画面 → API」の1枚にして、コードはドキュメントへ（microCMS は4ページでコード0、機能のカードの最後にドキュメントの「設定方法」）。
 3. **料金は4枚、最後は「お問い合わせ」**：Resend（Free・Pro・Scale・Custom）、microCMS（Hobby・Team・Business・Enterprise）。個人と法人の両方が使うなら、Studio のように最初の切り替えを「ビジネス利用／個人利用」にして3枚ずつ（Enterprise は法人側の最後）。入口の文言は3枚で同じ。従量の単価と、上限を超えたらどうなるか（Resend の超過 $0.90/1,000通、microCMS の「超過時はAPI停止」「+20円/GB」）を表の中に書く。
@@ -271,6 +282,14 @@
 74. **AI・API でできることは操作の名前のカードで並べ、まだのものは「近日公開」の札で同じ並びに残す**：ロリポップ！/rentalserver/developers/ の11枚中3枚。使い方の例は言う言葉で書き、MCP／API の札で入口を分ける。
 75. **ホスティングの事例は、置かれているサイトの画面を大きく並べ、業種の札とサイト名（外部リンク）だけを下に**：ロリポップ！/case/ の25件・3列・角 12。何が置けるかが画面で伝わる。数字の主張はトップの記章に注（確認日）つきで分ける。
 
+76. **試すの横の2つ目の行動を「エージェントに入れさせる」にし、押した先を同じページのコマンドの手順にする**：DeployGate の副ボタン 360×46「Claude Code / Codexではじめる」→ AI Setup（等幅 16px の欄 654×46 ×4・コピー 28×28）。コピーは押したら印を替え、aria-live で「コピーしました」を返す（DeployGate は返さない）。
+77. **道具ごとに手順が違うなら、同じ型のまま中身を全部替えるタブにする**：DeployGate の Claude Code／Codex（120×38・aria-pressed）で前置き・手順の名前・コマンドの4つが替わり、手順の数は4のまま。違いだけが読める。
+78. **プラン名の上に、どの規模の人の段かを札で書く**：DeployGate の個人開発向け・小規模企業向け・中小企業向け・大企業向け（13px/700 → 名前 32px）。
+79. **人数で増える段は「含む人数＋1人あたりの追加額」を同じカードに書き、入れた人数で額を返す部品を足す**：DeployGate の Flexible「16,500円〜・4メンバー/月・+2,200円（4〜49名）」は計算が無いので、7名なら 23,100円と読み手が掛け算をする。
+80. **超過は1つの単位に寄せ、単位ごとの換算を1行の注にし、超えると止まる段は「停止」と書く**：DeployGate の 1,000cr＝10GB＝約14分＝1,760円（比較表の 100cr/GB・70cr/分と合う）、Free・Flexible は「転送停止」「利用停止」。
+81. **事例の1件は読み物にする（本文 20px・行間 40px）、写真で問答を区切り、企業情報の箱に「ご利用中のプラン」を書く**：DeployGate /interviews/mixi（写真5枚、最後に別の事例3件）。
+82. **配る人と受け取る人が違う道具は、ドキュメントの入口を読む人の役割で分ける**：DeployGate の開発者・管理者・テスター向けの3ガイド＋API・ツール・リリースノートの6枚。
+
 ## 反面教師
 - 実績「17,000社以上・継続率99%」に時点・数え方なし。10月28日のトップに3月・2月のセミナーを「終了」の印なく出す（microCMS）。
 - 比較表の × #adb5bd が 2.07:1、? の説明32個がホバーだけ、SP は 1024px の横スクロールで行の名前が消える。SP の本文 14.2px・注 12.4px（microCMS）。
@@ -331,3 +350,6 @@
 - 料金のページで AI の相談窓 1,058KB・Ptengine・カートの JS を2回ずつ、描かない Noto Sans JP の CSS 336KB も読む。カードに 1024×630 の PNG を 364px で、事例のサイトは PNG 15.7MB（SORACOM）。
 - 事例・ドキュメント・見積もりが別のサイトで、書体・字間・ヘッダーが替わり、見積もりは英語で開く（SORACOM）。
 - 新規の申し込みを止めた（2026-10-24〜、/order/form/ は 503）のに、料金ページの「無料で試す」「無料ではじめる」8つがそのまま。停止はトップの2枚目のパネルの 14px の1行（地と 2.2〜2.8:1）だけ。カードの「〜」は36ヵ月の値なのに期間の語が0回、税の表記0件。計算機は期間の既定が1ヵ月で、「ひと月あたり」に毎月のオプションの全額を足し、閉じる・畳むボタンは名前が空。仕様の説明は :hover だけ（ロリポップ！）。
+- 入口の entry.client が gtm-*.js・gtmTracking-*.js・mixpanelTracking-*.js を静的に import していて、URL に mixpanel を含む通信を止めるとハイドレーションが起きず、タブ・コピー・動画・カルーセルが全部動かない（外の api.mixpanel.com だけ止めたときは動く）。サーバーの HTML と描いた HTML が合わない React #418 も PC・SP で出る（DeployGate）。
+- トップの Flexible は「年間契約は2ヶ月分OFF ※請求書払いのみ」、/pricing の Flexible のカードには無く、比較表は「年間割引 –」「クレジットカード（月払い）」。「契約単位と支払い ※5」の注 ※5 が無い。料金だけ古い画面で、ボタンの語（新規登録）・書体（Lato）・SP の h1 14px・body の中のスクロールが替わり、Google Optimize の optimize.js 317KB を読む（DeployGate）。
+- 主ボタンと英字の小見出しが白 on #19b368／#19b368 on 白で 2.73:1、注 11〜12px が本文の13%。動画の窓は Esc で閉じず、カルーセルの矢印に名前なし、ロゴの帯は reduce でも 20s で流れ止めるボタンなし。SP で「関連する利用事例」だけ 48px のまま幅からはみ出す。事例の BASE のカードは写真 0×0、絵の alt に「<br />」の文字（DeployGate）。
