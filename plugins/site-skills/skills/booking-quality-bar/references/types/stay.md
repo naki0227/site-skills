@@ -230,8 +230,23 @@
 - **見た目**：公式は #001d13（84回）・#D3BB7B（53回）・#f8efde（51回）、姉妹館の名残の #1b5866（65回）・#8aaeba（40回）。予約の段は be.css の変数で #011a11・#D3BB7B・#F8F8F8 に塗り替え。書体は自前の Darby Sans Poster（題 25px・注 12px）と Kohinoor Bangla（本文 16px・部屋名 24px・暦の値段 9px）。ボタンは color・background-color 0.5s cubic-bezier(0.4,0,0.2,1)。
 - **重さ（PC / SP）**：公式トップ 5.67 / 8.14MB（SP だけ頭の動画 4,411KB、KohinoorBangla.ttc 680KB を全ページ、browser-update.org の帯の Chrome の印 176KB）、客室 3.98 / 3.16MB、規約 3.13 / 2.85MB、予約の最初の面 2.44 / 3.59MB、一覧 4.87 / 5.85MB（JS 2.4〜2.8MB：GuestCentric・HOVR〔script.gethovr.com 1,206KB〕・lottie-web 300KB）。
 
+### Locke（https://www.lockeliving.com/en ・2026-12-28・イギリスとヨーロッパ15都市28軒のアパートホテルの公式サイト〔Kentico の自前のテーマ・flatpickr・Glide〕＋予約 Mews Distributor 6276.0.1〔apps.mews.com の JS を同じページの iframe に描く・API api.mews.com/api/bookingEngine/v1〕。見本の宿は Locke de Santa Joana〔リスボン・370室・部屋の型13・料金8〕）
+条件：2027-01-21（木）から2泊・大人2名（帯に人数が無いので段の Edit で 1→2）。PC 1440 と SP 390。Rates の段の「Book now」の手前まで。宿は Wallpaper* Design Awards 2025 Best Opening（宿の設計の賞。サイトの受賞は確かめられなかった）。
+
+- **自社の帯**：宿 370×47 → 日付2つで1本 185＋185×47 → Promo code 230×47 → Check availability. 203×50。枠なしで下に 3px #121414 の線だけ。**人数の欄が無い**。暦は flatpickr の**1か月** 308×302・日 39×39・欄の上に開く・過ぎた日は rgba(57,57,57,.1)（1.2:1）。宿の選択肢に data-minimum-stay（Wittenberg by Cove 7・Cove Huntingdon House 30・ほか0）。
+- **段**：Check availability. で同じページの上に Mews の段（PC 1440×810、頭 90px の下）。宿が決まっていれば Properties を飛ばして5段（Dates・Categories・Rates・Summary・Details）、トップの Book からは6段で Location の初期値は一覧の1番目の Amsterdam・明日から1泊・1人。SP は段の帯を「② Categories　2 of 5 ⌄」の1行に。部屋の型が出るまで 4.2〜4.8秒・+7.8〜10.0MB。Esc で段ごと閉じる。
+- **部屋の型（Categories）**：2列のカード。写真の送り 434×234・名前 18px 600・「Maximum persons: 2」・From 14px #51516c・値段 25px 500（Inter）・「per apartment nightly」14px・「VAT included, city tax excluded」12px・Show rates 120×40（黒・角8px）。**From は一番安い返金不可の料金の1泊**で、大人1名でも2名でも同じ €92.00。**空き0の4型はカードごと消える**（13型→9型）。API の getAvailability は型ごとの残り（Convent Apartment 2 など）を返すが、設定 displayAvailability: false で残りを1つも出さない。並びは型の順で値段の順ではない（Poolside €97.50 が Twin €100.00 の後）。
+- **暦**：Dates の段の日付の欄 406×40 → Arrival の窓（PC 2か月 706×474・SP 1か月）。**升は日の数字だけ**（値段・空きの印なし）。週は月曜始まり（公式の flatpickr は日曜始まり）。予約は363日先まで・最長370泊。
+- **料金（Rates）**：部屋の説明 → 左に「Enhance your stay」（Early Check-In €30.00 once「two hours before our standard 3:00 pm check-in time」・Late Check-Out €30.00・Dog Companion Charge €40.00）、右に Occupancy と Rates。料金は Fully Flexible €102 → Bed & Breakfast – Fully Flexible €148 → Non Refundable €92 → Bed & Breakfast - Non Refundable €138（朝食はどちらも +€46、返金不可は −€10）。値段は「nightly」だけで合計は無い。最初の料金は PC で iframe の y=1,200、SP で y=1,996（追加と人数の後）。Show rates から 2.1〜2.4秒・+345〜354KB。
+- **人数**：Edit 52×32 → Dates の段に戻る（330〜414ms）。Adults・Teenager (13-17 yrs)・Children (3-12 yrs)・Infants (0-2 yrs) の4つの − ＋（欄 113×39）、下限の − は #c2c2d6（1.75:1）。Rates の段では部屋の定員で＋が止まる。
+- **取り消し**：料金の名前と、閉じた More の中の箇条書きだけ。英語は「up to 3pm on the day before arrival／after 3pm … the totality of the stay」、de・da・fr は「15時まで無料・16時より後は全額」で1時間の穴（getCalendarData の rates[].description。Zanzibar Locke も同じ）。Long Stay は「7日前まで・7泊分」。Fully Flexible は現地払いでカードを仮押さえ。
+- **データ**：宿のページは LocalBusiness/Hotel/WebPage（priceRange「£112.51 - £310.62」とポンド〔段はユーロ〕・telephone「x」）＋FAQPage。都市のページも @type Hotel。FAQ の部屋の名前（Convent Suite・City Studio・Locke Rooms）が段の名前（Convent Apartment・Deluxe Studio・The Room）と違う。段は URL を持たない。
+- **見た目**：白・#121414（166回）・生成り #f4f1e9（帯・パンくず）・トップの左半分だけ深緑 #234943（白字 9.97:1）・赤 #cc0019 はリンクの 3px の線と Sign up & Save の札だけ。題は Neue Haas Grotesk Display 600・字間 -0.014em（宿の h1 80px、SP 48px）、本文 Proxima Nova 16px/30px・字間 +0.592px。ボタンは角0の墨・句点つき（Check availability.・View hotel.・Book a room.）。Mews は Inter・#20202c・地 #f2f2f2・黒のボタン角8px。
+- **動き**：.3s ease-in-out（transform 9・max-width 8）。黒い帯は Glide で5秒ごと。reduced-motion は1か所だけ（会員登録の貼り付き）。
+- **重さ（PC / SP）**：トップ 3.81 / 2.86MB、都市 5.20 / 4.40MB、宿 4.82 / 4.53MB（Google Maps JS 631KB を地図まで送らなくても読む）、ヘルプ 2.84 / 2.83MB。解析込みだと宿のページ 11.85MB（googletagmanager 6.76MB）。段を開くと +13.64MB（globalization 3,292KB・distributor-app.js 2,706KB・全言語の訳 all.json 2,101KB・restrictions 2本 1.6MB）。
+
 ## 真似る型
-（見本：じゃらんnet・星野リゾート・Relux・白井屋ホテル・あさば・強羅花壇・由縁 新宿・kieto 秩父・HOTEL講 大津百町・城崎温泉 深山・Bed and Craft・SHIJIMA ATAMI・The Hoxton・箱根本箱・Hotel Sanders。2つ以上の見本で同じだったことを先に、1つの型は出典を添えて書く。）
+（見本：じゃらんnet・星野リゾート・Relux・白井屋ホテル・あさば・強羅花壇・由縁 新宿・kieto 秩父・HOTEL講 大津百町・城崎温泉 深山・Bed and Craft・SHIJIMA ATAMI・The Hoxton・箱根本箱・Hotel Sanders・Locke。2つ以上の見本で同じだったことを先に、1つの型は出典を添えて書く。）
 1. **PC の日付は2か月を並べる**（あさば〔予約番〕は空室の暦を6か月・PC 3列で並べ、日を押すとその日の一覧を開く。範囲は泊数の select／白井屋ホテル〔tripla〕は1か月 318×416 で、出の日を押した 163ms 後に探し直す。1か月でも、出を押した時点で探し直すなら手数は少ない／じゃらんnet：`numberOfMonths: 2`／星野リゾート：870×481／Relux：2か月の面・13か月まで）。チェックインを押したら選べない日（前の日・上限の泊数より先）を灰にし（Relux：29〜30泊）、泊数を出す（じゃらんnet「宿泊日数：N泊」。Relux は出さない）。**SP は全画面で月を縦に並べ、下に固定のボタン**（星野リゾート 390×60「決定」／Relux 390×844 の面に「検索」）。
 2. **残りは少ないときだけ数で出し、多いときは印か何も出さない**（白井屋ホテル：暦の日の右上に宿全体の残り1〜9だけ 13×13 の札、凡例「残り10部屋未満」を暦の下に／じゃらんnet：○10室以上・▲4〜9・1〜3は数字／星野リゾート：1〜5室は「残りN室」／Relux：部屋の写真の角に「3室以上」か「満室」）。0は「満室」で、部屋も升も消さない（星野リゾート・Relux：満室の部屋5つを理由の文つきで残す）。
 3. **料金カレンダーの升に、その人数の1泊の値段を入れる**（星野リゾート：61×61 に1泊1名の最安値／Relux：67.6×88.8 に2名1泊「¥65,522〜」、選べない日は「-」）。人数・泊数を替えたら升の値段も替える。凡例と「何の値段か」は升の上に1行（じゃらんnet は「?」の中、星野リゾートは下、Relux は無い）。
@@ -312,6 +327,12 @@
 67. **料金の行の取り消しは、選んだ日から計算した日付と時刻で書く**（Hotel Sanders：「Free cancellation until 12 Jan 2027 at 00:00 local time.」12px、返さない料金は同じ位置に「Non refundable」）。規約と同じ締めの時刻で。
 68. **値段の暦と棒グラフを1つのボタンで切り替える**（Hotel Sanders：1日1本・16日・高さが値段・空きなしは高さいっぱいの赤）。高い日と安い週がひと目で分かる。
 
+69. **宿が決まっていれば、予約の段から「宿を選ぶ」段を消す**（Locke：トップの Book は6段、宿のページの帯からは Properties を飛ばした5段で、最初の面を部屋の型に。SP は段の帯を「2 of 5」の1行）。
+70. **部屋の型の値段の下に、単位と税を2行で必ず添える**（Locke：From 14px → €92.00 25px → 「per apartment nightly」14px → 「VAT included, city tax excluded」12px）。何の料金の値段かも1語添える（Locke は無い：反面教師）。
+71. **料金の名前に取り消しの条件を入れ、朝食つきを同じ差で並べる**（Locke：Fully Flexible €102／Bed & Breakfast – Fully Flexible €148／Non Refundable €92／Bed & Breakfast - Non Refundable €138。朝食 +€46・返金不可 −€10）。
+72. **長期の宿と1泊の宿を同じ帯で売るなら、最短の泊数を宿ごとに持つ**（Locke：data-minimum-stay が 7・30・0）。暦で入る日を押したときに、その泊数より短い出の日を押せなくする。
+73. **追加の品（早いチェックイン・遅いアウト）の説明に、いつもの時刻を文で入れる**（Locke：「from 1:00 pm, two hours before our standard 3:00 pm check-in time」€30.00 once）。
+
 ## 反面教師
 - キャンセル規定・支払方法を、予約ボタンより下・プラン詳細まで出さない（じゃらんnet）。値段の横に短く出す。
 - 空室カレンダーの日付を押すたびにページ全体を読み直す（じゃらんnet、約0.9MB）。
@@ -373,3 +394,8 @@
 - 一覧のカードに2泊の合計も支払いの時（現地払い・前払い）も無く、1泊の値段だけ（Hotel Sanders：API には pay_now・pay_at_checkout がある）。
 - SP の左下に貼り付くチャットの印（48px）が、料金の札と文に重なる（Hotel Sanders の予約の段）。
 - macOS の書体の束 KohinoorBangla.ttc 680KB を全ページで読み、SP だけ頭の動画 4.4MB を読む（Hotel Sanders：トップ SP 8.14MB は PC より 2.47MB 重い）。
+- 自社の日付の帯に人数の欄が無く、予約の段は大人1名で開く。2名にするには段の Edit で日付の段に戻る（Locke：1手・330〜414ms・+402KB）。
+- 部屋の型の From が一番安い返金不可の料金で、次の段の先頭は取り消し自由の料金（Locke：From €92.00、次の段の1行目は Fully Flexible €102.00、€92 は3行目）。値段は全部「nightly」で合計が無い。
+- 空き0の部屋の型をカードごと消し、残り2でも数を出さない（Locke：13型→9型。API は残りを持つが displayAvailability: false）。
+- 取り消しの締めが言語ごとの訳で食い違う（Locke：英語「3pm まで・3pm より後は全額」、de・da・fr「15時まで・16時より後」）。Esc で予約の段ごと閉じ、選んだ条件が消える。
+- 予約の段を開くと全言語の訳と書式を読む（Locke：+13.64MB のうち 5.4MB）。構造化データの priceRange がポンド（売るのはユーロ）、telephone「x」。

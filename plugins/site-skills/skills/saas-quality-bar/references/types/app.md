@@ -190,8 +190,21 @@
 - **見た目**：字は黒の透明度の段（.8 が 4,056字・.65・.55・.5）、暗い章は #05010d など章ごとに少し違う黒。差し色は料金の紫 #bf59f2（白字 3.54:1）と段の黄 #f7be00。描く書体は system-ui（Apple では SF Pro）で、@font-face 114 は引用・盤・手書きにだけ使う。動きは Framer の motion で keyframes 0、ヘッダーはスクロールで 724×56・角 50px・blur(24px) のピルに。
 - **重さ**：PC top 14.32／passport 3.56／pricing 3.62／business 2.45／help 2.87MB（SP 11.15／3.47／3.62／2.44／2.70）。トップは Framer の1モジュール 2,963KB・HDR 1,505KB・Rive 3.3MB が開いた直後に走る。解析は GTM 531KB・Amplitude 151KB・Cloudflare、チャットなし、JSON-LD 0。
 
+### Fantastical（Flexibits Inc.）https://flexibits.com/fantastical — 2026-12-28
+- **最初の画面**：アイコン 95px＋ロゴの絵 362×95px の下に h1「Give Your Calendar Superpowers」Effra 40px/500・行 44px・字間 -0.64px（SP 32px/36px）、一文 h2 24px/400 を2段落。ボタンは Start for Free 161×44px（#408fff に白 3.19:1・角 24px）と Download Fantastical for Mac 280×44px（地 rgba(116,116,128,.08)、iPhone の UA では App Store のバッジ）。その下 14px/18px で「Free to use. Premium starts at $4.75/mo.」——HTML では金額が空で、JS が国の通貨で入れる。左右の羽の PNG（631×720px）は opacity 2s で出て、767px 以下では消す。
+- **製品の見せ方**：最初の画面の下に動画 768×432px（67秒・無音・autoplay loop muted、poster 149KB、送ると 1,871KB）。機能の章の端末の画像（webp）と、React の部品1つ：Fantastical／Light／Dark の3ボタン（60×110px・角 15px、選ぶと #408fff）で端末の画面を替える。
+- **機能の並べ方**：トップは15章（17,334px）を機能別に、章ごとに地の色を替える（白→#ffcc02→#f7f7f7→#ebebeb→#ffcc02→白→#1c1c1e→…→#5856d6→白→#3399ff）。機能カードは 960×501px（#edf5ff）1枚＋460×522px（#f7f7f7）4枚・角 20px・内側 50px。機能ページ Scheduling は頭で「RSVP＋Openings＋Proposals」の 307×180px・角 15px の3枚を「＋」でつなぎ、#rsvp などへ飛ばしてから同じ順に章。
+- **料金表**：Free／Individual／Family（Up to 5 members）／Team の4枚、229×546px・角 40px・すき間 15px。Annually が初め（切り替えは a role=button の left/width .2s の白い玉）。Individual だけ地 #edf5ff・縁 1px #408fff・斜めの帯「most popular」14px。US は年払い $4.75（年 $56.99）／月払い $6.99、Family $7.50／$10.49、Team $4.75 per user。率・年の総額・税の語は0（実際 32.1%・28.5%、USD は税別）。カードの機能は「Everything from 〇〇 and:」で差分3行、最後の行に「14 day free trial」。FAQ 8問の後に同じ切り替え＋4枚をもう一度。
+- **国の価格**：api.flexibits.com の client-location（{"country":"US"}）で国を受け、/v1/payments/stripe/prices/（32件・8通貨・36か国、USD と CAD だけ税別）から額を入れる。年払いの月あたりは切り上げ（JP ¥10,000÷12 → ¥834、EUR €69.99÷12 → €5.84）。割引の率は国で 16.6%（GBP Family・AUD Individual）〜41.2%（NOK Individual）とばらつく。
+- **比較表**：Fantastical／Cardhop のタブ × 区分の開閉。Fantastical 5区分44項目（16・10・5・8・5）、Cardhop 3区分21項目、最初の Essentials だけ開いて始める。各項目に ⓘ（画像）のふきだしで2〜4文の説明（65個）。値は ✓・点のほか「2 Weeks／6 Months」「3 Days／10 Days」「1 Set／Unlimited」と数で。区分の見出しと FAQ は h2 に data-bs-toggle だけ（tabindex・aria-expanded 0）。
+- **試すまで**：Start for Free・Try for Free・Try For Free・Get Started の4通りの語が、どれも hub.flexibits.com/signup へ。登録は Continue with Apple かメール1欄＋Continue。カードの要否はどこにも無い。
+- **事例の代わり**：事例のページなし。受賞の札3つ（Mac App of the Year・Apple Design Award・4.8 Rating）、地 #ffcc02 にストアのレビュー15枚（320×187px・角 20px・14px/18px・名前なし、Swiper 300ms・自動送りなし・55px の黒い丸の矢印）、媒体のロゴ6つと Lora 斜体 32px/38px の引用を 4,500ms で送る。数字（利用者数）は0。
+- **ヘルプ**：/fantastical/help に Mac の記事32本・4区分（10・8・5・9）。一覧の頭「See also iOS Help, Windows Help, and Googlebook Help」、記事の頭「This article is also available for iOS, Windows, and Googlebook.」。PC は検索の索引 498KB を読み、CSS に AI の答えの部品（llm-help-answer）。記事に「Fantastical Connector (MCP) for Claude」。
+- **見た目**：字 #1d1e1f と rgba(60,60,67,.6)（iOS の secondaryLabel、白に 3.44:1）、暗い章は rgba(235,235,245,.6)。押すものは #408fff だけ。Effra 400/500 の2太さ（700 なし）、引用だけ Lora 斜体。動きは transform .15s／.2s ease-in-out がほぼ全部。reduce でも動画・ウィジェットの帯（translate(-1071px) 32s linear infinite）・引用の送りは止まらない。
+- **重さ**：PC top 5.60／scheduling 4.72／pricing 4.63／help 5.03MB（SP 5.35／4.72／4.63／4.46）。全ページで CSS 2,061KB（@media 2,009個、同じ規則を入れ物11通りで書き出す）・JS 1,757KB・polyfill 500KB（flags=always）を読む。解析は自分のドメインの /tomato/js/（82KB）で、広告・チャットなし、外のホスト7〜9。構造化データ0。html{min-width:428px} で 390px の画面が横にはみ出す（料金のカードの右端が切れる）。
+
 ## 真似る型
-（Todoist・TimeTree・マネーフォワード ME・Moneytree・くふう Zaim・ワンバンク・みてね・Raycast・CLIP STUDIO PAINT・スタディサプリENGLISH・Gyazo・YAMAP・Craft・mymind・Flighty の15件から）
+（Todoist・TimeTree・マネーフォワード ME・Moneytree・くふう Zaim・ワンバンク・みてね・Raycast・CLIP STUDIO PAINT・スタディサプリENGLISH・Gyazo・YAMAP・Craft・mymind・Flighty・Fantastical の16件から）
 - 最初の画面の行動は1つ（「無料で開始する」／ストアの入口／「Webで無料登録」）にし、相談・資料の副は置かない（3件とも）。その1つは PC の 900px に入れる（TimeTree のバッジは y=1,121px で外）。SP は主をアプリに替え、下に帯で常に出す（マネーフォワード ME の 75px の帯）。
 - 製品画面は言語ごとに作り直し、その言語の暮らしの値で埋める（Todoist /sequences/ja/、TimeTree hero_ja.png、マネーフォワード ME の「食費 ¥64,080」「ドラッグストア 田町店」）。キリのいい数（¥300,000・¥9,800,000）は避ける。
 - 最初の画面で「誰の悩みが、どの画面で解けるか」を3組回す（マネーフォワード ME：利用歴7年・1年・13年の声と、家計・資産・共有の画面、28.233秒）。組の順を機能の並びとそろえる。文字は HTML にし、止めるボタンと reduce で止める（本家は画像で止まらない）。
@@ -267,6 +280,12 @@
 - 最初の画面の製品のまわりに、使う段ごとの通知を組で置き、下の帯の段のタブで今の段を示す。機能の章も同じ段の順に並べる（Flighty：通知9枚を2組、帯 525×43 の黄のタブ、Preflight → At the airport → After landing）。reduce では最初の組のまま止める（本家は止めない）。
 - PC の「試す」はストアの Web ページへ飛ばさず、QR の窓を開く。窓は題材の紙ものの形にし、Mac 版などほかの入口を1行添える。SP は同じボタンをストアへのリンクにする（Flighty の旅券のページの窓、YAMAP の QR とバッジの板）。窓には閉じるボタンと Esc を付ける。
 
+- 最初の画面のボタンの下に「無料で使えます。有料は月〇〇から」の1行を置き、額は見る人の国の通貨・年払いの月あたりで入れる（Fantastical：14px/18px「Free to use. Premium starts at $4.75/mo.」、国は API で受け JP なら ¥834）。
+- 年払いの月あたりは切り上げで書き、年の総額と月払いとの差を同じカードに足す（Fantastical は ¥10,000÷12 を ¥834 に切り上げるが、総額と率は書かない。率は国で 16.6〜41.2%）。
+- 家族の段は人数の上限を書き、各段の機能は「前の段のすべて＋」の差分3行で積む（Fantastical：Family「Up to 5 members」、「Everything from Individual and:」）。
+- トップの章の区切りを、線や箱でなく地の色を1章ずつ替えて作り、地の色は製品の OS のシステム色から取る（Fantastical：15章を 白・#ffcc02・#f7f7f7・#1c1c1e・#5856d6・#3399ff で、灰の字は iOS の secondaryLabel rgba(60,60,67,.6)）。
+- 機能ページの頭で中身を「A＋B＋C」の3枚で予告し、各カードをその章へのリンクにして、下の章を同じ順に並べる（Fantastical Scheduling：307×180px・角 15px の3枚と「＋」の丸）。
+
 ## 反面教師
 - 主ボタンの白文字 4.09:1、小見出しの色 #6b9fa0 2.91:1・#78a271 2.87:1・#ee6449 3.15:1、料金の「月額」「$60 年払い」12px・3.05:1（Todoist）。
 - 料金の切り替えの checkbox に名前が無い。SP のシートで通貨の select が AUD のまま、カードは US $（Todoist）。
@@ -306,3 +325,4 @@
 - 札の字 1.48〜2.95:1、主ボタンの白字 3.13:1、「SAVE ~20%」が実際は 17.6%・17.2%、買えない Newton $299/year を3枚目に値段つきで置く、試用・無料・カードの要否が料金ページに無い、トップの動画 7.9MB と /how の Lottie 4.26MB、GSAP と動画を reduce で止めない、料金の画像 36枚中 35枚に alt なし（mymind）。
 - 料金のタブが div（tabindex だけ、role・aria-selected なし）、SP ではタブの帯が画面の外にはみ出す。主ボタン #bf59f2 の白字 3.54:1、ボタンの下の注 11px、SP の比較表の値 9px（Flighty）。
 - PC と SP で利用者の数が違う（「+3 million users」と「+4 million」）。家族の人数がトップと料金で違う（5人と6人）（Flighty）。
+- html に min-width:428px を置き、390px の画面で料金のカードの右端が切れる。比較表の区分と FAQ の見出しが h2 で、キーボードで開かない。灰の字 3.44:1・主ボタンの白字 3.19:1・副ボタン 2.90:1。入口の語が4通り、USD は税別なのに税の語0。reduce でも動画・32秒の帯・引用の送りが止まらない（Fantastical）。

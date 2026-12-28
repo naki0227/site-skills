@@ -403,3 +403,7 @@
 - [ ] 人数・台数で額が増える段には、含む数・1つあたりの追加額と、入れた数で額を返す部品を置いた（DeployGate の Flexible「16,500円〜・4メンバー・+2,200円」は計算なし）
 - [ ] 動画の窓は dialog で開き、Esc で閉じてフォーカスを押したボタンへ戻す（DeployGate の Vimeo の窓は Esc で閉じない）
 - [ ] 料金の値（年払いの割引・支払い方法）を、トップのカード・料金ページのカード・比較表で同じデータから作り、注の番号（※）が本文と注で全部そろう（DeployGate は「年間契約は2ヶ月分OFF」がトップだけ、※5 の注が無い）
+- [ ] html・body に min-width を置いていない。390px の画面で documentElement.scrollWidth が 390 のまま（Fantastical は html{min-width:428px} で幅 429px になり、料金のカードの右端が切れる）
+- [ ] 値段を JS で国の通貨に入れるなら、入るまでの仮置き（Fantastical の「• • •」）を値段の形の骨組みにし、入らなかったときの既定の通貨と額を HTML に持たせた。税別の国では額の横に「＋税」を書いた（Fantastical は USD・CAD が税別なのに税の語0）
+- [ ] 年払いの「月あたり」は切り上げで書き、年の総額と月払いとの差をカードに書いた（Fantastical は切り上げのみで総額・率なし）
+- [ ] 比較表の区分・FAQ の開閉の見出しは button と aria-expanded・aria-controls にした。h2 に data-bs-toggle だけを付けていない（Fantastical）

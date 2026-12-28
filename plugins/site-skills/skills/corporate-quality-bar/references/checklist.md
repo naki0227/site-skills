@@ -418,3 +418,8 @@
 - [ ] 決済の JS（stripe.js など）を、会社・採用・ブログのページで読んでいない（Fly.io：3ページで 1,250KB、Railway：変更履歴で 1,220KB）
 - [ ] ホバーで開くメガメニューは、押す・↓キー・Esc でも開け閉めでき、ボタンに aria-expanded がある（Fly.io：ホバーだけ・aria-expanded なし）
 - [ ] 全員の顔の格子を置くなら、設立・所在・人数・代表の表も画面に置き、格子の人数と表の人数がそろう（Fly.io：58人の格子だけで、所在は JSON-LD にだけ）
+- [ ] https のトップの URL が、http を通らずに https の行き先へ1回で転送される（Visional：https://www.visional.inc/ → http://…/ja/index.html → https の2回）
+- [ ] 求人の絞り込みの選択肢は、いまある求人から作り、0 件の選択肢を出さないか押せなくする。件数を選択肢に添える（Visional：キャリトレ・BINAR・BizHint が 0 件のまま選べる）
+- [ ] ニュースの一覧は、見せる件数の分だけ送る。全件を1つの HTML に入れて JS で隠さない（Visional：562 件・538KB で 20 件を表示）
+- [ ] ロゴの幕のような開幕の動きは、2回目の訪問と prefers-reduced-motion では出さない（Visional：約 5s を毎回、reduce でも）
+- [ ] 中身の空の h1 が無い。同じ文の見出し（「募集中ポジションはこちら」など）を何個も h2 にしていない（Visional：全ページに空の h1、採用に同じ h2 が 12 個）

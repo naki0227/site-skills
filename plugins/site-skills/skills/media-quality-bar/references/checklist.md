@@ -430,3 +430,8 @@
 - [ ] コードの pre が1つか。SP で white-space:pre-wrap にして字下げを崩していないか（PFN Blog：pre の中に pre・SP は折り返し）
 - [ ] og:image・JSON-LD の画像の URL に期限（署名つきの URL）が無いか（PFN Blog：7日で切れる S3 の URL）
 - [ ] SP で題 h1 が本文の h2 より大きいか（PFN Blog：SP は h1・h2 とも 24px）
+- [ ] 著者紹介・カードの種類・ページ番号などの注記の灰が、地に対して 4.5:1 あるか（Coda Story：#aca9a0 が白で 2.35:1、#f6f6f6 で 2.17:1）
+- [ ] ページ送りで、いまのページが他の番号と見た目で区別され、aria-current があるか（Coda Story：「1」も同じ灰）
+- [ ] フォームの守り（Turnstile・reCAPTCHA）を、欄に触れる前に読んでいないか（Coda Story：記事を開くだけで 2.4MB）
+- [ ] カルーセルの高さを CSS で先に決めたか。初期化で高さが変わってトップがずれないか（Coda Story：CLS 0.5622）
+- [ ] 本文に見出しを置かず飾り文字で区切るなら、長い記事に別の目印（節の題・目次）を足したか（Coda Story：12,718px・目次 0）

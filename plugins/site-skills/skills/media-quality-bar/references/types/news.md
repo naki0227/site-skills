@@ -248,6 +248,22 @@ PC 1440×900 / SP 390×844。見たページ：トップ、分野の一覧（/ca
 - **動き**：小さな帯は scrollY>200 を scroll の listener で見て .active、CSS は top -200px→0 を transition:all .5s ease-in-out。連載のカード transform .25s、ボタン background .15s。keyframes 0・:hover 70・:focus-visible 2・reduced-motion はポップアップだけ。
 - **データと重さ**：JSON-LD は Yoast の @graph（Article・WebPage・ImageObject・BreadcrumbList・WebSite）。Article の author が画面の署名と別の人（article：Caroline Jones／By Amy Green、long：Jamie Hopkins／By Jake Bolster, Alex Mitchell）。measure.js PC top 4.32MB / list 2.70 / article 4.14 / long 4.43 / project 4.74（SP 5.09 / 3.71 / 3.79 / 4.15 / 5.00）。転送 article PC 2.64MB のうち challenges.cloudflare.com 928KB（35%）：ニュースレターの form ごとの Turnstile の iframe（記事 3つ・各 830〜846KB 展開後＝2.5MB、展開後の 61%）。使っていない SoundCite（4ページとも class 0）と Four Corners 230KB も全ページで読む。
 
+### Coda Story（https://www.codastory.com/ ・2026-12-28 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ、Current（連載の流れ）の一覧（/authoritarian-tech/）、ふつうの記事（/polarization/two-years-on-georgians-…/・12,910px）、長い特集（/polarization/ping-pivot-and-pray/・12,718px）。権威主義の手口を追う非営利（寄付は税控除と記事に書く）。選んだ理由：記事ごとの描き起こしの絵と、Current の色の箱。事例集・受賞歴は確かめられなかった。
+- **本文**：段落1つずつが max-width 800px・左右 auto・内 32px（文字 736px）。Vesterbro 300 22px／31.9px（1.45）・#2c2c2c（13.97:1）、1行 58〜70字（英語）。SP 16px／23.2px・内 16.29px・39〜44字。段落の間 clamp(1rem, .545rem + 1.94vw, 2rem)（PC 32px・SP 16.29px）。本文のリンクは同じ色に下線。
+- **飾り文字**：本文の中に h2 を置かず、`.has-drop-cap:first-letter{font-size:7rem}` で場面を替える（long 37段落中 6・article 44段落中 5、2〜14段落ごと）。
+- **記事の頭**：表紙の絵（long 1376×774・article は全幅、クレジットは右下 10px 600 大文字）の下端に、幅 800・内 48px・中央寄せの色の箱を margin -45px で重ねる。色は Current の class（`.colour-plum` → `--color-current:#634060`、白で 8.63:1）。中は 分類 13px 600 大文字・字間 1px → 題 Vesterbro 800 46px／50.6px・字間 -1.15px（SP 28px）→ 説明 NeueHaasUnica 22px（SP 16px）→「BY 名前 ・ 23 DECEMBER 2026 ・ ☆ FEATURE」13px → 共有3つ。更新日は screen-reader-text の time に隠す。
+- **目次**：無い。ヘッダー 68px の下端に 4px #1d1d1d の進み具合の線。式は (scrollY − article.offsetTop) ÷ (article.clientHeight − innerHeight/2) で、記事の終わりが画面の真ん中で 100%。scroll を 100ms で間引く関数と止まって 200ms 後の関数で width を書き、transition width .25s。
+- **部品**：ニュースレターの黒い箱（#1f1f1f・328px・本文の左に浮かせる、入力 232×44 に丸い黒ボタンを -20px 食い込ませる）と関連3本の黒い箱（360px・右に浮かせる・丸い絵 72px）。写真は 2〜3枚を全幅に並べ、キャプション 16px #828282 中央。blockquote・table・ol は 0。
+- **記事の終わり**：支援（全幅 #f6f6f6・文 22px・「Support Coda」#2c2c2c on #f8ef63 11.65:1・角 384px）→ 著者（丸い顔 144px・紹介 22px が #aca9a0 で 2.35:1）→ タグのピル（13px・1px #d4d4d4）→ What to read next（#f6f6f6、252px のカード6本を横に・同じ Current・日付無し）→ フッター #2c2c2c（sticky）。
+- **一覧**：扉＝四角の絵 208×208 ＋ 題 46px を Current の色（#3a3c96）＋説明 22px。カードは 800px の中に 絵 252×142｜題 24px／26.4px 700・抜粋 16px・種類と著者 13px #aca9a0、間 90px（SP は絵を上に）。3本ごとに全幅の色の帯（地 #3a3c96・上下 70px・絵 699×393｜題 36px 白）。1ページ 15本・全15ページ。ページ番号 32×32 #aca9a0 on #f6f6f6（2.17:1）で、いまのページも同じ見た目。
+- **トップ**：h1 0。Current ごとの同じ形の棚8つ：左 289（四角の絵 289×289・CURRENT・名前 36px・説明 16px）｜中 687（絵 687×386・題 46px）｜右 289（2本・題 24px）。棚の間に告知・The Atlas（縦長の動画カード 271×481 の Swiper）・特別企画。
+- **メニュー**：3本線で白い引き出しを max-height .45s で開き、Current 8枚（絵 72px・名前 36px）を opacity と translateY(25px) を .3s、遅れ .3〜.65s（.05s 刻み）で出す。絵はホバーで scale(1.1) .5s。Esc で閉じる。reduced-motion の分岐は無い。
+- **広告と同意**：広告 0・同意バナー無し（日本から）。記事を開くと、ニュースレターの欄の Cloudflare Turnstile を challenges.cloudflare.com から 2,433〜2,504KB 読む（トップ・一覧は 0）。
+- **色**：変数で 灰8段（#2c2c2c・#828282・#aca9a0・#d4d4d4・#f6f6f6 ほか）と Current 用12色（plum #634060・violet #3a3c96・ruby #a80b1e・indigo #162a42 …）。front.css の出現 #fff 41・#aca9a0 24・#2c2c2c 22・#828282 21・#d4d4d4 21。Donate 白／#d54118 4.57:1。ダークモード無し。
+- **文字**：自社の woff（woff2 でない）：Vesterbro 300・300i・500・800、NeueHaasUnica 400・400i・600・700、Molot。大きさの変数が 1050px を境に base 16→22・x-large 24→36・xx-large 28→46 に替わる。
+- **データと重さ**：記事は Yoast の Article（datePublished・dateModified ISO +00:00）・BreadcrumbList・Person、一覧は CollectionPage。og: 10。画像は全部 width/height あり。重さ（解析を除く）PC top 25.81MB（GIF 17,935KB）/ list 11.88MB / article 18.55MB（表紙 GIF 6,709KB・動画 5,995KB）/ long 7.15MB、SP 18.89 / 11.85 / 11.67 / 6.77MB。CLS：記事 0〜0.024、トップ PC 0.5622・SP 0.3601（Swiper の初期化でカルーセルの高さ 552→0）。
+
 ## 真似る型
 ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利の報道）と Tansa（日本の非営利の探査報道）、東洋経済オンライン（日本の出版社の経済ニュース・広告あり）、nippon.com（日本の財団の8言語のニュース）、Bellingcat（オランダの公開情報の調査報道）、The Pudding（米国のデータと絵の報道）、Mother Jones（米国の非営利の雑誌・広告と寄付あり）、Inside Climate News（米国の非営利の気候報道・広告なし）から。
 1. **本文は 600〜754px・18〜22px・行間 1.6〜1.7・段落の間を取り、SP で縮めすぎない**。字下げ無し。SP は The Markup が 18px、Grist が 22px のまま、ProPublica は 16px。段落の間は 18〜32px（Grist は上 18px＝行間の半分）。
@@ -324,6 +340,10 @@ ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利�
 65. **端末で読んだ本数を数え、5本ごとにだけ寄付の文を替える**（Inside Climate News：本文 50% で数え「You have read N articles this year on this device.」）。毎回は頼まない。
 66. **知らせの窓は、誰に（新しい人・30分）・いつ（15%）・何日あけるか（閉じたら1日・登録で365日）を設定で持ち、Esc・外側・「すでに登録」で閉じて Tab を窓の中で回す**（Inside Climate News：popups/frontend.js）。読む前に止めないなら「To continue reading」とは書かない。
 
+67. **分類の色の箱で記事を始め、表紙の絵の下端に 45px 重ねる**（Coda Story：幅 800・内 48px・中央寄せ、色は `--color-current` を class 1つで替える、白で 8.63:1）。一覧の扉の題と、3本ごとの全幅の帯も同じ色。
+68. **段落を1つずつ 800px の箱にし、内 32px で文字の幅を 736px に**（Coda Story：22px／1.45 で 58〜70字）。図や黒い箱を包みの外へ出せる。
+69. **場面の替わり目を 7rem の飾り文字で示す**（Coda Story：本文に h2 を置かず、2〜14段落ごと）。和文の作例では、節の題の下の最初の段落の1字に当てた。
+70. **トップを分類ごとの同じ形の棚に**（Coda Story：左 289 の四角の絵と名前・中 687 の主役・右 289 の2本）。メニューも分類を絵つきで出し、.05s ずつ遅らせる。
 ## 反面教師
 - 編集用 JS（block-editor・editor・components で 2.8MB）を訪問者に配り、1ページ 10〜13MB になる（ProPublica）。
 - 長い記事に目次が無い（ProPublica：高さ 21,446px）。
@@ -419,3 +439,7 @@ ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利�
 - カテゴリの緑 #06a950 が 2.88:1、本文のリンク #058740 が 4.31:1 で下線なし（Inside Climate News）。
 - 15,203px・58段落の調査記事に小見出しも目次も無く、左の 330px の列が空いたまま（Inside Climate News）。
 - 同意の帯が「使い続ければ同意」と Accept だけで、SP の下 120px を覆う（Inside Climate News）。
+- 著者紹介・カードの種類と著者・ページ番号を #aca9a0 で組む（白で 2.35:1、#f6f6f6 で 2.17:1）。いまのページ番号も他と同じ見た目（Coda Story）。
+- 表紙と棚の絵を GIF のまま配る（1枚 4,002〜6,709KB、トップ PC 25.81MB の 69%）。記事を開くだけで Turnstile 2.4MB を読む（Coda Story）。
+- カルーセルの高さを CSS で決めず、Swiper の初期化でトップの CLS 0.5622（Coda Story）。
+- 12,718px の特集に目次も見出しの id も無い。進み具合の線は width を .25s で動かす（Coda Story）。
