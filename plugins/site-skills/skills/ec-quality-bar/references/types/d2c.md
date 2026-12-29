@@ -223,8 +223,23 @@
 - **データ**：JSON-LD は詳細だけで "@type":"product"・"offer" と小文字、availability「InStock」、BreadcrumbList・AggregateRating なし。値段・色は HTML の雛形「#[sku.price]」を JS で埋める。
 - **重さ**：PC top 22.72MB / list 9.50MB / item 9.78MB / guide 8.03MB（SP 21.01 / 9.01 / 8.72 / 7.68MB）。どのページも Stripe の JS 4.09MB と checkout の JS 761KB を最初から読む。トップは品の JSON 4本で 6.19MB。画像は imgix の avif。
 
+### Away（https://www.awaytravel.com/ ・2026-12-29 計測・スーツケースと旅の鞄・US（ニューヨーク創業、表示は米国・US ドル、右上に一番近い店「San Francisco: Hayes Valley」）・Shopify の自前テーマ（t/1686、Tailwind）＋ GemPages（案内）・Klaviyo・Friendbuy・Intelligems・Tolstoy・Automizely の返品の道具）
+- **位置づけ**：1つの形（Carry-On）を大きさ5つ×色9〜12で売る直営。詳細の写真に「Wirecutter Our Pick 2025」の印。事例集・受賞は確かめられなかった。
+- **一覧**（/collections/luggage、42点を1ページ）：PC 4列 356×613（写真 356×476＝3:4、地 #e2e2e2）・SP 2列 193×352、隙間 5px。カードは名前 18px（SP 16px）・星と数・値段 16px・「in 9 colors」14px、中央ぞろえ。色の見本はカードに無い。印は右上の丸（SERIES 3 #66413e・Wirecutter）、左上「20% OFF WITH CODE」#bd1835、PC だけ左下に「compare」（2つ選ぶと「Select 2 products to compare size and features.」の枠、HTML の文言で確認）。集まりごとの段（Best sellers・Series 3・Topside・Softside…）に見出しと1行の説明。写真 96枚中 89枚 lazy、カードの写真は alt=""。
+- **絞り込み**：「FILTER」（SP「FILTER & SORT」）で右から 403px（SP 370px）の窓、URL に ?modals=filter-drawer-dialog。COLOR 12（20px の丸と名前の箱 98×100 の3列）・SIZE 3・MATERIAL 3・COLLECTION 7、SIZE 以下の選択肢に1行の説明（Carry-On：Cabin size suitcases that fit most airline overhead bins）。選ぶと「APPLY (42)」の数だけ先に替わる：Green で (31) まで PC 1.01秒・SP 0.86秒、さらに Carry-On で (16) まで 0.84／0.80秒。その間、窓を丸ごと描き直す。並べ替えは Featured（初期）・Best selling・Price 2つ。
+- **詳細のファーストビュー**（/products/carry-on-3-coast-blue）：PC は左に写真 864×807（#e3e3e3・固定）、右の列に パンくず y=199 → 名前 32px/500/-1.28px＋「in Coast Blue」y=221 → 星 4.7 (38) → $328 18px（y=291）→ Shop Pay 分割 → COLOR: と見本 29px×9（y=437、間 12px）→ PERSONALIZE と「ADD TO CART - $328」各 222×52・角丸 80px（y=556）→「Delivered as soon as Dec 30」（y=648）→ 荷札の形の「Missed shipping? We’ve got you. Available for pickup or same-day courier.」と一番近い店の電話 → 組の品「Add both - $576」。SP は名前 24px y=138、見本 y=655（8つで折り返し）、ボタン y=845（画面の1px 下）。
+- **色と在庫**：色ごとに別の商品（/products/carry-on-3-cherry-red）。見本に指を乗せると大きな写真だけその色に替わり、COLOR: と URL は替わらない。押すと PC 0.30秒・SP 0.37秒で URL が替わる。見本は transform .2s ease、hover と選択で scale(1.1)、選択に hover で 1.2。前の型 /products/carry-on は1商品に色18（JSON の値段 $220〜$295）、画面の見本8つのうち6つに斜線、既定の Jet Black が品切れで最初の画面の購入の列がメールの欄と NOTIFY ME 404×52 に替わる。見本の下に「New」「Sale」の札。レビューは色をまたいで集め、行に「Originally posted on The Carry-On 3 in Chocolate Brown」。
+- **大きさを選ばせる**：購入の列の下に「Fits overhead on most major airlines」「5-7 outfits」「3-5 days」、詳細の下の「Compare Sizes」で5つ（Carry-On 3 22"〜Trunk 3 31.3"）を人（Model is 5’8”）の横に同じ縮尺で並べ、上に寸法、下に「Fits overhead / Most popular / Long trips…」と日数の札（3-5 days〜3+ weeks）。航空会社の窓（右から 662px）：40社×2つの大きさ、行 44px・奇数行 #f7f4f1、Carry-On は40社 ✓・Bigger は30社 ✓・10社 ×、「Enter Airline」で1字ごとに絞り、0件は「Sorry, there are no results for "zzz"」。測った空港（JFK・EWR・LGA・STN・LGW・LHR）と「accurate as of November 2025」、測れなかった19社に **。
+- **カートに入れる**：0.15秒で右から途中まで（中は「Loading...」）、開いたと取れるまで PC 0.44秒・SP 0.53秒、中身まで約2秒。幅 403px（SP 370px）。「Item Added!」→ 品の行 → 水色 #e4f5fd の「LifetimeCare™ Pro $35」のチェック → VIEW CART（PC 黒・SP 白地）→ 年末の飾り5つ（OrnamentSwayIn 1〜1.3s）→ 入れた色（Cherry Red）の品だけのおすすめ。SP の固定の帯 390×80 は 1,200px 送って下から、PC の帯 1440×80（#d6d9df80・blur 15px、段への札と「The Carry-On 3 in Coast Blue Edit」）は scrollY≈4,000 で上から、どちらも transform/opacity .3s ease。
+- **カート**：「Your Cart 2」（おまけを数に含む）。品の行に数（− 1 ＋）と LifetimeCare Pro $35 のチェック。「Free gift」の段に Holiday Dust Bag を勝手に入れ、Size: Carry-On／Checked の2つの箱（150×52）で選ばせる（window.gwpData：thresholdCents 100）。合計の箱：Subtotal・Shipping FREE・Total → ＋ Add gift message（Lyon Display の斜体 #721d34）→ CHECK OUT → Shop Pay・PayPal・G Pay。おすすめ8点は全部入れた色。
+- **名入れ**：PERSONALIZE は &lt;a&gt; で ?view=psn-away の別の画面。4段、1段目は THE CARRY-ON 3 - $50 ／ LUGGAGE TAG - $10、3段目は3字まで（字を入れるまで NEXT は押せない）。上に「personalized items cannot be exchanged or returned. Arrives in up to 7 days.」、下に進みの棒（#0038ff）・「1 / 4 steps」・「Subtotal incl. monogram: $378」。
+- **買う前の不安**：詳細の下の約束3つ（Easy returns：100 days on unused items／Free shipping over $100*／LifetimeCare）。返品の案内まで Warranty を開いて Learn more の2手（フッターから1手）。案内の FAQ に「original shipping fees are non-refundable」「up to two weeks for us to issue your refund」。送料の案内ページは見つけられなかった（/pages/shipping は 404）。
+- **データ**：詳細に Product（aggregateRating 4.72／reviewCount 36、画面は (38)）・Offer（USD 328.0・InStock）・BreadcrumbList。トップの Organization の hasMerchantReturnPolicy は merchantReturnDays 100・returnFees ReturnFeesCustomerResponsibility で、画面の「Free returns」と逆に読める。一覧は ItemList・FAQPage。
+- **見た目**：字 #111（白地で 18.88）、詳細の台 #e3e3e3、上の帯は紺 #072d51 と砂色 #f7f4f2 が入れ替わる、SALE #d31b3b、フッターの社名 #721d34。書体は Graphik（Regular・Medium）＋ Replica Mono（「FULL PRODUCT DETAILS →」）＋ Lyon Display の斜体（「Recommended for you」）。一覧の h1 56px/400/-0.04em、ナビとラベルは 14px/500/.05em の大文字、ボタン 16px/500 大文字・角丸 80px。イージングは cubic-bezier(.4,0,.2,1) が 43回、下への印は 54px が 2s infinite で跳ね prefers-reduced-motion で止まる。
+- **重さ**：PC top 16.53MB / list 13.50MB / item 15.70MB / cart（空）12.42MB / guide 13.15MB（SP 17.79 / 11.98 / 15.98 / 12.33 / 13.11MB）。どのページも JS 8.7〜9.9MB（checkout-web 1,637KB・Friendbuy 1,090KB・Intelligems 496KB ほか）、画像は 0.1〜0.7MB。詳細は model-viewer 3.3.0（881KB）と HTML 1,092KB、下の段は送るまで描かない（送る前 4,296px・後 15,930px）。
+
 ## 真似る型
-見本15（Our Place・BASE FOOD・Graza・Fellow・BALMUDA・teenage engineering・Craighill・バーミキュラ・Material・Mill・Ghia・rhode・Fishwife・Fly By Jing・Bellroy）から。
+見本16（Our Place・BASE FOOD・Graza・Fellow・BALMUDA・teenage engineering・Craighill・バーミキュラ・Material・Mill・Ghia・rhode・Fishwife・Fly By Jing・Bellroy・Away）から。
 1. **買い方の選択肢は、幅いっぱいのラジオカードか行にし、選んだ1つに条件や次の選択を出す。**Our Place は単品／セット3枚（464px、未選択 113〜129px、選んだ1枚 195〜203px に色）、BASE FOOD は継続／一回の2枚（432px、305px／76px）、Graza は1回／定期便の2行（約56px・点線の区切り、行の右に値段）で、定期便を選ぶと頻度の選択が出る。未選択の枠は 3:1 以上にする（Our Place #D2D5D8 1.47・BASE FOOD #c8c8c8 1.67 は足りない。Graza は #3C422E の 1px で足りる）。
 2. **選ぶ段を「形 → 数 → 買い方」と同じ形のカードで重ね、最初の画面（PC 900px）に全部入れる。**Graza：形 215×95 の2枚・数 4枚・買い方 2行・ボタン y=838。数のカードは「1・2・3・6組」、上の札に得を書く。札は実際に安くなる率か円にする（Graza は2つの率を足した数で 1〜1.5 ポイント大きい）。
 3. **金額は、比べる元を打ち消し線か「Value」で横に置き、選ぶたびに通信なしで言い直す。ボタンの文字にも合計を入れる。**Our Place「$239.95（$284 Value）」、BASE FOOD「¥3,060（打ち消し）¥2,448、2回目以降 ¥2,748」、Graza「Subscribe – $87.96 $77.40」（0.05秒）。比べる元は、実際に別々に買う合計にする（Graza の $43.98 は単品2本の合計 $42.98 より $1 高い＝反面教師）。
@@ -293,7 +308,18 @@
 57. **色で絞ったら、カードの見本と写真をその色だけにし、今の条件で0件になる色は×と薄さで残して押せなくする。SP は面の下のボタンに件数。**Bellroy：Green で 12色→3色、「SHOW 9 RESULTS」。
 58. **系統の違う品は、一覧のカードと詳細の地の色を系統ごとに替えて続ける。**Bellroy：Apex だけ #4E4E4E の地に白の字（版の名前 #BFBFBF で 4.53:1）。
 
+59. **大きさの違う同じ形は、寸法・何日の旅か・何着入るか・乗り物に入るかの4つで言い直し、全部を同じ縮尺で並べる。**Away：購入の列の下に「Fits overhead on most major airlines」「5-7 outfits」「3-5 days」、Compare Sizes で5つを人の横に同じ縮尺、上に寸法・下に日数の札。
+60. **「入るか」は測った表で答え、検索で1字ごとに絞る。測った場所・時期・測れなかった行を表の下に書く。**Away：航空会社 40社×2つの大きさ（✓／×）、「Enter Airline」、0件は「Sorry, there are no results for "zzz"」、JFK ほか6空港・November 2025・** の19社。
+61. **色ごとに別の商品でも、見本に指を乗せた時点で大きな写真だけその色にし、名前・URL は押すまで替えない。**Away：見本 29px、scale(1.1)／選択に hover で 1.2・.2s ease、押して URL まで 0.30秒。
+62. **入れた後のおすすめは、入れた色の品だけで組む。上乗せは1つのチェックにする。**Away：Cherry Red を入れると引き出しとカートのおすすめ8点が全部 Cherry Red、上乗せは LifetimeCare Pro $35 だけ。
+63. **おまけはカートに勝手に入れ、選ぶこと（大きさ）だけを残す。**Away：Free gift の段の Holiday Dust Bag に Carry-On／Checked の2つの箱。
+64. **名入れは別の画面の段にし、段の数・名入れ込みの小計・返品できないこと・届く日数を全部の段で出す。字を入れるまで次へは押せなくする。**Away：?view=psn-away、「1 / 4 steps」「Subtotal incl. monogram: $378」、3字まで、Arrives in up to 7 days。
+
 ## 反面教師
+- 返品の構造化データ（returnFees: ReturnFeesCustomerResponsibility）が画面の「Free returns」と逆に読め、星の数も JSON-LD 36・画面 (38)（Away）。画面と同じ値を同じ所から書き出す。
+- PC の固定の帯が写真17枚の段の後（scrollY≈4,000）まで出ず、その間は購入のボタンが画面に無い（Away。SP は 1,200px で出る）。
+- 引き出しを「Loading...」の空で開き、品が出るまで約2秒（Away）。押した品・色・値段は手元にあるので先に描く。
+- 前の型の詳細を既定の色（品切れ）で開き、最初の画面の購入の列が入荷通知の欄になる（Away /products/carry-on：8色中6色が品切れ）。
 - 購入ボタンを品の色で塗るのに字を白に固定し、9色中6色で 4.5:1 に届かない。品切れの灰の字も 2.56（rhode）。色ごとに白と濃い字の比を比べて選ぶ。
 - 見本とカテゴリの札を読み直さずに替えるために、行き先のページの HTML を丸ごと先読みする。詳細 52.57MB（HTML 25.9MB、15色ぶん）、一覧 45.38MB（rhode）。差し替えに要る値（写真・説明・値段・在庫・色）だけを、指が乗ったときに読む。
 - SP の詳細の最初の画面が写真だけで、名前は y=699・ボタンは y=1151。固定の帯にも品名が無い（rhode）。

@@ -226,7 +226,26 @@
 - **データ**：5ページとも h1 0・JSON-LD 0。about と recruit は description なし。トップの canonical は /en/home。inspect（トップ）FAIL 0／WARN 8（contrast 2.1:1 など）。
 - **重さ（PC/SP、測定ツールに chunk の取り直しを足した写し）**：top 43.39/43.29MB（mp4 38,256KB：最初の画面 14.5MB、333×416 のタイルに 7.5〜8.2MB を3本、preload=auto）、about 5.28/9.31、business 10.40/8.66、recruit 6.07/6.05（Elvium 840KB）、news 5.80/5.37。どのページにも計測 load.tracking.vipp.com 1,194KB・contentsquare 697KB・cookiebot 556KB。
 
-## 真似る型（竹中庭園緑化・由紀精密・Vitsœ・能作・玉川堂・HOSOO・Heath Ceramics・Pentagram・Snøhetta・FREITAG・Fairphone・Carl Hansen & Søn・Heatherwick Studio・Tony's Chocolonely・Vipp の15サイトから）
+### Kvadrat（https://www.kvadrat.dk/en 、2026-12-29 解剖。選んだ理由：上の 50px にブランド5つ・下の 94px に本体の7項目の2段のナビ、メガメニューを「用途・分類・資料」の3列＋推しの写真1枚で組む、ニュースの分類をピルのチェックボックスで足し算にする、文字を #231f20 と灰 #939598 の2色・1書体で通して色を生地の写真に任せる。事例集の掲載・Web の受賞歴は確かめられなかった。社員数はサイトで確かめられず、家族経営の非上場の製造・販売の会社としてここに入れた）
+デンマーク・エーベルトフトに本社を置くテキスタイルの会社（1968年創業、England・Norway・the Netherlands に自前の織場）。AngularJS 1 系＋Episerver、画像は変換の CDN（width・format=webp・quality を URL で指定）。
+- **ナビ（PC）**：2段。上は高さ 50px の帯（#f4f4f4 系）にブランド5つ（画像の字、rgba(0,0,0,.25)、いまのブランドに下線）と検索 207×27px・画像検索のカメラ 39×39px・EN▾・ログイン。下は 94px にロゴ 118×25px と7項目（16px・400・#939598、左右 15px、乗せると #231f20＋下線）。4つ（Products・Brands・Inspiration・Contact）は `div role="button" tabindex="0"` で押して開き、3つはリンク。About・Careers・News の項目は無い。スクロール 0〜94px の間で高さを 94→60px に比例して縮め（anim-scroll、47px で 77px）、隠さない。
+- **メガメニュー**：position:fixed・幅 100vw・上 154px・地 rgba(255,255,255,.98)・影 0 9px 22px -7px rgb(0 0 0/3%)、opacity 0→1 を .5s linear。Products 493px＝3列（x=80・373・666、各 263px：Application 8＋All products／Sub-categories 12 を空の行 9px で5群／Resource center 6：Image bank〜Sample return）＋推し 432×311px の写真と 12px の下線つきの題。Brands はロゴの画像8つ（高さ 30px・行 130px）、Inspiration 409px（News・Projects・showroom 3つ）、Contact 409px。Esc でも、同じ項目をもう一度押しても閉じない。aria-expanded なし。SP は全画面に 24px の7項目、Products → Application → 項目 の3段のアコーディオン（max-height .475s cubic-bezier(0,1,0,1)）。
+- **トップの順番（PC 3,858px）**：新作の写真 1380×776（左右 30px あけ）→ 説明の1文 700px 中央 16/24・227字 → Explore（164×45px）→ 2列（660×660＋h2 25/34＋文＋Explore）→ 1列 1000×562 → 2列（美術館の作品・海外の施工例）。h1 0。会社の一文・数字・ニュース・採用の区画は無い。PC のトップはフッターも出ない（800〜1440px で9回とも。SP 390px は5回のうち1回だけ出た）。
+- **信頼の材料**：会社概要の表・沿革・代表の言葉・社員数は無い。/about/our-company は中央 952px の1列を6章（題 35/46px・400、本文 16/24 中央揃え）に分け、証拠は本文の中：1968年創業・協業 10組の名前／自前の織場3か国・ほとんどの生地に10年保証／1997年 ISO 14001・LCA と EPD（EN15804）・EU Ecolabel。所在地・CVR 番号・電話・メールはフッターと JSON-LD の Organization（name は「Kvadrat Headquarters」）。最初は Vimeo の動画（生地の見本、autoplay・muted=false）。
+- **採用**：2段。/about/people-and-culture（h1 5つ：1段落 → 1380×776 の写真に Meet our team（人 14人の一覧へ）→ values 4つ（310×310）＋写真なしの1つ → leadership principles 4つ → Join us!＋Apply）→ /en/join-us（HR-ON の求人を3列の石積みの札 9枚：求人7＋常設の External designers・Unsolicited applications、題 16px/700・写真 1200px 幅、勤務地や締め切りの欄なし）→ Create job agent（recruit.hr-on.com）。Careers はフッターの Company info の2番目だけ。
+- **問い合わせ**：form 0。Contact▾ → Showrooms and contacts で国・地域 40 を選んで現地の窓口へ、「無い国は本社へ」の1文。Press は mailto のリンク1本。Sample return を Products▾ と Contact▾ の両方に置く。
+- **ニュース**：/about/news に 101件を1ページ（3列の石積み、各 425px、写真 480×480・480×672・480×269 の3通り＋題 16px/700）。日付・抜粋・ページ送り・件数なし、SP 40,751px。分類はピル4つ（li の地 #f4f4f4・角丸 25px、label 14/21px・内側 10px 20px、選ぶと #231f20 に白、中は checkbox）で、選ぶほど足し算：Product 45 → +Event 81 → +Corporate 97 → +Showroom 100、全部外すと 101、Corporate だけ 16。URL は変わらない。初回 6本・317KB、2回目から 0。トップにニュースの区画は無い。
+- **データ**：5ページとも JSON-LD は同じ Organization 1つ（キーは telePhone）。パンくずは画面にあるが BreadcrumbList 無し。h1：トップ 0・about 6・products 1・recruit 5・news 1。lang="en"、hreflang 0。トップで Tab を押すと6回目からクッキーの窓の隠れた入力に19回入る（outline none）。
+- **見た目の値**：app.css 564KB の色 984個のうち #fff 259・#231f20 183・#000 95・#f4f4f4 59・#939598 40・rgba(0,0,0,.12) 20。#231f20／#fff 16.30:1、ナビ #939598／#fff 3.00:1、フッターのリンク #939598／#f4f4f4 2.73:1。書体は自前の Kvadrat Neuzeit S だけ（400・italic・700、woff2＋woff、swap）、html 62.5%。PC 35/46・32/42・25/34・16/24（本文と 700 の札の題）・14/30（板）・14（ボタン 700・ピル 400）・12。SP 20/26・18/24・14/20・メニュー 24/34。字間はすべて normal。黒いピルは radius 450px・上下 13px 左右 30px。
+- **動き**：ng-animate と animate.css（keyframes 125）。板 .5s linear、写真は .lazyloaded で opacity 2s（全画面のスクリーンショットで画面外の写真が白く抜けた）、ヘッダーは height を毎回書き換える。prefers-reduced-motion の19個の指定は ng-enter と入力のエラーだけで、写真の 2s・板・ヘッダーは止まらない。inspect（トップ、クッキーの窓の文を含む）FAIL 0／WARN 11。
+- **重さ（PC/SP）**：top 6.94/5.92MB、会社情報 20.84/12.09（Vimeo の mp4 12,894KB・SP 4,174KB）、products 5.94/5.79、people-and-culture 7.14/6.39、news 6.03/5.81。どのページも JS 約 4.9MB で、うち画像検索の部品 widgets.stylib.com が 2,006＋853＋108KB（転送 3,101KB）、GTM 651KB。
+
+## 真似る型（竹中庭園緑化・由紀精密・Vitsœ・能作・玉川堂・HOSOO・Heath Ceramics・Pentagram・Snøhetta・FREITAG・Fairphone・Carl Hansen & Søn・Heatherwick Studio・Tony's Chocolonely・Vipp・Kvadrat の16サイトから）
+- グループのブランド・子会社の行き来は、本体のナビと分けて上の帯に置く（Kvadrat：50px の帯にブランド5つ、下の 94px に本体7項目）。本体のナビの項目を増やさずに、別ブランドへ1手で行ける。
+- メガメニューは「用途・分類・資料」の3列＋推し1つにし、資料（画像・カタログ・手入れ・見本の返却）を商品と同じ板に置く（Kvadrat：263px×3、項目 14px・行 30px、群の間 9px、推し 432×311）。作るときは button・aria-expanded・Esc を付ける。
+- 会社情報に表や数字の帯を置かない会社は、章ごとに1つの証拠（年・認証・自前の設備・保証）を本文に入れる（Kvadrat：1968年／3か国の織場・10年保証／1997年 ISO 14001）。
+- 求人の一覧に常設の行（自由応募・外部のデザイナー）を置き、募集の少ない時期も空にしない（Kvadrat：9枚のうち2枚）。Vitsœ の「募集0件でも空の状態と次の行動」と同じ向き。
+- 商品の色を写真に任せる会社は、部品の色を文字の色と灰の2つ、書体を1つ・太さ2つにしぼる（Kvadrat：#231f20・#939598・#f4f4f4、Neuzeit S 400/700。Vitsœ も Univers 1つ＋青1色）。
 - 会社概要は表で全部書く。右上に「（YYYY年MM月現在）」、従業員は部門別の内訳と合計（竹中庭園緑化 34行）。取引先は業界ごとに3〜5社＋「その他、約N社」、認証は範囲と登録番号まで（由紀精密）。3サイトとも数字の帯が無い（Vitsœ は表も無く、年数は本文だけ）。作るときは数字4つを表の上に、どれにも日付を添える。
 - 沿革は全部の年を1ページに並べる（竹中庭園緑化 49行、由紀精密 20行、Vitsœ 48年）。長いなら Vitsœ のように年の帯を貼りつけ（65px・今の年に下線）、押した年を URL（#1976）に残す。最後の行は今年か「今日」。
 - 何をしている会社かは、事業の名前より「客の言葉」か「事例」か「割り算」で見せる。竹中庭園緑化は悩みの吹き出し6つ、由紀精密は事例36件を材質と加工の札で、Vitsœ は値段を年と週に割る（£520→£52／年→£1／週）。
@@ -301,6 +320,10 @@
 - 採用の題を、自分の商品の言葉で書く（Vipp：椅子の会社が「We have vacant chairs」）。持ち主の家族の名前と人数を1段落で、社員の言葉は名前と役職つき、社内の手引きへのリンク。ただし求人は自分の HTML の表で、締め切り・給与・選考を書く（Vipp は iframe 499px で締め切りが空）。
 
 ## 反面教師
+- PC のトップにフッターが出ず、会社情報と採用はフッターにしか無いので、トップからたどれない（Kvadrat：800〜1440px で9回とも。About・Careers はヘッダーとメガメニューに無い）。
+- ニュースを日付なしで 101件1ページに積み、分類の選びを URL に残さない（Kvadrat）。
+- 章の題を全部 h1 にする（Kvadrat：about 6・recruit 5、トップは 0）。
+- 商品の画像検索の部品（2.97MB）を、会社情報・採用・ニュースにも読む（Kvadrat）。会社情報の最初の動画を autoplay・muted=false で 12.9MB（Kvadrat）。
 - 会社のこと（会社概要・採用・報道）をフッターと MISSION の奥だけに置き、PC のナビを商品と使命の2つにする（FREITAG）。採用は件数つきでヘッダーに、会社は板の群に（rules.md 55・58）。
 - 等幅の小さなラベルを h1 にし、何の会社かの大きな文を div にする（FREITAG：h1 は 11.28px、48px の文は div）。
 - 白字の分類の札が #7a9f9f で 2.88:1（竹中庭園緑化。アクセシビリティ賞の受賞サイトでも残った）。地を #547b7b（4.67:1）にする。

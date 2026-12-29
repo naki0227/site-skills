@@ -435,3 +435,9 @@
 - [ ] フォームの守り（Turnstile・reCAPTCHA）を、欄に触れる前に読んでいないか（Coda Story：記事を開くだけで 2.4MB）
 - [ ] カルーセルの高さを CSS で先に決めたか。初期化で高さが変わってトップがずれないか（Coda Story：CLS 0.5622）
 - [ ] 本文に見出しを置かず飾り文字で区切るなら、長い記事に別の目印（節の題・目次）を足したか（Coda Story：12,718px・目次 0）
+- [ ] link の media で PC 用と SP 用の CSS を分けていないか。合わない側も読まれる（BALMUDA The Recipe：記事で toaster の desktop.css 687KB＋mobile.css 454KB、CSS 1,402KB）
+- [ ] 一覧・おすすめの写真を、品ごとのクラスの background-image にして CSS に書いていないか。品が増えるほど全ページの CSS が太る（BALMUDA The Recipe：写真の URL 563本）
+- [ ] 材料の表の字が、手順の字より小さく薄くなっていないか（BALMUDA The Recipe：材料 14.4px #666・手順 18px #333、SP は材料 12.8px）
+- [ ] 手順の番号を薄い灰にするなら、地に 3:1 あるか（BALMUDA The Recipe：#ccc 40px が白で 1.61:1）
+- [ ] 横に流れ続ける部品（皿の切り抜きの横送りなど）を transform の keyframes で動かし、止めるボタンと reduced-motion で止まるか（BALMUDA The Recipe：setInterval 10ms ごとに left −3px・止める手段無し）
+- [ ] 一覧の料理写真を、同じ皿・同じ地・同じ角度で撮りそろえたか（BALMUDA The Recipe：91品すべて白い丸皿・灰の地・真上から）

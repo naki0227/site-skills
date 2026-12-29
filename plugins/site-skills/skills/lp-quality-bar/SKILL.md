@@ -7,7 +7,7 @@ description: LP・特設ページ・ブランドサイトのトップを作る�
 |---|---|---|---|
 | ポップ・参加型 | 周年、イベント、学校、NPO | ガールスカウト100周年 | `types/pop.md` |
 | 温かい飲食 | レストラン、食品、カフェ、地域の店 | びっくりドンキー | `types/food.md` |
-| アート・3D | ポートフォリオ、ブランド、ギャラリー、制作会社 | Garden Eight | `types/art-3d.md` |
+| アート・3D（作る物を1本の長い章で見せ、終わりで押し続けると次のページは `types/studio-journey.md`） | ポートフォリオ、ブランド、ギャラリー、制作会社、模型・家具・建築の工房 | Garden Eight・Lusion | `types/art-3d.md`・`types/studio-journey.md` |
 | テック・SaaS | IT、通信、金融、B2B | Stripe（日本） | `types/tech-saas.md` |
 | 和・上質 | 老舗、菓子、工芸、美術館、旅館 | とらや | `types/wa-premium.md` |
 | ミニマル・ハードウェア | ガジェット、楽器、プロダクト | teenage engineering | `types/minimal-hardware.md` |
