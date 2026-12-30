@@ -233,6 +233,20 @@
 - **データ**：JSON-LD 0、title は全ページ「B.LEAGUEチケット」。API は api.ticket.bleague.jp（試合・在庫・クラブの themeColor・会場の「列」「番」「GATE」の呼び名）。HTML に56の名前空間の文言の辞書（seat 11,554字・final 9,175字）が毎ページ入る。
 - **見た目と重さ**：黒・白・#B21920 の3つ、色の変数152。PC は左 40% の黒い柱（固定）＋真ん中 576px の1列。書体は blgHudson（英字の題・日付・VS）・Inter（数字・値段）・Noto Sans JP（@font-face 124片）。字の段 10〜72px の15段、和文は .02em・1.5。動きは .15s cubic-bezier(.4,0,.2,1)・fade-in .15s・scale-in .95→1・引き出し .5s cubic-bezier(.32,.72,0,1)、reduced-motion 0。クラブの英字の名前 14px はクラブの色で、55のうち10が白の地で 3:1 未満（仙台 1.33・琉球 1.78）。重さ PC 2.53〜2.86MB（JS 1.3〜1.6MB・woff2 525〜1,018KB）。
 
+### Opéra national de Paris（https://www.operadeparis.fr/en ・2026-12-30・パリ国立オペラの自社サイト〔DREAM ON と AREA 17 が 2015 年に作った骨組み、Pikaday・jQuery〕。券の段 billetterie.operadeparis.fr〔SecuTix〕は DataDome の確認で 403 になり見ていない）
+条件：トップ /en・シーズンの一覧 /en/programme/season-26-27・公演 Don Giovanni（21回）・発売の暦 /en/useful-information/opening-calendar・行けなくなったとき /en/useful-information/you-can-no-longer-attend-a-performance。PC 1440・SP 390、日本時間 2026-12-30 10:00〜。
+
+- **公演ページの入口は1つ**：頭の白い箱（OPERA・題 52px・作曲家・会場と期間・「from €38 to €205」・3h20）の下に「View prices and book」476×50（#050505・14px の大文字・角 2px）。SP は同じ言葉を画面下に固定 360×50（`component-reservation-sticky`）。押すと URL に `#calendar`、同じページの `<dialog>` の引き出し（PC は右 864px＋幕 rgba(0,0,0,.75)、SP は下から全面）。回の行は開いたときに JSON `…/don-giovanni/performances`（38KB・通信 +2KB）を読み、**273ms** で21行。
+- **回の行**（1行1回・区切りは 1px #ddd）：左に日付の数字 GT Super Display 128px/1、右に曜日・月 16px/21px と時刻 #767676、下に札。右に**10の席種（Optima・Cat. 1〜9）を2段組**（column-count 2・間 40px）で「• Cat. 1　185 €」14px、点の色は席種ごとの `--bullet-color`（Optima #BCAA61・Cat. 1 #E46567・2 #68A6D3・3 #E292B7・4 #9DD5F5・5 #AB8FD9・6 #73B69D・7 #F4B93F・8 #C6DF87・9 #6E4B3F）。**空いていない席種は消さず、点 #ccc・字 #767676**（取り消し線なし）。その下に「Room plan in 3D」とボタン 452×50。行の高さは発売前 158・ふつう 265・売り切れ 493〜551px。
+- **回の状態は札とボタンで5通り**（21回）：発売前 1（灰の札「Pre-opening (under 28 only)」＋灰の箱 #ddd に #757575「ON SALE 07/01/2027 FROM 12 PM」3.39:1）・売り切れ 2（赤 #b40000 の札「Sold out」＋黒「CREATE AN ALERT」→ ログイン、下に Arop の会員の箱）・売り切れ＋譲り場 2（さらに縁のボタン「BOOK ON THE TICKET EXCHANGE PLATFORM」→ bourse.operadeparis.fr）・残りわずか 3（淡い赤 #ffc6c6 の札「Last seats」、空いた席種は 2・2・5）・ふつう 13（空いた席種 6〜9、札なし）。初日「Opening Show」・楽日「Finale」・音声ガイドの絵は灰の札。**Last seats に数は無い**。5月以降は Cat. 8・9（€38・€17）が全部灰。
+- **JSON の形**：`rows[].categories[]` に color・title・price・discounted_price・disabled、`tags[]` に theme（grey・full・limited）、`actions[]` に type（CTABook・alert・CTAOption・CTAOpenToSaleAt）。画面の札とボタンはこの値をそのまま描く。
+- **シーズンの一覧**：76件を24件ずつ（`/en/ajax/programming/season-26-27?page=1` JSON 39KB）。カード 292.5×613〜675 の4列：写真 263×302・ジャンル 14px 大文字 字間 1px #757575・題 30px・副題・会場（劇場の絵）・期間・ボタン 263×50。ボタンの言葉は3つ（Book 13・See availability 8・縁の箱「On sale 05 Jan 2027 from 2:30 p.m」3）。**JSON に price「from €38 to €205」（14/24件）があるのにカードには出さない**。並べ替えなし。
+- **日付の絞り込み**：Pikaday の1か月（升 43×40、月曜始まり、過ぎた日は灰）。**1回押すとその日からシーズンの終わりまで**（12/31 → URL `/dates-1798675200+1816992000`＝2027-07-31、797ms）。ALL FILTERS のボタンが「72 RESULTS」に替わり、黒いチップ「FROM 1/10/2027 ×」。チップ OPERA は URL `/shows-opera`。Price は €0〜€300 のつまみ2つ。人数・枚数は聞かない。
+- **暦の引き出し**（頭の Calendar）：PC 右 960px・SP 全面。升 56×60、**催しのある日に 4×4 の黒い点**（`td.has-event::after`・bottom 25%）、今日は黒い丸、前後の月は地 #f5f5f5。Today／Next week のチップ、Next week で7日を黒い帯（両端が丸）、「9 RESULTS」。下に選んだ日の催し（日付と時刻を GT Super で、写真・札・ジャンル・題）。
+- **予約前の不安**：引き出しに取り消し・交換・手数料は0語（頭の開閉は Accessibility だけ）。条件は別のページ：交換は1枚 €10・48時間前まで、譲り場は額面まで・売れたら 2.5%、取り消しの保険は証明ありで 100%・なしで 80%、郵送 €4／追跡つき €8。当日の割引（開演30分前から窓口で U28 €35・65歳以上 €70）は公演ページの開閉の中。
+- **データ**：JSON-LD は5ページとも WebPage だけ（Event・Offer 0）。地図は埋め込まない。値段の表のページ（seating-plans-and-prices）に演目×10席種の値段と同じ色の凡例、席の図は pacifa3d の 3D の iframe（+696KB、空きは出ない）。
+- **見た目と重さ**：白・#050505・#757575 の無彩色に、色は状態の札（#b40000・#ffc6c6）と席種の色だけ。書体は GT Super Display と Whyte（太さはファイルで替え、font-weight は normal）。引き出しは keyframes open-animation .3s（768px 以上で translateX、未満で translateY）、ボタンの色 .2s、reduced-motion 0。重さ PC：トップ 12.57MB（SoundCloud 2,663KB）・一覧 7.21・公演 8.95（頭の動画 829KB）・発売の暦 5.98・規定 5.63MB。全ページに app.css 1,528KB とクッキーの窓 Axeptio 1,475KB。
+
 ## 真似る型
 見本は DICE（販売サービス）・Shakespeare's Globe（劇場の自社サイト）・Philharmonie de Paris（コンサートホールの自社サイト＋SecuTix）・Barbican（芸術センターの自社サイト＋Spektrix）・Concertgebouw（コンサートホールの自社サイト＋Tix）・Oper Leipzig（歌劇場の自社サイト＋Eventim）・Wigmore Hall（室内楽ホールの自社サイト＋自前の席の画面＋Tessitura）の7つ。型31〜34 は劇団四季、型35〜38 はブルーノート東京（ライブとディナーのクラブ・自前の予約の段）、型39〜43 はプラネタリアTOKYO（プラネタリウムの自前の券の購入サイト）、型44〜49 は歌舞伎座（歌舞伎美人＋チケットWeb松竹＋一幕見席の Etix）。型50〜55 は Berliner Philharmoniker（オーケストラの自社サイトの暦と公演ページ・空きはボタンの言葉）。型56〜61 は Everyman Cinema（映画館チェーン・館を先に選ぶ・日のタブと回のチップ）。型67〜70 は B.LEAGUEチケット（スポーツのリーグの券売サイト・行動と状態の1本のボタン・試合のカードの型・先行の段と上限）。
 1. **値段は手数料込みで出し、含んだことを1文で添える**。DICE は「From £36.05」の下に「The price you'll pay. No surprises later.」、Globe は「£89–£29*」の * で「£3 per order・£1 per ticket を含む、立ち見は除く」を DETAILS と公演日の表の上の面（656×152）の2か所で言う。作るときは、合計の下に内訳の1行を置く。
@@ -316,6 +330,11 @@
 68. **試合（回）のカードを1つの型にして、一覧・日の一覧・詳細の頭で同じものを使う**（B.LEAGUEチケット：日付 24px・時刻 14px・VS 32px を真ん中の柱、HOME と AWAY を左右）。
 69. **暦は催しのある日だけを `<a>` の浮いた升にし、無い日は平らで読み上げに「なし」**（B.LEAGUEチケット：SP 46×46・PC 72×72、今月より前は送れない）。日の一覧の URL を /events/date/YYYY-MM-DD にして共有できる。
 70. **販売の段（会員の段位ごとの先行・一般）と枚数の上限を、試合ごとのデータに持つ**（B.LEAGUEチケット：段位 11→9→7→4→一般を毎日 12:00、上限 4枚→10枚）。カードには次の販売日を「01/08(金)販売開始」とボタンの中に出し、上限は数える段の手前で言う。
+71. **回の行に全部の席種と値段を並べ、空いていない席種は消さずに字を灰に落とす。色の点だけで空きを言わない**（Opéra national de Paris：10席種を2段組 14px、空き無しは点 #ccc・字 #767676。点の色は Cat. 4 #9DD5F5 が白の地で 1.58:1、灰の点 1.61:1 とほぼ同じなので、見分けの手がかりは字の濃さ 20.38 対 4.54）。作るときは取り消し線か「売り切れ」の言葉も足す（Philharmonie の型7）。
+72. **回の状態は左の札（今の様子）と、ボタン（次の手）に分け、売り切れの回にだけ譲り場の2本目を足す**（Opéra national de Paris：Sold out＋Create an alert、Last seats＋Book、売り切れで出品のある回は縁の「Book on the ticket exchange platform」。行の高さで状態の重さも変わる 158／265／493〜551px）。
+73. **公演ページの主ボタン「値段を見て予約」1つから、同じページの引き出しで回を出し、回の中身は開いたときに JSON で読む**（Opéra national de Paris：476×50、`#calendar`、38KB・273ms。SP は同じボタンを画面下 360×50 に固定）。
+74. **回の多い演目は、日付を大きな数字1つ（128px）で読ませ、曜日・月・時刻を右に小さく**（Opéra national de Paris：21回、数字 128px/1・曜日と月 16px・時刻 #767676）。
+75. **催しの暦は、催しのある日に小さな点を打ち、選んだ日・範囲の催しを暦の下に時刻つきで並べる。Today・Next week の近道で範囲を塗る**（Opéra national de Paris：点 4px・今日は黒い丸・Next week は黒い帯、件数をボタンに「9 RESULTS」）。
 
 ## 反面教師
 - 残りが「LIMITED TICKETS」の一言だけで、SP は 8.32px。席種ごとの残りは席の画面まで出ない（Globe）。
@@ -391,3 +410,4 @@
 - 空きが「空席あり／空席なし」の2値で、定価 0/5,839 でもリセール1枚で「空席あり ○」、残り 0.41% も 90% も同じ言葉と色（B.LEAGUEチケット）。定価の残りの割合で「残りわずか」を、定価0でリセールだけなら「定価の席なし・リセール◯枚」を分ける。
 - 一覧に値段が0で、試合のページもオススメ席のある試合（21のうち7）だけ。手数料の額は購入手続きの4段目まで0（B.LEAGUEチケット）。
 - 日の一覧に駐車券が試合と同じカード・同じ「空席あり」で混ざる。クラブの英字の名前がクラブの色 14px で、55のうち10が白の地で 3:1 未満。title が全ページ同じ・JSON-LD 0（B.LEAGUEチケット）。
+- 回の引き出しに取り消し・交換・手数料が0語で、交換 €10・譲り場 2.5%・保険 100%/80% は別のページだけ。「Last seats」に数が無く、空いた席種が2でも5でも同じ札。一覧のカードに値段が出ない（JSON にはある）。JSON-LD は WebPage だけ。reduced-motion 0（Opéra national de Paris）。

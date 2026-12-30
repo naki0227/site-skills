@@ -12,7 +12,7 @@ description: LP・特設ページ・ブランドサイトのトップを作る�
 | 和・上質 | 老舗、菓子、工芸、美術館、旅館 | とらや | `types/wa-premium.md` |
 | ミニマル・ハードウェア | ガジェット、楽器、プロダクト | teenage engineering | `types/minimal-hardware.md` |
 | 読みもの・エディトリアル | メディア、コラム、ブランドの読みもの | ほぼ日 | `types/editorial.md` |
-| 製品・スクロール演出 | 家電、自動車、製品の特設ページ | Apple AirPods Pro 3 | `types/product-scroll.md` |
+| 製品・スクロール演出（製品が十前後のメーカーで、1製品に1枚の使っている場面の写真の章を並べ、寸法を 1280 の設計の vw で流すなら `types/scene-appliance.md`） | 家電、自動車、製品の特設ページ、時計・家具・調理道具のメーカー | Apple AirPods Pro 3・BALMUDA | `types/product-scroll.md`・`types/scene-appliance.md` |
 | エンタメ・ゲーム | ゲーム、音楽、アニメ、キャラクター | スプラトゥーン3 | `types/entertainment-game.md` |
 | テック・ダーク | 開発ツール、AI プロダクト | Linear | `types/tech-dark.md` |
 | 旅・宿泊 | 旅館、ホテル、観光 | 星野リゾート | `types/travel-stay.md` |

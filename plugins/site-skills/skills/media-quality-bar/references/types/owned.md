@@ -227,8 +227,22 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/en/blog/・4,458px�
 - **広告と同意**：広告 0。同意の黒い箱が左下に固定（PC 460px 幅・文 216px＋ボタン 104px、SP は y=477〜834 で画面の約42%）。Accept は青の全幅、Close・More info は縁 2px 白。
 - **データと重さ**：JSON-LD 0（4ページ）。og:type website、canonical と og:url が http://、トップの description が空。measure.js（展開後）で top 2.52MB・list 2.57／SP 1.95・記事 6.94・連載 6.81（PC=SP）。転送は top 1,286KB／SP 902KB、記事 2,625KB、連載 2,505KB。記事の CSS 9本は link で読んだあと JS が XHR で同じ URL をもう一度取る（10件）。頭の写真は width=2500・q=100 の webp 1,154KB を SP にも、連載は見えない回の YouTube サムネイルまで i3.ytimg.com 1,377KB。
 
+### Notion Blog — Tools & Craft（https://www.notion.com/blog ・2026-12-30 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ（/blog・3,123px）、分類 Inspiration（/blog/topic/inspiration・3,351px）、インタビュー（/blog/how-kim-shui-used-notion-for-nyfw・5,382px）、図の多い調査（/blog/research-on-the-shape-of-ai-at-work・9,525px）、CEO の論考（/blog/steam-steel-and-infinite-minds-ai・13,677px）。ソフトウェアの会社 Notion の読みもの（Next.js・画像は Contentful）。
+- **本文**：Lyon Text 20px／31px（1.55）・rgba(0,0,0,.898)・oldstyle-nums を 700px（英語 約75〜80字）。SP も 20px／31px のまま 342px。段落を1つずつ `style="--rich-text-limit-max-width:700px"` の箱に入れ（essay で 49個）、段落の間 13px（.65em）。和文の明朝まで font-family に並べる。
+- **記事の頭**：「Published 日付 in 分類」16px（分類は 15px の下線リンク rgba(0,0,0,.6)）→ h1 NotionInter 700 54/56・字間 -1.875px・840px（SP 32/40）→ 顔 48px＋By 名前 15/20＋役職 12/16 #a39e98（2.66:1）。アイキャッチは頭に出さず、題から本文まで 120px。日付は HTML の time を JS が読む人の時刻で書き直し、Asia/Tokyo では1日進む（HTML October 2 → 表示 October 3）。更新日は画面に無く、dateModified＝公開日。
+- **目次**：無い。h2（32/40）に id 0・permalink 0（CSS に .GleVCa_permalink だけ残る）。左 200px の列に「← All posts」と SHARE THIS POST（11px・字間 .66px）を absolute で置き、送ると消える。
+- **部品**：抜き出しの引用は 940px（本文から左右 120px）・NotionInter 600 32/40・rgba(0,0,0,.54)・中央・出典は役割だけ 16px（SP 500 22/28）。注記は #f2f9ff・角 12px・内 16px・左に 48px の絵・題 16/24 600・本文 16/24 #31302e。キャプション 15/22.5 .54 lining-nums の右に拡大（div role=button・tabIndex -1）。グラフは PNG（題・凡例・目盛りまで絵の中、alt は題だけ、?w=3840 を 700px に）。問答は太字の「Niki Frias:」→ 2回目から「NF:」。
+- **記事の終わり**：（long のみ斜体の注と2回目の共有）→ 全幅 630px の営業の区画「Get pricing help, demos, use-cases, and more.」42/48＋Request a demo → フッター。次の1本・関連・同じ分類 0。
+- **一覧**：トップと分類は同じ型。左 219×431px の柱を sticky top 122px（ロゴの h1 157×93・一言 15px・罫 40px・分類7つ 15px／行 30px、いまは .898／500）、右 987px に 464px×2 列のカード（絵 aspect-ratio 1200/630・角 6px／札 12/16 .54／題 h3 22/28 -0.25px／要約 16/24 .6／顔 36px）。カードに日付 0、ホバーで値が変わらない。1ページ10本、/blog/page/2・/blog/topic/inspiration/page/2 に aria-current。分類とページの遷移は 66〜112KB（flow.js）。SP は柱を上に置き分類を横一列にし、右端で切れる。絵の alt が「Background=Purple 200 (1)」「kim-shui-nyfw-2」。
+- **色**：全部 tatami の変数。字 rgba(0,0,0,.898)（17.4:1）・補足 .54（4.61:1）・.6（5.74:1）・役職 gray-400 #a39e98（2.66:1）・青 blue-600 #0075de（白字 4.57:1）・注記の面 blue-100 #f2f9ff。カードの絵の地が淡い紫・桃・水色。
+- **文字**：NotionInter（Inter 系）400〜700 と Lyon Text 400・italic・600 の2つ。段は 54・42・32・22・20・16・15・12・11。見出しの字間は負（54px -1.875・42px -1.5・32px -0.75・22px -0.25）。使わない Die Grotesk 143KB を preload。
+- **動き**：色の .15s がほとんど。動画は preload=none で、画面に入ると JS が再生（3,108KB）。reduce でも再生し、画面の外へ送っても止めない・controls 無し。
+- **広告と同意**：広告 0。同意（Transcend）は PC 右下 約400×380、SP は下 358×360 で画面の約43%。ja-JP のとき上に 44px の言語の帯。
+- **データと重さ**：記事は BreadcrumbList＋Article（author は Person の名前だけ・image が「//images…」）、トップ・一覧は 0。og:type website・hreflang 13。measure.js（展開後）で top 5.72／SP 5.67MB・list 5.77・article 9.96／7.03・long 7.24／6.66・essay 9.33／8.99。毎ページ CSS 41本 1,986KB（転送 268KB）・実験の設定 JSON 927KB（転送 194KB）。転送は article 5,111KB（mp4 2,990）・essay 5,080KB（写真 3,124。2161×3386 の組織図を ?w=3840 で 1,181KB）。CLS は long PC 0.1096 のほか 0。
+
 ## 真似る型
-見本15（北欧、暮らしの道具店・Quanta Magazine・YAMAP MAGAZINE・ほぼ日・Works in Progress・Linear Now・Google Design・Emergence Magazine・サイボウズ式・Noema Magazine・MUBI Notebook・IDEO・AIGA Eye on Design・SSENSE Editorial・Ableton Blog）から。
+見本16（北欧、暮らしの道具店・Quanta Magazine・YAMAP MAGAZINE・ほぼ日・Works in Progress・Linear Now・Google Design・Emergence Magazine・サイボウズ式・Noema Magazine・MUBI Notebook・IDEO・AIGA Eye on Design・SSENSE Editorial・Ableton Blog・Notion Blog）から。
 1. **本文は細い列に、行間 1.75〜2.0**：518px・16/28（北欧）、560px・16/30（Quanta）、728px・18/36・字間 1px（YAMAP）、490〜700px・16/32・字間 .05em（ほぼ日、PC は手で 20〜26字に改行）。段落の間は行の高さ以上（北欧 PC 32px、Quanta 30px、YAMAP 60px、ほぼ日 32px、Emergence 32px＝行の高さ）。英文のセリフ体で大きく組むなら Emergence の 22.8/32（1.40）・684px・1行約65字（SP 17/22・約46字）。補足は列の外に出し、本文の幅を変えない（Quanta：右 64px あけて 300px、YAMAP：書き手は左 100px・共有は右 45px）。
 2. **色は墨と灰に、ブランドの色を1つだけ**：北欧は灰の変数 #444 が 242回で橙 #f39800 はカートだけ、Quanta は #1a1a1a・#fff と橙 #ff8600 を線と点にだけ、YAMAP は #222・#545454・#fafafa で、赤はロゴの印とストアへのリンクだけ。ブランドの色を白地の小さな文字に使わない（Quanta の橙は 2.42:1）。
 3. **運営の関わりを札と本文の外で言う**：北欧は「SPONSORED」の札、Quanta は記事の終わりの編集注記、YAMAP は記事の頭と一覧のカードの右端に「Sponsored」とタグ「PR」。札はすべてのカードに（YAMAP は関連のカードで抜けた）。
@@ -305,6 +319,7 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/en/blog/・4,458px�
 66. **連載の回は、PC で縦のタブ・SP で同じ物の開閉に**：Ableton Blog の8回の連載（左 300px に 20／26・500 の回を縦に、選んだ回は黒地に白・background-color .15s。SP は 325×39 のボタンで下に開く）。回の番号を URL に持たせる（Ableton は持たない）。
 67. **記事の真ん中に1回だけ、全幅の色の帯で大きな引用**：Ableton Blog（#b6ffc0・60／78・上下 60px、SP 24／36）。色は区画の色の組（c15）として持ち、本文の地 #eee と1段で切り替える。
 
+68. **一覧は sticky の柱と2列のカード、本文は段落ごとの幅の箱**：219px の柱（top 122px）にロゴ・一言・罫・分類を置き、右に 464px×2 の 1200:630 のカード（Notion Blog）。本文は段落・引用・図を別の箱にし、幅を変数で部品ごとに替える（Notion Blog：本文 700px・引用 940px）。本文の数字は oldstyle-nums・キャプションは lining-nums。
 ## 反面教師
 - 日付を記事の最後に置く。頭では「いつの話か」が分からない（北欧、暮らしの道具店：編集部のおすすめの下に 12px）。
 - 本文の写真に width/height も lazy も無い（北欧、暮らしの道具店：PC CLS 0.0642・long の SP で写真 1.68MB）。
@@ -394,3 +409,8 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/en/blog/・4,458px�
 - 問い 29 のインタビューに目次が無く、問いを h5 にして h1 から飛ぶ。記事の終わりに関連・次の記事が無く、空の区画 60px でフッターへ（Ableton Blog）。
 - 動画の facade の alt「Blank placeholder image」。canonical・og:url が http://、JSON-LD 0、og:type website（Ableton Blog）。
 - CSS 9本を link で読んだあと、JS が XHR で同じ9本をもう一度取る。animate.css の keyframes 64個を読み fadeIn だけ使う（Ableton Blog）。
+- 読み終えると全幅 630px の営業の区画だけで、次の1本・関連・同じ分類が 0（Notion Blog：5本とも）。
+- 日付を読む人の時刻で JS が書き直し、日本では公開日が1日進む。カードに日付 0・更新日 0（Notion Blog）。
+- グラフを PNG にして文字も絵の中・alt は題だけ・?w=3840 を 700px に（Notion Blog の調査記事）。カードの絵の alt にデザインの部品名やファイル名（「Background=Purple 200 (1)」）。
+- 動画を reduce でも再生し、画面の外でも止めない・controls 無し（Notion Blog）。拡大の入口が div role=button tabIndex -1（Notion Blog）。
+- 使わない書体 143KB を preload・CSS 41本 1,986KB・実験の設定 JSON 927KB を全ページで（Notion Blog）。

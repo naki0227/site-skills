@@ -195,8 +195,20 @@
 - **見た目の値**：地 #fff、字 #37352f（12.26:1、Notion と同じ）・見出し #000・説明 #5f5e5a（6.49:1）・注記 #777672（4.55:1）。行動の青 #0070d7（白字 4.88:1、ホバー #005bb5）、印の桃 #f81ce5（下線・アイコン・Pro のボタン・本文のリンク、白字 3.34:1）。枠線の代わりに輪の影 0 0 0 1px rgba(61,59,53,.16)。フォーカス outline 4px rgba(58,152,255,.36)。角 8px（ボタン）・7px（ナビ）・10px（枠・札）。書体は Inter の可変1本（next/font の分割 woff2、47KB）、字間は h1 の −2px だけ。動きは色の 100ms ease-in-out、読み込みの印 1.618s、メニュー 65ms。prefers-reduced-motion は0か所。
 - **データと重さ**：PC で top 8.01MB（SP 7.63、JS 4,877KB・mp4 1,842KB）/ features 4.62 / pricing 2.95（SP 2.86）/ customers 5.73（4096×4096 の PNG のアイコン 1,069KB×2 を 22px で表示）/ docs 4.06。どのページも Next.js の main・framework・_app の約1.2MB。外のホストは plausible.io と Sentry だけ、チャットのスクリプトなし。構造化データは top だけ（Organization・WebSite・SoftwareApplication・Offer・RegisterAction）、FAQ 7問に FAQPage なし。
 
+### Loops（SaaS 向けのメール配信：マーケ・ライフサイクル・取引のメール、海外）https://loops.so/ — 2026-12-30
+- **最初の画面**：左ぞろえ。h1「One platform for every email」Newsreader 500・44px・行 1.08・字間 −0.88px、#21201c、1行（SP も 44px で2行）。一文 Inter 20px／行 28px・字間 −0.2px・#63635e（5.73:1）・160字、中の3語（transactional email・workflows・marketing campaigns）が下線のリンクで機能ページへ。行動は Start for free 135×44（地 #21201c・角 40px）と Book a demo（#fdfdfc に線）の2つ。下にロゴ10＋「More →」（各ロゴの aria-label に「customer since Dec 2022」などの年月）。右下に浮く札「Book a demo / Choose a time」（閉じるとカレンダーの丸）。
+- **トップの縁のリボン**：黄 #ffb21c・橙 #ff8a1f・朱 #fc5200・焦げ茶 #7d1b0c の4本（太さ clamp(44px,5.5vw,132px) を 4px に丸め、1440px で 80px＝1本 20px）が、右の端を下り、最初の画面の下で左へ渡り、左の端を下ってフッター（地 #7d1b0c・角の丸い面）を包む。CSS の入れ子の border（--f 1・.75・.5・.25）と SVG。読み込みの直後だけ、幅 810px 以上・reduce でない・scrollY 16px 以下のとき、clip-path を Web Animations で進めて描き込む（長さ min(1450, max(900, 道の長さ/1.1))ms・linear・帯ごとに 180ms 遅らせる）。左の帯の上に章の目盛り8本（14×3px・白、いまの章が長い、ナビ aria-label「Page sections」）。SP の最初の画面には出ない。pricing・customers には無い。
+- **製品の見せ方**：全部 DOM の模型、トップの画像は avif 2KB・svg 7KB、動画0。AI の窓（タブ Claude・ChatGPT・Codex・Terminal・You、13px・28px・角 8px）は1場面 19,060ms、タブの下の線が scaleX で伸びて次へ。reduce では data-motion="still" で送らない。章ごとの模型は「左上に Human／Agent の切り替え＋右上に場面の select」の同じ頭（Lifecycle・Design・Engineering）。Engineering の「npm i loops」の線は api.npmjs.org、フッターの「All systems operational」は status.loops.so から取る。
+- **機能の並べ方**：top は6章が同じ型（h2 Newsreader 25.28px → 灰の一文に下線のリンク1つ → 模型 → 「Learn」＋ピル3つ（14px・33px 高・角 999px・線 #e9e8e6）＋「More →」）、章の間 594〜948px。機能ページ /workflows は1機能1ページで、起点4つを 2×2 に置き、図の外に手書きの注（.fx-hand：400 18px/22px Kalam, "Bradley Hand", cursive・#fc5200・rotate(−3deg)・ノードの外 8px・translateY(−62%)・矢印の SVG）。図の下に 13px の灰で要点の一文。FAQ 7問に FAQPage。
+- **料金表**：月年の切り替えは無い。3プラン（Free $0／Growth $49〜／Enterprise Custom）を1つの箱（1248px・角 24px）の3列に置き、1本の range（0〜100・step 0.1、幅 1122px・高さ 24px）が3列をまたぐ。止まりは35段：Free 10（100〜1,000人、0〜30）・Growth 18（5,000人 $49 → 1,500,000人 $4,799、35〜65）・Enterprise 7（200万〜1,000万人、70〜100）。つまみのある列だけ名前・値段・行の字が #21201c、ほかは #63635e、黒いボタンがその列へ移る。つまみの後ろに網点の丸い光。aria-label「Subscribed contacts」、aria-valuetext「5,000 contacts, $49 per month」、初めは Growth の 5,000。値段 Newsreader 400・36px・字間 −1.44px。比較表「Every feature on every plan」は3区分17行で、機能の9行は3プランとも Included、差は量の行（登録者・配信2つ・速さ・表示）だけ。表の頭は sticky、Growth の列は淡い地と橙のボタン（白字 3.31:1）。SP は上に3つの札（各 113×76）、Growth のカードにだけスライダー（hidden の range 10〜27 の18段）、Free と Enterprise は下に積む。FAQ 10問（Newsreader 21.6px）、h1 の下の一文で「No seat fees, no per-send charges, and every feature on every plan」。税・通貨の表記なし。
+- **試すまで**：どの「Start for free」も app.loops.so の登録へ（料金の Growth の列も同じ文）。クレジットカードの要否は5ページのどこにも無い。オープンソースは登録者 5万人未満なら無料（申し込み制）。エージェントの道：窓の右上「Use Loops in Claude ↗」、/agents、フッター「Agents: POST to /v1/feedback.」、llms.txt。
+- **事例と信頼**：事例7件。top は3列（各 275px・上に 1px の線）に「ロゴ・数字 Newsreader 44px（100%・40%・10M+）・一文 15px・Read the story → 14px 灰」。詳細 /customers/framer は左 320px に戻る・h1・要約・日付・画像、右に Problem → Solution → Going forward → What's next。信頼はフッターの Trust (SOC2)・DPA・DPF と稼働の印、top の Reputation の章。AggregateRating 4.9（132件）は pricing の構造化データにだけあり画面に無い。
+- **ドキュメント**：Mintlify。左の木（Learn 16・API・CLI・Guides）、「Search... Ctrl K」と AI のボタン、下に「Ask a question Ctrl+I」。最初の Start here は「Set up Loops yourself／Have an agent use Loops」の2枚。2.16MB。
+- **見た目の値**：地 #f9f9f8、字 #21201c（15.48:1）、補い #63635e（5.73:1）、線 #e9e8e6・#e2e1de、面 #fdfdfc。灰の段は Radix Colors の sand と値が一致（#fdfdfc・#f9f9f8・#f1f0ef・#e9e8e6・#e2e1de・#dad9d6・#cfceca・#63635e・#21201c）。差し色 #fc5200（top 15回・features 27回）。書体は見出し・値段・数字が Newsreader、UI は Inter（features の woff2 341KB）、コードは IBM Plex Mono・Fragment Mono。動きは color .15s ease・.14s・.16s・タブ .2s、ボタンの光 ab-sheen（translateX(−160%) skewX(−18deg) → 420%）、図のノード 220ms ease を 45ms おき。keyframes は top 129、prefers-reduced-motion は top の CSS に35か所。
+- **データと重さ**：PC で top 3.96MB（SP 同じ、JS 2,755KB・HTML 1,111KB）/ features 3.64 / pricing 3.10 / customers 2.81（SP 2.78）/ docs 2.16。Framer の JS（toplevel-deps 710KB・framer 395KB）が全ページに。構造化データは Organization・WebSite・SoftwareApplication・Offer、features と pricing に FAQPage・BreadcrumbList。解析は Amplitude・LinkedIn・X の広告。
+
 ## 真似る型
-見本16（Backlog・コドモン・Linear・Attio・Plain・Ramp・Clay・Dovetail・Notion・Pitch・Cal.com・Basecamp・Mercury・Lattice・Ashby・Tally）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
+見本17（Backlog・コドモン・Linear・Attio・Plain・Ramp・Clay・Dovetail・Notion・Pitch・Cal.com・Basecamp・Mercury・Lattice・Ashby・Tally・Loops）に共通するもの、または1つで測った値を出発点にするもの。値の出どころを添える。
 1. **行動の数は、試す入口の有無で決める**：試せる製品は「試す」を主に（Backlog は試す＋資料、Linear は Get started と Contact sales）、試せない製品は資料請求＋問い合わせ（コドモン）。主は塗り、副は白地か枠か半透明。Linear のように最初の画面から行動を消さない（ヘッダーの 73×32 だけでは小さい）。
 2. **実績の数字には時点と数え方**：Backlog「2026年6月末」、コドモン「2026年10月1日時点」＋※の数え方と調査元。Linear は「40,000」を3通りに言い、時点なし（真似ない）。
 3. **料金は規模で決める**：Backlog は「31人以上か」を診断の1問に、コドモンは定員3段、Linear と Attio は per user/month の4列（Attio は 4列とも同じ 271×398 のカード）。人数で決まるなら、入力させる前に段を見せ、大きく出す価格は1つ（コドモン 88px、ほか 30px）。
@@ -276,6 +288,12 @@
 68. **製品は本物の操作を1本の動画で、早送りせずに**：Tally の 54.7秒（題を打つ → 「/」→ 欄 → 0〜10 → 条件）。preload="metadata" で 1,316KB。止めるボタンと reduce での停止は足す（Tally は無い）。
 69. **事例が少ないうちは1件1面、地の色だけ替える**：Tally は6件を Notion の callout（透明度 30% の5色）に名前・太字の一文・記事のリンク。数字の無い件に数字を作らない。
 
+70. **値段を決める量が1つなら、3列をまたぐ1本のスライダーにし、つまみの列だけ濃くする**：Loops は range 1本（止まり35段：Free 10・Growth 18・Enterprise 7）が3列の下を通り、つまみのある列の字が #21201c・ほかが #63635e、黒いボタンがその列へ移る。aria-valuetext は「5,000 contacts, $49 per month」。SP は列を札3つにし、量で値段が変わるカードにだけスライダー。
+71. **「全部の機能が全部のプランに」と言い切れるなら、比較表の差は量の行だけにして見出しで言う**：Loops は17行のうち機能の9行が全部 Included、見出し「Every feature on every plan」、h1 の下で「No seat fees, no per-send charges」。
+72. **名前を形にした飾りを1つだけ、ページを一周させる**：Loops の4色の帯（1本 20px）は右の端→最初の画面の下で左へ→左の端→フッターを包む。色はこの4色だけ、ほかは灰の9段。描き込みは読み込みの直後に1回（帯ごとに 180ms、900〜1,450ms、linear）、幅 810px 未満・reduce・スクロール後は描かない。帯の上に章の目盛り8本。
+73. **図の外に手書きの注で「だれが・いつ」**：Loops /workflows はノードの外 8px に 18px の手書き（−3度・矢印）で「they upgrade」「upgraded? they leave here」、図の下に 13px の灰で要点の一文。字は 4.5:1 を守る（本家の #fc5200 は 3.14:1）。
+74. **章ごとの模型の頭を同じ形に**：Loops は Lifecycle・Design・Engineering の窓の左上に Human／Agent の切り替え、右上に場面の select、下に「Learn」＋手引きのピル3つ＋More →。人が作る道とエージェントに頼む道を同じ窓で見せる。
+
 ## 反面教師
 - 商談予約ウィジェットを全ページで読み込み、どのページでも一番重いファイルにする。診断の途中で日時の枠を開いて結果と重ねる（Backlog）。
 - カルーセルの複製で同じ事例見出しの h2 を3回ずつ出す（Backlog トップ）。
@@ -308,3 +326,4 @@
 - 事例のリンクが見えるたびに約 2.1MB の JSON を先読みし（中身の 99% は全事例の一覧の重複）、/customers が 91.06MB。どのページでも自社の求人の全件 2,573KB を読む。YouTube を押す前に 4,622KB（Ashby）。
 - SP で html を 14px にして本文 12.25px・比較表の列の頭 10.5px、比較表の検索欄を消す。最初の画面のメール欄にラベルが無く type="text"。h1 の語の動きが reduce でも動く。FAQ 11問に FAQPage なし（Ashby）。
 - Pro のボタンを印の桃 #f81ce5 にして白字 3.34:1、本文のリンクも同じ桃で 3.34:1、札「2 months off」12px は 2.64:1。月年のスイッチは飛び aria-pressed なし、年額はカードに無く /features にだけ。比較表・税と通貨の表記・FAQPage が無く、FAQ の題は div（tabindex −1）。動画2本は止められず reduce でも回る。事例の 22px のアイコンに 4096px の PNG を2枚（2.14MB）（Tally）。
+- 比較表の Growth のボタンが白字 on #fc5200 で 3.31:1、手書きの注が #fc5200 on #f9f9f8 で 3.14:1、Kalam の @font-face が無く端末ごとに形が変わる。年払い・税と通貨・クレジットカードの要否の表記が無い。評価 4.9（132件）が構造化データにだけある。features に使わない @font-face（Geist・Matter TRIAL・Sentient・Spline Sans）。本文の 13px 未満が 30%（模型の中の字）（Loops）。

@@ -441,3 +441,8 @@
 - [ ] 手順の番号を薄い灰にするなら、地に 3:1 あるか（BALMUDA The Recipe：#ccc 40px が白で 1.61:1）
 - [ ] 横に流れ続ける部品（皿の切り抜きの横送りなど）を transform の keyframes で動かし、止めるボタンと reduced-motion で止まるか（BALMUDA The Recipe：setInterval 10ms ごとに left −3px・止める手段無し）
 - [ ] 一覧の料理写真を、同じ皿・同じ地・同じ角度で撮りそろえたか（BALMUDA The Recipe：91品すべて白い丸皿・灰の地・真上から）
+- [ ] 公開日を、読む人の端末の時刻で JS が書き直していないか。公開した場所の日付と、日本で見た日付が1日ずれないか（Notion Blog：HTML October 2 → Asia/Tokyo で October 3）
+- [ ] 記事の終わりが営業・申し込みの区画だけになっていないか。その前に次の1本を置いたか（Notion Blog：5本とも次の1本 0）
+- [ ] 図・写真の拡大の入口が button で Tab で届くか（Notion Blog：div role=button tabIndex -1）
+- [ ] preload した書体を、そのページで本当に使っているか（Notion Blog：Die Grotesk 143KB を preload・使用 0）
+- [ ] 記事の左右の余白に置いた列（共有・目次）が、送っても残るか（Notion Blog：absolute で送ると消え、13,677px の間 284px が空く）
