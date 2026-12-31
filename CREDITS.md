@@ -14,7 +14,7 @@
 
 ## 参考にした考えと公開資料
 文章・画像・コードは写していない。日本語で書き直し、使った所に出典を書いている。
-- @gkurttech の動画「How to unslop your UI」Part 1・2 — 種類を問わない20の決まり（`site-skills/references/principles.md`）の元。
+- 短い動画「How to unslop your UI」Part 1〜5 — 土台の50の決まり（`site-skills/references/principles.md`）の元。
 - [meta/astryx](https://github.com/meta/astryx) — Copyright (c) Meta Platforms, Inc. and affiliates、MIT License。動きの考え方と公開している値、推測と実測を分けて書くやり方（`motion-design/references/`）。コードは入れていない。
 - W3C（WCAG 2.2・CSS Easing 2・Media Queries 5・Scroll-driven Animations）、Google（Search Central・web.dev・AdSense・Analytics のヘルプ）、Apple（Human Interface Guidelines・WWDC18 803・WWDC23 10158）、Material Design 3、Nielsen Norman Group、Motion の公開文書 — 値と方針を、出典の URL つきで引いた。
 
