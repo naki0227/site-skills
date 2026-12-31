@@ -197,7 +197,18 @@
 - **表記**：年齢区分は5ページとも0件。権利はフッター。英語だけ（hreflang 0）。`forced-colors:active` 8か所でグラデーションの字を CanvasText に戻す。Skip to main content あり。
 - **重さ**：measure.js：top PC 26.12／SP 26.12MB（PNG 25,556KB）、/game 1.92MB、/news 63.35MB（PNG 47,562KB・JPEG 11,286KB）、Store 2.07／1.72MB、/download 0.79MB。書体は可変 woff2 2本 69KB＋寸法を合わせた Arial の代わり。全ページで Cloudflare Turnstile 89KB。
 
-## 真似る型（Z-A・P3R・Expedition 33・Baldur's Gate 3・Sea of Stars・Cyberpunk 2077・FINAL FANTASY VII REBIRTH・ドラゴンクエストVII Reimagined・モンスターハンターワイルズ・スプラトゥーン3・オクトパストラベラー0・龍が如く 極３・VALORANT・Marathon・Lies of P・Hytale の16で確かめた）
+### 『Alan Wake 2』公式（https://www.alanwake.com/ ・2026-12-31 解剖、2023 年発売・追加 The Lake House 2024-10-22・海外〔Remedy Entertainment、フィンランド／販売 Epic Games〕。PC（Epic Games Store）・PS5・Xbox Series X|S。WordPress（テーマ everblox）＋React の購入欄。歩いた5ページ：/・/news/・/story/alan-wake-2-faq/・/buy-now-alan-wake-2/・/remastered/。世界と人物は top の区画で、専用のページは無い）
+- **最初の画面**：キービジュアル1枚（2560×1318 webp 628KB）にロゴの絵 867×180（SP 360×75、alt 空）だけ。h1 は読み上げ用で画面の外。発売日・機種・ボタンは無く、2画面目に h2 45px と1文 20px「out now on PC, PlayStation 5 and Xbox Series X|S」。黒の幕が 1.5s 後に 3s で消え、ロゴは 0.6s 後に 3s で出る。視差は scroll の listener で 絵 0.9×scrollY・ロゴ 0.45×scrollY と scale(1−0.0005×scrollY)。
+- **動画**：2画面目の大きな絵（2560 幅 PNG 4,265KB）の真ん中に黄 #fff36b 2px の輪 142×142（SP 84×80）の button。押すと micromodal で、**生年月日（DD／MM／YYYY）の入力の門**を通らないと動画が出ない。動画は自前の mp4（92,260,072B）で、video 2つ（SP 用・PC 用）とも preload="metadata"、押す前に bytes=0- の 206 を2本出す。開くとフォーカスは DD の欄へ、Esc で閉じて再生ボタンへ戻る。
+- **人物・世界**：同じ部品（button 2つのタブ 22px、選んだ方 #97ac9f＋下線、他 #58675e〔#000 で 3.52:1〕）で、人物は Alan Wake／Saga Anderson（文が左）、世界は Pacific Northwest／The Dark Place（文が右）。押すと区画に hidden、絵は fadeIn 1.25s（300ms で不透明度 .81）。URL は変わらない。声優・ボイスは無い。
+- **ニュース（/news/）**：React の一覧で JSON 37件を一度に取り、12件ずつ Show more。絞り込みの選択は分類が News の1つだけ、打つたびに絞る検索、0件は1行の文。札に日付は出ない（JSON に timestamp はある）。最新 2026-10-21。
+- **ナビ**：headroom.js（下へで隠れ上へで出る、tolerance 5）、バー 70px・離れた地 rgba(22,27,31,.7)。ロゴ 165×50 の隣に縁の Buy Now 158×37（SP 107×29）。メニューの中は News・Community・Buy Now の3つ。言語 14。
+- **買う（/buy-now-alan-wake-2/）**：React の欄（#aw2-retailer-app）。**機種3（ロゴの札 359×100、SP 165×80）→ 押すとすぐ「2. Edition」へ → PHYSICAL／DIGITAL（221×46、初期 Digital）→ 版のカード（Digital は Deluxe 7行／Standard 1行、Physical は Deluxe 8行だけ）→ 店の札（名前の字だけ）＋Change region（70 の国・地域、初期は JSON の geolocation「us」）**。店の JSON（/wp-json/everblox/v1/retailers-2、115KB・65件）を最初に全部取り、選ぶたびの通信は無い。値段は0件。機種と形は URL の # に残る（#/search&platform=ps-5&retail_type=physical）が、版と地域は残らない。Japan × Physical は「No retailers found」の1行。radio の矢印キーで隣の機種へ移ると、その場で次の段へ送られる。
+- **表記**：年齢区分（ESRB・PEGI など）は5ページとも0件。権利は「© Copyright 2025」のまま。Cookie の帯 953字が画面の下 264px を覆う。JSON-LD は Yoast の WebPage・Organization だけ。
+- **配色・文字**：地 #000 と霧の緑 #1a221e の区画を交互、字・線・ボタンは #97ac9f の1色、黄 #fff36b は Buy now の小見出し・再生の輪・ホバー・フォーカスだけ（CSS に 209回）。Adobe Fonts の aktiv-grotesk と aktiv-grotesk-extended 900 の大文字（h2 45／30px・h3 30／24px・本文 16px／1.63）、woff2 560KB。イージングは cubic-bezier(.19,1,.22,1) が 63回。`prefers-reduced-motion` は CSS に 0件で、reduce でも視差と fadeIn 3s が動く。
+- **重さ**：measure.js：top PC 14.24／SP 14.59MB（PNG 9,628KB）、news 4.58MB、記事 2.56／2.42MB、buy 6.41MB、remastered 19.37MB（ロゴの mp4 3840×2160・3秒 12,876KB）。inspect：FAIL 1（1440 の横スクロール）／WARN 14。
+
+## 真似る型（Z-A・P3R・Expedition 33・Baldur's Gate 3・Sea of Stars・Cyberpunk 2077・FINAL FANTASY VII REBIRTH・ドラゴンクエストVII Reimagined・モンスターハンターワイルズ・スプラトゥーン3・オクトパストラベラー0・龍が如く 極３・VALORANT・Marathon・Lies of P・Hytale・Alan Wake 2 の17で確かめた）
 - **機種×版の値段・発売日・年齢区分を、1か所に文字で並べる。**Z-A は商品詳細の仕様表（14項目の定義リスト）、P3R は全ページ末尾の SPEC（7項目、価格は全版を1つの欄に）。どちらも値段と CERO が文字で読めるのはそこだけだった。作るときは、その表を購入の区画にも置き、年齢区分を値段の横に出す。
 - **パッケージの買う先は、ストアのボタン1つでなく店の一覧にする。**Z-A はダウンロードカード16チェーン＋ダウンロード番号6ショップの店名リスト、P3R は26店のカード（店舗オリジナル特典つき）を PS5／PS4 で切り替え。店ごとの特典があるなら、店のカードに特典名と版のボタンを入れる。ボタンの名前には店・版・機種を書く（P3R は117個とも名前が無い）。
 - **版は「パッケージ／ダウンロード」の2つのタブか区画で分ける。**Z-A は商品5枚を1つの詳細ページの `#anc01〜04` に分け、価格をパッケージ・DL・Switch 2 Edition の別に書く、P3R は 640×60 のタブ2つ。限定版の同梱物は版×品の ○×表にする（P3R：4版×6品）。
@@ -210,7 +221,7 @@
 
 - **人物は1人1URL にし、顔の札を陣営→小見出しで分けて詳細の下に常に置く。**Z-A は3グループ（5・2・14人）で1人1ページ、FINAL FANTASY VII REBIRTH は「仲間たち 9」「神羅カンパニー（統べる者1・タークス4・ソルジャー2）」の見出しの下に 31.5px の顔の札16個を、どの人物のページにも出す（swup で 650ms）。札は名前のある a にし、今の人に aria-current を付ける（FF7 は class だけ）。 VALORANT（2026-12-15）は30人を /en-us/agents/jett の形で、title・h1 も人名。一覧は 3:4 のカード 312×475 を4列。
 
-- **機種を先に選ばせ、その機種で出ている版だけを出し、機種ごとに選んだ版を覚える。**FINAL FANTASY VII REBIRTH は機種4 → 版（3・2・6・3、出ない版は width 0）、ドラゴンクエストVII Reimagined は機種8 → 版（5・5・5・2・2、体験版・DLC・特典早見表は版を隠す）で、機種を行き来しても版が残る（押して 59〜92ms・0KB）。作るときは role="tab" と矢印キー、選んだ機種と版を `?product=&edition=` に書く（DQVII R は読むだけ）。 モンスターハンターワイルズも機種4（191×92、選んだ地は機種の色）→ 版のカード（PS5・Xbox・Steam は2、Switch 2 はDL 2＋パッケージ4）で、値段を文字で出し店名のボタンを版ごとに（Steam は2店）。ただし Switch 2 は値段の行が消える（rule 38）。 基本無料なら、機種を選ぶ1問だけのページにし、各ボタンから店（PC は自社の配布）へ直接（VALORANT：/platform-selection/ の3つ 203×64）。
+- **機種を先に選ばせ、その機種で出ている版だけを出し、機種ごとに選んだ版を覚える。**FINAL FANTASY VII REBIRTH は機種4 → 版（3・2・6・3、出ない版は width 0）、ドラゴンクエストVII Reimagined は機種8 → 版（5・5・5・2・2、体験版・DLC・特典早見表は版を隠す）で、機種を行き来しても版が残る（押して 59〜92ms・0KB）。作るときは role="tab" と矢印キー、選んだ機種と版を `?product=&edition=` に書く（DQVII R は読むだけ）。 モンスターハンターワイルズも機種4（191×92、選んだ地は機種の色）→ 版のカード（PS5・Xbox・Steam は2、Switch 2 はDL 2＋パッケージ4）で、値段を文字で出し店名のボタンを版ごとに（Steam は2店）。ただし Switch 2 は値段の行が消える（rule 38）。 基本無料なら、機種を選ぶ1問だけのページにし、各ボタンから店（PC は自社の配布）へ直接（VALORANT：/platform-selection/ の3つ 203×64）。 Alan Wake 2（2026-12-31）も機種3 → 形2 → 版（Physical では Deluxe だけ）→ 地域の店で、機種を押すとすぐ次の段へ送る（ただし矢印キーでも送るので見比べられない。進むのは Enter か「次へ」に）。
 - **ニュースの種類（や機種）の札は、0件になるものを押せなくする。**FINAL FANTASY VII REBIRTH は機種の札（opacity .5）、ドラゴンクエストVII Reimagined は種類のタブ（JSON にある種類だけ --disabled を外す）。DQVII R はタブの色（緑・赤・橙・青）と札の種類の色をそろえる。作るときは件数を札に書き、disabled の字も 4.5:1 を保つ。
 - **全ページの部品を、作品の世界の1つの形にそろえる。**Cyberpunk 2077 は角を落とした cp-btn 232×48 と切り欠きのナビ、ドラゴンクエストVII Reimagined はゲームの窓の金の額縁（ナビ 1440×76・見出し 461×165・お知らせの札 405×366）と緑のフェルトの地。ただし DQVII R のように字まで画像にしない（値段・物語が読めない）。 モンスターハンターワイルズはロゴの「輪」を右の縦ナビの印・メニューの丸 83×83・メニューのいまのページの印に繰り返し、なぞったときの反応を全部品で同じ黄緑の drop-shadow 2重（rgba(240,255,0,.3/.4)、filter .3s ease）にそろえる。 スプラトゥーン3 は作品の中のインク・テープ・ステッカーを、MENU の紫の丸 97×96・閉じる「トジル」のしぶき・傾けたテープの見出し・ピンで留めた写真の人物の札・研究所の紙のレポートにし、なぞる反応を全部 transform 250ms cubic-bezier(.34,1.3,.64,1)（index.css に138回）にそろえる。 VALORANT（2026-12-15）は色3つ（#ece8e1 239回・#0f1923 222回・#ff4655 165回）と Tungsten の題で5ページをそろえ、章の地を 生成り・紺・赤 で替えて区切る。 Lies of P（2026-12-23）は押せるもの全部（BUY NOW 180×59・SIGN UP・VISIT SUPPORT・クッキーの帯）を、金 #796741 の地・内側の点線・両端の鍵の飾り・19.79px 字間 1.2px の1つの形にし、章の題を全部「頭文字 66px の額＋54px の小文字」に、章の地を夜 #12161a と羊皮紙 #d4ccc4 の交代にそろえる。
 - **最初の画面に体験版の箱を、機種のボタンごと置く。**ドラゴンクエストVII Reimagined：336×390 に機種6つ（240×27、機種の色）と「詳しく」→ 商品情報の体験版のタブ。FINAL FANTASY VII REBIRTH：最初の画面の右下に体験版の箱 413×139（Switch 2・Xbox の2ボタン）。
@@ -227,6 +238,9 @@
 - **特徴・特集の切り替えは自動で送らず、押した時だけ替え、いまの位置を大きく出す。**Marathon は札5つ（aria-pressed、押して 92ms）、Lies of P は4枚の送りに「01 / 04」（brilon 46px）と菱形の矢印（8秒待っても送らない）。作るときは矢印・札に名前、← → キー、`?card=` に残す（Lies of P の矢印は名前なし・キーなし）。
 
 ## 真似る候補（見本1つ。2つ目で確かめたら「真似る型」へ上げる）
+- 人物と世界を同じ2択のタブの部品で見せ、文の左右だけ入れ替えて、2人の主人公・2つの世界の対をタブの数で出す（Alan Wake 2：22px の button 2つ、絵は fadeIn 1.25s）。
+- 店は地域で絞り、初期値を見ている人の地域（IP）にし、地域の選び直しを店の下に置く（Alan Wake 2：70 の国・地域、65件の店の JSON 1本）。0件のときは別の形（Digital）か地域へ移るボタンを出す（本家は1行だけ）。
+- トレーラーに生年月日の入力を求めない。年齢区分と「暴力的な場面があります」を字で書き、再生は押すだけにする（Alan Wake 2 は DD／MM／YYYY の門で、区分の表示は5ページに0件）。
 - 版の札を名前の色で見分け、中身の一覧・PACK DETAILS の見出しも同じ色にして、上から下まで版を色で追えるようにする（Hytale：#bcd85e・#fa7510・#bf4af2）。
 - 値段の台に「買う」と「贈る」を 7:2・高さ 48px で並べ、読み込み中は札・値段の行・ボタンと同じ形の骨組みを出す（Hytale の Store：350×500、値段の行 44px）。
 - 早期アクセスの注意を、世界・買う・ダウンロードの3か所に同じ言葉で置き、足りない物（コントローラー未対応）を名前で書いて Accessibility へつなぐ（Hytale）。

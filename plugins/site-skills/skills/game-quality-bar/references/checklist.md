@@ -396,3 +396,6 @@
 - [ ] 会期の前後・緊急の知らせを CMS の1欄にし、書けば全ページのヘッダーの下に出て、空なら何も出ない（TGS 2026：important と emergency の2欄）
 - [ ] KV を層に分けるなら、層を外接の箱で切り出す（TGS 2026：全面 3840×2160 の層 10枚で 7,494KB）
 - [ ] 券種の開閉は h3 の中の button と aria-expanded で、hidden の checkbox を label で押す形にしない（TGS 2026 /2026/ticket）
+- [ ] 購入の段の radio は、矢印キーで選んだだけでは次の段へ送らない。進むのは Enter か「次へ」（Alan Wake 2：ArrowRight で即「SELECT EDITION」）
+- [ ] 購入の段で選んだ値（機種・形・版・地域）を全部 URL に残す（Alan Wake 2：機種と形だけ # に残り、版と地域は消える）
+- [ ] トレーラーを見る前に生年月日を入力させない。年齢区分と注意の一文を字で置く（Alan Wake 2：DD／MM／YYYY の門）

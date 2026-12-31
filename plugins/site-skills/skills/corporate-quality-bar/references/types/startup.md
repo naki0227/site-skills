@@ -209,7 +209,22 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - **動き**：--default-transition-duration .15s・--ease-out cubic-bezier(.23,1,.32,1)・--ease-in-out cubic-bezier(.77,0,.175,1)。keyframes 40（home-flight・home-twinkle など）あるが、トップを開いて動いている要素は 0（reduce でも 0）。reduce の指定 33か所。
 - **重さ（PC/SP、measure.js）**：top 7.51/7.04MB・about 5.90/5.90・machines 5.26/5.20・jobs 1.67/2.25・blog 11.32/7.42（webp 7,561KB）。**新しい作りの3ページとも js.stripe.com/dahlia/stripe.js 1,250KB と app.css 986KB・app.js 794KB を読む**（会社とチームのページでも）。計測は自前のドメイン analytics.fly.io を通した gtag 597KB を5ページとも。inspect.js：トップ FAIL 0・WARN 13（グラデ 11・影 9・2.86:1・大きさ 11段・問いかけの見出し）。
 
-## 真似る型（LayerX・Mistral AI・Linear・Mercury・Runway・Clay・Resend・Oxide・PostHog・Attio・Ramp・Railway・Raycast・Vercel・Cursor・Fly.io の16で確かめた）
+### Supabase（https://supabase.com/ 、2026-12-31 解剖。選んだ理由：Postgres の開発基盤の会社〔JSON-LD の legalName は Supabase Pte. Ltd.・所在 Singapore、フッターは © Supabase Inc〕。トップの区画ごとに製品の画面〔表の編集・SQL・RLS〕を HTML で組み、Developers▾ の板に「Careers (76)」、/careers の最初のボタンに「Open positions (76)」と求人の件数を出す。群名を等幅 12px の大文字でそろえ、ブログの分類を /blog/categories/… のパスで持つ。事例集・Web の賞は確かめられなかった）
+見たページ：トップ・/company・/database（事業。Product▾ の最初の Database）・/careers・/blog。光の配色（data-theme=light）で測った。
+- **ナビ（PC）**：56px・追従しない。項目6（Product▾・Developers▾・Solutions▾・Pricing・Docs・Blog、Inter 13px／500）、右に GitHub の星「116.6K」12px・Sign in・Start your project（#0e7e4e、26px 高・角 8px）。▾はホバーでも押しても開く全幅 1440px の板（地 #fdfdfd・影なし・高さだけ .1s cubic-bezier(0,0,.2,1)）：Product 486.5px（FEATURES 6・MODULES 4＋CUSTOMER STORIES の札・COMPARE 3）、Developers 約302px（DEVELOPERS 5・RESOURCES 5＝**Careers (76)** を含む＋BLOG の最新2件）、Solutions 約328px（SKILL LEVEL 6・WHO IT'S FOR 5・APP TYPE 5＋MIGRATION 2）。群名は Source Code Pro 12px／600・字間 1.2px・大文字・#696969。項目 256×56px＝アイコン地 40px（角 10.67px・字の色の 2.7%・1px の縁）＋題 15px＋説明 12px。**Company はヘッダーにも板にも無く、フッターの Company 群の1番目だけ**。SP（390px）は 57px、開くと全面の板の上に群を選ぶ欄、下に Sign in と Start your project を固定。
+- **フッター**：上に信頼の帯（We protect your data.＋SOC2 Type 2 Certified・HIPAA Compliant・ISO 27001 Certified＋More on Security、全ページ）→ SNS 6・ニュースレター → 6群 68本（Product 11・Solutions 18・Resources 13・Developers 4・Community 4・Company 10）。
+- **トップの順番**（PC 7,682px）：最初の画面（h1「Build in a weekend / Scale to millions」Manrope 46px／500・行 1.0、2行目だけ緑・右に説明 3行・Start your project 148.6×38px と Request a demo）→ 製品の札 7（538×400 1枚＋263×400 6枚、角 16px、中の絵が動く）→ ロゴ 12 → ダッシュボードのタブ3（Table Editor・SQL Editor・RLS Policies）→ フレームワーク 6 → テンプレート → 事例（Lovable の大きな札＋色の帯4）→ X の投稿が流れる声（35s・30s）→ Open source from day one → 終わり（h2 1文＋ボタン2、ほかの4ページも同じ）。会社の数字はトップに無い。
+- **信頼の材料**：/company は h1 1文 → 数字4（10,000,000+ Registered developers・100,000+ GitHub stars・200,000+ Followers・50,000+ SupaTroopers、Inter 28px／450・上にアイコン・縦の罫）→ ロゴ 24（8×3 の灰の升、「developer signups from」）→ 出資者（$1 billion・個人 36人）→ Press（ARTICLE 4・PODCAST 8、日付なし）→ Team 1文＋Join the team。**会社概要・沿革・代表の言葉・顔の格子は無い**。/careers の数字5（350+ team members in 60+ countries・20+ languages・$1B raised・540,000+ community members・40,000+ memes posted、Manrope 34px／600／−1px・上に緑 #3fcf8e 100×2px の線）。時点はどれにも無く、GitHub の星はヘッダー 116.6K と /company 100,000+ の2通り。
+- **用事への導線**：使い始めは右上・最初の画面・終わり（1手）。相談は Request a demo（ヘッダーに無い）。採用は Developers▾ → Careers (76)（2手）・フッター・/company の Join the team。/careers は h1「Supabase Careers」15px（「Supabase」は sr-only）＋h2 46px 1文＋Open positions (76)（一覧へ飛ぶ）→ 数字5 → 写真の格子 → 考え方5（Egoless・Kaizen Mindset・Truth Seeking・Batteries Included・Undeniable）→ 福利6（Health Benefits 本人 100%・家族 80% など）→ **求人 76件を11部門**（Engineering 34・Support 12・Marketing 6・Operations 5・Success 5・Product 5・Sales 3・Business Operations 2・Partnerships 2・Design 1・RevOps 1）。行は 960×60px・部門ごとに1つの縁の箱・先頭の行だけ角 8px・場所の札は全部「REMOTE, …」（GLOBAL 40・AMER 14・APAC 9・EMEA 6 ほか）。詳細と応募は jobs.ashbyhq.com。**給与・選考の段・絞り込み・検索・部門の件数は無い**。
+- **事業（/database）**：ヘッダーの下に同じ層の製品の横タブ6（Database・Auth・Storage・Edge Functions・Compute・Realtime、53px・14px・今のページは濃い字＋下に1px の線）→ h1「Postgres / without the hassle」（2行目 #696969）→ 列7（id int8・created_at timestamptz…）・13行以上の表の編集の画面を HTML で → 機能 → Table Editor → SQL Editor（sql-editor.png 576KB）→ API → テンプレート。
+- **ブログ**：最新1件を大きく＋次の2件 → 分類7（All・Product・Company・Postgres・Developers・Engineering・Launch Week）は /blog/categories/company などへ移るリンク（件数なし）＋検索＋行／格子の切り替え。行 56px に著者の顔・分類の札（9px／大文字）・日付「11 Dec 2026」。札 47（Company 41）、ページ送りなし。**検索は分類をまたぎ（Company を選んだまま PRODUCT の記事が出る）、0件は空白だけ**。
+- **データ**：トップは JSON-LD 9種（Organization＝legalName Supabase Pte. Ltd.・PostalAddress Singapore・ContactPoint・sameAs 7／WebSite／SoftwareApplication／Service 7／OfferCatalog・Offer 6）。/company・/careers・/blog は BreadcrumbList だけ、/database は 0。/careers に JobPosting なし。トップは区画の題が h3 で札の題が h2、/careers は数字5つが h2。
+- **配色**：色は oklch の変数（無彩色の色相 337.5・緑の色相 157.5）。地 #fdfdfd・札 #fff・字 #030303（20.3:1）・本文と説明 #696969（**5.4:1、本文の 100% が灰**）・ナビ #525252（7.7:1）・薄い字 #a0a0a0（31要素、2.57:1）・ボタン #0e7e4e（白い字 #fafcfb で 4.96:1）・brand #3ecf8e は線と絵だけ（字には使わない）。縁は字の色の 8.1%。
+- **文字**：Manrope（見出し 500／600）・Inter（本文 450）・Source Code Pro（群名とコード）を next/font の可変で。段 46（h1・careers h2）／34（区画の題・careers の数字、−1px）／28（about の数字）／16（札の題・本文）／15（板の項目）／13（ナビ）／12（群名・説明）／9px（ブログの札）。SP は h1 34px・careers h2 28px。和文の指定なし。
+- **動き**：ボタンは background-color・color・scale を .2s cubic-bezier(.22,1,.36,1)、押すと scale .97（motion-safe）。ナビは .15s cubic-bezier(.4,0,.2,1)。声の marquee 35s・marquee-reverse 30s（translate だけ・読み込み直後は paused）、点の pulse 600ms、Open source の区画は SVG の四角 2,880個に fadeIn .4s。keyframes 94、reduce の指定 15か所。
+- **重さ（PC/SP、measure.js）**：top 7.49/7.32MB・company **11.37**/11.32・database 7.77/7.52・careers 6.90/6.47・blog 6.73/4.94。/company は古い作り（pages ルーター）で、見えたリンクの _next/data（database.json 418KB・pricing.json 402KB・index.json 379KB・auth.json 368KB）を先読みする。**/careers の HTML 1,399KB は、画面に出さない求人76件の本文を持つため**。計測は自社のサブドメイン ss.supabase.com を通した gtag 470KB＋GTM 401KB（転送 272KB）を全ページ。CSS は Tailwind の1本 504KB。
+
+## 真似る型（LayerX・Mistral AI・Linear・Mercury・Runway・Clay・Resend・Oxide・PostHog・Attio・Ramp・Railway・Raycast・Vercel・Cursor・Fly.io・Supabase の17で確かめた）
 - 会社サイトは「志・事業の地図・ニュース・連絡先」に絞り、事業は1ページ（LayerX：アンカー、Mistral：/products/ のタイル5枚・2,344px、Linear：トップの柱4本＋柱ごとのページ、Runway：トップの3製品の3列＋製品ごとのページ）で並べ、プロダクトの本体と採用の応募は外へ渡す（LayerX：別ドメインと外部ATS、Mistral：Ashby、Linear：募集の詳細は自サイト・Apply だけ Ashby、Runway：Ashby と Google フォーム）。
 - ヘッダーの右端に、目立つ形の行動を置く（LayerX：Join Us の丸いボタン、Mistral：黒の Login と Get in touch、Linear：#e5e5e6 の Sign up）。ヘッダーは隠さない（Mistral 48px、Linear 73px・blur(20px)・下線 白8%、Runway 68px・白95%＋blur(12px)、上の告知の帯 48px だけ送ると流れる）。下がり窓は、項目が8つ以下なら1列の小さな窓（LayerX 5項目、Mistral 1行 57px）、段階と1語の項目が混ざるなら1枚の板（Linear：860px に2行4つ＋1語4つ＋「New と最新の更新」の行、opacity と scale(.98→1) .16s、大きさの替わり .22s）。
 - トップは1文で始め、数字の帯を置かない（LayerX：h1 60px、Mistral：96px の1文＋最新の1件、Linear：h1 64px＋1文＋「New Loops →」、Runway：動画の上に h1 56px＋1文 16px＋ボタン1つ）。1文は h1 にし、最初から見える状態で HTML に置く（Mistral は aria-hidden の p、Linear は JS を待って 6.4〜8.2 秒見えない）。
@@ -299,6 +314,13 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - 事業のページは、仕組みをタブ4つ（パネルごとに開閉）→ 用途 3 → 料金の札 3 → FAQ の順にする（Fly.io /machines/）。
 - 字の色は灰色を使わず、地の色相と同じ1色相で明るさの段にする（Fly.io：#22183c 15.8:1 → #42385f 10.7:1 → #5b4f78 7.4:1 → #6d5f8f 5.7:1）。Cursor の透明度の段と並ぶ選択肢。
 
+- 求人の合計の件数を、開発者・会社の▾の板の項目と、採用ページの最初のボタンの2か所に、同じ1つの数から出す（Supabase：Developers▾ の「Careers (76)」と /careers の「Open positions (76)」、一覧の行も 76。Railway の「Careers 16」の札と同じ考え。rules.md 83）。ボタンは一覧へ飛ばす。
+- ▾の板の群名を等幅の小さな大文字（Source Code Pro 12px／600・字間 1.2px）にし、項目は 40px のアイコン地＋題 15px＋説明 12px、右の列は札（顧客の事例1・比べるページ3・最新の記事2・移行2）にする（Supabase：Product 486.5px・Developers 約302px・Solutions 約328px）。
+- 事業のページの上に、同じ層の製品の横タブを 53px で置き、今のページだけ濃い字と下の線にする（Supabase /database：6つ）。製品の画面は画像でなく HTML の表で、列の型まで見せる（Supabase：int8・timestamptz・text・bool、NULL は斜体の灰）。
+- 認証の名前と状態を、全ページのフッターの直上に1行の帯で置く（Supabase：SOC2 Type 2 Certified・HIPAA Compliant・ISO 27001 Certified＋More on Security）。
+- 会社のページと採用のページで数字の組み方を変える：使う人の数は 28px・縦の罫・上にアイコンで4つ、働く人の数は 34px・−1px・上に緑 100×2px の線で5つ（Supabase /company と /careers）。時点とヘッダーの数（星 116.6K）との書き方はそろえる（Supabase はそろっていない。rules.md 30）。
+- SP のメニューは、上に群を選ぶ欄、下に行動のボタン2つを固定し、群を替えると中の項目だけ替える（Supabase の Main menu）。
+
 ## 反面教師
 - 会社概要に規模の数字（社員数・資本金）が無く、導入社数が本文に埋もれる（LayerX）。数字は会社概要かトップに置く。
 - 見出しを1文字ずつ span に分けて動かし、読み上げで切れて見える。PC 用と SP 用の見出しを二重に置く（LayerX）。
@@ -357,3 +379,7 @@ Astro＋Netlify。採用の募集は外の Ashby（2026-10-28 に 226件）。
 - ブログの 220本を1ページに並べ、札に日付も分類も無い（Fly.io：PC 43,401px・SP 127,403px、いつの記事かは題の中の「October 16 ’26」でしか分からない）。Mercury のブログの札と同じ穴。
 - いちばん押してほしいボタンを珊瑚 #f86d60 に白い字で 2.86:1（Fly.io の Sign Up・Start free）。新旧2世代の作りが混ざり、ボタンの色（珊瑚と violet）・板の説明・フッターの群がページで違う（Fly.io：/jobs/・/blog/ が古い作り）。
 - 会社とチームのページでも決済の stripe.js 1,250KB と CSS 986KB を読む（Fly.io：top・about・machines）。会社のページにチームの顔しか無く、沿革・所在・代表の言葉が無い。About と Jobs がヘッダーに無い。/jobs/・/blog/ の JSON-LD 0（Fly.io）。
+- 会社のページに会社概要が無く、Company はフッターだけ。法人名が JSON-LD（Supabase Pte. Ltd.）とフッター（© Supabase Inc）で2つ（Supabase、2026-12-31）。
+- ブログの検索が選んだ分類をまたぎ（Company を選んだまま PRODUCT の記事が出る）、0件は空白だけで何も言わない（Supabase /blog）。
+- 採用ページの HTML 1,399KB に、画面に出さない求人76件の本文を持つ。会社のページが見えたリンクの _next/data を先読みして 11.37MB（Supabase /careers・/company）。
+- 求人76件に給与・選考の段・絞り込み・部門の件数が無い（Supabase /careers。Fly.io・Oxide・Railway は給与と選考を書いている）。

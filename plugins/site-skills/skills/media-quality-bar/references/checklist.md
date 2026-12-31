@@ -446,3 +446,8 @@
 - [ ] 図・写真の拡大の入口が button で Tab で届くか（Notion Blog：div role=button tabIndex -1）
 - [ ] preload した書体を、そのページで本当に使っているか（Notion Blog：Die Grotesk 143KB を preload・使用 0）
 - [ ] 記事の左右の余白に置いた列（共有・目次）が、送っても残るか（Notion Blog：absolute で送ると消え、13,677px の間 284px が空く）
+- [ ] コードの箱の帯に書いたラベル（bash・プロンプト）と、色づけの言語が同じか。自動判定に任せていないか（LIGブログ：make の出力を nginx、日本語のプロンプトを applescript で色づけ）
+- [ ] 目次で飛んだとき、URL に節の # が残るか。id が「i」「i-2」でなく見出しの言葉か（LIGブログ：# が残らず id は i-連番）
+- [ ] 根の字の大きさを画面の幅に比例させているなら、768〜1100px の幅で本文が 16px を下回らないか（LIGブログ：1024px で 12.288px）
+- [ ] JSON-LD のキーが schema.org のとおり小文字か（LIGブログ：BlogPosting の "Image"）
+- [ ] トップと一覧に、ページの名前の h1 と、節（Pickup・Latest など）の h2 があるか（LIGブログ：h3 の Most Popular だけ）

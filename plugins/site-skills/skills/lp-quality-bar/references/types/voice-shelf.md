@@ -1,0 +1,14 @@
+# ブランドの声の売り場・ホラーの名前の棚と、上から垂れて満ちるボタン（一品の飲みもの・食品の D2C のトップ）
+Liquid Death（liquiddeath.com、ロサンゼルスの缶の水・炭酸・お茶・エナジー、Shopify、2026-12-31 に解剖）の実測。見た目は白地と黒の大文字だけで、作り込みは「言葉」と「押すものの動き」に寄せている。商品名・見出し・ボタン・同意の文まで、ホラーとヘビーメタルの声で言い換える。
+
+- 色：UI は `#fff`（app.css 41回）・`#151515`（題と本文、28＋9回、白地で 18.26:1）・`#000`（押すものの地、37回）・`#f0f0f0`（カロリーの札・読み込み中、16回）の4色。法務の文のリンクとフォーカスの縁だけ金茶 `#8a6d35`（白地 4.86:1）。Country Club の金 `#cba14f` は黒地だけ（8.75:1、白地なら 2.40:1）。有彩色は缶・写真だけ。章の地も白で、区切りは余白（上下 32〜64px）。
+- 文字：Acumin Pro Condensed（自前の OTF 400・600・700、計 237KB）の1書体。題は 700・大文字・行間 1.0。表紙 60px（SP 40px・行間 82%・−.01em・影 `0 0 12px #4e4e4e`）、章 56px（SP 32px）、缶の名前 40px（SP 20px）、入口の札 32px・1px、本文と値段 16px／24px、ボタン 16px 700 1px 大文字、ナビ・商品名 14px。本文（30字以上の文）は 14px（真似しない）。代わりは Barlow Condensed（英字）。
+- 構成（PC 3,926px・SP 3,893px）：ヘッダー 64（表紙に重ねる）→ 表紙 737（2624×1300 の4枚、左に題とボタン1つ）→ 一言「MURDER YOUR THIRST」120 → **缶の棚** 669 → 会社の主張「PLASTIC RECYCLING IS A MYTH.」の写真の帯 504 → 一言「KILLER MERCH」104 → 服4つ 431 → 入口2枚 517 → 足 847。一言の帯と棚を交互に。
+- **缶の棚**：Swiper coverflow `rotate:0, depth:80, scale:.9, slideShadows:false, speed:300, centeredSlides, loop`、1画面に 1.75（320px〜）・2.75（768px〜）・3.75（1536px〜）枚、間 16／40px。1440px で中央の札 498px・scale 1、隣 415px・.892（translateZ −86px）、その隣 .784（−173px）。札は缶の写真（最大幅 300px、SP 200px）・名前 40px・分類・カロリーの札（#f0f0f0・14px）。下の黒い SHOP NOW 1つの行き先を、中央に来た缶のページに書き換える。初期化まで `opacity:0; min-height:400px`、終わると .2s ease-out。
+- **垂れるボタン（meltEnter）**：乗ると白の面が上から垂れて満ち、字が黒に。`@keyframes meltEnter` の `clip-path:path()` を y −34px → 200〜306px へ 2s forwards（ease）。画面で撮ると 400ms で滴が3つ、800ms で満ちる。缶の絵の溶ける頭蓋骨と同じ素材。:hover だけ（フォーカスでは縁が金茶になるだけ）。置き換えは transform：白の層の下の縁を滴の形のマスクにして `translateY(-100%)` → 0（patterns の `.lpa-melt`）。
+- 表紙：Swiper `loop, autoHeight, autoplay:{delay:3850, disableOnInteraction:false, pauseOnMouseEnter:true}`、点は 40×3px・角 0・黒。題は文にしない（「ENHANCED ICED TEA.」）。入口2枚は黒の札で、乗ると絵の上の video を出す（md 以上の hover だけ、lazy）。
+- 重さ：PC 23.14MB・393件（JS 12.2MB＝53%：決済の部品 1.6MB・novelpasses の JSON 1.6MB・Rebuy・PayPal・Klaviyo・forter・OneTrust）、HTML 1.43MB（117KB の読み込み中の SVG を4回で 470KB）。SP（iPhone の UA）は 29.98MB：同じ .webp の URL に Safari の UA だと PNG が返り（928KB 対 Chrome の WebP 83KB、11.2倍）、缶の画像 25枚で 11.74MB。img 102 のうち 88 が eager、srcset 92 に sizes が無く、300px の缶に width=1920 を取る。
+- **反面教師**：sizes の無い srcset・88個の eager → `sizes` と lazy。透過の画像を CDN の変換に任せる → 元から WebP／AVIF。表紙4枚×2 に fetchpriority=high → 見えている1枚だけ。開くとメールの窓が表紙の真ん中を覆う → 窓は出さないか、下まで読んでから。reduced-motion 0（表紙が 3850ms で送り続ける）→ autoplay を作らない・止めるボタン。垂れる動きが :hover だけ → :focus-visible にも。本文 14px → 16px。inspect は FAIL 0・WARN 6。
+- 訳し方：題材の世界に「決まった物騒・大げさ・言い伝えの名前」がある一品の商品（地獄めぐりの温泉、激辛、怪談、鬼の祭り、漁師の言葉）で、味や種類の名前・章の頭の一言・ボタンの文言を全部その声で言い換え、乗ったときの動きを商品の素材（溶ける・湯気・泡・墨・煙）から1つだけ選んで全部の押すものに当てる。作例（野上瓶詰所、架空の別府・鉄輪のラムネ）では、6つの味を地獄めぐりの池の名前と色にし、ボタンに乗ると湯けむりが下から立つ。
+- 部品：`.lpa-melt`（`--lpa-melt-dir:down` で垂れる・`up` で湯けむりが立つ、乗る・フォーカスの両方、transform だけ）。棚の中央を大きくするのは CSS の transform 3つ（1・.892・.784）で足りる。
+- **AIっぽさとの線引き**：言い換えは題材の世界に本当にある声のときだけ（ブランドが作った物騒さを別の業種に貼らない）。動きの素材は商品の絵や物から取り、飾りのために増やさない。一言の帯は文にせず、2〜3語。

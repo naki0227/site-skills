@@ -241,8 +241,21 @@ PC 1440×900 / SP 390×844。見たページ：ブログのトップ（3つの�
 - **データと重さ**：記事は @graph に WebSite・ImageObject・WebPage・BlogPosting・Person・Organization（author は Person の配列と worksFor）。BreadcrumbList 無し。og:image と ImageObject の url が S3 の署名つき URL（X-Amz-Expires=604800・7日で切れる）。og:description は全記事共通。トップ・一覧の JSON-LD 0。HTML は no-store。重さ：トップ 10.25MB（SP 10.34）・一覧 9.92MB の 66% はカード1枚の動く GIF 6,766KB（_next/image を通すが GIF は変換されない）。記事 4.02MB・図の記事 4.12MB。全ページの CSS 1,002KB のうち約931KB は Mantine の CSS に base64 で埋め込んだ Inter 4本・JetBrains Mono 3本で、ブログでは描かない。図の記事の HTML 1,260KB は図3枚を base64 で入れ、RSC の payload にもう一度入る（約827KB）。Noto Sans JP は next/font で 400・500・700 を各124の unicode-range に分け、記事で 951KB。
 - **inspect（トップ）**：FAIL 2（グラデーションの文字 5か所、PC・SP）／WARN 15。パンくず 2.63:1、変な所の折り返し PC 10・SP 11か所、最初の画面の説明 83字。本文 18px（PC）・13px 未満 0%。
 
+### LIGブログ（テクノロジー）（https://liginc.co.jp/blog ・2026-12-31 計測）
+PC 1440×900 / SP 390×844。見たページ：ブログのトップ（/blog）、テクノロジーの一覧（/technology、48ページ）、記事（新卒の WordPress→microCMS 移行・h2 5・h3 7・PC 17,378px）、長い記事（Cloudflare OS の検証・h2 4・h3 11・コード 11・画像 40・表 3・PC 33,430px）。Web制作会社 LIG のブログ。WordPress（テーマ ligblog2022）・Tailwind・jQuery・Barba.js・highlight.js・Table of Contents Plus。
+- **本文**：.single-page-content 768px（x=336）。18.432px／36.864px（2.0）・#424242（#f7f7f7 で 9.38:1）・字間なし・段落の後 18.432px。1行 約41字。根の字を画面の幅の 1/60 にしていて（1440px で 24px）、列も伸び縮みする（1920px 1,024px・1280px 683px）。1024px では本文が 12.288px まで下がる。h2 40.919px／53.19px 700・字間 1.64px・上 88px 下 24px（題 45.6px の 90%）、h3 32.809px・上 67.6px。見出しに罫も帯も無い。SP は本文 15px／30px・h2 27px・h3 24px。強調は strong の中の span.marker-yellow：linear-gradient(transparent 60%, #ffff8e 0)（字の下 40% が黄色、9.55:1）。リンク a.link #44b0b0（2.43:1）・下線 offset 2px・かざすと下線が消える。
+- **記事の頭**：パンくず 14px 700 #bbb（1.79:1）→ 題 h1 45.6px／59.28px 600・字間 .96px・上 62px → 顔 30px＋名前と日付 13px #7e7e7e（3.79:1）→ 小分類の札（40px の高さ・15px 700・#ececec・角 4px）と右に大分類「Technology ●」（1px の枠・#44b0b0 の点）→ アイキャッチ 768×512・角 8px。SP だけアイキャッチを題の上に置く（y=106）。更新日・読む時間は画面に無い。
+- **目次**：本文の頭（最初の2段落の後）に #ececec・角 8px・内 27px 40px の面。題「目次 [閉じる]」24px 700（「閉じる」#44b0b0 2.20:1・p に cursor:pointer で button でない）、h2 18.432px #424242・h3 は左 20px #6e6e6e（4.32:1）、h2 の組ごとに 1px の罫。閉じると 774px → 102px。押すと JS で約1.2秒なめらかに送り（100ms ごと 1,733→3,719→5,814→6,789→7,061）、見出しは PC で画面の上から 269px に止まる。URL に # を残さない。id は h2 の中の span に「i」「i-2」。固定しない・いまの節を示さない。
+- **部品**：コードは div.codeBlock-snippet（角 10px）＝帯 header #2a2a2a（内 16px 38.4px・左にラベル span.language 16px #919191 4.55:1、右に button.copy-btn「Copy」→「Copied!」約2.5秒）＋ section（内 38px 38.4px 32px・地 #1d1f21）。pre 14.93px／22.39px・ui-monospace・#c5c8c6（9.80:1）・white-space:pre-wrap（SP 12.15px）。ラベルは書き手が書く（「プロンプト」「bash」）が、色づけは highlight.js（tomorrow-night）の自動判定で、長い記事の11箱は bash 1・nginx 3・makefile 1・sql 1・applescript 3・判定なし 2（make の出力が nginx、日本語のプロンプトが applescript）。表は th #f3f3f3 700・内 22px 20.3px、列の間に左の 1px #e1e1e1 だけ（SP th 14px・表 12.45px）。本文の画像は19枚とも width・height、4枚目から lazy、alt は中身の言葉。本文の途中に h4「AD」＋自社講座の絵。
+- **記事の終わり**：本文の最後に新卒採用の箱（橙の帯のボタン）→ 札 → 共有の数（はてな・feedly・Pinterest）→ 著者の面（#ececec・角 8px・内 38px 38.4px 32px・顔 60px・「Engineer / 名前」・「このメンバーの記事をもっと読む」・紹介文）→ 連載名「LIG新卒ブログ【2026】 | 18 articles」15px → 前後の2本（1px の枠・角 4px・← →）→ h3「Recommend」40px／60px 700・字間 -1.2px＋「おすすめ記事」＋4本（同じ連載）→ 写真の入口3つ → 「Contact Us」の大きな字 → 足。送ると下に fixed の相談の帯（PC 1440×83px 白・SP #393939）が出て最後まで残る。
+- **一覧**：行 a 936×281・上 1px rgba(47,47,47,.1)・上 30px。絵の箱 360×240（padding-bottom 66.67%・角 4px）、題 20px／32px 500・字間 .8px、顔 30px＋名前と日付 13px。1ページ20本。SP は2列の格子（172px・絵 110px・題 13px／19.5px・名前は消える）。かざすと絵 scale(1.1) .6s cubic-bezier(0,.55,.45,1)。右の列 336px（x=1,056）sticky top 147px：検索（label 無し・placeholder 20px 700）→ 札17（#ececec・角 4px・内 9.5px 15px）→ 自社の案内の絵 336×176。ページ送りは 50px の丸（いまは #2f2f2f の塗り）。一覧の頭は「Results for :」20px 700＋分類名と点。
+- **トップ**：Pickup 2本（456×304・角 8px・写真に brightness(.5)＋黒 20%・白い題 18px）→ Latest 20本の行 → ページ送り（1〜288）→ Most Popular 4本。英字の大見出し（Pickup・Latest・Most Popular、40px 700・字間 -1.2px・acumin-pro）に日本語 16px 700 を横に添える。トップと一覧に h1・h2 が無い（h3 の Most Popular だけ）。頭 68px・左右 48px・下に 1px #2f2f2f、送るとロゴが「LIFE IS GOOD」245×48 → 「LIG」58×48。メニューは三本線の div（button でない）→ 全面の #2f2f2f に英字の大きな語5つ。
+- **広告と同意**：外の広告 0。本文の「AD」1つ・右の列の自社の絵・相談の帯。同意の窓は出なかった。計測と共有の JS（GTM・Facebook・X・Pinterest・はてな・note・HubSpot・Clarity・IM-DMP・Floodlight・もしもアフィリエイト）。CLS：記事・トップとも PC・SP 0。
+- **データと重さ**：記事は BlogPosting（author は Person の url と jobTitle）と BreadcrumbList。画像のキーが大文字の "Image"、dateModified＝datePublished。トップ・一覧の JSON-LD 0。og:type article・og:image 1200×630。重さ：記事 8.33MB（SP 8.22）・長い記事 8.72MB・トップ 14.52MB・一覧 16.96MB（SP 14.39）。全ページで Noto Sans JP の3つの太さを丸ごと 1,988KB（unicode-range 無し・content-type application/octet-stream）とテーマの index.js 1,106KB を読む。一覧の絵は 768×512 の PNG（330〜440KB）。ホスト別（記事・展開後）：自社 6,996KB・GTM 4,899KB・connect.facebook.net 2,219KB。prefers-reduced-motion は開閉の1か所だけ。
+- **inspect（トップ）**：FAIL 1（SP の本文 13px）／WARN 9。パンくず「Home」1.79:1、変な所の折り返し PC 12・SP 24か所、最初の画面の説明 191字。描かれた書体 Noto Sans JP 55%・acumin-pro 43%。
+
 ## 真似る型
-見本16（メルカリエンジニアリング・LINEヤフー Tech Blog・DeNA Engineering・Smashing Magazine・SmartHR Tech Blog・The Fly Blog・CyberAgent Developers Blog・Josh W. Comeau・Visional Engineering Blog・Increment・pixiv inside・Zenn・ICS MEDIA・GMO Developers・KINTO Tech Blog・PFN Blog）から。作るときの出発点。
+見本17（メルカリエンジニアリング・LINEヤフー Tech Blog・DeNA Engineering・Smashing Magazine・SmartHR Tech Blog・The Fly Blog・CyberAgent Developers Blog・Josh W. Comeau・Visional Engineering Blog・Increment・pixiv inside・Zenn・ICS MEDIA・GMO Developers・KINTO Tech Blog・PFN Blog・LIGブログ）から。作るときの出発点。
 - 本文の箱は 780〜790px、16〜18px、行間 1.75〜2.0、段落の間は 20〜35px。1行は約43〜49字（メルカリエンジニアリング 780px・18px／36px、LINEヤフー Tech Blog 790px・16px／28px・字間 -0.4px）。DeNA Engineering の 870px・17px は約51字で長い。
 - 本文の色は題より1段薄い灰にし、比は 6:1 以上を保つ（LINEヤフー Tech Blog：本文 #616161 6.19:1・題 #1f1f1f 16.48:1）。
 - 節の切れ目は罫でなく上の余白で見せる（メルカリエンジニアリング：h2 の上 120px＋60px、DeNA Engineering：h2 の上 100px＋左 4px の線、LINEヤフー Tech Blog：h2 の上 40px）。h3 は h2 より一段小さく（DeNA Engineering は h2 と同じ 33px で崩れる）。SP でも h1 を一番大きく。
@@ -341,6 +354,12 @@ PC 1440×900 / SP 390×844。見たページ：ブログのトップ（3つの�
 - 段落の後を 36px と広く取り、見出しの上は h2 40px・h3 32px・h4 26px と段で減らす（PFN Blog の .blog-body）。ただし本文の幅は 680〜790px に（本家 1000px は約59字）。
 - SP の表は tbody に min-width 600px、包む箱で横に送り、罫は上と行の下の 1px だけ（PFN Blog）。Smashing Magazine の「1行を1つの箱に積む」と、列の数で選ぶ（4列までなら積む、5列以上は送る）。
 
+- 強調は太字＋字の下 40% の黄色のマーカー（LIGブログ：linear-gradient(transparent 60%, #ffff8e 0)・#424242 と 9.55:1）。1段落に1か所までにし、リンクと色で混ざらないようにする。
+- コードの箱に帯を付け、左に書き手が書くラベル（「プロンプト」「bash」「mosquitto.conf」）、右にいつも見える Copy → Copied!（約2.5秒）を置く（LIGブログ：角 10px・帯 #2a2a2a・中 #1d1f21）。ラベルと同じ言語を class にも書き、色づけを自動判定に任せない（本家は make の出力を nginx で色づけ）。
+- 記事の終わりに「連載名＋前後の2本」を置き、連載の中で前にも次にも進めるようにする（LIGブログ：「LIG新卒ブログ【2026】 | 18 articles」→ 1px の枠の2列・← →、その後に同じ連載の4本）。まだ出ていない次の回は、押せない見た目で予定日を書く。
+- 英字の太い大見出しに日本語の小さな添えを横に組み、一覧の節を名前で覚えさせる（LIGブログ：Pickup・Latest・Most Popular・Recommend を 40px 700・字間 -1.2px＋日本語 16px 700）。ただし h2 の要素にする（本家はトップに h1・h2 が無い）。
+- 共有は本文の左に縦に立てた列を sticky にし（LIGブログ：top 147px・縦書きの Share と印6つ）、SP は題と札の下に横一列にする。
+
 ## 反面教師
 - コードの言語を書かずに自動判定させ、全言語分の色づけ JS を全記事で読む（メルカリエンジニアリング：1.2MB、判定も外れる）。言語は書き手が指定し、使う言語だけ読む。
 - 長い技術記事に目次が無い（メルカリエンジニアリング：本文の h2 8・h3 8、高さ15,659px でも無し）。
@@ -432,3 +451,8 @@ PC 1440×900 / SP 390×844。見たページ：ブログのトップ（3つの�
 - コードの pre を2重に書き出し、SP で pre-wrap にして字下げを崩す（PFN Blog：余白 13px＋13px、YAML が折り返す）。コピー・言語名も無い。
 - og:image を期限つきの署名 URL にする（PFN Blog：S3 の X-Amz-Expires=604800、7日で切れる）。
 - 本文の箱を記事の列いっぱいの 1000px にする（PFN Blog：1行 約59字）。目次も見出しの id も無い（19,516px・22見出し）。
+- 本文のリンクを地 #f7f7f7 の上で 2.43:1 の #44b0b0 にし、目次の「閉じる」も 2.20:1、パンくず #bbb は 1.79:1（LIGブログ）。同じ色相を #1f6666 まで濃くし、点や枠の飾りだけ明るい色に。
+- 目次を本文の頭に1つだけ置き、いまの節を示さず、飛んでも URL に # を残さない（LIGブログ：17,378px・33,430px の記事、id は「i」「i-2」）。
+- 根の字の大きさを画面の幅に比例させ、1024px で本文を 12.288px に下げる（LIGブログ：html の font-size が幅の 1/60）。本文は clamp で 16px の下限を持たせる。
+- メニューの三本線を div にして Tab で届かない（LIGブログ：#jsHeaderMenuButton）。
+- JSON-LD の画像のキーを大文字の "Image" にする（LIGブログ：BlogPosting）。schema.org のキーは小文字で書く。
