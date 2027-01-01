@@ -451,3 +451,8 @@
 - [ ] 根の字の大きさを画面の幅に比例させているなら、768〜1100px の幅で本文が 16px を下回らないか（LIGブログ：1024px で 12.288px）
 - [ ] JSON-LD のキーが schema.org のとおり小文字か（LIGブログ：BlogPosting の "Image"）
 - [ ] トップと一覧に、ページの名前の h1 と、節（Pickup・Latest など）の h2 があるか（LIGブログ：h3 の Most Popular だけ）
+- [ ] 寄付・購読の窓を、開いてからの秒数で出していないか。出すなら読み進めた量（15% など）か記事の終わりで（The Texas Tribune：2.5秒で全面）
+- [ ] 本文の中の広告の枠を、届く広告のいちばん大きい高さで取っているか（The Texas Tribune：132px の枠が 282px に伸びる）
+- [ ] 読み上げ（音声）を付けるなら、機械の音声であることと書いたのは人であることを、再生の直下に書いたか（The Texas Tribune）
+- [ ] SP で全部の大きさを一律に縮めて、説明・日時が 13px を切っていないか（The Texas Tribune：PC の 0.9 倍で 14→12.6px）
+- [ ] 窓・引き出しの中の見出しが、ページの h1 より先に h2 として並んでいないか（The Texas Tribune：隠れた h2「About」「Corrections and Clarifications」）

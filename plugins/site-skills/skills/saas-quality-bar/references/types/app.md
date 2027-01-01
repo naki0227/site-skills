@@ -203,8 +203,19 @@
 - **見た目**：字 #1d1e1f と rgba(60,60,67,.6)（iOS の secondaryLabel、白に 3.44:1）、暗い章は rgba(235,235,245,.6)。押すものは #408fff だけ。Effra 400/500 の2太さ（700 なし）、引用だけ Lora 斜体。動きは transform .15s／.2s ease-in-out がほぼ全部。reduce でも動画・ウィジェットの帯（translate(-1071px) 32s linear infinite）・引用の送りは止まらない。
 - **重さ**：PC top 5.60／scheduling 4.72／pricing 4.63／help 5.03MB（SP 5.35／4.72／4.63／4.46）。全ページで CSS 2,061KB（@media 2,009個、同じ規則を入れ物11通りで書き出す）・JS 1,757KB・polyfill 500KB（flags=always）を読む。解析は自分のドメインの /tomato/js/（82KB）で、広告・チャットなし、外のホスト7〜9。構造化データ0。html{min-width:428px} で 390px の画面が横にはみ出す（料金のカードの右端が切れる）。
 
+### Obsidian（Obsidian）https://obsidian.md/ — 2027-01-01
+- **最初の画面**：地 #0f0f0f、h1「Sharpen your thinking.」60px/600・行間 1・字間 -0.02em（SP は 13vw＝50.7px・行間 1.1）、一文 36px/400・行 40px・#bcbcbc（SP 30px/36px）。主ボタン 378×60・20px/500・#7c3aed（白 5.70:1、ホバー #8b5cf6 で 4.23:1）・角 8px で、download.js が OS を読んで「Get Obsidian for macOS」の語と行き先（GitHub の releases の v1.16.2 のファイル）を替える。副は 20px の文字のリンク「More platforms」#a78bfa（SP では出さない）。ヘッダー 90px（SP 60px）。
+- **製品の見せ方**：窓 963×589 を DOM で組む（202要素。ファイルの木・タブ2つ・本文・#evergreen・引用・「1 backlink・206 words・1139 char」）。右のグラフだけ canvas 499×374（pixi.min.js 477KB・graph.js 26KB・sim.js 17KB、製品と同じ描画）。右下にスマホ 216×319（Japan Trip Planning の To-do）。SP は窓を x=-524 で左へはみ出させ、スマホが前に出る。Sync・Plugins の章も DOM（共有の窓・切り替え）、Publish の章だけ PNG 208KB（2,899px 幅を 1,120px で表示）。
+- **機能の並べ方**：トップは 3つの約束（24px の行を線で区切る）→「Spark ideas.」Links・Graph・Canvas・Plugins の4枚 → Sync securely. → Publish instantly.（各3項目）。1機能は「太字の名前＋句点＋一文」（Seamless editing. …）。有料の機能は /sync・/publish の1ページずつ。/sync は Features・Configuration・Shared vaults の章に、ページの下で Standard $4／Plus $8（Popular の緑の札）の2段と保管庫 1／10・容量 1GB／10GB・1ファイル 5MB／200MB・履歴 1か月／12か月。
+- **料金表**：h1 なし。h2「Free without limits.」60px に緑 #22c55e の下線、下に 30〜36px「No sign-up required. No strings attached.」（50vh・粒子の地）。無料のアプリはカードにしない。「Optional add-on services…」の下に Sync $4／$5（Per user）・Publish $8／$10（Per site）、「100% user-supported.」の下に Catalyst $25（One-time）・Commercial $50（Per user, per year）の2枚ずつ。カード 364×540・#1f1f1f・角 12px・padding 32px、4枚とも同じ紫のボタン（おすすめなし）。年払いが初め、率も総額も書かず「billed annually／monthly」の1行だけ替える（実際は 20%）。切り替えは 294×28・玉 147px を transform .15s、押している間 scaleX(110%)。価格は display の切り替え。「USD」を価格の右に（/ja/pricing も USD）、税の表記なし。FAQ 6問（返金7日・学生と非営利 40% 引き・商用は任意）。
+- **試すまで**：アプリは登録なしで1手（ボタン → .dmg／.exe）。Sync・Publish・応援のボタンは JS で /account（ログイン）へ。カードの要否の表記なし。
+- **事例の代わり**：/enterprise「Meet the teams that trust Obsidian.」。商用ライセンスを買った数で宝石の名前の6段（Diamond 10,000+ 1団体・Sapphire 1,000+ 0・Topaz 500+ 4・Emerald 200+ 7・Jade 100+ 13・Opal 25+ 58、計83）。ロゴの SVG は opacity .5→1。業種のタグ8つ（All＋Cloud・Industrial・Government・Finance・Security・Consumer・Entertainment・Health）で絞り、0 になった段は隠し（Sapphire は初めから隠れる）、押した札をもう一度押すと All。引用・事例詳細・数字（「More than 10,000 organizations」以外）は無い。
+- **ヘルプ**：/help/ は自社の Obsidian Publish のサイト（HTML 2.7KB の殻を publish.obsidian.md の app.js 760KB が描く）。左に検索と17の折りたたみ、Home に Get started の6手、右にこのサイトのグラフ。地は白（サイトの黒と逆）。トップの Publish の章に「Explore the Obsidian Help site, powered by Obsidian Publish.」。
+- **見た目**：Tailwind の neutral の灰（#1f1f1f・#262626・#404040・#a3a3a3・#bcbcbc）と violet（#7c3aed・#8b5cf6・#a78bfa）、緑はチェック #4ade80 と下線だけ。font-family は ui-sans-serif, system-ui… の後ろに "Inter"（woff2 6本、U+00-FF）。大きさは 60・36・24・20・16・14。動きは色 150ms cubic-bezier(0.4,0,0.2,1)、カード scale(1.012)＋粒子の光 opacity .15 を 500ms（hover: hover かつ高精細だけ）。prefers-reduced-motion の規則0。
+- **重さ**：PC top 1.11（12リクエスト）／sync 0.37（4）／pricing 0.26（6）／enterprise 0.51（86、ロゴの SVG 83）／help 2.52MB（SP は help だけ 2.02、ほかは同じ）。トップの 43% が pixi 477KB。自前の静的 HTML・JS の枠組みなし、CSS 1本 153KB と static.js 67KB を全ページで共有。解析・チャットのタグ0、外のホスト0（ヘルプを除く）、JSON-LD 0。
+
 ## 真似る型
-（Todoist・TimeTree・マネーフォワード ME・Moneytree・くふう Zaim・ワンバンク・みてね・Raycast・CLIP STUDIO PAINT・スタディサプリENGLISH・Gyazo・YAMAP・Craft・mymind・Flighty・Fantastical の16件から）
+（Todoist・TimeTree・マネーフォワード ME・Moneytree・くふう Zaim・ワンバンク・みてね・Raycast・CLIP STUDIO PAINT・スタディサプリENGLISH・Gyazo・YAMAP・Craft・mymind・Flighty・Fantastical・Obsidian の17件から）
 - 最初の画面の行動は1つ（「無料で開始する」／ストアの入口／「Webで無料登録」）にし、相談・資料の副は置かない（3件とも）。その1つは PC の 900px に入れる（TimeTree のバッジは y=1,121px で外）。SP は主をアプリに替え、下に帯で常に出す（マネーフォワード ME の 75px の帯）。
 - 製品画面は言語ごとに作り直し、その言語の暮らしの値で埋める（Todoist /sequences/ja/、TimeTree hero_ja.png、マネーフォワード ME の「食費 ¥64,080」「ドラッグストア 田町店」）。キリのいい数（¥300,000・¥9,800,000）は避ける。
 - 最初の画面で「誰の悩みが、どの画面で解けるか」を3組回す（マネーフォワード ME：利用歴7年・1年・13年の声と、家計・資産・共有の画面、28.233秒）。組の順を機能の並びとそろえる。文字は HTML にし、止めるボタンと reduce で止める（本家は画像で止まらない）。
@@ -286,6 +297,12 @@
 - トップの章の区切りを、線や箱でなく地の色を1章ずつ替えて作り、地の色は製品の OS のシステム色から取る（Fantastical：15章を 白・#ffcc02・#f7f7f7・#1c1c1e・#5856d6・#3399ff で、灰の字は iOS の secondaryLabel rgba(60,60,67,.6)）。
 - 機能ページの頭で中身を「A＋B＋C」の3枚で予告し、各カードをその章へのリンクにして、下の章を同じ順に並べる（Fantastical Scheduling：307×180px・角 15px の3枚と「＋」の丸）。
 
+- 無料で全部使えるアプリは、料金ページの題で無料の範囲を言い切り、無料をカードにしない。カードは払う物だけにし、「サービス（月額）」と「応援（一回・年）」の2群に見出しを分ける（Obsidian：h2「Free without limits.」60px＋緑の下線、Sync $4・Publish $8 と Catalyst $25・Commercial $50）。
+- 主ボタンの語と行き先を OS で替え、ファイルを直接落とす。ほかの端末は文字のリンク1つにまとめ、SP では出さない（Obsidian：378×60「Get Obsidian for macOS」→ GitHub の releases、「More platforms」）。
+- 製品画面は DOM の窓にスマホを右下で重ね、SP では窓を左へはみ出させてスマホを前に出す（Obsidian：963×589・202要素と 216×319、SP は窓 x=-524）。
+- 有料の機能のページの下に、その機能だけの段と容量の違い4〜5行を置く。料金ページにも同じ段の数を出す（Obsidian は /sync に2段、/pricing に1段で食い違う）。
+- 事例が無い個人向けアプリは、商用で買った団体を買った数の段と業種のタグで並べ、0 になった段は隠す（Obsidian /enterprise：6段・83団体・タグ8つ）。架空の作例では団体名を作らず、タグで絞る部分だけ当てる。
+- ヘルプを自社の製品（公開の機能）で作り、その機能の章から「このヘルプもこれで作った」とつなぐ（Obsidian Publish のヘルプ）。
 ## 反面教師
 - 主ボタンの白文字 4.09:1、小見出しの色 #6b9fa0 2.91:1・#78a271 2.87:1・#ee6449 3.15:1、料金の「月額」「$60 年払い」12px・3.05:1（Todoist）。
 - 料金の切り替えの checkbox に名前が無い。SP のシートで通貨の select が AUD のまま、カードは US $（Todoist）。
@@ -326,3 +343,4 @@
 - 料金のタブが div（tabindex だけ、role・aria-selected なし）、SP ではタブの帯が画面の外にはみ出す。主ボタン #bf59f2 の白字 3.54:1、ボタンの下の注 11px、SP の比較表の値 9px（Flighty）。
 - PC と SP で利用者の数が違う（「+3 million users」と「+4 million」）。家族の人数がトップと料金で違う（5人と6人）（Flighty）。
 - html に min-width:428px を置き、390px の画面で料金のカードの右端が切れる。比較表の区分と FAQ の見出しが h2 で、キーボードで開かない。灰の字 3.44:1・主ボタンの白字 3.19:1・副ボタン 2.90:1。入口の語が4通り、USD は税別なのに税の語0。reduce でも動画・32秒の帯・引用の送りが止まらない（Fantastical）。
+- 料金ページの Sync は1段（$4）、/sync は Standard と Plus の2段、トップの履歴「one year」は Standard の「1 month」と違う。FAQ の問いは h3 を押す作りでキーボードで開けない。月年の role="tab" に aria-selected が無い。主ボタンのホバー #8b5cf6 で白字 4.23:1。reduce の規則0（pixi のグラフが止まらない）。ヘルプだけ白く 2.52MB（コードの無い Home でも prism 563KB）（Obsidian）。

@@ -264,6 +264,21 @@ PC 1440×900 / SP 390×844。見たページ：トップ、Current（連載の�
 - **文字**：自社の woff（woff2 でない）：Vesterbro 300・300i・500・800、NeueHaasUnica 400・400i・600・700、Molot。大きさの変数が 1050px を境に base 16→22・x-large 24→36・xx-large 28→46 に替わる。
 - **データと重さ**：記事は Yoast の Article（datePublished・dateModified ISO +00:00）・BreadcrumbList・Person、一覧は CollectionPage。og: 10。画像は全部 width/height あり。重さ（解析を除く）PC top 25.81MB（GIF 17,935KB）/ list 11.88MB / article 18.55MB（表紙 GIF 6,709KB・動画 5,995KB）/ long 7.15MB、SP 18.89 / 11.85 / 11.67 / 6.77MB。CLS：記事 0〜0.024、トップ PC 0.5622・SP 0.3601（Swiper の初期化でカルーセルの高さ 552→0）。
 
+### The Texas Tribune（https://www.texastribune.org/ ・2027-01-01 計測）
+PC 1440×900 / SP 390×844。見たページ：トップ、トピックの一覧（/topics/environment/）、ふつうの記事（/2026/12/30/texas-chip-roy-congress-exit-legacy/・段落30・10,388px）、図表の多い記事（/2026/12/29/texas-data-visuals-charts-maps-top-stories-2026/・11,591px）。テキサス州の非営利・無党派の報道。WordPress＋Newspack。ONA の Online Journalism Awards で General Excellence（2010・2013・2016）。偽の UA（Mac の Chrome 130）で開くと WordPress VIP の確かめ画面（/__challenge/）が出て、ブラウザのままの UA では開けた（`MEASURE_NATIVE_UA=1`）。
+- **本文**：.entry-content 664px（x=388）。PT Serif 400 20px／28px（1.4）#000、1行 72〜78字（英語）。段落の間 32px。SP 18px／25.2px・364px（左右 13px）。中見出し h2 PT Serif 700 22px／24.2px、上下 32px、罫も色も無し（SP 19.8px）。本文のリンクは #222 に下線。SP のほぼ全部の大きさが PC の 0.9 倍（20→18・16→14.4・14→12.6）。
+- **記事の頭**：札（Open Sans 700 15px 大文字・青緑、隠れた「Posted in」）→ 題 PT Serif 700 40px／44px・幅 845px（SP 28.8px）→ リード Open Sans 16px／22.4px、左に 5px の #ffc200・左 22px → BY 著者（14px 大文字、名前だけ 700 #348094）と日時「DEC. 30, 2026, 5:00 A.M. CENTRAL」、右に REPUBLISH ↗（転載の窓）と SHARE → アイキャッチ 845×563（3:2、本文より 181px 広い）→ 説明 14px #797979（4.35:1）。PC の本文の頭は y=1,457px（頭の広告の枠 122px を含む）。
+- **目次**：無い（long は h2 6つ）。固定は masthead だけ（PC 61px・SP 91px、トップだけ 104px で始まり送ると 61px）。本文の頭に Everlit の読み上げ 664×136 と「Audio recording is automated for accessibility. Humans wrote and edited the story.」。JSON-LD に AudioObject（accessMode auditory）を Article と結ぶ。
+- **部品**：RELATED STORY（左に黄の縦線・サムネイル・題 19px／20.9px）。図は iframe：Datawrapper 664×575、自前の graphics.texastribune.org 664×675・664×600、地図だけ 1,052×600（本文より広い）。SP でも iframe の高さは同じ。blockquote・table 0、発言は段落の中。
+- **記事の終わり**：TAGGED（#f3f3f3 の札）→ 著者紹介 664×214（本文の終わりから 203px）→ 会員の誘い（h3 15px 大文字＋h2 20px）→ 関連4本（題 21px）→ LATEST FROM OUR REPORTERS → 足元 #151412（リンク #a1d2df）。
+- **広告と寄付**：頭 728×90。本文の中に scaip-1〜6 の5枠、はじめ 132px・埋まると 282px（970×250＋上下16px、#eee を画面の端まで、SP 300×250）。30段落に5つ。CLS 0.042（PC）。寄付の窓（lightbox）は data-delay="2500"・data-frequency="0,0,1,day"、4ページすべてで2.5秒後に全面を覆う。本文の頭に寄付の一言（#fbf9f4 の斜体）、途中に黄の枠の寄付の箱、トップに黄の帯の $5／$10／$15／$20。同意のバナーは日本からは出ず、Transcend を 1,140KB 読む。
+- **一覧**：「TOPICS」20px 700 大文字・字間 1px・#767676 を左右の罫で挟む → 名前 → 説明1文。特集 779px（写真 3:2・題 24px）＋右 389px に写真なしの TRENDING 3本（21px）＋ RECENT NEWS の4列（題 18px／19.8px、クレジット→題→著者→日付、リード無し）。SP は写真 137×91 を左に置いた行・題 15px。続きは黄の LOAD MORE POSTS（番号無し）。
+- **トップ**：h1 無し（隠れた h2「About」「Corrections and Clarifications」が先）。題字の頭 → ナビ2段（話題の帯 #fbf9f4）→ 写真9枚の格子の主役 779px＋右2本 → 広告 → 3列 → 寄付の黄の帯 → 記事＋右の列 EXPLORE OUR DATA（学校・給与・議員の道具3つ）→ ニュースレター → LOAD MORE。
+- **色**：画面の computed を数えた（CSS は WordPress の管理部品の色が上位に混ざる）。#000 97・#fff 49・#222 47・#348094 39（白で 4.51:1、#fbf9f4 で 4.28:1）・#797979 21・#fcc200／#ffc200 14（白で 1.62:1、面と線だけ）・#6b6560 7・#e5e0d6 5（罫）・#151412（足元）。ダークモード無し。
+- **文字**：PT Serif 400・700、Open Sans 300〜800 可変、Inter（Newspack の窓）。題字は PP Right Serif。
+- **動き**：ナビ color .11s、黄のボタン filter .15s、足元 opacity .11s、本文の写真 show-content-image .4s と lightbox は `@media not (prefers-reduced-motion)` の中だけ。
+- **データと重さ**：Yoast の @graph（Article で NewsArticle ではない、SpeakableSpecification、Person）。twitter:label2「Est. reading time」。重さ PC top 34.08MB / list 8.18MB / article 28.25MB / long 50.75MB、SP 23.84 / 6.64 / 24.48 / 44.32MB。article のホスト別：classy.org 7,465KB・js.stripe.com 4,183KB・gstatic（reCAPTCHA ×4）2,658KB・本体 1,836KB・GTM 1,796KB・doubleclick 1,452KB・gofundme 1,228KB。寄付の3つの仕組みで約 12.9MB。long は図のデータ（trails.json 2,599KB・roads.json 1,843KB）で 50MB 超。
+
 ## 真似る型
 ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利の報道）と Tansa（日本の非営利の探査報道）、東洋経済オンライン（日本の出版社の経済ニュース・広告あり）、nippon.com（日本の財団の8言語のニュース）、Bellingcat（オランダの公開情報の調査報道）、The Pudding（米国のデータと絵の報道）、Mother Jones（米国の非営利の雑誌・広告と寄付あり）、Inside Climate News（米国の非営利の気候報道・広告なし）から。
 1. **本文は 600〜754px・18〜22px・行間 1.6〜1.7・段落の間を取り、SP で縮めすぎない**。字下げ無し。SP は The Markup が 18px、Grist が 22px のまま、ProPublica は 16px。段落の間は 18〜32px（Grist は上 18px＝行間の半分）。
@@ -344,6 +359,13 @@ ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利�
 68. **段落を1つずつ 800px の箱にし、内 32px で文字の幅を 736px に**（Coda Story：22px／1.45 で 58〜70字）。図や黒い箱を包みの外へ出せる。
 69. **場面の替わり目を 7rem の飾り文字で示す**（Coda Story：本文に h2 を置かず、2〜14段落ごと）。和文の作例では、節の題の下の最初の段落の1字に当てた。
 70. **トップを分類ごとの同じ形の棚に**（Coda Story：左 289 の四角の絵と名前・中 687 の主役・右 289 の2本）。メニューも分類を絵つきで出し、.05s ずつ遅らせる。
+71. **行間を詰め、段落の間で区切る**（The Texas Tribune：本文 20px／28px〔1.4〕を 664px、段落の間 32px、中見出し 22px は罫なしで上下 32px）。段落の短いニュースの文向け。和文では行間 1.8 前後にして、段落の間を1行ぶんに。
+72. **「本文の外の文」を黄の縦線1本でまとめる**（The Texas Tribune：リードは書体を Open Sans 16px に替えて左 5px #ffc200・左 22px、本文の中の RELATED STORY にも同じ縦線）。
+73. **著者名だけに色をつけ、記事の頭とすべてのカードで同じ形に**（The Texas Tribune：BY と日時は #222 の大文字 14px、名前だけ 700 #348094。カードは クレジット→題→著者→日付でリード無し）。
+74. **読み上げは機械だと1行で書く**（The Texas Tribune：再生の直下に「Audio recording is automated for accessibility. Humans wrote and edited the story.」と AI の方針へのリンク、AudioObject を Article に結ぶ）。
+75. **記事の横に「調べる道具」を並べる**（The Texas Tribune：トップの右の列 EXPLORE OUR DATA に学校・給与・議員の3つ、記事の地図だけ 1,052px に広げる）。
+76. **一覧は 特集1（写真）＋写真なしの3本＋新着の4列**（The Texas Tribune：779px の特集・題 24px｜389px に 21px の3本｜4列 18px。SP は写真 137×91 を左に置いた行）。
+
 ## 反面教師
 - 編集用 JS（block-editor・editor・components で 2.8MB）を訪問者に配り、1ページ 10〜13MB になる（ProPublica）。
 - 長い記事に目次が無い（ProPublica：高さ 21,446px）。
@@ -443,3 +465,6 @@ ProPublica・The Markup・Grist・The 19th・Canary Media（米国の非営利�
 - 表紙と棚の絵を GIF のまま配る（1枚 4,002〜6,709KB、トップ PC 25.81MB の 69%）。記事を開くだけで Turnstile 2.4MB を読む（Coda Story）。
 - カルーセルの高さを CSS で決めず、Swiper の初期化でトップの CLS 0.5622（Coda Story）。
 - 12,718px の特集に目次も見出しの id も無い。進み具合の線は width を .25s で動かす（Coda Story）。
+- 寄付の窓を時間で出し、読み始めて2.5秒で全面を覆う（The Texas Tribune：data-delay="2500"、4ページすべて）。決済の JS（Classy・Stripe・GoFundMe）を記事を開いただけで 12.9MB 読む。
+- 本文の中の広告の枠を 132px しか取らず、埋まると 282px に伸びる（The Texas Tribune：30段落に5つ、CLS 0.042）。
+- 写真の説明の灰が 4.5:1 に届かず、SP で 13px を切る（The Texas Tribune：#797979 4.35:1・12.6px）。

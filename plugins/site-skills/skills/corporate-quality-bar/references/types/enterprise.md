@@ -231,7 +231,20 @@ Next.js・GSAP（DrawSVG・ScrollTrigger）・Swiper・WOVN。見たのは top�
 - **データ**：JSON-LD はトップ（WebSite・Organization・Person・ItemList・SiteNavigationElement）・About（AboutPage ほか）・Services（Service ほか）にあり、Careers・News に無い。全ページに中身の空の h1。https://www.visional.inc/ は http://…/ja/index.html へ 301（その先で https へ 301）。
 - **重さ（PC/SP）**：top 1.63/1.63MB、about 3.54/2.94（Google マップ 1,072KB・役員の JPEG 895KB）、business 1.43/1.43、recruit 2.00/2.00、news 1.71/1.71（HTML 538KB）。GTM は展開後 2,070KB で、トップの自サイト分（1,602KB）より重い。
 
-## 真似る型（16サイト：Valmont・日清食品グループ・I-ne・Kering・カヤック・岩崎電気・丸井グループ・サイバーエージェント・メルカリ・サイボウズ・ZOZO・ギフティグループ・JAFCO・乃村工藝社・マネーフォワード・Visional）
+### Goodpatch（https://goodpatch.com/ja 、2027-01-01 解剖。選んだ理由：上場しているデザイン会社（証券コード 7351、2020年 東証マザーズ上場）が、ナビの板5枚（IR の板に項目 21本）・英字の題を SVG の画像にして sr-only の字と forced-colors 用の字を重ねる h1・最初の画面の「モーション」の止めるボタン・ニュースの年16札と分類を URL に残す絞り込み・全ページの終わりの Get In Touch の3つの丸、を作り込んでいる。事例集・受賞歴は確かめられなかった。日本）
+Next.js（RSC）＋Tailwind v4＋CSS Modules。色は --gp-color-*、速さは --motion-duration-*、イージングは --ease-power1〜4-in/out の変数。
+- **ナビ（PC）**：ヘッダー 96px・透明・fixed。左にロゴ｜Our Design・Business・Work・AI × Design、右に Company・IR・Careers↗・News｜JA/EN｜Downloads・Contact（白地 #096fc8 字の丸 87×30px、乗せると地 #cee2f4）。14px・600・Google Sans Flex。乗せると ::after の 1.5px の線が .15s cubic-bezier(.4,0,.2,1) で伸びる。下へ送ると隠れ、上へ戻すと上 8px 空けて 64px で出る。
+- **板（メガメニュー）**：Our Design・Business・Work・Company・IR の5つ。乗せて 100ms まで opacity 0、200ms で 1（opacity・translate .3s cubic-bezier(.33,1,.68,1)）。全幅 1425px、地 #f0f1f2、下の角だけ丸め、後ろは fixed の幕 rgba(0,0,0,.2)＋backdrop-filter blur(20px)。左に群名 64px・600と View All／View Top、右に項目。高さは中身で 415（Our Design 3本・Company）・515（Business 2本）・567（Work：Solution 8本＋フェーズ3本）・788px（IR 21本）。項目は英字 16〜28px＋和文の補足 13px #096fc8。SP は ≡ の中に全部を縦に（見えるリンク 64本）。
+- **トップの順番**：最初の画面（#096fc8 の地に Canvas＋動画の立体の形、題「Design to envision」は img の SVG 1376×170（SP 322×146）、h1 の中に span.sr-only と forced-colors 用の字 7.2vw・leading .9・550・-0.06em、左下に和文 32px 700 の2行、右上に「モーション ❚❚」110×32px）→ 3行の一文 → 事業2本（英字 87px）→ Featured Work 6件（All と8分類の aria-pressed の button、UI/UX で 6→5件）→ Client Interview 3 → Design Platforms → News 3 → Seminar 3 → Blog 3 → 15周年 → Vision → Mission → 採用 → Get In Touch。PC 20,281px。数字の区画はトップに無い。
+- **信頼の材料**：/ja/company は入口の札だけのハブ（VMV の大きな札＋Company Profile・CEO Message・Management Members・Group Companies・History）。会社概要（dt 7行）：設立 2011年9月・資本金 17億7,479万円・従業員数 281名（2026年8月末日時点 連結）。取引先は英字の社名 19（ロゴでなく字）。数字は /ja/service に「2,000件以上・800名以上（Anywhere 含むグループ全体）・90件」。沿革は 2011〜2025 の年ごとに写真の送り。代表の言葉は1ページ 約1,900字。
+- **用事への導線**：全ページの終わりに Get In Touch の丸3つ（Contact #4f9ce0 が最大・Downloads #2a85d4・Career 白）。問い合わせは /ja/contact の iframe（go.goodpatch.com）1つで、文字の欄 8・選ぶ欄 2（役職 7択・ご相談内容 11択に「グッドパッチ採用について」「取材・講演・イベント登壇」まで）・自由記述 1・知ったきっかけのチェック 10。IR だけ /ja/ir/contact。採用は careers.goodpatch.com（WordPress、h2「We’re Hiring For 45 Roles.」、応募は herp.careers）。
+- **ニュース**：トップは3件（全部プレスリリース）。/ja/news は注目の送り4枚（自動で進む・止めるボタンあり）→ 年の札 16（All と 2026〜2012、高さ 44px・角 999px・14px、選ぶと地 #096fc8）＋分類4（プレスリリース・トピックス・メディア・イベント）→ カード 12件／頁（332×357、写真 332×174、分類 12px の枠つき丸、題 22px 700、日付「2026.11.30」14px）→ 59頁。押すと ?year=2025#news-list・?category=pressrelease#news-list のリンクで開き直す。
+- **見た目の値**：--gp-color-primary #096fc8（var 163回）・text #333（133）・surface #fff（112）・primary-pale #cee2f4・surface-muted #f0f1f2・accent-pink #ff7669・yellow #ffab24・footer #293540。#096fc8／#fff 5.10:1、／#f0f1f2 4.51:1、白／#4f9ce0 2.93:1。英字 Google Sans Flex（自前 woff2 172KB）、和文 Adobe Fonts ryo-gothic-plusn 5本。段：区画の英字 178〜208px（clamp(60px,14.08cqi+7.18px,210px)）・h1 120px・事業 87px・板 64px・和文 32px・カード題 22px・本文 16px/24px・ナビ 14px・補足 13px・札 11.3〜12px。PC 16段・SP 17段。
+- **動き**：.3s（standard）・.6s（emphasized）・1.2s（strong）。keyframes 17（字が主色へ光る typo-motion、VMV の marquee、heartbeat、送りの進みの輪など）。@media reduce 19か所・forced-colors 4・hover:hover 14。reduce でトップのアニメーション 43本→1本、最初の動画は止まる。
+- **データ**：JSON-LD は5ページとも 0。lang="ja" で英字の題は span lang="en"。alt の無い画像 0。英字の題は1字ずつ span に分ける。
+- **重さ（PC/SP）**：top 36.38/24.70MB（和文フォント 13,809KB・webp 11,019KB・mp4 4,356KB・glb 639KB）、company 11.51/10.84、service 21.82/20.93（和文フォント 13,809KB）、news 13.46/12.85、careers はヘッドレスのブラウザに「Confirm you are human」で 403（curl は 200、HTML 176KB）。SP は webp 536KB・mobile.mp4 に替える。
+
+## 真似る型（17サイト：Valmont・日清食品グループ・I-ne・Kering・カヤック・岩崎電気・丸井グループ・サイバーエージェント・メルカリ・サイボウズ・ZOZO・ギフティグループ・JAFCO・乃村工藝社・マネーフォワード・Visional・Goodpatch）
 - **ナビは左に「事業や世界」、右に「用事」**。Valmont は左に事業2つ▾、右に Careers・Company・Investors。日清は左に商品情報・企業情報、右にお客さま窓口・リクルート↗・オンラインストア↗。別ドメインは↗で区別する（3サイトとも）。項目が6つ前後で全部が同じ重さなら、I-ne のように英大文字（13.7px・字間 .1em）と和（9.5px）を2段にして右に寄せ、順を 会社 → 事業 → お知らせ → サステナ → IR → 採用 にする。
 - **下の段の出し方は2通り**。項目に1文を添えたいときは画面の端を 10px 残した黒いパネル（Valmont：題＋1文＋2列のリスト、1,420×520px）。項目が多く1文が要らないときは、文字の行を段々に足す（日清：2段目4項目→3段目 6〜12項目、16px 太字、後ろは blur 5px＋黒 10%）。どちらも SP は全画面の開閉で、いまの世界を開いて出す（日清）。3つ目は I-ne の、どの項目も同じ位置・同じ幅（870px・角丸 10.5px）の白い吹き出しで、上に写真＋題＋丸い矢印、下に3列のリスト、高さだけ行数で変える（232／282／333px）。
 - **ヘッダーは下へ読むと隠れ、上へ戻すと出すか、隠さずに地を替える**（Valmont：76px を隠し上へ 38px 戻すと黒い浮きバー、日清：94.5px を transform .4s cubic-bezier(.19,1,.22,1)。I-ne：82px を隠さず、暗い区画で透明＋白字・明るい区画で白 .85）。
@@ -312,6 +325,10 @@ Next.js・GSAP（DrawSVG・ScrollTrigger）・Swiper・WOVN。見たのは top�
 - **写真を置かない最初の画面は、ロゴの幕の動きを1つだけ持ち、2回目から省く**（Visional：黒い幕 1.6s easeInOutQuint、中身を逆へ動かしてロゴを止める、全部で約 5s。本家は毎回流し reduce でも動く）。
 - **章の出し方をサイト全体で1つにそろえる**（Visional：白い幕が 0.6s cubic-bezier(.645,.045,.355,1) で縮む、遅れ 0／0.2／0.6s の3種）。作るときは transform と IntersectionObserver で。
 - **白・黒・#eee の3色に絞り、面の切り替えで章を分ける**（Visional：白の Topics → 白の札 → #eee の帯 → 黒のフッター。About は白 → 黒の帯 → 白 → 黒の表）。罫と影を足さずに区切れる。
+- **板の中は「左に群名を大きく、右に項目＋小さな補足」にし、板の高さは中身で変える**（Goodpatch：群名 64px、項目 16〜28px、補足 13px の主色、高さ 415〜788px、.3s power2-out、後ろは blur(20px)＋黒 20%。Valmont の「題＋1文＋2列」、日清の段々と並ぶ3つ目の出し方）。
+- **画像にした題は h1 の中に読み上げ用の字と強制カラー用の字を重ね、最初の画面の動きには止めるボタンを置く**（Goodpatch：img alt="" aria-hidden＋span.sr-only＋forced-colors 用の字、右上「モーション」110×32px とフッターにも同じボタン、reduce で 43本→1本）。
+- **会社情報はハブにして1つの材料に1ページ、全ページの終わりに同じ行き先を3つ**（Goodpatch：/ja/company/profile・message・members・group・history と、Contact・Downloads・Career の丸。問い合わせの用件は1つのフォームの11択で分け、IR だけ別フォーム）。
+
 ## 反面教師
 - トップの1文の誤字「has a been」（HTML に PC 用・SP 用の2つの文があり、画面に出る方だけ誤り）、「infastructure」「reimbursment」、Company のメガメニューの1文が Careers の流用。白地の文字に #828282（3.84:1）・#c0c0c0（1.82:1）。`lang` 空、構造化データ無し（Valmont 2026-10-25）。
 - 行の出し方が scrub なので、スクロールを止めると本文が半透明のまま残る。reduced-motion で止まるのは最初の画面だけ（Valmont）。
@@ -377,3 +394,4 @@ Next.js・GSAP（DrawSVG・ScrollTrigger）・Swiper・WOVN。見たのは top�
 - ヘッダーが position: relative で、下へ送ると上へ戻しても出ず、右上の問い合わせの箱も消える。送りは reduce でも約6秒で替わる。白字／#ed7100 3.02:1・／#85969e 3.06:1（マネーフォワード）。
 - 採用サイト（Studio）のニュースが 2022.10.11 で止まり「2024年度新卒採用…本選考オープン！」、採用イベントの区画に「hoge」、41職種に件数なし。3D のオフィスツアー 約3.8MB（マネーフォワード）。
 - https のトップが http へ 301 で落ちる。全ページに空の h1、採用に同じ h2 が 12 個。▾の板は乗せるだけ・お問い合わせは PC のナビに無い。求人の選択肢に 0 件の旧サービス、求人の日付は 2008 年が 15 件・最新も1年前。ニュースの一覧 562 件を 538KB の1つの HTML で送る。GTM 2,070KB。reduce の対応 0（Visional）。
+- 和文の Adobe Fonts（ryo-gothic-plusn）5本を features=ALL・chunks=1 で丸ごと読み、トップと事業のページは和文フォントだけで 13,809KB、トップ 36.38MB。同じ /ja/service に「所属デザイナー数 800名以上」「アワード受賞数 90件」と「約600名のスペシャリスト」「国内外で80以上の受賞歴」が並ぶ。沿革は 2017・2018・2019年の3か所に同じ「2019年 日本テクノロジーFast 50」受賞があり、2025年で止まる。JSON-LD 0。同意の窓が 97字＋絵文字2つで最初の画面の下 98px を隠す。SP の本文に 11px（Goodpatch 2027-01-01）。

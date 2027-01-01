@@ -419,3 +419,7 @@
 - [ ] 最低手数料・最低料金があるなら、それが効く金額の境を書くか、試算で実際の率を出した（fincode のコンビニ 4,167円未満で 3.6% を超える）
 - [ ] JS で読み込む重い資源（Lottie の JSON・動画）は、置き場所があるページでだけ読む。PC 用の画像を SP で読んでいない（picture の media）
 - [ ] 期間限定の値（今だけ0円など）は、画面と構造化データの両方で同じ値になっている
+- [ ] FAQ・比較表の区分を開く問いが button（aria-expanded）か details の summary で、Tab で届き Enter で開く。見出しを押すだけの作りにしていない（Obsidian・Fantastical）
+- [ ] 同じプランの段の数と値（容量・履歴の長さ）が、料金ページ・機能ページ・トップで同じ（Obsidian は /pricing 1段・/sync 2段、履歴 one year と 1 month）
+- [ ] 主ボタンの語を OS で替えるなら、判定できないとき（Linux・不明）の語と行き先も決めてあり、ほかの端末への道が1つある（Obsidian の More platforms）
+- [ ] 月年・タブの切り替えに role="tab" を付けたなら aria-selected も切り替えている（Obsidian は role だけ）

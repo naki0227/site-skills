@@ -245,8 +245,22 @@
 - **動き**：.3s ease-in-out（transform 9・max-width 8）。黒い帯は Glide で5秒ごと。reduced-motion は1か所だけ（会員登録の貼り付き）。
 - **重さ（PC / SP）**：トップ 3.81 / 2.86MB、都市 5.20 / 4.40MB、宿 4.82 / 4.53MB（Google Maps JS 631KB を地図まで送らなくても読む）、ヘルプ 2.84 / 2.83MB。解析込みだと宿のページ 11.85MB（googletagmanager 6.76MB）。段を開くと +13.64MB（globalization 3,292KB・distributor-app.js 2,706KB・全言語の訳 all.json 2,101KB・restrictions 2本 1.6MB）。
 
+### Aman（https://www.aman.com/ ・2027-01-01・36軒のラグジュアリーホテルの公式サイト〔Drupal〕＋同じドメインの /book/ に描く予約エンジン〔newbooking.azds.com・Angular 17.2.4・angular-calendar、在庫と料金は SynXis chain 16840〕。見本の宿は Aman Venice〔ヴェネツィア・API の部屋9型〕）
+条件：2027-02-11（木）から2泊・大人2名・1室。PC 1440 と SP 390。料金の行の「Reserve」の手前まで（押さえの通信なし、API はどれも GET）。宿は構造化データの award「Michelin Keys - Three Keys 2026」（サイトの受賞は確かめられなかった）。
+
+- **入口**：公式の頭の墨の Reserve 140×42（#f3eee7 on #313131）1つ。SP は頭から外し、画面の下に div.booking-bar-cta 390×80・中の Reserve 360×50 を全ページに貼る。宿のページからは `/book/aman-venice#/booking/step-1`（その宿の暦）、トップからは `/book/aman#/booking/destination/dates`（宿を選ぶ暦）。公式に日付・人数の帯は無い。
+- **暦（段1）**：PC 2か月（786×484）・SP 1か月。升 44.8×44（SP 48.6×44）に日 10px と**税込みの1泊「€1760」10px（SP 11px）**。値段はいちばん安い部屋の Standard Daily Rate（2/11 の €1760＝内訳 €1,600＋VAT €160）。1〜6月の181日：open 134・close 38・minstay（3泊）7・closedonarrival 2。close は数字を opacity .3（2.1:1）＋×・値段なし。minstay は見た目が open と同じで、ホバー・押したときに 200×40 の黒い札「3 night minimum length of stay is required for arrival on this date.」、同じ文を aria-label に。空きの次の1日目の close は aria-label「Checkout Only」（見た目は × のまま）。今日は升を黒 #000 で塗る。凡例は暦の下に「□ Selected dates」「⊠ No availability」。1/7〜2/2 の27日が続けて ×（休館か満室か区別なし）。
+- **範囲**：入る日を押すと升が淡い #f1ede7 になるだけ（322ms・0KB）。出る日を押すと、**泊まる升の値段が両方とも平均 €1843 に替わり**（1,760＋1,925 の半分）、出る日の升の値段は消える（3,030ms・料金の GET +20KB）。右の Arrival｜Departure の箱（386×198、墨の見出し）に「11 February」「13 February」。平均の語と合計 €3,685 はこの段に無い。ホバーで範囲の下見はしない。
+- **段**：CALENDAR→ROOM & RATE SELECTION→ENHANCEMENTS→GUEST INFO→CONFIRMATION の5つを 1440×60 の帯に 12px 大文字で並べ、今の段 600・ほかは親の opacity .4（≒2.2:1）・済んだ段に ✓。SP は今の段の名前と BACK だけ。日付を2つ選ぶと右に NEXT STEP 121×54。
+- **部屋（段2）**：宿の名前と日付の箱 → All stays include（4つ）→ 人数の欄と Add Another Room → Sort By（Recommended）→ 空いている4型のカード（写真 574px・名前 22px・From 20px/28px・「Including taxes & fees」#9a9a9a・View Rates & Offers 140×41、SP 368×41）。**合計は無い**。**4枚のうち3枚の From は、予約の時に全額・返金なしの「Ultimate Discovery」**（€2,104／€2,572／€4,395、取り消しできる Standard Daily Rate は €2,475／€3,025／€5,170）。
+- **取り消し**：料金の行の「Price breakdown & policies」（13px の下線）→ Booking Conditions の窓（PC 200ms・SP 577ms）：Cancellation・Guarantee・Children・Check in（3pm／12pm）・Pet・Local City Tax の6見出し→ Charges（1泊ずつ**税抜き** €1,600・€1,750、Room Total €3,350、VAT €335、Deposit due €0、Remaining balance €3,685）。文は「15日前から前日の12時まで50%・その後100%」の相対だけで、日付も無料の期限も無い。データの guarantee.type は取り消しできる料金でも "non-refundable"。公式に規定・FAQ のページは無い。
+- **データ**：宿のページは Hotel（starRating 5・award・予約の電話・言語6つ・座標）。Offer・priceRange・checkinTime なし。予約の段の状態は URL の `#/booking/step-1?data=(…)` の縮めた文字列。地図は Mapbox GL JS v3.1.0（1,243KB）を開いたときに読む。
+- **見た目**：地 #f3eee7・字 #313131（11.27:1）の2色、予約の段は白 #fff の面と #282828・#000 を足すだけで色相0。題は Lyon Text Web 400 31.08px（SP 24.1px）字間 0.5px、本文 Lyon Display Web 14px/20.3px・字間 0.8px、小札 Whitney SSm 10.1px・字間 2px・大文字（トップに10個）。ボタンは角0の墨の四角。
+- **動き**：border-color・color・background-color .4s＋box-shadow .1s の組が44か所。頭は下へ送ると隠れ上へ戻すと出る（cubic-bezier(0.19,1,0.22,1)）。公式は動きを prefers-reduced-motion: no-preference の中に67か所、予約の段は0か所。
+- **重さ（PC / SP）**：トップ 27.27 / 11.67MB（mp4 19.8MB）、客室の一覧 5.52 / 5.42MB、宿 34.33 / 23.53MB（mp4 19.28MB・地図）、予約の段 23.33 / 23.28MB（JS 20.8MB、azds の4本 15.76MB）。段2へ +2.0〜2.5MB（部屋の写真）。計測を www.aman.com/metrics/ の自社のパスで配る（gtm.js 833KB＋500KB 超の4本）。
+
 ## 真似る型
-（見本：じゃらんnet・星野リゾート・Relux・白井屋ホテル・あさば・強羅花壇・由縁 新宿・kieto 秩父・HOTEL講 大津百町・城崎温泉 深山・Bed and Craft・SHIJIMA ATAMI・The Hoxton・箱根本箱・Hotel Sanders・Locke。2つ以上の見本で同じだったことを先に、1つの型は出典を添えて書く。）
+（見本：じゃらんnet・星野リゾート・Relux・白井屋ホテル・あさば・強羅花壇・由縁 新宿・kieto 秩父・HOTEL講 大津百町・城崎温泉 深山・Bed and Craft・SHIJIMA ATAMI・The Hoxton・箱根本箱・Hotel Sanders・Locke・Aman。2つ以上の見本で同じだったことを先に、1つの型は出典を添えて書く。）
 1. **PC の日付は2か月を並べる**（あさば〔予約番〕は空室の暦を6か月・PC 3列で並べ、日を押すとその日の一覧を開く。範囲は泊数の select／白井屋ホテル〔tripla〕は1か月 318×416 で、出の日を押した 163ms 後に探し直す。1か月でも、出を押した時点で探し直すなら手数は少ない／じゃらんnet：`numberOfMonths: 2`／星野リゾート：870×481／Relux：2か月の面・13か月まで）。チェックインを押したら選べない日（前の日・上限の泊数より先）を灰にし（Relux：29〜30泊）、泊数を出す（じゃらんnet「宿泊日数：N泊」。Relux は出さない）。**SP は全画面で月を縦に並べ、下に固定のボタン**（星野リゾート 390×60「決定」／Relux 390×844 の面に「検索」）。
 2. **残りは少ないときだけ数で出し、多いときは印か何も出さない**（白井屋ホテル：暦の日の右上に宿全体の残り1〜9だけ 13×13 の札、凡例「残り10部屋未満」を暦の下に／じゃらんnet：○10室以上・▲4〜9・1〜3は数字／星野リゾート：1〜5室は「残りN室」／Relux：部屋の写真の角に「3室以上」か「満室」）。0は「満室」で、部屋も升も消さない（星野リゾート・Relux：満室の部屋5つを理由の文つきで残す）。
 3. **料金カレンダーの升に、その人数の1泊の値段を入れる**（星野リゾート：61×61 に1泊1名の最安値／Relux：67.6×88.8 に2名1泊「¥65,522〜」、選べない日は「-」）。人数・泊数を替えたら升の値段も替える。凡例と「何の値段か」は升の上に1行（じゃらんnet は「?」の中、星野リゾートは下、Relux は無い）。
@@ -333,6 +347,11 @@
 72. **長期の宿と1泊の宿を同じ帯で売るなら、最短の泊数を宿ごとに持つ**（Locke：data-minimum-stay が 7・30・0）。暦で入る日を押したときに、その泊数より短い出の日を押せなくする。
 73. **追加の品（早いチェックイン・遅いアウト）の説明に、いつもの時刻を文で入れる**（Locke：「from 1:00 pm, two hours before our standard 3:00 pm check-in time」€30.00 once）。
 
+74. **2つ目の日を押したら、泊まる升の値段をその泊の平均に替え、出る日の升の値段を消す。平均だと言葉で書き、合計を暦の横の箱に出す**（Aman：2/11 €1760・2/12 €1925 → 両方 €1843、2/13 は数字だけ。弱点は「平均」の語も合計 €3,685 も暦の段に無いこと）。
+75. **最短泊数の日は升の見た目を空いている日と同じにし、ホバー・押したときに理由の札、同じ文を aria-label に**（Aman：minstay の7日に 200×40 の黒い札「3 night minimum length of stay is required for arrival on this date.」。Locke の宿ごとの最短泊数〔型72〕を日ごとにした形）。
+76. **宿のページから開いた予約はその宿の暦から、グループのトップからだけ宿を選ぶ暦から始める**（Aman：`/book/aman-venice#/booking/step-1` と `/book/aman#/booking/destination/dates`。Locke も宿が決まれば Properties を消す）。
+77. **公式の地と字の2色を、予約の段の頭・段の帯・ボタンまで同じ値で続ける**（Aman：#f3eee7 と #313131 が公式の CSS に101・121回、予約の段の CSS にも13・25回。ボタンは公式 140×42・段 140×41 の角0の墨）。
+
 ## 反面教師
 - キャンセル規定・支払方法を、予約ボタンより下・プラン詳細まで出さない（じゃらんnet）。値段の横に短く出す。
 - 空室カレンダーの日付を押すたびにページ全体を読み直す（じゃらんnet、約0.9MB）。
@@ -399,3 +418,9 @@
 - 空き0の部屋の型をカードごと消し、残り2でも数を出さない（Locke：13型→9型。API は残りを持つが displayAvailability: false）。
 - 取り消しの締めが言語ごとの訳で食い違う（Locke：英語「3pm まで・3pm より後は全額」、de・da・fr「15時まで・16時より後」）。Esc で予約の段ごと閉じ、選んだ条件が消える。
 - 予約の段を開くと全言語の訳と書式を読む（Locke：+13.64MB のうち 5.4MB）。構造化データの priceRange がポンド（売るのはユーロ）、telephone「x」。
+- 一覧の From の4つのうち3つが、予約の時に全額・返金なしの料金で、カードはそれを言わない（Aman：Ultimate Discovery €2,104 に対し取り消しできる料金 €2,475、+15〜18%）。
+- 範囲を選ぶと暦の升が平均に替わるのに、平均の語も合計も出ない。合計は段2の料金の行のさらに窓の中（Aman：€1843 と €3,685）。
+- 休館と満室を同じ × と凡例「No availability」1つにする（Aman：1/7〜2/2 の27日、API もどちらも close）。
+- 取り消しは窓の中の相対の日数だけで、無料の期限も日付も無い。データの guarantee.type は取り消しできる料金でも "non-refundable"（Aman：「15日前から50%・前日12時から100%」）。
+- 今日の升を黒で塗り、選んだ日（淡い地）より強くする。凡例の □ はどちらとも合わない（Aman）。升と窓で同じ晩の値段が税込み（€1760）と税抜き（€1,600）の2通り。
+- 予約の段の JS 20.8MB を PC も SP も同じに読み、prefers-reduced-motion が0か所（Aman）。
