@@ -240,7 +240,21 @@
 - **動き**：ng-animate と animate.css（keyframes 125）。板 .5s linear、写真は .lazyloaded で opacity 2s（全画面のスクリーンショットで画面外の写真が白く抜けた）、ヘッダーは height を毎回書き換える。prefers-reduced-motion の19個の指定は ng-enter と入力のエラーだけで、写真の 2s・板・ヘッダーは止まらない。inspect（トップ、クッキーの窓の文を含む）FAIL 0／WARN 11。
 - **重さ（PC/SP）**：top 6.94/5.92MB、会社情報 20.84/12.09（Vimeo の mp4 12,894KB・SP 4,174KB）、products 5.94/5.79、people-and-culture 7.14/6.39、news 6.03/5.81。どのページも JS 約 4.9MB で、うち画像検索の部品 widgets.stylib.com が 2,006＋853＋108KB（転送 3,101KB）、GTM 651KB。
 
-## 真似る型（竹中庭園緑化・由紀精密・Vitsœ・能作・玉川堂・HOSOO・Heath Ceramics・Pentagram・Snøhetta・FREITAG・Fairphone・Carl Hansen & Søn・Heatherwick Studio・Tony's Chocolonely・Vipp・Kvadrat の16サイトから）
+### FRAMA（https://framacph.com/ 、2027-01-02 解剖。選んだ理由：写真を 4:5 の札にして「2枚の段」と「3枚の段」を交互に積む格子（2枚 679×849・3枚 452×565・間 2px）を、施工例と読みものの両方で崩さずに使う。メガメニューを項目ごとに文字7列・写真4本・場所の札に替える。Univers 400 の1書体1太さと黒白灰だけの組み。事例集は siiimple.com の掲載を検索で見つけただけ。Web の賞は確かめられなかった。社員数・創業年はサイトのどこにも無く、店（Shopify）と会社が同じサイトにある家具・照明・香りの会社としてここに入れた）
+コペンハーゲン（Fredericiagade 57）とオスロに店を持つ Frama A/S（JSON-LD の legalName）。Shopify のテーマ（Tailwind）。会社情報・事業・採用・読みものは /blogs/ と /pages/ の下。
+- **ナビ（PC）**：告知帯 40px（黒地に白 14px、3文を5秒ごと・消す opacity .3s ease-in・出す .5s ease-out・×で閉じる）＋ヘッダー 80px（sticky・下に 0.5px の黒い罫・左右 40px）。左にロゴ 74×17 と物の5項目（Shop・Inspiration・Stories・Visit・The Gift Shop、16px 400 字間 −0.4px）、右に用事の4つ（Search・DK/DKK・Login・Cart、間 40px）。会社・採用の項目は無い。SP は ≡・ロゴ・Search・Login・Cart。
+- **メガメニュー**：ヘッダーの下に白い板（影・幕なし）。Shop は y 92〜338px（246px）に7列×約 194px（FEATURED・FURNITURE・HOME GOODS・LIGHTING・FRAGRANCES・SELF CARE・BY ROOM、リンク 53、12px・群の名前は大文字）。Stories は最新4本の写真 232×185＋分類（大文字）と題の2行 12px＋「View all Stories →」、Inspiration は STYLING GUIDE 4本、Visit は FRAMA CALENDAR・FRAMA SPACES・RETAILERS の札（いずれも 308px）。開閉は `hidden group-hover:block` のホバーだけで、Shop にフォーカスしても display:none のまま、aria-expanded なし。
+- **トップの順番（PC 3,832px）**：全面の動画 1440×810（Vimeo background=1・止めるボタン 0）に左上 h1「01 SERIES」47px/52.875 字間 −1.645px 白・左下 DISCOVER→（200×40・縁 1px 白）→ 商品20点の横送り（題 30px 大文字＋VIEW ALL →、商品名 16/18・値段「1.400,00 kr」）→ 半分ずつ 719×675 の2枚（RATIO SERIES・PERFUMES、h1 でページの h1 が3つ）→ 写真｜題 47px＋READ STORY（縁 1px 黒・40px・上下 8 左右 16）→ 題｜写真＋READ GUIDE → 棚の組み立ての入口。会社の一文・数字・ニュース・採用の区画は無い。開くと出荷先のモーダル（440×317）・Cookiebot の帯・チャットの丸が重なり、SP ではギフトの浮き札がモーダルの題を隠す。
+- **信頼の材料**：/blogs/about は 30px/37.5 中央・幅 525px の1文3つ（SP 16/20）と写真の左右交互、下層3つ（production-materials・philosophy・design-process）への写真の札 434×543・間 20px・題 16px 大文字白、最後に全幅の「VISIT」→ /blogs/stores。創業・人数・拠点の数・沿革・代表の言葉・会社概要の表は無い（HTML に founded・employees・since の語 0）。名前・住所・電話・営業時間は JSON-LD の LocalBusiness だけ（foundingLocation は「Denmark」）。
+- **事業**：/blogs/projects（FRAMA Studio の設計・内装）。h1 を事業の1文「FRAMA Studio offers full-service architectural and interior services …」47/58.75 中央・幅 1112px（SP 16/20）。Newest 2件 → Recent 17件、2枚の段（679×849・題 30/33.75 白・左上）と3枚の段（452×565・題 16/18）を 2・2・3・2・3… で交互、間 2px、左右 40px。SP は 350×438 の1列で題は全部 30px。件数・分類・年なし。
+- **採用**：/pages/careers。入口はフッター INFO の2番目だけ。全幅の写真に h1「Careers」30px 白 → 写真｜求人6件（16/20 中央・→つき）→ INTERNSHIPS の1段落（幅 590px）＋APPLY（mailto:apply@）。求人の中身は cdn.shopify.com の PDF（ファイル名に「Nov_26」などの版）。給与・勤務地・雇用の形・掲載日・選考の段・フォームは無い。
+- **ニュース**：会社の知らせは無く、/blogs/stories の読みもの 109件（49・47・13件の3ページ、「Page 1 2 3 →」大文字・中央・aria-current・rel=next）。格子は Projects と同じ。一覧の日付 0・<time> 0（記事の JSON-LD には datePublished）。分類は題の頭の語（Home Cooking:・Seeking Repose:・City Guide: など）で押せない。
+- **データ**：5ページとも JSON-LD は同じ LocalBusiness（2拠点と営業時間）。h1：トップ 3・about 0・projects 1・careers 1・stories 1。description はトップだけ。どのページも見出しの頭に隠れた h3「SHIPPING DESTINATION」「Shopping Cart」。BreadcrumbList・Organization・JobPosting 0。hreflang は en-US・x-default。
+- **見た目の値**：画面の計算値は字 #000 373・#fff 26・#636363 19（白の上 6.01:1）、地は #000 と #fff、罫 0.5px。色相は写真だけ。書体は自前の Univers LT Pro 55（woff2 45KB＋woff 11KB）の 400 だけ。PC 47/52.875・47/58.75・30/30〜37.5・16/18〜24・14/15.75・12/18・9（カートの数）、字間は −0.4px 前後。SP は一覧の h1 と About の文が 16px に落ちる。inspect（トップ）FAIL 2（tiny-text：13px 未満 17%）・WARN 9。
+- **動き**：Tailwind の .2s cubic-bezier(.4,0,.2,1)（ボタンの色・矢印のホバー translateX 2px）、告知帯の .3s／.5s、香りの区画だけ 1.1s cubic-bezier(.33,1,.32,1)。prefers-reduced-motion は香りの区画の2か所だけで、告知帯の入れ替え・動画は reduce でも動く。メガメニューは動きなし。
+- **重さ（PC/SP）**：top 32.44/31.09MB（動画 12,336KB）、about 16.84/17.01、projects 17.69/16.88、careers 16.29/16.51、stories 14.79/14.49。どのページも JS 約 11.2〜12.5MB（framacph.com 8.5MB・Klaviyo 2.2MB・GTM 1.7MB・Gorgias 1.2MB・Cookiebot 0.6MB・読み上げの道具 0.2MB）と Klaviyo の浮き札の PNG 2,629KB。写真は avif で 0.25〜0.54MB。
+
+## 真似る型（竹中庭園緑化・由紀精密・Vitsœ・能作・玉川堂・HOSOO・Heath Ceramics・Pentagram・Snøhetta・FREITAG・Fairphone・Carl Hansen & Søn・Heatherwick Studio・Tony's Chocolonely・Vipp・Kvadrat・FRAMA の17サイトから）
 - グループのブランド・子会社の行き来は、本体のナビと分けて上の帯に置く（Kvadrat：50px の帯にブランド5つ、下の 94px に本体7項目）。本体のナビの項目を増やさずに、別ブランドへ1手で行ける。
 - メガメニューは「用途・分類・資料」の3列＋推し1つにし、資料（画像・カタログ・手入れ・見本の返却）を商品と同じ板に置く（Kvadrat：263px×3、項目 14px・行 30px、群の間 9px、推し 432×311）。作るときは button・aria-expanded・Esc を付ける。
 - 会社情報に表や数字の帯を置かない会社は、章ごとに1つの証拠（年・認証・自前の設備・保証）を本文に入れる（Kvadrat：1968年／3か国の織場・10年保証／1997年 ISO 14001）。
@@ -318,6 +332,12 @@
 - 物語の題は serif、事実と説明は grotesk にして、同じ大きさ（30/36）で書体だけを替える（Vipp：IvyPresto 30/36 italic「Tables shaped by one design language」と Vipp Neue 30/36「Unparalleled accommodations…」）。
 - 窓口はフォームを置かず、場所ごとに住所・電話・メール・曜日と時間か「予約で」を並べ、用件の窓口（客・宿・小売・設計者・報道）を上に（Vipp：場所6・用件5・tel 5・mailto 25）。Snøhetta の人の表・Vitsœ の窓口の表・FREITAG の地域の窓口と同じ向き。
 - 採用の題を、自分の商品の言葉で書く（Vipp：椅子の会社が「We have vacant chairs」）。持ち主の家族の名前と人数を1段落で、社員の言葉は名前と役職つき、社内の手引きへのリンク。ただし求人は自分の HTML の表で、締め切り・給与・選考を書く（Vipp は iframe 499px で締め切りが空）。
+
+- 一覧を「2枚の段」と「3枚の段」の交互にし、札は 4:5・間 2px・題は写真の中の左上（2枚 30px・3枚 16px）。施工例と読みものを同じ部品で見せ、SP は1列で題を 30px にそろえる（FRAMA：2枚 679×849・3枚 452×565・左右 40px）。絞り込み・件数・日付は足す（FRAMA には無い。rules.md 71）。
+- メガメニューの中身の形を項目ごとに替える：物の多い項目は文字の列（FRAMA Shop：7列×194px・12px・53リンク）、読みものは最新4本の写真と「すべて見る」、行ける場所は場所の札。Kvadrat の「用途・分類・資料」＋推し、Carl Hansen & Søn の「分類」と「人」と並ぶ形。
+- 一覧のページの h1 を、その事業・その一覧の説明の1文にする（FRAMA：Projects「FRAMA Studio offers full-service architectural and interior services …」・Stories、47/58.75 中央・幅 1112px）。SP で本文と同じ 16px に落とさない。
+- 会社の話を 30px の1文と写真の左右交互にし、作り方・考え方・進め方は写真の札で下層へ（FRAMA About：幅 525px の文3つ・札 434×543 ×3）。数字と会社概要の表は別に置く（FRAMA には無い）。
+- 1書体・1太さ（400）で段を大きさだけにする（FRAMA：Univers 400、47・30・16・14・12px、字間 −0.4px、色は #000・#fff・#636363）。Vitsœ も同じ Univers の1書体・4段。
 
 ## 反面教師
 - PC のトップにフッターが出ず、会社情報と採用はフッターにしか無いので、トップからたどれない（Kvadrat：800〜1440px で9回とも。About・Careers はヘッダーとメガメニューに無い）。
@@ -398,3 +418,8 @@
 - 沿革の記事が 2023年で止まる。物語の一覧 60件に日付0（Vipp。rules.md 21・18）。
 - 帯の白い字が #bab2a8 の上で 2.10:1、社員の言葉も #bab2a8 で 2.10:1（Vipp）。
 - キッチンの絞り込みの札が li（tabIndex −1）で、キーボードで選べず URL も変わらない（Vipp）。
+- 開いた直後に出荷先のモーダル・同意の帯・チャットが重なり、SP ではギフトの浮き札がモーダルの題を隠す（FRAMA）。国は帯の1行で変えられるようにし、浮き札は2ページ目から。
+- 採用はフッターの1行だけ、求人6件は PDF と mailto だけで、給与・勤務地・掲載日・選考の段が無い（FRAMA。rules.md 58・26）。
+- 会社の数字（創業・人数）がどこにも無く、名前と住所は JSON-LD の中だけ（FRAMA。rules.md 86）。
+- 読みもの 109件に日付 0・絞り込み 0、分類は題の頭の語で押せない（FRAMA。rules.md 71）。メガメニューはホバーでだけ開き、フォーカスで開かない（FRAMA）。
+- 会社・採用のページでも JS 約 12MB と浮き札の PNG 2.6MB を読む（FRAMA：Klaviyo・Gorgias・Cookiebot・読み上げの道具。rules.md 56）。

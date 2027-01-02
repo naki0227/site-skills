@@ -246,8 +246,24 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/jp/recipe/・5,746px
 - **重さ**：measure.js PC top 5.71MB／list 6.93MB／article 3.77MB／long 5.20MB（SP 10.08／10.83／3.23／4.24MB）。CSS は link の media で PC 用と SP 用に分けても両方読み、記事で 1,402KB（toaster の desktop.css 687KB＋mobile.css 454KB）。一覧とおすすめの写真を品ごとのクラスの background-image にしたので、写真の URL 563本が CSS の中。SP のトップは皿の切り抜き PNG（1枚 400〜590KB）で PNG 5,802KB、今月の写真が SP 1,659KB（PC 549KB）。ニュースメールの帯の地 782KB が記事・一覧・読みものの1位。
 - **色**：#fff・#333（12.63:1）・#666（5.74:1）・#999（2.85:1）・#ddd・#ccc・#f4f4f4・トップの灰 #eeede8／#f2f0ec。彩りは購入の #4ba53a（白の字 3.11:1・ホバー #2b9417）と NEW の #fb4b60、読みものの黄 #f0b81f だけ。
 
+### FOODIE（三越伊勢丹グループ・https://mi-journey.jp/foodie/ ・2027-01-02 計測）
+PC 1440×900 / SP 390×664（iPhone 13）。見たページ：トップ（/foodie/・7,076px）、レシピの一覧（/list/?recipe=all・4,423px）、ふつうのレシピ「白菜と鶏肉のクリーム煮」（/115617/・手順6・19,128px）、長いレシピ「太巻き寿司」（/116558/・手順8・下ごしらえ4品・37,603px）。百貨店の食のメディア（WordPress）の中の「プロのレシピ・調理法」。店のシェフや料理教室の講師のレシピを、撮影・文・制作の名前を入れた明朝の記事にする。
+- **本文**：680px（右に 280px の列・間 40px）・1行 約40字。游明朝（PC・Webフォント無し）／Noto Serif JP（SP・Google Fonts）16px／**36px（2.25）**・字間 1px・#000、段落の間 30px。h2 28px／47.6px 600、h3・h4 22px／39.6px 700。SP は 16px／27.2px（1.7）・段落の間 15px・h2 20.8px・h3 18.72px。
+- **記事の頭**：日付 14px（SP **9.36px**）＋分類の札「# レシピ」12px #333 地に白 → 題（h1 の中の span）32px／48px 600・字間 2px（SP 20.8px）→ 40px×1px #505050 の罫 → 共有4（Facebook・X・LINE・はてな）→ 頭の写真 680×511。更新日は画面に無い（WebPage の dateModified 2026-12-06 だけ）。料理家の名前は頭に無く、リードの後の「〇〇さんのレシピ一覧＞＞」と本文の最後。
+- **組み立て**：リード → 目次 → h2「3つのポイント」＋#f9f9f9 の箱（内側 40px）に【ポイント①〜③】h3 22px と写真 600×451 → h2 レシピ → 材料をバットと小鉢に並べた真上の写真 → h3「＜材料＞（2人分）」の ul（::before「〇」・16px／28.8px）→ 注の段落 → h3「＜作り方＞」→ h4「1.」〜「6.」（ol でない）それぞれ写真 600×451＋文＋料理家の言葉「」→ h2【実食】→ 料理家の紹介。
+- **下ごしらえのリンク**（long）：材料の【具材】の「焼き穴子」「桜でんぶ」「椎茸とかんぴょうの甘煮」「厚焼き玉子」と【寿司飯】が、手順 1〜4・6 の h4 の中の a id（#topic02-1〜）へのリンク。手順の中に #f9f9f9 の箱で小さな「＜材料＞（4尾分）」「＜作り方＞」。リンクの u に style="font-size:1.7rem" の直書き。
+- **目次**：頭の写真とリードの後（y 1,546px）に #f9f9f9 の箱 680×318 で1回だけ。h2 の5つを「▼」付きで 12.8px／22.4px 700 #003893。固定・いまの節の印は無い（long の 37,603px でも）。
+- **SP の下の帯**：レシピのページだけ position:fixed の 390×68（上 1px #ccc・影 0 -4px 12px -4px rgba(0,0,0,.18)）。「レシピ一覧」（a）「関連レシピ」「レシピカテゴリー」「旬の食材」（button）の4つ・97×67・手描きの絵 66×36＋11px 600。button は全画面のシートを translate 0 100%→0 で **.4s cubic-bezier(0.17,0.67,0.18,1)** 上げ、transition は .is-open の側だけなので閉じると一瞬で消える。body:has(.is-open) に overflow:hidden。関連は記事の食材1つ（#鶏肉）で10本、カテゴリーは details の開閉6つ（食材12・肉6・野菜19・料理の種類11・調理法6・イベント11）、旬は「冬の食材」7本。開いているボタンは地 #e7e7e7、aria-expanded・Esc 無し。
+- **記事の終わり**：料理家の紹介 → 撮影・文・制作（上下 1px #ccc・内側 30px・SP 12.48px）→「※掲載日時点のもの」14px → 三越・伊勢丹オンラインストアの売れ筋4品 → #333 の帯「この記事を見たひとは、こんな記事にも興味をもっています。」20px 700 → 関連3枚（200px）。次の記事・終わりの共有は無い。
+- **一覧**：h1 28px＋40px の罫 → 分類のチップ8（選んだ側 #a2a2a2 の地に白 **2.55:1**）→「人気のレシピ」「旬の食材」の3枚の送り（213×160・autoplay 3000・speed 600・loop）→「新着レシピ」2列 → MORE（240×40・右に線）。件数・ページの番号無し。入口 /list/?tag=recipe は http:// を通る 301 を2回。
+- **トップ**：送り 640×544 を左右に覗かせる → 2段（新着10本｜右の列 280px：人気のカテゴリー・Ranking・自社の画像の帯9・Picks）→ 英字 32px＋和文 14px＋40px の罫の棚4（Recipes・Gifts・Sweets・Buyers Recommend）×4枚 → 売れ筋。h1 はサイトの説明の13px の1行。写真 80枚に寸法無しで CLS PC 0.258。
+- **広告と同意**：記事の中に広告の枠 0（右の列と記事の後に自社の売り場の帯）。同意の窓（datasign）は左下 360×176（SP 351×176）・「確認する」#976a1f（白 4.78:1）・× 29×29。SP では窓の箱（y 456〜644）が下の帯（y 596〜664）に重なり、帯のボタンを押すと窓が受ける。同意の道具 1,338KB（external_services.json 908KB・cmp_ui.js 418KB）がどのページも重さの1位・2位。
+- **データ**：Yoast の graph（WebPage・BreadcrumbList 2段・Organization）＋別の script で Recipe（name・description・image 1枚・datePublished "2026-11-20"・recipeIngredient 9・recipeCuisine・recipeCategory 1つの文字列・recipeYield "2"・HowToStep 6（text＋image）・totalTime PT1H・author Person）。材料に「・塩…小さじ1/2」。og:type article・canonical は https の絶対 URL。
+- **重さ**：measure.js PC top 7.20MB／list 7.58MB／article 8.34MB／long 8.51MB（SP 7.65／8.27／8.67／8.48MB）。JPEG が 5割強（関連・ランキングの札に原寸 750px を 200〜280px で）、SP は Noto Serif JP の woff2 で +687〜885KB。記事の CLS は PC 0.006・SP 0.000。
+- **色と動き**：#fff・#333（12.63:1）・#000・#ccc・#f9f9f9・#505050・#e1e3e6。彩りは写真と、目次のリンク #003893（#f9f9f9 で 10.04:1）だけ。動きは a:hover opacity .5 を all .3s（22か所）、三本線 400ms cubic-bezier(1,0,0,1)、keyframes 3（fade-in・fade-up 0.8s・nav-open）、reduced-motion 0。
+
 ## 真似る型
-見本16（King Arthur Baking・白ごはん.com・Great British Chefs・Ottolenghi・dancyu・Nadia・キャンプ飯・ミツカン おうちレシピ・みんなのきょうの料理・AJINOMOTO PARK・オレンジページnet・クラシル・キッコーマン ホームクッキング・DELISH KITCHEN・キユーピー とっておきレシピ・BALMUDA The Recipe）から。作るときの出発点。
+見本17（King Arthur Baking・白ごはん.com・Great British Chefs・Ottolenghi・dancyu・Nadia・キャンプ飯・ミツカン おうちレシピ・みんなのきょうの料理・AJINOMOTO PARK・オレンジページnet・クラシル・キッコーマン ホームクッキング・DELISH KITCHEN・キユーピー とっておきレシピ・BALMUDA The Recipe・FOODIE）から。作るときの出発点。
 - 記事の頭に「時間」を大きく置き、その横に要約を開くボタン（King Arthur Baking：HANDS-ON／BAKE／TOTAL TIME の欄、白ごはん.com：「調理時間：40分」19px 700＋「大まかな流れをチェック」）。要約は工程を2組（下ごしらえ／調理と仕上げ）・8行前後に縮める（白ごはん.com）。
 - 工程を読みながら材料を見られるようにする。PC は材料の列を手順の横に（King Arthur Baking：材料 325px・手順の面 785px。固定はしない）、SP は右下の丸いボタン（60px）から下のシート（max 60vh）で呼び戻す（白ごはん.com）。作るときは PC の材料の列を sticky にする（2サイトとも固定していない）。
 - 工程の中で、その工程で使う量をもう一度書く。文の中に書いて地の色で目立たせる（白ごはん.com：.bg 地 #fffadf）か、手順の下に枠で書き直す（Great British Chefs：550px の枠・11手順のうち8）。合計の量は使う手順ごとに割る（同：14本 → 7本と7本）。
@@ -347,6 +363,11 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/jp/recipe/・5,746px
 - 今月のおすすめは12か月分を先に用意し、月のクラスで替える（BALMUDA The Recipe：month--1〜12 と y2026m1〜m12.jpg を1年分）。月は「December」と細い大きな数字で見せる。SP 用の画像を PC 用より重くしない（同：SP 1,659KB・PC 549KB）。
 - 読みものの終わりに、その料理のレシピへのボタンを置き、一覧の中に読みもののタイルを挟んで、両方向につなぐ（BALMUDA The Recipe：A Tasty Story #07 →「チーズ＆チップスのレシピ」、一覧に 470 の枠の読みものタイル）。読みものだけ明朝にし、段落の頭に2行分のドロップキャップ（2.8rem／3.25rem・palt・字間 −0.12em）。
 
+- レシピを「ポイント3つ → 材料の写真 → 材料 → 作り方 → 実食 → 料理家」の順の記事にする。ポイントは地の色の箱（680px・内側 40px）に h3「【ポイント①】…」と写真と段落で、作る前に「なぜそうするか」を読ませる（FOODIE：2本とも3つ）。
+- 長いレシピは、材料の中の「下ごしらえで作る物」を、その作り方の手順へのリンクにし、手順の中に小さな材料と作り方の箱を置く（FOODIE の太巻き寿司：具材4品と寿司飯 → 手順 1〜4・6）。行き先を「作り方へ」と書き、飛んだ先を一瞬示す（本家には無い）。
+- SP のレシピの下に 68px の帯で「一覧・関連・分類・旬」を置き、押すと全画面のシートを .4s cubic-bezier(.17,.67,.18,1) で下から上げる。関連は記事の食材1つで10本、分類は details の開閉（FOODIE）。作るときは aria-expanded・Esc・閉じたらボタンへ戻るを足し、目次も帯に入れる。
+- 記事の終わりに、撮影・文・制作の名前を上下 1px の罫で挟んで置き、「掲載日時点の情報」の注をその下に（FOODIE）。
+
 ## 反面教師
 - 単位のつまみが div role="button"・tabIndex -1、手順の文の中の量と温度は替わらない、換算が「7 1/16 oz」（Great British Chefs）。
 - 手順18・SP 15,224px で目次もいまの手順の印も無い。手順を div の番号で書き ol 0（Great British Chefs）。
@@ -413,3 +434,5 @@ PC 1440×900 / SP 390×844。見たページ：トップ（/jp/recipe/・5,746px
 - 60px の作成者の顔に 3435×3435・5,557KB の JPEG（記事 PC の36%）。SP の手順の動画4つを「アプリで手順動画を見る」に回し、上下の固定の帯 116px（13.7%）＋右下のボタン。動画のレシピなのに Recipe の video が null、まとめ記事の dateModified が公開の9日前。地の文が weight 300・SP の手順 14px、注意書きのリンク #c7c7cc（1.68:1）、viewport で拡大を止める（DELISH KITCHEN）。
 - 公開日・更新日が画面にも JSON-LD にも無く、Recipe に recipeInstructions が無い・材料は名前だけ・author.url がロゴの png。SP は html の font-size を 3.73333vw にして、値 12.48px・注 11.44px まで縮む（キユーピー とっておきレシピ、2026-12-25）。
 - JSON-LD 0（Recipe も BreadcrumbList も無い）・日付がどこにも無い・手順が div と counter（ol でない）。img に src も寸法も書かず JS で入れて記事の CLS SP 0.412。材料の表 14.4px #666 が手順 18px #333 より小さく薄く、手順の番号 #ccc は 1.61:1。PC 用と SP 用の CSS を両方読んで 1,402KB、写真の URL 563本を CSS に（BALMUDA The Recipe、2026-12-29）。
+- SP の同意の窓（351×176）の箱が、レシピの下の固定の帯に 48px 重なり、帯のボタンを押すと窓が受ける。目次は 12.8px の太字で本文より小さく、37,603px のレシピでも1か所だけ。SP の日付 9.36px（2.4vw）・クレジット 12.48px。選んだチップ #a2a2a2 に白 2.55:1（FOODIE）。
+- 同意の道具の JSON 908KB と JS 418KB を毎ページ（どのページも重さの1位・2位）。一覧の送りを 3秒ごとに自動で送り止める手段も reduced-motion も無い。トップの写真 80枚に寸法無しで CLS 0.258（FOODIE）。

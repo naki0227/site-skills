@@ -238,8 +238,22 @@
 - **見た目**：字 #111（白地で 18.88）、詳細の台 #e3e3e3、上の帯は紺 #072d51 と砂色 #f7f4f2 が入れ替わる、SALE #d31b3b、フッターの社名 #721d34。書体は Graphik（Regular・Medium）＋ Replica Mono（「FULL PRODUCT DETAILS →」）＋ Lyon Display の斜体（「Recommended for you」）。一覧の h1 56px/400/-0.04em、ナビとラベルは 14px/500/.05em の大文字、ボタン 16px/500 大文字・角丸 80px。イージングは cubic-bezier(.4,0,.2,1) が 43回、下への印は 54px が 2s infinite で跳ね prefers-reduced-motion で止まる。
 - **重さ**：PC top 16.53MB / list 13.50MB / item 15.70MB / cart（空）12.42MB / guide 13.15MB（SP 17.79 / 11.98 / 15.98 / 12.33 / 13.11MB）。どのページも JS 8.7〜9.9MB（checkout-web 1,637KB・Friendbuy 1,090KB・Intelligems 496KB ほか）、画像は 0.1〜0.7MB。詳細は model-viewer 3.3.0（881KB）と HTML 1,092KB、下の段は送るまで描かない（送る前 4,296px・後 15,930px）。
 
+### Brightland（https://brightland.co/ ・2027-01-02 計測・カリフォルニアのオリーブオイル・酢・蜂蜜・US・Shopify の自前テーマ（t/348）＋ Rebuy・Okendo・Klaviyo・Alia・Corso・Superfiliate・UserWay）
+- **位置づけ**：油は実質2種（Awake・Alive）＋香りの油4・酢4・蜂蜜を、1本・2本組・4本組と定期便で売る直営。瓶と札の意匠は SDCO Partners の仕事として The Dieline（2018・2022）と Fast Company が取り上げた。サイトとしての受賞・事例集は確かめられなかった。Graza（同じオリーブオイル）と比べられる2つ目の見本。
+- **一覧**（/collections/oils-vinegars、21品を1ページ）：PC 4列 326px・横 14px・行の送り 596px、SP 2列 169px・横 12px（21枚目だけ 350px の1列）。カードは 写真（1200×1466 を scale(1.1)、2枚目が opacity .2s で入れ替わる）→ 左上の札（9px 700 大文字、白地に 1px #1B1B1B、「OCT 2025 HARVEST」「BEST SELLER」「ALMOST GONE」「LOW STOCK」「SOLD OUT」、2つなら縦に積む）→ 名前 Advercase 22px 300 → 一言 13px → 星と「4.9/5」→ 「ADD TO CART — $38」326×39（11px 500 字間 .88px、ホバーで黒地に白 .15s、SP「ADD — $38」10px）。件数・並べ替え・絞り込みは無く、売り場は6つのタブの帯（1440×66、sticky top:99px、今のタブに 2px の下線）。画像 96枚中 87枚が lazy。
+- **カードから入れる**：ボタンを押すと上に「ONE-TIME $38」43px と「SUBSCRIBE &amp; SAVE 10% <s>$38</s> $34.20」42px の2行が 0.24秒で開き、行を押して 1.27秒でドロワー。
+- **品切れ**：初期の並びで品切れ5品を 16〜20枚目にまとめ、21枚目は在庫のある「LOW STOCK」。名前と一言を #665F5A（白の上 6.27:1）に薄くし、ボタンを同じ枠の「NOTIFY ME WHEN AVAILABLE」に替える。詳細（Lucid）は定期便の箱と本数のカードを選べるまま、ボタンを「SOLD OUT」（#B8B2AD に白 2.10:1）にし、下に白の「NOTIFY ME WHEN AVAILABLE」。入荷の時期は書かない。
+- **詳細のファーストビュー**（/products/awake）：PC は左 656px の写真（1枚目 656×753＋2列×4）、右 656px の購入の列（sticky）に 名前 34px（y=152）→ 星「4.9/5 559 Reviews」→ $34.20 24px 700 #A61F67・<s>$38</s>・「Save 10%」#F6BE00 → 説明 → 油の2択（y=433）→ 定期便の箱（y=545）→ 本数のカード（y=671〜885）。900px に本数のカードまで入り、ボタンは y=1277。SP は写真 343×422 の横送り（9枚）→ 名前 y=572 → 値段 y=640、ボタンは y=1432 だが、固定の帯が最初から下にある。
+- **買い方**：「Choose Your Frequency:」の下に2つの箱。定期便（初期・2px #0A0200・地 #F5EEE4）の中に「Buy more and save:」と 1・2・4本のカード（200×214、上に「Most Popular」「Best Value」#F6BE00、下の帯「Save 10/15/20%」、選んだカードは白地・帯は黒に白字）と間隔の select（毎月・2か月・3か月、初期値 3か月）と「Easily pause, change flavors, or cancel anytime.」11px。1回の箱は閉じて「from $38」、中は 1本 $38・2本 $72.20（5%）・4本 $136.80（10%）。定期便は $34.20・$64.60・$121.60（10/15/20%）、どれも元の値段に掛けた本当の率。箱の頭に「$32.30 / bottle」。2本組を押すと 0.2秒で 上の値段・箱の頭・1本あたり・ボタン「Add to Cart — $64.60 <s>$76</s>」・固定の帯が全部替わる（通信なし、URL は変わらない）。2本組は「数量2」でかごに入る。
+- **中身の違う油**：Awake（点 #E56A54）・Alive（#0061A0）を 324×56 の2つのボタン、香りの油は 2×2 の4つ。中身は &lt;a href="/products/alive"&gt; でページごと移る（URL・構造化データ・レビューがその油に）。選んだ方は 2px の枠・地 #F5EEE4。
+- **固定の帯**：PC は 760×79 を bottom:24px に浮かせ、購入のボタンが画面の上に出た後（scroll 1400〜）に translateY(119px)→0 .25s ease-in-out。SP は 390×79 を bottom:0、0〜450 で出ていて、購入の列が見えている 600〜1350 は消える。中身は 写真・「Awake ×2」・下線の「Deliver every month」・$64.60 <s>$76</s>・「Add to Cart」。SP では UserWay の丸（44×44、x=325・y=787）がボタン（x=282・y=785・98×39）に重なり、真ん中を押すと UserWay が受ける。
+- **カートに入れる**：ページを移らず、PC 1.31秒（約245KB）・SP 1.03秒で右から 680px（SP 390px）のドロワー。頭に「Free Shipping on orders $100+」#A61F67 の帯 →「You are $35.40 away from free shipping!」と棒（HTML に2段目の文はあるが額は未設定）→ 行（写真 96・名前・一言・「Deliver every month ⌄」の select〔1・2・3か月と One-time purchase〕・<s>$76.00</s> $64.60・数量 − 2 ＋〔max=349〕・Remove）→ 1回の行のときだけ Rebuy のおすすめ10枚（Pizza Oil が $28・$56・$112 で3枚）→「Total <s>$76</s> $64.60」と「Saved $11.40」の札 → 贈り物のメモ → 手続き。開いて 0.2秒は「CHECKOUT →」、約2.7秒で Corso が「Checkout + Delivery Guarantee $0.98」の行を足してボタンを「CHECKOUT+」に替え、保証なしは下の下線の文字に回す。/cart はトップと同じ中身（27.65MB）。空のときは「Your cart is empty.」と「SHOP BEST SELLERS」と4品。
+- **買う前の不安**：「Free Shipping Over $100」を告知の帯・ボタンの下・ドロワーで繰り返す（0手）。$100 未満の送料の額はどこにも無い（/policies/shipping-policy は題だけ）。ボタンの下の「100% Happiness Guarantee」は押せず、FAQ（フッターから2手）と refund-policy は「返品・交換は受けない（final sale）、壊れた品は替える」で食い違う。発送は在庫品 1〜3営業日、海外へは送らない、定期便の変更は次の発送の2日前まで。鮮度は札「OCT 2025 HARVEST」と FAQ（収穫 10〜12月、瓶に収穫日と BB〔瓶詰めから2年〕、開けたら60日）。
+- **見た目**：地 #FDFAF7・字 #0A0200（19.77）、値段・告知の帯・棒・Saved の札 #A61F67（白の上 6.97）、得の札 #F6BE00（字 12.02）、選んだ面 #F5EEE4、本数の帯 #EAE1D5、薄い字 #665F5A、枠 #CDC5B9。題は Advercase 300（トップ 54px・一覧 40px・詳細 34px・カード 22px、SP 32・35・25・22px）、UI は CircularXX（450・700・900、自前の woff2）。transition は .2s 61回・.15s 56回・.4s 41回、ease-in-out 182回。reduced motion 11か所（流れる帯を止める）。
+- **データ・重さ**：詳細は Product＋Offer（38.00・InStock・gtin・sku）を2回と、AggregateRating（4.9／559）だけの Product。定期便・組の値段、shippingDetails、返品は無い。一覧・FAQ は BreadcrumbList だけ。重さ PC：top 27.80MB／list 15.44MB／item 16.81MB／cart 27.65MB／FAQ 14.81MB（SP 26.29／15.09／16.44／26.17／14.73MB）。どのページも JS 約12MB（checkout-web 1,642KB・Rebuy 861KB・Alia 761KB・Corso 433KB・Klaviyo の窓 344KB）。トップは autoplay の mp4 6本 11.7MB。2ページ目から Alia の全面の割引の窓が最初の画面を覆う。
+
 ## 真似る型
-見本16（Our Place・BASE FOOD・Graza・Fellow・BALMUDA・teenage engineering・Craighill・バーミキュラ・Material・Mill・Ghia・rhode・Fishwife・Fly By Jing・Bellroy・Away）から。
+見本17（Our Place・BASE FOOD・Graza・Fellow・BALMUDA・teenage engineering・Craighill・バーミキュラ・Material・Mill・Ghia・rhode・Fishwife・Fly By Jing・Bellroy・Away・Brightland）から。
 1. **買い方の選択肢は、幅いっぱいのラジオカードか行にし、選んだ1つに条件や次の選択を出す。**Our Place は単品／セット3枚（464px、未選択 113〜129px、選んだ1枚 195〜203px に色）、BASE FOOD は継続／一回の2枚（432px、305px／76px）、Graza は1回／定期便の2行（約56px・点線の区切り、行の右に値段）で、定期便を選ぶと頻度の選択が出る。未選択の枠は 3:1 以上にする（Our Place #D2D5D8 1.47・BASE FOOD #c8c8c8 1.67 は足りない。Graza は #3C422E の 1px で足りる）。
 2. **選ぶ段を「形 → 数 → 買い方」と同じ形のカードで重ね、最初の画面（PC 900px）に全部入れる。**Graza：形 215×95 の2枚・数 4枚・買い方 2行・ボタン y=838。数のカードは「1・2・3・6組」、上の札に得を書く。札は実際に安くなる率か円にする（Graza は2つの率を足した数で 1〜1.5 ポイント大きい）。
 3. **金額は、比べる元を打ち消し線か「Value」で横に置き、選ぶたびに通信なしで言い直す。ボタンの文字にも合計を入れる。**Our Place「$239.95（$284 Value）」、BASE FOOD「¥3,060（打ち消し）¥2,448、2回目以降 ¥2,748」、Graza「Subscribe – $87.96 $77.40」（0.05秒）。比べる元は、実際に別々に買う合計にする（Graza の $43.98 は単品2本の合計 $42.98 より $1 高い＝反面教師）。
@@ -314,6 +328,9 @@
 62. **入れた後のおすすめは、入れた色の品だけで組む。上乗せは1つのチェックにする。**Away：Cherry Red を入れると引き出しとカートのおすすめ8点が全部 Cherry Red、上乗せは LifetimeCare Pro $35 だけ。
 63. **おまけはカートに勝手に入れ、選ぶこと（大きさ）だけを残す。**Away：Free gift の段の Holiday Dust Bag に Carry-On／Checked の2つの箱。
 64. **名入れは別の画面の段にし、段の数・名入れ込みの小計・返品できないこと・届く日数を全部の段で出す。字を入れるまで次へは押せなくする。**Away：?view=psn-away、「1 / 4 steps」「Subtotal incl. monogram: $378」、3字まで、Arrives in up to 7 days。
+65. **定期便と1回を2つの大きな箱にし、選んだ箱の中にだけ本数のカード（1・2・4本）と間隔を出す。カードの率は元の値段に掛けた本当の率にする。**Brightland：定期便 10/15/20%（$38→$34.20・$76→$64.60・$152→$121.60）、1回 0/5/10%、箱の頭に「$30.40 / bottle」。Graza の札（定期便の率と打ち消し線からの率を足した「15%」、実際は 14.0%）と違い、札と値段が合う。
+66. **選んだ組（名前×本数・間隔・値段）を、固定の帯とカートの行まで同じ言葉で持ち運び、カートの行でも買い方を選び直させる。**Brightland：帯「Awake ×2 ／ Deliver every month ／ $64.60 <s>$76</s>」、ドロワーの行の select に 1・2・3か月と One-time purchase。
+67. **収穫（搾った・焙煎した）日を、一覧のカードと詳細の写真の同じ札に出し、鮮度の説明（いつ採るか・開けたら何日）を案内で同じ言葉にする。**Brightland：「OCT 2025 HARVEST」9px 700、FAQ に収穫 10〜12月・BB は瓶詰めから2年・開けたら60日。
 
 ## 反面教師
 - 返品の構造化データ（returnFees: ReturnFeesCustomerResponsibility）が画面の「Free returns」と逆に読め、星の数も JSON-LD 36・画面 (38)（Away）。画面と同じ値を同じ所から書き出す。
@@ -402,3 +419,6 @@
 - 品切れの4色のうち3色を見本から消し、1色は在庫ありと同じ見た目で残す。押して初めて sold out と分かる（Bellroy）。
 - 引き出しに送料の行が無い。JSON-LD の型が小文字の product・offer。国を国旗の絵文字で言う（Bellroy）。
 - 一覧・案内・空のかごでも支払いの JS（Stripe 4.09MB）を最初から読む（Bellroy）。
+- SP の固定の帯のボタン（x=282・y=785・98×39）に UserWay の丸（44×44）が重なり、真ん中を押すと UserWay が受ける（Brightland）。帯を出している間は浮いている丸を帯の上へ上げる。
+- ドロワーを開いて約2.7秒後に、手続きのボタンを有料の配送の保証（$0.98）つきの「CHECKOUT+」に替え、保証なしを下の下線の文字に回す（Brightland、Corso）。付け足しは外した状態で、ボタンを途中で替えない。
+- ボタンの下の「100% Happiness Guarantee」と、FAQ・refund-policy の「返品・交換は受けない（final sale）」が食い違い、$100 未満の送料の額がどこにも無い（Brightland）。

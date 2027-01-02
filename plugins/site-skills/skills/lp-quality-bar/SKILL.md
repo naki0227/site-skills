@@ -10,7 +10,7 @@ description: LP・特設ページ・ブランドサイトのトップを作る�
 | アート・3D（作る物を1本の長い章で見せ、終わりで押し続けると次のページは `types/studio-journey.md`） | ポートフォリオ、ブランド、ギャラリー、制作会社、模型・家具・建築の工房 | Garden Eight・Lusion | `types/art-3d.md`・`types/studio-journey.md` |
 | テック・SaaS | IT、通信、金融、B2B | Stripe（日本） | `types/tech-saas.md` |
 | 和・上質（鋳物・漆・陶磁など行き先が4つ前後の工芸の老舗で、表紙を左右に割り、片方を製品か型の写真、片方を白地の柱1本にして歴史・商品・店・工場の入口を縦書きで並べ、SP は写真の上を白い板が上がるなら `types/split-gate.md`） | 老舗、菓子、工芸、美術館、旅館 | とらや・能作 | `types/wa-premium.md`・`types/split-gate.md` |
-| ミニマル・ハードウェア | ガジェット、楽器、プロダクト | teenage engineering | `types/minimal-hardware.md` |
+| ミニマル・ハードウェア（ゲーム機・復刻の道具など製品が5つ前後で、1製品を床と光ごと1枚の絵にして章にし、字を中央に3つだけ重ねるなら `types/render-plates.md`） | ガジェット、楽器、プロダクト、ゲーム機、映写機・カメラ・オーディオの復刻 | teenage engineering・Analogue | `types/minimal-hardware.md`・`types/render-plates.md` |
 | 読みもの・エディトリアル | メディア、コラム、ブランドの読みもの | ほぼ日 | `types/editorial.md` |
 | 製品・スクロール演出（製品が十前後のメーカーで、1製品に1枚の使っている場面の写真の章を並べ、寸法を 1280 の設計の vw で流すなら `types/scene-appliance.md`） | 家電、自動車、製品の特設ページ、時計・家具・調理道具のメーカー | Apple AirPods Pro 3・BALMUDA | `types/product-scroll.md`・`types/scene-appliance.md` |
 | エンタメ・ゲーム | ゲーム、音楽、アニメ、キャラクター | スプラトゥーン3 | `types/entertainment-game.md` |
